@@ -1,0 +1,273 @@
+{
+  "$comment": "Sala de mentira dos testes do motor: só o que os testes usam. Não é conteúdo de trilha nenhuma.",
+  "versao": 1,
+  "modulos": [
+    {
+      "id": 0,
+      "titulo": "Combinados"
+    },
+    {
+      "id": 1,
+      "titulo": "Fundamentos"
+    },
+    {
+      "id": 2,
+      "titulo": "Ainda por escrever"
+    }
+  ],
+  "aulas": [
+    {
+      "id": "0.1",
+      "modulo": 0,
+      "tipo": "aula",
+      "titulo": "Como funciona a trilha",
+      "skill": "aula-0-1",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "o-formato",
+          "titulo": "Como uma aula corre e como se retoma"
+        },
+        {
+          "id": "o-que-o-site-ve",
+          "titulo": "O que sobe daqui e o que não sobe"
+        },
+        {
+          "id": "quando-trava",
+          "titulo": "Limite de plano e comando que mudou"
+        }
+      ]
+    },
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Ameaça, superfície e defesa",
+      "skill": "aula-1-1",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "ameaca",
+          "titulo": "Quem ataca e por quê"
+        },
+        {
+          "id": "superficie",
+          "titulo": "Onde o sistema encosta no mundo"
+        },
+        {
+          "id": "defesa",
+          "titulo": "Defesa em camadas"
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Autenticação e sessão",
+      "skill": "aula-1-2",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "identidade",
+          "titulo": "Quem é quem"
+        },
+        {
+          "id": "sessao",
+          "titulo": "A sessão depois do login"
+        },
+        {
+          "id": "senha",
+          "titulo": "Como guardar senha"
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Entrada que vira comando",
+      "skill": "aula-1-3",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "entrada",
+          "titulo": "Toda entrada é suspeita"
+        },
+        {
+          "id": "injecao",
+          "titulo": "Injeção"
+        },
+        {
+          "id": "saida",
+          "titulo": "Codificar na saída"
+        }
+      ],
+      "lab": true,
+      "glossario": [
+        {
+          "termo": "Injeção",
+          "definicao": "Entrada do usuário que o sistema executa como comando."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "parametrizar",
+          "texto": "Consulta ao banco sempre parametrizada."
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Onde o LLM erra",
+      "skill": "aula-1-4",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "mecanica",
+          "titulo": "Como o modelo escreve"
+        },
+        {
+          "id": "alucinacao",
+          "titulo": "Alucinação"
+        },
+        {
+          "id": "concordancia",
+          "titulo": "Concordar com quem pergunta"
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Segredos",
+      "skill": "aula-1-5",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "onde-moram",
+          "titulo": "Onde moram os segredos"
+        },
+        {
+          "id": "vazamento",
+          "titulo": "Como vazam"
+        },
+        {
+          "id": "rotacao",
+          "titulo": "Rotação"
+        }
+      ]
+    },
+    {
+      "id": "1.6",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Dependências",
+      "skill": "aula-1-6",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "arvore",
+          "titulo": "A árvore de dependências"
+        },
+        {
+          "id": "cadeia",
+          "titulo": "Ataque à cadeia"
+        },
+        {
+          "id": "travar",
+          "titulo": "Travar versões"
+        }
+      ]
+    },
+    {
+      "id": "1.7",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Registro e alarme",
+      "skill": "aula-1-7",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "o-que-registrar",
+          "titulo": "O que registrar"
+        },
+        {
+          "id": "alarme",
+          "titulo": "Quando alarmar"
+        },
+        {
+          "id": "resposta",
+          "titulo": "Resposta a incidente"
+        }
+      ]
+    },
+    {
+      "id": "1.8",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Revisão do módulo",
+      "skill": "aula-1-8",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "mapa",
+          "titulo": "O mapa do módulo"
+        },
+        {
+          "id": "lacunas",
+          "titulo": "Lacunas"
+        },
+        {
+          "id": "proximo",
+          "titulo": "O próximo passo"
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "modulo": 1,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 1",
+      "skill": "quiz-m1"
+    },
+    {
+      "id": "2.1",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Aula ainda não escrita",
+      "skill": "aula-2-1",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "um",
+          "titulo": "Um marco"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "modulo": 2,
+      "tipo": "projeto",
+      "titulo": "Projeto do módulo 2",
+      "skill": "projeto-m2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "escopo",
+          "titulo": "O que o projeto cobre"
+        },
+        {
+          "id": "entrega",
+          "titulo": "A entrega"
+        }
+      ],
+      "glossario": [],
+      "padrao": []
+    }
+  ]
+}

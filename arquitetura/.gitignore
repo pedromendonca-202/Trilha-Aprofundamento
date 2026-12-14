@@ -1,0 +1,22 @@
+# Estado do aluno: nasce na primeira sessão, não vai para o repositório.
+trilha/estado.json
+trilha/fila.jsonl
+trilha/aluno.md
+trilha/seq
+trilha/tmp/
+# O resumo de fim de aula (lib/anotacoes.js), guardado como subiu para o site. É do aluno e da máquina dele.
+trilha/anotacoes/
+# Desliga a atualização automática da sala (lib/atualizar.js): para a cópia de
+# quem desenvolve o harness, que não pode andar sozinha.
+trilha/sem-atualizar
+# O acesso mora em ~/.trilha-aprofundamento, fora daqui. Estas linhas são rede de
+# segurança para quem salvar as credenciais dentro da pasta por engano.
+credenciais.json
+.env
+.env.local
+*.tmp
+.DS_Store
+# O Claude Code cria este arquivo quando o aluno escolhe "não perguntar de novo"
+# num pedido de permissão. Sem esta linha, todo evento dele saía como harness
+# alterado. As regras de negar do settings.json continuam valendo por cima dele.
+.claude/settings.local.json

@@ -1,0 +1,7 @@
+.superpowers/
+node_modules/
+# A oficina de cada trilha (oficina-seguranca/, ...) é a pasta de trabalho do
+# aluno no laboratório: é dele, e não do repositório.
+/oficina-*/
+.claude/settings.local.json
+.DS_Store

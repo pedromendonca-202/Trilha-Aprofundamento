@@ -1,0 +1,887 @@
+{
+  "$comment": "Mapa da trilha de Infraestrutura: a ordem das unidades, os marcos de cada uma (os mesmos ids da skill), se exige fluência, e o que o site lê no build (glossario, padrao).",
+  "versao": 1,
+  "modulos": [
+    {
+      "id": 0,
+      "titulo": "Como funciona a trilha"
+    },
+    {
+      "id": 1,
+      "titulo": "Linux para quem opera"
+    },
+    {
+      "id": 2,
+      "titulo": "Redes"
+    },
+    {
+      "id": 3,
+      "titulo": "Computação e containers"
+    },
+    {
+      "id": 4,
+      "titulo": "Plataformas por dentro"
+    },
+    {
+      "id": 5,
+      "titulo": "Ver o sistema: observabilidade e incidentes"
+    },
+    {
+      "id": 6,
+      "titulo": "Postgres em produção"
+    },
+    {
+      "id": 7,
+      "titulo": "Cache, filas e objetos"
+    },
+    {
+      "id": 8,
+      "titulo": "Entrega"
+    },
+    {
+      "id": 9,
+      "titulo": "Confiabilidade, performance e custo"
+    },
+    {
+      "id": 10,
+      "titulo": "Infra de IA"
+    },
+    {
+      "id": 11,
+      "titulo": "AWS (com GCP e Azure em contraste)"
+    },
+    {
+      "id": 12,
+      "titulo": "Kubernetes"
+    },
+    {
+      "id": 13,
+      "titulo": "Decidir e operar para clientes"
+    }
+  ],
+  "aulas": [
+    {
+      "id": "0.1",
+      "modulo": 0,
+      "tipo": "aula",
+      "titulo": "Como funciona a trilha",
+      "skill": "aula-0-1",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "formato",
+          "titulo": "O jogo da trilha"
+        },
+        {
+          "id": "regra-da-defesa",
+          "titulo": "Prever e defender o código gerado"
+        },
+        {
+          "id": "oficina-conferida",
+          "titulo": "A oficina e o Docker conferidos"
+        },
+        {
+          "id": "mapa-do-territorio",
+          "titulo": "As peças e a pergunta-guia"
+        },
+        {
+          "id": "lentes-e-padrao",
+          "titulo": "As lentes e o checklist que cresce"
+        }
+      ],
+      "lab": true,
+      "glossario": [
+        {
+          "termo": "Infraestrutura",
+          "definicao": "Tudo que o código precisa para rodar, ser alcançado e guardar dados."
+        },
+        {
+          "termo": "Operar",
+          "definicao": "Manter um sistema funcionando, medido e recuperável depois que ele foi entregue."
+        },
+        {
+          "termo": "Workload",
+          "definicao": "O conjunto de peças que entrega um valor ao usuário: o \"sistema\" na linguagem do Well-Architected."
+        },
+        {
+          "termo": "Pilar",
+          "definicao": "Uma das seis dimensões de qualidade do AWS Well-Architected."
+        },
+        {
+          "termo": "Oficina",
+          "definicao": "A pasta irmã da sala, aberta em outra janela, onde rodam os laboratórios."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "onde-roda-quanto-custa",
+          "texto": "Todo sistema que entrego tem resposta escrita para: onde roda cada parte, quem paga cada parte e o que acontece quando cada parte cai."
+        },
+        {
+          "id": "alvo-proprio",
+          "texto": "Laboratório e teste destrutivo só contra alvo meu e local, ou na minha conta com orçamento e destroy no fim."
+        },
+        {
+          "id": "explicar-o-gerado",
+          "texto": "Código gerado por IA só vai para produção depois que eu sei explicar as decisões dele."
+        }
+      ]
+    },
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Processos, arquivos e permissões",
+      "skill": "aula-1-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Serviços, logs e acesso remoto",
+      "skill": "aula-1-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Diagnóstico de um servidor",
+      "skill": "aula-1-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q1",
+      "modulo": 1,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 1",
+      "skill": "quiz-m1",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "2.1",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "IP, sub-redes, rotas e NAT",
+      "skill": "aula-2-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.2",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "TCP, UDP, portas e firewall",
+      "skill": "aula-2-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.3",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "DNS a fundo",
+      "skill": "aula-2-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.4",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "HTTP/1.1, HTTP/2 e HTTP/3",
+      "skill": "aula-2-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.5",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "TLS e certificados",
+      "skill": "aula-2-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.6",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Proxy reverso e balanceador",
+      "skill": "aula-2-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.7",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Cache HTTP e CDN",
+      "skill": "aula-2-7",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.8",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Ponta a ponta: como a internet entrega o seu site",
+      "skill": "aula-2-8",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q2",
+      "modulo": 2,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 2",
+      "skill": "quiz-m2",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "3.1",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "O espectro de computação: de bare metal a edge",
+      "skill": "aula-3-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "3.2",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Container por dentro: namespaces, cgroups e camadas",
+      "skill": "aula-3-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "3.3",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "A imagem de produção",
+      "skill": "aula-3-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "3.4",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Compose, redes e volumes",
+      "skill": "aula-3-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q3",
+      "modulo": 3,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 3",
+      "skill": "quiz-m3",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "4.1",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Vercel por dentro e o que ela faz por você",
+      "skill": "aula-4-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.2",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Supabase por dentro",
+      "skill": "aula-4-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.3",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Railway e o PaaS de containers: o deploy sem queda",
+      "skill": "aula-4-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.4",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "VPS: operar a própria máquina",
+      "skill": "aula-4-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.5",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Cloudflare e a borda",
+      "skill": "aula-4-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.6",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Domínios, DNS de produção e email",
+      "skill": "aula-4-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q4",
+      "modulo": 4,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 4",
+      "skill": "quiz-m4",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "5.1",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Sinais: logs, métricas e os quatro sinais de ouro",
+      "skill": "aula-5-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.2",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Traces e OpenTelemetry",
+      "skill": "aula-5-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.3",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Observabilidade em produção: o seu sistema de verdade",
+      "skill": "aula-5-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.4",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "SLI, SLO, error budget e alertas",
+      "skill": "aula-5-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.5",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Incidentes, plantão, postmortem e dependências circulares",
+      "skill": "aula-5-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q5",
+      "modulo": 5,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 5",
+      "skill": "quiz-m5",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "6.1",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Postgres por dentro: processos, páginas, WAL e MVCC",
+      "skill": "aula-6-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.2",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Índices",
+      "skill": "aula-6-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.3",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Plano de consulta",
+      "skill": "aula-6-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.4",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Conexões e pooling",
+      "skill": "aula-6-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.5",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Migrações sem downtime",
+      "skill": "aula-6-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.6",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Backup, PITR e réplicas",
+      "skill": "aula-6-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.7",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Crescer e envelhecer: partições, retenção e upgrade de versão",
+      "skill": "aula-6-7",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q6",
+      "modulo": 6,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 6",
+      "skill": "quiz-m6",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "P6",
+      "modulo": 6,
+      "tipo": "projeto",
+      "titulo": "Reencenar o GitLab (opcional)",
+      "skill": "projeto-p6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.1",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Cache: onde, como e quando ele mente",
+      "skill": "aula-7-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.2",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Filas e jobs em segundo plano",
+      "skill": "aula-7-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.3",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Armazenamento de objetos",
+      "skill": "aula-7-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q7",
+      "modulo": 7,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 7",
+      "skill": "quiz-m7",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "8.1",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Git e CI com GitHub Actions",
+      "skill": "aula-8-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.2",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Dependências: atualizar, avaliar e ter plano de saída",
+      "skill": "aula-8-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.3",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Ambientes, configuração e segredos",
+      "skill": "aula-8-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.4",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Deploy progressivo, feature flags e rollback",
+      "skill": "aula-8-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.5",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Configuração é deploy",
+      "skill": "aula-8-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.6",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Infraestrutura como código e GitOps",
+      "skill": "aula-8-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q8",
+      "modulo": 8,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 8",
+      "skill": "quiz-m8",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "9.1",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Resiliência na prática: os timeouts da pilha e o experimento de falha",
+      "skill": "aula-9-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "9.2",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Alta disponibilidade e ensaio de desastre",
+      "skill": "aula-9-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "9.3",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Performance, capacidade e teste de carga",
+      "skill": "aula-9-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "9.4",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Custo e FinOps",
+      "skill": "aula-9-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q9",
+      "modulo": 9,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 9",
+      "skill": "quiz-m9",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "10.1",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Como a inferência de LLM funciona",
+      "skill": "aula-10-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.2",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "GPUs e self-host: quando rodar o próprio modelo",
+      "skill": "aula-10-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.3",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Chamar APIs de LLM em produção",
+      "skill": "aula-10-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.4",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Streaming e conexões longas",
+      "skill": "aula-10-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.5",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Tarefas longas, agentes e workflows duráveis",
+      "skill": "aula-10-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.6",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "pgvector e pipelines de embeddings",
+      "skill": "aula-10-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.7",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Observabilidade de LLM, custo de tokens e prompt caching",
+      "skill": "aula-10-7",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.8",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "O modelo como dependência: versões, portas e aposentadoria",
+      "skill": "aula-10-8",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "10.9",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Sandboxes para agentes e o agente como operador",
+      "skill": "aula-10-9",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q10",
+      "modulo": 10,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 10",
+      "skill": "quiz-m10",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "P10",
+      "modulo": 10,
+      "tipo": "projeto",
+      "titulo": "O worker de IA que aguenta produção (opcional)",
+      "skill": "projeto-p10",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "11.1",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Conta, IAM e o modelo da AWS",
+      "skill": "aula-11-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "11.2",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "VPC e rede na AWS",
+      "skill": "aula-11-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "11.3",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Computação na AWS",
+      "skill": "aula-11-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "11.4",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Dados, borda e operação na AWS",
+      "skill": "aula-11-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "11.5",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "GCP e Azure em contraste, e como migrar",
+      "skill": "aula-11-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q11",
+      "modulo": 11,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 11",
+      "skill": "quiz-m11",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "12.1",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Por que Kubernetes existe e como ele funciona",
+      "skill": "aula-12-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "12.2",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Expor, configurar e dar acesso",
+      "skill": "aula-12-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "12.3",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Recursos, isolamento e disponibilidade",
+      "skill": "aula-12-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "12.4",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Escala no cluster",
+      "skill": "aula-12-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "12.5",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Entrega e upgrades no cluster",
+      "skill": "aula-12-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q12",
+      "modulo": 12,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 12",
+      "skill": "quiz-m12",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "13.1",
+      "modulo": 13,
+      "tipo": "aula",
+      "titulo": "Onde roda: custo total e decisão",
+      "skill": "aula-13-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "13.2",
+      "modulo": 13,
+      "tipo": "aula",
+      "titulo": "Operar para clientes: contas, contratos e plantão",
+      "skill": "aula-13-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "13.3",
+      "modulo": 13,
+      "tipo": "aula",
+      "titulo": "Revisão de prontidão de produção",
+      "skill": "aula-13-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q13",
+      "modulo": 13,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 13",
+      "skill": "quiz-m13",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "P13",
+      "modulo": 13,
+      "tipo": "projeto",
+      "titulo": "Revisão de prontidão de um sistema real (opcional)",
+      "skill": "projeto-p13",
+      "fluencia": false,
+      "milestones": []
+    }
+  ]
+}

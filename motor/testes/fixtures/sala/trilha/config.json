@@ -1,0 +1,11 @@
+{
+  "trilha": "seguranca",
+  "titulo": "Segurança",
+  "harness": {
+    "nome": "trilha-aprofundamento",
+    "versao": "0.1.0"
+  },
+  "servidor": {
+    "url": null
+  }
+}

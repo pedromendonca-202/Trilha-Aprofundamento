@@ -1,0 +1,5332 @@
+{
+  "$comment": "Mapa da trilha de Segurança: a ordem das unidades, os marcos de cada uma (os mesmos ids da skill), se exige fluência, e o que o site lê no build (glossario, padrao).",
+  "versao": 1,
+  "modulos": [
+    {
+      "id": 0,
+      "titulo": "Como funciona a trilha e a oficina segura"
+    },
+    {
+      "id": 1,
+      "titulo": "Pensar como atacante"
+    },
+    {
+      "id": 2,
+      "titulo": "A web por baixo"
+    },
+    {
+      "id": 3,
+      "titulo": "Criptografia aplicada"
+    },
+    {
+      "id": 4,
+      "titulo": "Identidade"
+    },
+    {
+      "id": 5,
+      "titulo": "Autorização e multi-tenant"
+    },
+    {
+      "id": 6,
+      "titulo": "Vulnerabilidades do lado do servidor"
+    },
+    {
+      "id": 7,
+      "titulo": "APIs, automações e lógica de negócio"
+    },
+    {
+      "id": 8,
+      "titulo": "Segredos, cadeia de suprimentos e revisão de código"
+    },
+    {
+      "id": 9,
+      "titulo": "Segurança de IA"
+    },
+    {
+      "id": 10,
+      "titulo": "O ambiente do dev como alvo"
+    },
+    {
+      "id": 11,
+      "titulo": "Infraestrutura exposta"
+    },
+    {
+      "id": 12,
+      "titulo": "Ofensiva na prática"
+    },
+    {
+      "id": 13,
+      "titulo": "Detecção e resposta"
+    },
+    {
+      "id": 14,
+      "titulo": "Privacidade e LGPD"
+    },
+    {
+      "id": 15,
+      "titulo": "Processo: ciclo seguro e ASVS"
+    }
+  ],
+  "aulas": [
+    {
+      "id": "0.1",
+      "modulo": 0,
+      "tipo": "aula",
+      "titulo": "Como funciona a trilha",
+      "skill": "aula-0-1",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "calibragem",
+          "titulo": "O que ele já construiu"
+        },
+        {
+          "id": "formato",
+          "titulo": "O jogo da trilha"
+        },
+        {
+          "id": "sala-e-oficina",
+          "titulo": "Onde se aprende e onde se ataca"
+        },
+        {
+          "id": "guiado-e-cego",
+          "titulo": "Do anunciado ao escondido"
+        },
+        {
+          "id": "regras",
+          "titulo": "As quatro regras do laboratório"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Sala",
+          "definicao": "A pasta da trilha, onde o tutor dá a aula. Aqui só se conversa."
+        },
+        {
+          "termo": "Oficina",
+          "definicao": "A caixa isolada onde rodam os laboratórios, sem as credenciais do aluno."
+        },
+        {
+          "termo": "Alvo",
+          "definicao": "O sistema que se ataca no laboratório: sempre do aluno e na máquina dele."
+        },
+        {
+          "termo": "Prática às cegas",
+          "definicao": "Atacar sem saber a classe nem o lugar da falha."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "laboratorio-sem-credenciais",
+          "texto": "Laboratório roda numa caixa sem as minhas credenciais; só ataco o que é meu ou o que autoriza por escrito."
+        }
+      ]
+    },
+    {
+      "id": "0.2",
+      "modulo": 0,
+      "tipo": "aula",
+      "titulo": "A oficina: uma caixa sem as suas credenciais",
+      "skill": "aula-0-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "localhost-nao-e-fronteira",
+          "titulo": "O navegador alcança sua máquina"
+        },
+        {
+          "id": "a-caixa",
+          "titulo": "VM ou devcontainer, o que entra e o que não"
+        },
+        {
+          "id": "rede-interna",
+          "titulo": "O alvo sem saída"
+        },
+        {
+          "id": "navegador-de-lab",
+          "titulo": "Fora do navegador do dia a dia"
+        },
+        {
+          "id": "agente-contido",
+          "titulo": "As primeiras regras do agente"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "VM descartável",
+          "definicao": "Máquina virtual que se apaga ou volta a um snapshot sem perder nada que importe."
+        },
+        {
+          "termo": "Rede interna",
+          "definicao": "Rede Docker criada com --internal: os contêineres falam entre si, mas não têm rota para fora."
+        },
+        {
+          "termo": "Navegador de laboratório",
+          "definicao": "Navegador sem login em nada (como o embutido no Burp), usado só contra alvos de laboratório."
+        },
+        {
+          "termo": "Local Network Access",
+          "definicao": "Permissão do Chrome, desde a versão 142, que um site público precisa pedir para alcançar a rede local ou o localhost."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "0-2-1",
+          "texto": "A oficina é uma VM ou devcontainer sem nenhum token de produção, sem o meu home e sem .env de cliente."
+        },
+        {
+          "id": "0-2-2",
+          "texto": "Alvo vulnerável roda em rede interna e só é aberto no navegador de laboratório."
+        },
+        {
+          "id": "0-2-3",
+          "texto": "Repositório de terceiro só é clonado dentro da caixa."
+        }
+      ]
+    },
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Pensar como atacante",
+      "skill": "aula-1-1",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "caso-negativo",
+          "titulo": "Política, ameaça, mecanismo"
+        },
+        {
+          "id": "ativos-e-atacantes",
+          "titulo": "Quem quer o quê"
+        },
+        {
+          "id": "economia",
+          "titulo": "O elo mais barato"
+        },
+        {
+          "id": "tres-ideias",
+          "titulo": "O padrão dos vazamentos recentes"
+        },
+        {
+          "id": "cascata",
+          "titulo": "Incidente como cadeia"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Modelo de ameaça",
+          "definicao": "O que se supõe sobre o atacante: quem é, o que consegue fazer e o que quer."
+        },
+        {
+          "termo": "Superfície de ataque",
+          "definicao": "Todo ponto do sistema que aceita entrada: rotas, server actions, banco exposto, webhook, upload, texto que um agente lê."
+        },
+        {
+          "termo": "Ativo",
+          "definicao": "O que vale proteger: dado de cliente, dinheiro, créditos, chaves, disponibilidade, reputação."
+        },
+        {
+          "termo": "Atacante oportunista",
+          "definicao": "Quem varre muitos alvos de forma automática atrás do erro barato, sem ter escolhido você."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-1-1",
+          "texto": "Antes de lançar, escrevo quem ganha com cada ativo do sistema e qual é o caminho mais barato até ele."
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Princípios de projeto seguro",
+      "skill": "aula-1-2",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "menor-privilegio",
+          "titulo": "Só o necessário"
+        },
+        {
+          "id": "mediacao-completa",
+          "titulo": "Toda requisição checada"
+        },
+        {
+          "id": "falhar-fechado",
+          "titulo": "Erro nega"
+        },
+        {
+          "id": "defesa-em-profundidade",
+          "titulo": "Camadas independentes"
+        },
+        {
+          "id": "toctou",
+          "titulo": "Checar e usar"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Menor privilégio",
+          "definicao": "Cada componente com o mínimo de poder para a tarefa; reduz o estrago da falha, não a chance dela."
+        },
+        {
+          "termo": "Mediação completa",
+          "definicao": "Todo acesso a todo objeto é checado, sempre, no servidor."
+        },
+        {
+          "termo": "Falhar fechado",
+          "definicao": "Na dúvida ou no erro da checagem, negar e parar."
+        },
+        {
+          "termo": "Defesa em profundidade",
+          "definicao": "Camadas de proteção independentes, de modo que a queda de uma não derruba as outras."
+        },
+        {
+          "termo": "TOCTOU",
+          "definicao": "Time of check to time of use: o estado muda entre a checagem e o uso."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-2-1",
+          "texto": "Nenhuma decisão de acesso depende de uma camada só; toda rota e toda server action checa por conta própria."
+        },
+        {
+          "id": "1-2-2",
+          "texto": "Em erro de checagem, o sistema nega."
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Modelagem de ameaças",
+      "skill": "aula-1-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "quatro-perguntas",
+          "titulo": "O enquadramento"
+        },
+        {
+          "id": "dfd",
+          "titulo": "Diagrama do sistema"
+        },
+        {
+          "id": "fronteiras",
+          "titulo": "Onde a confiança muda"
+        },
+        {
+          "id": "stride",
+          "titulo": "Ameaças por elemento"
+        },
+        {
+          "id": "arvore-e-prioridade",
+          "titulo": "Do objetivo ao top 5"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "DFD",
+          "definicao": "Diagrama de fluxo de dados: entidades externas, processos, depósitos e fluxos entre eles."
+        },
+        {
+          "termo": "Fronteira de confiança",
+          "definicao": "Linha onde o dado muda de dono ou de privilégio; tudo que a cruza chega não confiável."
+        },
+        {
+          "termo": "STRIDE",
+          "definicao": "Seis categorias de ameaça: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."
+        },
+        {
+          "termo": "Árvore de ataque",
+          "definicao": "O objetivo do atacante na raiz, decomposto nos caminhos que levam até ele."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-3-1",
+          "texto": "Toda feature nova atualiza o modelo-de-ameacas.md: que dado cruza que fronteira e o que pode dar errado ali."
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Ética, lei e as regras do laboratório",
+      "skill": "aula-1-4",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "lei",
+          "titulo": "O art. 154-A"
+        },
+        {
+          "id": "autorizacao",
+          "titulo": "Escopo por escrito"
+        },
+        {
+          "id": "divulgacao",
+          "titulo": "Achei algo, e agora"
+        },
+        {
+          "id": "onde-treinar",
+          "titulo": "Alvos legais"
+        },
+        {
+          "id": "dado-sintetico",
+          "titulo": "Nada de dado real"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Escopo",
+          "definicao": "O que pode ser testado, quando e como, escrito no termo de autorização."
+        },
+        {
+          "termo": "Safe harbor",
+          "definicao": "Compromisso de quem tem o sistema de não processar quem testa dentro das regras do programa."
+        },
+        {
+          "termo": "Divulgação coordenada",
+          "definicao": "Avisar o dono em particular e dar prazo para corrigir antes de publicar."
+        },
+        {
+          "termo": "security.txt",
+          "definicao": "Arquivo padrão (RFC 9116) em /.well-known/security.txt com o contato de segurança do site."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-4-1",
+          "texto": "Só ataco o que é meu, local, ou com autorização escrita com escopo."
+        },
+        {
+          "id": "1-4-2",
+          "texto": "Meus produtos têm security.txt com um contato que alguém lê."
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "modulo": 1,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 1",
+      "skill": "quiz-m1",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "2.1",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "HTTP cru e o proxy de interceptação",
+      "skill": "aula-2-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "http-texto",
+          "titulo": "A requisição crua"
+        },
+        {
+          "id": "proxy",
+          "titulo": "Burp no meio"
+        },
+        {
+          "id": "ca-raiz",
+          "titulo": "O poder da CA"
+        },
+        {
+          "id": "front-nao-protege",
+          "titulo": "Reescrever o que o front esconde"
+        },
+        {
+          "id": "ler-o-sdk",
+          "titulo": "O que a biblioteca envia"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Proxy de interceptação",
+          "definicao": "Programa entre o navegador e o servidor que deixa ler e alterar todo o tráfego, como o Burp."
+        },
+        {
+          "termo": "Repeater",
+          "definicao": "Ferramenta do Burp que reenvia uma requisição editada quantas vezes for preciso."
+        },
+        {
+          "termo": "CA raiz",
+          "definicao": "Autoridade cujos certificados a máquina aceita sem perguntar; quem tem a chave dela finge ser qualquer site."
+        },
+        {
+          "termo": "Idempotente",
+          "definicao": "Método ou operação que, repetido, deixa o servidor no mesmo estado que uma execução só."
+        },
+        {
+          "termo": "Método seguro",
+          "definicao": "Método HTTP que promete não mudar estado no servidor (GET, HEAD, OPTIONS); promessa, não garantia."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-1-1",
+          "texto": "Todo valor que importa (preço, papel, dono, quantidade) é decidido ou conferido no servidor; o que vem do cliente é pedido, não fato."
+        },
+        {
+          "id": "2-1-2",
+          "texto": "Validação no formulário é UX; a mesma regra roda no handler e em toda Server Action."
+        },
+        {
+          "id": "2-1-3",
+          "texto": "Nenhuma decisão de autenticação ou autorização se apoia em cabeçalho que o cliente escreve (User-Agent, X-Forwarded-For, Referer); Origin e Sec-Fetch-Site só servem contra CSRF de navegador, nunca como prova de quem chamou."
+        },
+        {
+          "id": "2-1-4",
+          "texto": "Instalo CA de proxy só no navegador de laboratório, nunca no sistema."
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Cookies, sessão no navegador e onde mora o token",
+      "skill": "aula-2-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "atributos",
+          "titulo": "Secure, HttpOnly, SameSite"
+        },
+        {
+          "id": "lax-implicito",
+          "titulo": "O padrão que não é o que parece"
+        },
+        {
+          "id": "origem-e-site",
+          "titulo": "A diferença que muda o CSRF"
+        },
+        {
+          "id": "decisao-de-sessao",
+          "titulo": "Caminho A ou B"
+        },
+        {
+          "id": "ataques-de-sessao",
+          "titulo": "Roubo e fixação"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "SameSite",
+          "definicao": "Atributo que controla se o cookie vai em requisição disparada a partir de outro site."
+        },
+        {
+          "termo": "HttpOnly",
+          "definicao": "Atributo que impede o JavaScript de ler o cookie; o navegador continua enviando."
+        },
+        {
+          "termo": "__Host-",
+          "definicao": "Prefixo de nome que obriga o cookie a ter Secure, Path=/ e nenhum Domain, preso ao host que o gravou."
+        },
+        {
+          "termo": "Site",
+          "definicao": "Esquema mais domínio registrável (eTLD+1); subdomínios e portas diferentes do mesmo domínio são o mesmo site."
+        },
+        {
+          "termo": "Lax implícito",
+          "definicao": "O Lax que os navegadores Chromium aplicam quando falta SameSite, mais frouxo: deixa POST entre sites nos dois minutos após gravar o cookie."
+        },
+        {
+          "termo": "Cookie de terceiros",
+          "definicao": "Cookie de um site embutido na página de outro; só viaja com SameSite=None e Secure, e parte dos navegadores o bloqueia ou isola."
+        },
+        {
+          "termo": "BFF",
+          "definicao": "Backend-for-frontend: o servidor guarda os tokens e o navegador só recebe um cookie HttpOnly."
+        },
+        {
+          "termo": "Fixação de sessão",
+          "definicao": "O atacante planta um identificador de sessão antes do login da vítima e o reaproveita depois."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-2-1",
+          "texto": "Todo cookie declara Secure, SameSite e Path; nunca dependo do padrão do navegador."
+        },
+        {
+          "id": "2-2-2",
+          "texto": "Cookie de sessão é só do host (sem Domain) e usa o prefixo __Host-."
+        },
+        {
+          "id": "2-2-3",
+          "texto": "Registro onde mora o token de sessão: caminho A (cookie legível, com CSP estrita, sessão curta e reautenticação) ou caminho B (BFF com __Host- HttpOnly); dado de cliente sensível pede o B."
+        },
+        {
+          "id": "2-2-4",
+          "texto": "A sessão é renovada no login, e apps diferentes ficam em hostnames diferentes."
+        },
+        {
+          "id": "2-2-5",
+          "texto": "Nunca anexo HAR, cookie ou print do DevTools em ticket, chat, issue ou prompt."
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Same-origin, CSRF, CORS e WebSocket",
+      "skill": "aula-2-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "sop",
+          "titulo": "Envia sim, lê não"
+        },
+        {
+          "id": "csrf",
+          "titulo": "O cookie que vai junto"
+        },
+        {
+          "id": "cors-nao-e-acl",
+          "titulo": "CORS não protege a rota"
+        },
+        {
+          "id": "websocket",
+          "titulo": "O handshake sem SOP"
+        },
+        {
+          "id": "postmessage",
+          "titulo": "Checar a origem"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Same-origin policy",
+          "definicao": "Regra do navegador que deixa uma página mandar requisição a outra origem, mas não ler a resposta."
+        },
+        {
+          "termo": "CSRF",
+          "definicao": "Fazer o navegador da vítima mandar uma requisição autenticada pelo cookie que ela não pretendia mandar."
+        },
+        {
+          "termo": "CORS",
+          "definicao": "Cabeçalhos com que o servidor libera outra origem para ler suas respostas; relaxa a SOP, não controla acesso."
+        },
+        {
+          "termo": "Preflight",
+          "definicao": "OPTIONS que o navegador manda antes de uma requisição não simples para perguntar se ela é permitida."
+        },
+        {
+          "termo": "Fetch Metadata",
+          "definicao": "Cabeçalhos Sec-Fetch-* que o navegador envia dizendo se a requisição veio da mesma origem, do mesmo site ou de fora."
+        },
+        {
+          "termo": "CSWSH",
+          "definicao": "Sequestro de WebSocket: a página do atacante abre o socket, o cookie da vítima vai junto quando o SameSite deixa, e sem conferência de Origin ela lê as mensagens."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-3-1",
+          "texto": "Toda mutação confere Origin (ou Sec-Fetch-Site, ou token) no servidor; mutação nunca é GET."
+        },
+        {
+          "id": "2-3-2",
+          "texto": "Route handler que muda estado tem a própria checagem de origem; a das Server Actions não a cobre."
+        },
+        {
+          "id": "2-3-3",
+          "texto": "CORS tem lista fixa de origens; nunca reflete a origem com credenciais nem aceita a origem null."
+        },
+        {
+          "id": "2-3-4",
+          "texto": "WebSocket só com wss://, Origin conferido no handshake e token de canal emitido pela sessão."
+        },
+        {
+          "id": "2-3-5",
+          "texto": "Todo receptor de postMessage confere event.origin por igualdade e valida a mensagem; todo envio usa targetOrigin exato."
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "XSS",
+      "skill": "aula-2-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "o-que-xss-da",
+          "titulo": "Agir como a vítima"
+        },
+        {
+          "id": "tres-tipos",
+          "titulo": "Refletido, armazenado, DOM"
+        },
+        {
+          "id": "contexto",
+          "titulo": "Escape por lugar"
+        },
+        {
+          "id": "react-nao-cobre",
+          "titulo": "As saídas perigosas"
+        },
+        {
+          "id": "markdown-de-llm",
+          "titulo": "O texto do modelo como HTML"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "XSS",
+          "definicao": "Fazer o navegador da vítima executar script do atacante dentro da origem do seu site."
+        },
+        {
+          "termo": "Sink",
+          "definicao": "Ponto do código onde um dado vira HTML, URL ou código, como innerHTML ou href."
+        },
+        {
+          "termo": "Escape",
+          "definicao": "Transformar caracteres especiais de um contexto (HTML, atributo, JavaScript) em texto inofensivo."
+        },
+        {
+          "termo": "Sanitização",
+          "definicao": "Remover do HTML tudo que pode executar, mantendo o resto; feita por biblioteca, como o DOMPurify."
+        },
+        {
+          "termo": "Contexto de saída",
+          "definicao": "O lugar onde o dado cai (corpo HTML, atributo, URL, script, CSS), que decide o escape certo."
+        },
+        {
+          "termo": "XSS de DOM",
+          "definicao": "XSS em que fonte e sink estão no JavaScript da página, sem o servidor ver o payload."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-4-1",
+          "texto": "Nada de dangerouslySetInnerHTML sem DOMPurify; Markdown, inclusive de LLM, renderizado sem HTML cru."
+        },
+        {
+          "id": "2-4-2",
+          "texto": "Link vindo de usuário ou de modelo só com http(s):, conferido numa lista de esquemas."
+        },
+        {
+          "id": "2-4-3",
+          "texto": "Texto que é texto vai por textContent ou pelo JSX, nunca por innerHTML."
+        },
+        {
+          "id": "2-4-4",
+          "texto": "Resposta de modelo é entrada não confiável e passa pelo mesmo tratamento que entrada de usuário."
+        },
+        {
+          "id": "2-4-5",
+          "texto": "Escapo no fim, na saída e pelo contexto; nunca altero o HTML depois de sanitizar."
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "CSP, cabeçalhos e o código de terceiros na página",
+      "skill": "aula-2-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "csp-nonce",
+          "titulo": "A política com nonce"
+        },
+        {
+          "id": "report-only",
+          "titulo": "Medir antes de bloquear"
+        },
+        {
+          "id": "cabecalhos",
+          "titulo": "HSTS e companhia"
+        },
+        {
+          "id": "clickjacking",
+          "titulo": "frame-ancestors"
+        },
+        {
+          "id": "terceiros",
+          "titulo": "O script que não é seu"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "CSP",
+          "definicao": "Política que diz ao navegador de onde pode vir script, estilo, imagem, conexão e frame."
+        },
+        {
+          "termo": "Nonce",
+          "definicao": "Valor aleatório, novo a cada resposta, que autoriza só os scripts que o carregam."
+        },
+        {
+          "termo": "strict-dynamic",
+          "definicao": "Palavra da CSP que estende a confiança aos scripts carregados por um script já autorizado e ignora listas de host."
+        },
+        {
+          "termo": "Report-only",
+          "definicao": "Modo da CSP que relata as violações sem bloquear, para medir antes de aplicar."
+        },
+        {
+          "termo": "HSTS",
+          "definicao": "Cabeçalho que obriga o navegador a usar só HTTPS com o domínio por um período."
+        },
+        {
+          "termo": "SRI",
+          "definicao": "Hash no atributo integrity que o navegador confere no arquivo baixado antes de executá-lo."
+        },
+        {
+          "termo": "Clickjacking",
+          "definicao": "Página alheia embute a sua num iframe invisível e induz cliques nela."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-5-1",
+          "texto": "Todo app tem CSP com nonce ou hash, strict-dynamic, object-src 'none' e base-uri 'none', sem unsafe-inline em script-src."
+        },
+        {
+          "id": "2-5-2",
+          "texto": "img-src e connect-src restritos ao que o app usa."
+        },
+        {
+          "id": "2-5-3",
+          "texto": "Nova CSP passa por report-only antes de ser aplicada."
+        },
+        {
+          "id": "2-5-4",
+          "texto": "HSTS de pelo menos um ano com includeSubDomains; preload só depois de inventariar os subdomínios."
+        },
+        {
+          "id": "2-5-5",
+          "texto": "Toda resposta tem nosniff, Referrer-Policy, Permissions-Policy e frame-ancestors."
+        },
+        {
+          "id": "2-5-6",
+          "texto": "Script de terceiro entra só com motivo escrito, dono e versão, SRI quando o arquivo é estático e na lista de scripts do projeto."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "modulo": 2,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 2",
+      "skill": "quiz-m2",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "3.1",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Primitivas: o que cada uma garante",
+      "skill": "aula-3-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "tres-propriedades",
+          "titulo": "O que cada primitiva garante"
+        },
+        {
+          "id": "hash-x-mac",
+          "titulo": "Sem chave e com chave"
+        },
+        {
+          "id": "cifra-autenticada",
+          "titulo": "AES-GCM e o nonce"
+        },
+        {
+          "id": "assinatura",
+          "titulo": "Chave pública na prática"
+        },
+        {
+          "id": "aleatoriedade-e-pq",
+          "titulo": "CSPRNG e o que muda com o quântico"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Hash",
+          "definicao": "Resumo de tamanho fixo, sem chave, que qualquer um recalcula; prova integridade só se chegar por canal confiável."
+        },
+        {
+          "termo": "MAC",
+          "definicao": "Código que prova integridade e origem para quem tem a chave; os dois lados podem gerar, então não prova a um terceiro."
+        },
+        {
+          "termo": "Cifra autenticada (AEAD)",
+          "definicao": "Cifra que também detecta adulteração e recusa decifrar o que foi alterado, como AES-GCM e ChaCha20-Poly1305."
+        },
+        {
+          "termo": "Nonce",
+          "definicao": "Valor público que precisa ser único a cada cifragem com a mesma chave."
+        },
+        {
+          "termo": "Assinatura digital",
+          "definicao": "Prova de origem e integridade que qualquer um confere com a chave pública e só o dono da chave privada emite."
+        },
+        {
+          "termo": "CSPRNG",
+          "definicao": "Gerador aleatório adequado para segredos, como crypto.randomBytes; Math.random não serve."
+        },
+        {
+          "termo": "Agilidade criptográfica",
+          "definicao": "Poder trocar algoritmos num lugar só, sem reescrever o sistema."
+        },
+        {
+          "termo": "Troca de chaves híbrida",
+          "definicao": "Combina uma troca clássica (X25519) com uma pós-quântica (ML-KEM); vale enquanto uma das duas aguentar."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-1-1",
+          "texto": "Uso só cifra autenticada (AES-GCM ou ChaCha20-Poly1305) de biblioteca padrão, com nonce novo por mensagem e nunca repetido com a mesma chave."
+        },
+        {
+          "id": "3-1-2",
+          "texto": "Confiro MAC e assinatura com comparação em tempo constante e nunca uso hash do segredo concatenado no lugar de HMAC."
+        },
+        {
+          "id": "3-1-3",
+          "texto": "Quando quem verifica não pode emitir, uso assinatura, não HMAC."
+        },
+        {
+          "id": "3-1-4",
+          "texto": "Todo valor secreto (token, ID de reset, nonce, segredo de assinatura) sai de CSPRNG com pelo menos 128 bits."
+        },
+        {
+          "id": "3-1-5",
+          "texto": "Algoritmo e versão de chave são configuração e ficam gravados junto do dado: consigo trocá-los num lugar só."
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "TLS, certificados e PKI",
+      "skill": "aula-3-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "revisao-tls",
+          "titulo": "O que o TLS garante e o que vaza"
+        },
+        {
+          "id": "ct-logs",
+          "titulo": "O log público que revela"
+        },
+        {
+          "id": "https-real",
+          "titulo": "HSTS, preload e o trecho até a origem"
+        },
+        {
+          "id": "app-banco",
+          "titulo": "O verify-full que falta"
+        },
+        {
+          "id": "ca-local",
+          "titulo": "Confiar numa raiz"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Handshake",
+          "definicao": "Negociação no início da conexão TLS que cria as chaves e prova a identidade do servidor."
+        },
+        {
+          "termo": "Sigilo futuro",
+          "definicao": "Chave de sessão efêmera: roubar a chave do servidor depois não abre o tráfego gravado antes."
+        },
+        {
+          "termo": "Cadeia de certificados",
+          "definicao": "Sequência de assinaturas da folha até uma raiz que o cliente já confia."
+        },
+        {
+          "termo": "SNI",
+          "definicao": "Nome do site enviado no início do handshake, visível para quem observa a rede."
+        },
+        {
+          "termo": "Certificate Transparency",
+          "definicao": "Logs públicos de todos os certificados emitidos por CAs públicas."
+        },
+        {
+          "termo": "HSTS",
+          "definicao": "Cabeçalho que manda o navegador usar só HTTPS naquele domínio dali em diante."
+        },
+        {
+          "termo": "verify-full",
+          "definicao": "Modo do cliente Postgres que confere a cadeia do certificado e o nome do servidor."
+        },
+        {
+          "termo": "mTLS",
+          "definicao": "TLS em que o cliente também apresenta certificado."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-2-1",
+          "texto": "Todo domínio meu tem HSTS e só TLS 1.2 ou mais; confiro o relatório do testssl uma vez por projeto."
+        },
+        {
+          "id": "3-2-2",
+          "texto": "Toda conexão de saída valida certificado: banco com sslmode=verify-full e a CA do provedor, e nunca rejectUnauthorized: false."
+        },
+        {
+          "id": "3-2-3",
+          "texto": "O trecho da borda até a origem é cifrado e validado (no Cloudflare, Full (strict)), não só o do navegador até a borda."
+        },
+        {
+          "id": "3-2-4",
+          "texto": "Sei que todo subdomínio com certificado público aparece no CT, e homologação se protege com acesso, não com nome difícil."
+        },
+        {
+          "id": "3-2-5",
+          "texto": "API recusa HTTP em vez de redirecionar; redirecionamento para HTTPS é só para navegador."
+        },
+        {
+          "id": "3-2-6",
+          "texto": "A chave da CA local (mkcert, Burp) nunca sai da máquina nem vai para repositório."
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Senhas: guardar e quebrar",
+      "skill": "aula-3-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "derivar-nao-cifrar",
+          "titulo": "KDF com sal"
+        },
+        {
+          "id": "parametros",
+          "titulo": "Argon2id e scrypt"
+        },
+        {
+          "id": "como-se-quebra",
+          "titulo": "Wordlist e GPU"
+        },
+        {
+          "id": "medir",
+          "titulo": "A diferença em números"
+        },
+        {
+          "id": "migrar",
+          "titulo": "Hash velho"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "KDF de senha",
+          "definicao": "Função que deriva um valor da senha, lenta e cara em memória de propósito, como argon2id."
+        },
+        {
+          "termo": "Sal",
+          "definicao": "Valor aleatório por usuário, guardado com o hash, que torna hashes de senhas iguais diferentes."
+        },
+        {
+          "termo": "Pepper",
+          "definicao": "Segredo único guardado fora do banco e somado ao cálculo do hash de todas as senhas."
+        },
+        {
+          "termo": "Wordlist",
+          "definicao": "Lista de senhas prováveis, em geral vazadas, usada no ataque offline."
+        },
+        {
+          "termo": "Formato PHC",
+          "definicao": "Texto que guarda algoritmo, parâmetros, sal e hash juntos, como $argon2id$v=19$m=19456,t=2,p=1$..."
+        },
+        {
+          "termo": "Ataque offline",
+          "definicao": "Testar senhas contra um hash copiado, sem limite de tentativas e sem o servidor perceber."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-3-1",
+          "texto": "Se eu guardo senha, é argon2id (m=19 MiB, t=2, p=1 no mínimo) ou scrypt (N=2^17, r=8, p=1), nunca hash rápido, mesmo com sal."
+        },
+        {
+          "id": "3-3-2",
+          "texto": "A senha é verificada exatamente como digitada, sem cortar nem normalizar; em bcrypt herdado, limito o tamanho a 72 bytes no cadastro."
+        },
+        {
+          "id": "3-3-3",
+          "texto": "Sei qual algoritmo o meu provedor de autenticação usa para senha."
+        },
+        {
+          "id": "3-3-4",
+          "texto": "Hash antigo é embrulhado num KDF lento já e trocado pelo hash da senha no próximo login."
+        },
+        {
+          "id": "3-3-5",
+          "texto": "O pepper, se houver, fica fora do banco, num cofre de segredos."
+        }
+      ]
+    },
+    {
+      "id": "3.4",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "JWT e tokens autocontidos",
+      "skill": "aula-3-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "estrutura",
+          "titulo": "A carga é pública"
+        },
+        {
+          "id": "alg-none-e-confusao",
+          "titulo": "Algoritmo escolhido pelo atacante"
+        },
+        {
+          "id": "segredo-fraco",
+          "titulo": "Força bruta offline"
+        },
+        {
+          "id": "revogacao",
+          "titulo": "Não dá para desfazer"
+        },
+        {
+          "id": "validar-certo",
+          "titulo": "jose com tudo fixo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "JWT",
+          "definicao": "Token JSON assinado e autocontido: carrega os próprios dados e vale até expirar."
+        },
+        {
+          "termo": "Claim",
+          "definicao": "Afirmação dentro do token: quem emitiu, sobre quem, para quem e até quando."
+        },
+        {
+          "termo": "aud",
+          "definicao": "Claim que diz para qual serviço o token foi emitido."
+        },
+        {
+          "termo": "JWKS",
+          "definicao": "Conjunto público de chaves, num endereço fixo, para verificar assinaturas de tokens."
+        },
+        {
+          "termo": "Confusão de algoritmo",
+          "definicao": "Ataque em que o token troca RS256 por HS256 e é assinado com a chave pública como segredo."
+        },
+        {
+          "termo": "Refresh com rotação",
+          "definicao": "Cada uso do refresh token gera outro e invalida o anterior; reuso do antigo denuncia roubo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-4-1",
+          "texto": "Todo JWT é validado por biblioteca com algoritmo fixo, iss, aud, exp e tipo; nunca decodifico sem verificar."
+        },
+        {
+          "id": "3-4-2",
+          "texto": "A chave de verificação vem de configuração (JWKS de URL fixa), nunca de kid, jku ou x5u do token."
+        },
+        {
+          "id": "3-4-3",
+          "texto": "Segredo de HS256, quando existe, tem 256 bits de CSPRNG; prefiro assinatura assimétrica (hoje ES256, com o algoritmo em configuração para poder trocar)."
+        },
+        {
+          "id": "3-4-4",
+          "texto": "Token de acesso vive minutos; sessão longa é refresh com rotação, e desligamento revoga as sessões."
+        },
+        {
+          "id": "3-4-5",
+          "texto": "Nada sigiloso ou dado pessoal vai na carga do JWT."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "modulo": 3,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 3",
+      "skill": "quiz-m3",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "4.1",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Login, política de senha e credential stuffing",
+      "skill": "aula-4-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "fatores",
+          "titulo": "Autenticar não é autorizar"
+        },
+        {
+          "id": "politica-nist",
+          "titulo": "Tamanho sim, regra boba não"
+        },
+        {
+          "id": "senha-vazada",
+          "titulo": "k-anonimato"
+        },
+        {
+          "id": "stuffing",
+          "titulo": "Limite por conta e por IP"
+        },
+        {
+          "id": "enumeracao",
+          "titulo": "Respostas iguais"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Credential stuffing",
+          "definicao": "Testar em massa pares de email e senha vazados de outros sites, apostando no reúso."
+        },
+        {
+          "termo": "Enumeração de usuários",
+          "definicao": "Descobrir quem tem conta pelas diferenças de mensagem, status ou tempo de resposta."
+        },
+        {
+          "termo": "k-anonimato",
+          "definicao": "Mandar só o começo do hash da senha, para a consulta não revelar qual senha é."
+        },
+        {
+          "termo": "Bloqueio suave",
+          "definicao": "Frear as tentativas com espera crescente ou desafio, em vez de trancar a conta."
+        },
+        {
+          "termo": "Password spraying",
+          "definicao": "Tentar uma senha comum em muitas contas, poucas vezes em cada uma."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-1-1",
+          "texto": "Login, cadastro e reset respondem igual (mensagem, status e tempo) para conta que existe e que não existe."
+        },
+        {
+          "id": "4-1-2",
+          "texto": "Senha nova é checada contra lista de vazadas e de palavras do produto; mínimo de 15 caracteres, sem regra de composição nem troca periódica."
+        },
+        {
+          "id": "4-1-3",
+          "texto": "Tenho escrita a regra de antiautomação do login, com limite por conta e por IP, atraso progressivo e fricção bem antes de qualquer tranca."
+        },
+        {
+          "id": "4-1-4",
+          "texto": "Nenhuma conta padrão (admin/admin, seed) chega à produção."
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Sessões no seu stack",
+      "skill": "aula-4-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "opaco-x-autocontido",
+          "titulo": "Duas formas de sessão"
+        },
+        {
+          "id": "ciclo-de-vida",
+          "titulo": "Nasce, gira, morre"
+        },
+        {
+          "id": "logout-de-verdade",
+          "titulo": "Invalidar no servidor e limpar o navegador"
+        },
+        {
+          "id": "conta-desativada",
+          "titulo": "Quando todas as sessões morrem"
+        },
+        {
+          "id": "supabase-servidor",
+          "titulo": "getUser e getClaims"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Fixação de sessão",
+          "definicao": "O atacante faz a vítima usar um identificador de sessão que ele já conhece."
+        },
+        {
+          "termo": "Expiração ociosa",
+          "definicao": "A sessão morre depois de um tempo sem uso."
+        },
+        {
+          "termo": "Refresh token",
+          "definicao": "Token de vida longa que serve para pedir novos tokens de acesso."
+        },
+        {
+          "termo": "Clear-Site-Data",
+          "definicao": "Cabeçalho que manda o navegador apagar cookies, storage e cache da origem."
+        },
+        {
+          "termo": "Reautenticação",
+          "definicao": "Pedir a credencial de novo antes de uma ação sensível."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-2-1",
+          "texto": "No servidor, a identidade vem de getUser/getClaims (ou equivalente que valida), nunca de getSession nem de dado de sessão não verificado."
+        },
+        {
+          "id": "4-2-2",
+          "texto": "Logout invalida a sessão no servidor e manda Clear-Site-Data; troca de senha oferece derrubar as outras sessões."
+        },
+        {
+          "id": "4-2-3",
+          "texto": "Desativar ou apagar conta encerra todas as sessões; o JWT é curto e o servidor e a policy conferem se a conta está ativa."
+        },
+        {
+          "id": "4-2-4",
+          "texto": "O identificador de sessão muda no login e em toda mudança de privilégio."
+        },
+        {
+          "id": "4-2-5",
+          "texto": "Trocar email, apagar conta, ver chave e encerrar sessões pedem reautenticação."
+        }
+      ]
+    },
+    {
+      "id": "4.3",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "OAuth e OIDC pacote a pacote",
+      "skill": "aula-4-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "fluxo-pkce",
+          "titulo": "Code + PKCE"
+        },
+        {
+          "id": "state-nonce-redirect",
+          "titulo": "O que cada parâmetro impede"
+        },
+        {
+          "id": "iss-e-mixup",
+          "titulo": "De qual servidor veio"
+        },
+        {
+          "id": "id-x-access",
+          "titulo": "Identidade não é permissão"
+        },
+        {
+          "id": "servidor-de-recurso",
+          "titulo": "Aceitar só o que é seu"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "PKCE",
+          "definicao": "Prova de que quem troca o código de autorização é quem iniciou o fluxo."
+        },
+        {
+          "termo": "ID token",
+          "definicao": "JWT que diz ao cliente quem é o usuário e quando ele autenticou."
+        },
+        {
+          "termo": "Access token",
+          "definicao": "Credencial para chamar uma API em nome do usuário."
+        },
+        {
+          "termo": "Mix-up",
+          "definicao": "Ataque em que o cliente manda o código ao servidor de autorização errado."
+        },
+        {
+          "termo": "redirect_uri",
+          "definicao": "Endereço para onde o servidor de autorização devolve o código; comparado por string exata."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-3-1",
+          "texto": "OAuth só com authorization code + PKCE S256, state, redirect_uri registrado por string exata e validação de iss."
+        },
+        {
+          "id": "4-3-2",
+          "texto": "A API aceita só token cujo aud é ela; o usuário é sub + emissor, nunca o email."
+        },
+        {
+          "id": "4-3-3",
+          "texto": "No servidor de autorização, só os grants que o cliente usa (implicit e password desligados) e refresh token com expiração absoluta e revogável."
+        }
+      ]
+    },
+    {
+      "id": "4.4",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Login social, vinculação de contas, BFF e SSO corporativo",
+      "skill": "aula-4-4",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "vincular-por-email",
+          "titulo": "A conta que não é sua"
+        },
+        {
+          "id": "caminhos-de-login",
+          "titulo": "Todos documentados"
+        },
+        {
+          "id": "bff-e-tokens",
+          "titulo": "Tokens fora do navegador"
+        },
+        {
+          "id": "sessao-federada",
+          "titulo": "Duas sessões"
+        },
+        {
+          "id": "sso-corporativo",
+          "titulo": "SAML, SCIM e o provedor"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Pre-account takeover",
+          "definicao": "O atacante cria a conta com o email da vítima antes dela e espera ela vincular."
+        },
+        {
+          "termo": "BFF",
+          "definicao": "Backend que faz o OAuth pelo app e mantém os tokens fora do navegador."
+        },
+        {
+          "termo": "DPoP",
+          "definicao": "Prova de posse que prende o token a uma chave do cliente."
+        },
+        {
+          "termo": "SAML",
+          "definicao": "Padrão XML de login federado corporativo."
+        },
+        {
+          "termo": "SCIM",
+          "definicao": "Padrão para o diretório do cliente criar e remover usuários no seu app."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-4-1",
+          "texto": "Nunca vinculo contas por email não verificado; todos os caminhos de login estão listados com os seus controles."
+        },
+        {
+          "id": "4-4-2",
+          "texto": "Cliente empresa com SSO: uso provedor com SAML/OIDC e SCIM, nunca implemento SAML."
+        },
+        {
+          "id": "4-4-3",
+          "texto": "A decisão de onde ficam os tokens no navegador (BFF ou não) está escrita, com o que o navegador guarda."
+        },
+        {
+          "id": "4-4-4",
+          "texto": "A sessão do app nasce de uma ação do usuário, e ação sensível pede reautenticação no provedor."
+        }
+      ]
+    },
+    {
+      "id": "4.5",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "MFA e passkeys",
+      "skill": "aula-4-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "fatores-phishaveis",
+          "titulo": "OTP é copiável"
+        },
+        {
+          "id": "aitm",
+          "titulo": "O proxy que repassa"
+        },
+        {
+          "id": "origem-amarrada",
+          "titulo": "Por que passkey resiste"
+        },
+        {
+          "id": "registro-e-login",
+          "titulo": "Attestation e assertion"
+        },
+        {
+          "id": "fallback",
+          "titulo": "O MFA fraco escondido"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Passkey",
+          "definicao": "Credencial WebAuthn: um par de chaves por site."
+        },
+        {
+          "termo": "Resistente a phishing",
+          "definicao": "Fator que não funciona num site falso, porque está amarrado à origem."
+        },
+        {
+          "termo": "AitM",
+          "definicao": "Proxy que se põe entre a vítima e o site real e repassa tudo em tempo real."
+        },
+        {
+          "termo": "Código de recuperação",
+          "definicao": "Segredo de uso único para quando o fator se perde."
+        },
+        {
+          "termo": "aal2",
+          "definicao": "Valor no JWT que indica que a sessão passou pelo segundo fator."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-5-1",
+          "texto": "Painel admin e contas com poder sobre dados de clientes exigem passkey ou chave física."
+        },
+        {
+          "id": "4-5-2",
+          "texto": "MFA é exigido no servidor (claim aal2), não só na tela."
+        },
+        {
+          "id": "4-5-3",
+          "texto": "Códigos de recuperação são aleatórios, de uso único e guardados como hash; OTP tem vida curta e limite de tentativas."
+        },
+        {
+          "id": "4-5-4",
+          "texto": "Nenhum fallback aceita um fator mais fraco que o principal."
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Recuperação de conta e account takeover",
+      "skill": "aula-4-6",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "elo-fraco",
+          "titulo": "A recuperação manda"
+        },
+        {
+          "id": "token-de-reset",
+          "titulo": "Aleatório, único, curto"
+        },
+        {
+          "id": "host-header",
+          "titulo": "O link envenenado"
+        },
+        {
+          "id": "troca-de-email",
+          "titulo": "Reautenticar e avisar"
+        },
+        {
+          "id": "mapa-ato",
+          "titulo": "Todos os caminhos"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Account takeover",
+          "definicao": "O atacante passa a controlar a conta da vítima."
+        },
+        {
+          "termo": "Host header poisoning",
+          "definicao": "O servidor monta um link com o host que o atacante mandou."
+        },
+        {
+          "termo": "Token de reset",
+          "definicao": "Segredo aleatório, de uso único e vida curta, que permite trocar a senha sem saber a atual."
+        },
+        {
+          "termo": "Referrer-Policy",
+          "definicao": "Cabeçalho que controla o que vai no Referer quando a página carrega ou leva a outro site."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-6-1",
+          "texto": "Token de reset é aleatório, de uso único, expira em minutos e é guardado como hash; o link usa URL base fixa e a página não vaza Referer."
+        },
+        {
+          "id": "4-6-2",
+          "texto": "Trocar senha pede a atual; trocar email ou MFA exige reautenticação e avisa o endereço antigo."
+        },
+        {
+          "id": "4-6-3",
+          "texto": "Reset de senha não pula o MFA que o usuário ligou, e toda recuperação notifica o titular."
+        },
+        {
+          "id": "4-6-4",
+          "texto": "Tenho o mapa de account takeover do sistema, com o corte de cada caminho."
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "modulo": 4,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 4",
+      "skill": "quiz-m4",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "5.1",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Autorização: modelos, IDOR e onde decidir",
+      "skill": "aula-5-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "tres-niveis",
+          "titulo": "Objeto, função, propriedade"
+        },
+        {
+          "id": "matriz",
+          "titulo": "Quem pode o quê"
+        },
+        {
+          "id": "modelos",
+          "titulo": "RBAC, ABAC, ReBAC"
+        },
+        {
+          "id": "onde-decidir",
+          "titulo": "Toda action checa"
+        },
+        {
+          "id": "plataforma",
+          "titulo": "O que não é dela"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "IDOR/BOLA",
+          "definicao": "Acessar o objeto de outra pessoa trocando o identificador na requisição."
+        },
+        {
+          "termo": "BFLA",
+          "definicao": "Chamar uma função que o seu papel não permite, porque a rota não confere o papel."
+        },
+        {
+          "termo": "BOPLA",
+          "definicao": "Ler ou escrever um campo do objeto que o seu papel não deveria alcançar."
+        },
+        {
+          "termo": "Matriz de autorização",
+          "definicao": "Tabela de quem pode fazer o quê com cada recurso, por papel, ação e campo."
+        },
+        {
+          "termo": "ReBAC",
+          "definicao": "Autorização pela relação entre usuário e objeto (dono, membro, compartilhado com)."
+        },
+        {
+          "termo": "DAL",
+          "definicao": "Camada de acesso a dados: o único módulo que fala com o banco e confere a permissão antes."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-1-1",
+          "texto": "Todo sistema tem matriz de autorização escrita (papel × recurso × ação, e campos sensíveis)."
+        },
+        {
+          "id": "5-1-2",
+          "texto": "Toda Server Action e Route Handler confere sessão e permissão sobre o objeto pedido, dentro dela."
+        },
+        {
+          "id": "5-1-3",
+          "texto": "Teste de autorização com dois usuários para toda rota que recebe ID, derivado da matriz."
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "RLS por dentro, e quem fura o RLS",
+      "skill": "aula-5-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "chave-publica",
+          "titulo": "A chave anon não é segredo"
+        },
+        {
+          "id": "papeis-e-grants",
+          "titulo": "Grant e policy"
+        },
+        {
+          "id": "using-x-with-check",
+          "titulo": "Ler e escrever"
+        },
+        {
+          "id": "quem-fura",
+          "titulo": "Dono, BYPASSRLS e o ORM"
+        },
+        {
+          "id": "ataque-curl",
+          "titulo": "O PostgREST direto"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "RLS",
+          "definicao": "O banco filtra linhas por policy a cada consulta (Row Level Security)."
+        },
+        {
+          "termo": "PostgREST",
+          "definicao": "Camada que transforma as tabelas do Postgres numa API REST; é a API de dados do Supabase."
+        },
+        {
+          "termo": "Chave publicável",
+          "definicao": "Chave do Supabase feita para ir no navegador; identifica o app e leva à role anon ou authenticated."
+        },
+        {
+          "termo": "WITH CHECK",
+          "definicao": "Condição que a linha nova ou alterada precisa cumprir para ser gravada."
+        },
+        {
+          "termo": "BYPASSRLS",
+          "definicao": "Atributo de role do Postgres que ignora todas as policies de RLS."
+        },
+        {
+          "termo": "FORCE ROW LEVEL SECURITY",
+          "definicao": "Faz o RLS valer também para o dono da tabela (não para superusuário nem BYPASSRLS)."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-2-1",
+          "texto": "Toda tabela exposta pela API tem RLS ligado e policy por comando, testada com dois usuários."
+        },
+        {
+          "id": "5-2-2",
+          "texto": "service_role/chave secreta nunca sai do servidor."
+        },
+        {
+          "id": "5-2-3",
+          "texto": "Conexão direta do app (ORM, worker) usa role sem posse das tabelas e sem BYPASSRLS; nunca postgres."
+        },
+        {
+          "id": "5-2-4",
+          "texto": "Revogo os grants de anon e authenticated que a tabela não precisa; policy não revoga grant."
+        }
+      ]
+    },
+    {
+      "id": "5.3",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Armadilhas do RLS e o Supabase além das tabelas",
+      "skill": "aula-5-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "user-metadata",
+          "titulo": "O campo que o usuário edita"
+        },
+        {
+          "id": "anonimos",
+          "titulo": "O anônimo que é authenticated"
+        },
+        {
+          "id": "security-definer",
+          "titulo": "A função que ignora o RLS"
+        },
+        {
+          "id": "realtime-e-storage",
+          "titulo": "Canal e bucket por tenant"
+        },
+        {
+          "id": "linter",
+          "titulo": "Os lints do splinter"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "SECURITY DEFINER",
+          "definicao": "Função do Postgres que roda com o poder de quem a criou, não de quem a chama."
+        },
+        {
+          "termo": "security_invoker",
+          "definicao": "Opção de view que faz ela respeitar o RLS de quem consulta."
+        },
+        {
+          "termo": "app_metadata",
+          "definicao": "Metadado do usuário no Supabase que só o servidor altera; o user_metadata o próprio usuário altera."
+        },
+        {
+          "termo": "Usuário anônimo",
+          "definicao": "Sessão sem cadastro que, no Supabase, usa a role authenticated com a claim is_anonymous."
+        },
+        {
+          "termo": "Policy restritiva",
+          "definicao": "Policy que se soma às outras com AND: corta o que as permissivas liberam."
+        },
+        {
+          "termo": "Splinter",
+          "definicao": "Linter de consultas SQL do Supabase por trás do Security Advisor."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-3-1",
+          "texto": "Nunca autorizo por user_metadata."
+        },
+        {
+          "id": "5-3-2",
+          "texto": "Se uso login anônimo, policy sensível exige is_anonymous falso."
+        },
+        {
+          "id": "5-3-3",
+          "texto": "Função SECURITY DEFINER tem search_path fixo e não fica em schema exposto; view exposta usa security_invoker."
+        },
+        {
+          "id": "5-3-4",
+          "texto": "Realtime só com canal privado e policy por tenant."
+        },
+        {
+          "id": "5-3-5",
+          "texto": "Rodo o Security Advisor antes de todo deploy que mexe no schema."
+        }
+      ]
+    },
+    {
+      "id": "5.4",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Multi-tenant e isolamento provado",
+      "skill": "aula-5-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "modelos-isolamento",
+          "titulo": "Silo, pool, ponte (revisão)"
+        },
+        {
+          "id": "membership",
+          "titulo": "De onde vem o tenant"
+        },
+        {
+          "id": "fora-do-banco",
+          "titulo": "Cache, job, storage"
+        },
+        {
+          "id": "pgtap",
+          "titulo": "O teste que prova"
+        },
+        {
+          "id": "teste-no-ci",
+          "titulo": "Roda sempre, pelas duas portas"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Tenant",
+          "definicao": "Cliente cujos dados ficam separados dos outros no mesmo sistema."
+        },
+        {
+          "termo": "Pool",
+          "definicao": "Todos os tenants nas mesmas tabelas, separados por coluna e policy."
+        },
+        {
+          "termo": "Silo",
+          "definicao": "Um banco (ou infraestrutura) por tenant; a fronteira é a credencial."
+        },
+        {
+          "termo": "Membership",
+          "definicao": "Tabela que diz quem pertence a qual tenant e com que papel."
+        },
+        {
+          "termo": "pgTAP",
+          "definicao": "Testes unitários escritos em SQL, rodados no Supabase com supabase test db."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-4-1",
+          "texto": "Todo tenant novo é coberto por um teste pgTAP que tenta ler e escrever dados de outro tenant em todas as tabelas, pelo PostgREST e pela conexão direta, rodando no CI."
+        },
+        {
+          "id": "5-4-2",
+          "texto": "Job, cache e busca vetorial sempre filtram por tenant explicitamente."
+        },
+        {
+          "id": "5-4-3",
+          "texto": "Tenant vindo do cliente é só seletor: confiro a membership de quem pede."
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "modulo": 5,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 5",
+      "skill": "quiz-m5",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "P5",
+      "modulo": 5,
+      "tipo": "projeto",
+      "titulo": "Isolamento provado do seu sistema (opcional)",
+      "skill": "projeto-p5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "copia-local",
+          "titulo": "Sistema rodando com dado sintético"
+        },
+        {
+          "id": "matriz",
+          "titulo": "Quem pode o quê"
+        },
+        {
+          "id": "advisor-zerado",
+          "titulo": "Lints resolvidos"
+        },
+        {
+          "id": "suite-pgtap",
+          "titulo": "Dois tenants, todas as tabelas, duas portas"
+        },
+        {
+          "id": "rotas-no-ci",
+          "titulo": "Teste por rota a cada push"
+        }
+      ],
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "6.1",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Injeção de SQL e NoSQL",
+      "skill": "aula-6-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "dado-vira-codigo",
+          "titulo": "O canal misturado"
+        },
+        {
+          "id": "exploracao",
+          "titulo": "UNION e cega"
+        },
+        {
+          "id": "parametrizar",
+          "titulo": "O que resolve"
+        },
+        {
+          "id": "orm-vaza",
+          "titulo": "O filtro que o cliente monta"
+        },
+        {
+          "id": "nosql",
+          "titulo": "Operadores injetados"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Prepared statement",
+          "definicao": "Consulta com lugares marcados que o banco preenche como dado, nunca como comando."
+        },
+        {
+          "termo": "SQLi cega",
+          "definicao": "Injeção em que o atacante não vê o resultado e deduz pelo comportamento ou pelo tempo de resposta."
+        },
+        {
+          "termo": "UNION",
+          "definicao": "Junta o resultado de uma consulta do atacante ao da consulta original."
+        },
+        {
+          "termo": "Allowlist",
+          "definicao": "Lista do que é permitido; todo o resto é recusado."
+        },
+        {
+          "termo": "ORM leak",
+          "definicao": "Filtrar por uma coluna sensível que a tela não mostra para deduzir o valor dela, letra a letra."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-1-1",
+          "texto": "Toda consulta usa parâmetro; nome de coluna e ordenação vindos do usuário passam por allowlist."
+        },
+        {
+          "id": "6-1-2",
+          "texto": "SQL dinâmico em função do Postgres só com format('%I', ...)/%L e valores por EXECUTE ... USING."
+        },
+        {
+          "id": "6-1-3",
+          "texto": "Filtro de ORM nunca é montado direto do JSON do cliente."
+        },
+        {
+          "id": "6-1-4",
+          "texto": "Confiro o tipo da entrada no servidor antes de consultar: o que deveria ser string não chega como objeto."
+        }
+      ]
+    },
+    {
+      "id": "6.2",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Comando, template, caminho e XML",
+      "skill": "aula-6-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "shell",
+          "titulo": "exec contra execFile"
+        },
+        {
+          "id": "ssti-e-eval",
+          "titulo": "Texto virando código"
+        },
+        {
+          "id": "traversal",
+          "titulo": "O caminho que escapa"
+        },
+        {
+          "id": "xxe",
+          "titulo": "O XML que lê o disco"
+        },
+        {
+          "id": "log4shell",
+          "titulo": "Dado que vira busca"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Injeção de comando",
+          "definicao": "Entrada do usuário que vira parte de um comando do sistema operacional."
+        },
+        {
+          "termo": "Injeção de argumento",
+          "definicao": "Valor que começa com - e o programa chamado lê como opção, mesmo sem shell."
+        },
+        {
+          "termo": "SSTI",
+          "definicao": "Entrada que vira template e é executada pelo motor de templates no servidor."
+        },
+        {
+          "termo": "Path traversal",
+          "definicao": "Sair da pasta permitida com ../ ou variantes para ler ou gravar outro arquivo."
+        },
+        {
+          "termo": "XXE",
+          "definicao": "Entidade externa em XML que faz o parser ler um arquivo do servidor ou buscar uma URL."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-2-1",
+          "texto": "Nunca passo entrada do usuário para shell nem para eval; uso execFile com argumentos em lista, recuso valor que começa com - e ponho -- antes dos valores quando o programa aceita."
+        },
+        {
+          "id": "6-2-2",
+          "texto": "Texto do cliente nunca é compilado como template; personalização usa uma lista fixa de variáveis."
+        },
+        {
+          "id": "6-2-3",
+          "texto": "Arquivo pedido pelo usuário: resolvo o caminho e confiro que fica na pasta permitida, ou uso ID em vez de nome."
+        },
+        {
+          "id": "6-2-4",
+          "texto": "Todo parser XML (inclusive de SVG, planilha e NF-e) roda com entidades externas e DTD desligados."
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "SSRF",
+      "skill": "aula-6-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "servidor-proxy",
+          "titulo": "O que o servidor alcança"
+        },
+        {
+          "id": "onde-mora",
+          "titulo": "As features que buscam URL"
+        },
+        {
+          "id": "metadados",
+          "titulo": "O 169.254"
+        },
+        {
+          "id": "filtro-falha",
+          "titulo": "Parser e redirecionamento"
+        },
+        {
+          "id": "ip-resolvido",
+          "titulo": "A defesa que funciona"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "SSRF",
+          "definicao": "Fazer o servidor requisitar um destino escolhido pelo atacante."
+        },
+        {
+          "termo": "Serviço de metadados",
+          "definicao": "Endereço interno da nuvem (169.254.169.254) que entrega dados e credenciais à máquina."
+        },
+        {
+          "termo": "IMDSv2",
+          "definicao": "Versão do serviço de metadados da AWS que exige um token obtido por PUT antes de responder."
+        },
+        {
+          "termo": "DNS rebinding",
+          "definicao": "O nome resolve para um IP na checagem e para outro, interno, na hora do uso."
+        },
+        {
+          "termo": "Egress",
+          "definicao": "Tráfego que sai do servidor para outros destinos."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-3-1",
+          "texto": "Toda busca de URL fornecida por usuário, por automação ou por LLM passa por allowlist ou por checagem do IP resolvido, conecta nesse IP e não segue redirecionamento."
+        },
+        {
+          "id": "6-3-2",
+          "texto": "VM na nuvem só com IMDSv2 obrigatório."
+        }
+      ]
+    },
+    {
+      "id": "6.4",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Upload e armazenamento de arquivos",
+      "skill": "aula-6-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "tres-tipos",
+          "titulo": "Extensão, cabeçalho, conteúdo"
+        },
+        {
+          "id": "svg-executa",
+          "titulo": "A imagem que roda script"
+        },
+        {
+          "id": "bucket-privado",
+          "titulo": "URL assinada"
+        },
+        {
+          "id": "processar",
+          "titulo": "Reescrever e limitar"
+        },
+        {
+          "id": "minimizar",
+          "titulo": "O que nem guardar"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Content-Type",
+          "definicao": "O tipo que o cabeçalho declara; no upload, quem escreve é o cliente."
+        },
+        {
+          "termo": "Magic bytes",
+          "definicao": "Assinatura no início do arquivo que revela o formato real."
+        },
+        {
+          "termo": "URL assinada",
+          "definicao": "Link temporário que dá acesso a um objeto de bucket privado até expirar."
+        },
+        {
+          "termo": "Content-Disposition",
+          "definicao": "Cabeçalho que diz ao navegador para baixar o arquivo em vez de exibi-lo."
+        },
+        {
+          "termo": "Bomba de descompactação",
+          "definicao": "Arquivo pequeno que, descompactado ou decodificado, ocupa memória ou disco enormes."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-4-1",
+          "texto": "Upload confere tipo pelo conteúdo, limita tamanho (também descompactado e em pixels) e vai para bucket privado servido por URL assinada ou por outro domínio."
+        },
+        {
+          "id": "6-4-2",
+          "texto": "SVG de usuário nunca é servido como página no meu domínio."
+        },
+        {
+          "id": "6-4-3",
+          "texto": "O caminho e o nome do arquivo no storage são gerados no servidor, nunca vindos do cliente."
+        },
+        {
+          "id": "6-4-4",
+          "texto": "Não guardo arquivo de que não preciso depois da finalidade."
+        }
+      ]
+    },
+    {
+      "id": "6.5",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Integridade e deserialização",
+      "skill": "aula-6-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "deserializar",
+          "titulo": "Bytes que viram objetos"
+        },
+        {
+          "id": "prototype-pollution",
+          "titulo": "O __proto__"
+        },
+        {
+          "id": "rsc",
+          "titulo": "A falha do React"
+        },
+        {
+          "id": "integridade",
+          "titulo": "Conferir antes de confiar"
+        },
+        {
+          "id": "patch",
+          "titulo": "O dia do CVE crítico"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "deserialização",
+          "definicao": "Transformar bytes recebidos de volta em objetos do programa."
+        },
+        {
+          "termo": "gadget",
+          "definicao": "Classe já presente nas bibliotecas do servidor cuja reconstrução, encadeada com outras, leva a executar código."
+        },
+        {
+          "termo": "prototype pollution",
+          "definicao": "Alterar o protótipo comum a todos os objetos em JavaScript, mudando o comportamento do processo inteiro."
+        },
+        {
+          "termo": "RCE",
+          "definicao": "Execução remota de código: o atacante faz o servidor rodar o que ele quer."
+        },
+        {
+          "termo": "SRI",
+          "definicao": "Hash no atributo integrity que faz o navegador recusar um script baixado diferente do esperado."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-5-1",
+          "texto": "Nunca deserializo formato que reconstrói objetos (pickle, YAML inseguro, serialização nativa) a partir de entrada externa; entrada vira objeto só via JSON validado por schema."
+        },
+        {
+          "id": "6-5-2",
+          "texto": "Merge ou cópia de JSON externo recusa __proto__, constructor e prototype em todos os níveis, ou aceita só as chaves de um schema fixo."
+        },
+        {
+          "id": "6-5-3",
+          "texto": "Script de terceiro com arquivo fixo leva SRI; serviço que gera o arquivo na hora eu hospedo ou removo."
+        },
+        {
+          "id": "6-5-4",
+          "texto": "Assino os avisos de segurança do framework e aplico patch crítico no mesmo dia, conferindo a versão que roda em produção."
+        }
+      ]
+    },
+    {
+      "id": "6.6",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Misconfiguração e o que o app publica sem querer",
+      "skill": "aula-6-6",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "publicado-sem-querer",
+          "titulo": ".env, .git, source map"
+        },
+        {
+          "id": "so-o-necessario",
+          "titulo": "O que não vai para produção"
+        },
+        {
+          "id": "contas-padrao",
+          "titulo": "admin/admin"
+        },
+        {
+          "id": "mensagens",
+          "titulo": "Genérico fora, detalhe no log"
+        },
+        {
+          "id": "varredura",
+          "titulo": "O que o scanner acha"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "misconfiguração",
+          "definicao": "Falha de configuração, não de código: algo ligado, deixado ou publicado que não devia."
+        },
+        {
+          "termo": "source map",
+          "definicao": "Arquivo que reconstrói o código-fonte original a partir do bundle minificado."
+        },
+        {
+          "termo": "DAST",
+          "definicao": "Teste que examina ou ataca o app rodando, de fora, sem ler o código."
+        },
+        {
+          "termo": "listagem de diretório",
+          "definicao": "O servidor mostra a lista de arquivos de uma pasta a quem pede o caminho dela."
+        },
+        {
+          "termo": "ID de correlação",
+          "definicao": "Identificador mostrado ao usuário no erro genérico que casa com o registro detalhado no log."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-6-1",
+          "texto": "Build de produção sem source map público e sem debug; .env e .git nunca no diretório servido."
+        },
+        {
+          "id": "6-6-2",
+          "texto": "Nenhuma conta, senha ou chave de exemplo em produção; documentação interna, rotas de teste e monitoramento não ficam públicos."
+        },
+        {
+          "id": "6-6-3",
+          "texto": "Configuração ausente cai no valor seguro (debug desligado), nunca no inseguro."
+        },
+        {
+          "id": "6-6-4",
+          "texto": "Erro para o usuário é genérico com ID de correlação; stack, SQL e mensagem do banco ficam só no log."
+        },
+        {
+          "id": "6-6-5",
+          "texto": "Antes de publicar, confiro o que o build entrega de fato e trio o relatório da varredura, sabendo o que ela não cobre."
+        }
+      ]
+    },
+    {
+      "id": "6.7",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Falhar fechado: exceções e estado parcial",
+      "skill": "aula-6-7",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "a10",
+          "titulo": "A categoria nova"
+        },
+        {
+          "id": "catch-que-libera",
+          "titulo": "Falhar aberto"
+        },
+        {
+          "id": "estado-parcial",
+          "titulo": "Meio caminho"
+        },
+        {
+          "id": "dependencia-cai",
+          "titulo": "O fornecedor fora do ar"
+        },
+        {
+          "id": "registrar",
+          "titulo": "A falha que vira evento"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "falhar aberto",
+          "definicao": "Em caso de erro, o sistema libera o que deveria negar."
+        },
+        {
+          "termo": "estado parcial",
+          "definicao": "Operação interrompida no meio, deixando os dados inconsistentes."
+        },
+        {
+          "termo": "circuit breaker",
+          "definicao": "Padrão que para de chamar um serviço que está falhando, por um tempo, em vez de insistir."
+        },
+        {
+          "termo": "compensação",
+          "definicao": "Ação que desfaz uma etapa já feita quando uma etapa seguinte falha."
+        },
+        {
+          "termo": "fail-safe default",
+          "definicao": "Princípio de que, sem decisão explícita ou em caso de falha, o padrão é negar."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-7-1",
+          "texto": "Todo catch em checagem de acesso, plano ou pagamento nega e registra."
+        },
+        {
+          "id": "6-7-2",
+          "texto": "O caminho que libera é um só e explícito: testo o error antes do data e trato nulo ou inesperado como negação."
+        },
+        {
+          "id": "6-7-3",
+          "texto": "Operação de várias etapas roda em transação (função no Postgres via rpc) ou tem ordem, idempotência e compensação."
+        },
+        {
+          "id": "6-7-4",
+          "texto": "Dependência fora do ar degrada com segurança e com prazo (timeout); nunca libera."
+        },
+        {
+          "id": "6-7-5",
+          "texto": "Exceção inesperada e falha de controle de segurança viram evento no log, com ID de correlação."
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "modulo": 6,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 6",
+      "skill": "quiz-m6",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "7.1",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "API: BOPLA e schema estrito",
+      "skill": "aula-7-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "api-top10",
+          "titulo": "O mapa"
+        },
+        {
+          "id": "mass-assignment",
+          "titulo": "O campo a mais"
+        },
+        {
+          "id": "exposicao",
+          "titulo": "A coluna que sai"
+        },
+        {
+          "id": "schema-estrito",
+          "titulo": "zod que recusa"
+        },
+        {
+          "id": "schema-e-documento",
+          "titulo": "A regra escrita"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "mass assignment",
+          "definicao": "O servidor grava campos que o cliente não deveria controlar, copiados do corpo da requisição."
+        },
+        {
+          "termo": "BOPLA",
+          "definicao": "Falha de autorização por propriedade do objeto: pode mexer no objeto, não naquele campo (API3:2023)."
+        },
+        {
+          "termo": "DTO",
+          "definicao": "Formato explícito do que entra ou sai de uma rota, campo a campo."
+        },
+        {
+          "termo": "HTTP parameter pollution",
+          "definicao": "Mesmo parâmetro repetido na requisição, lido de jeitos diferentes por camadas diferentes."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-1-1",
+          "texto": "Toda entrada de API passa por schema estrito que recusa campos desconhecidos; o schema é a documentação da regra."
+        },
+        {
+          "id": "7-1-2",
+          "texto": "Toda saída tem formato explícito; nunca devolvo a linha inteira do banco."
+        },
+        {
+          "id": "7-1-3",
+          "texto": "Uso só o resultado validado pelo schema, nunca o corpo original."
+        }
+      ]
+    },
+    {
+      "id": "7.2",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "API: inventário, GraphQL e consumo de terceiros",
+      "skill": "aula-7-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "inventario",
+          "titulo": "A rota esquecida"
+        },
+        {
+          "id": "docs-expostas",
+          "titulo": "O Swagger que conta tudo"
+        },
+        {
+          "id": "graphql",
+          "titulo": "Profundidade e introspecção"
+        },
+        {
+          "id": "api10",
+          "titulo": "O terceiro como entrada"
+        },
+        {
+          "id": "comunicacoes",
+          "titulo": "Quem fala com quem"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "inventário de API",
+          "definicao": "Lista de rotas, versões e ambientes expostos, com dono e estado."
+        },
+        {
+          "termo": "introspecção",
+          "definicao": "Consulta que faz a API GraphQL descrever o próprio schema."
+        },
+        {
+          "termo": "batching",
+          "definicao": "Várias operações numa requisição só, por lista ou por aliases."
+        },
+        {
+          "termo": "consumo inseguro",
+          "definicao": "Confiar na resposta de um serviço externo sem validá-la como entrada."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-2-1",
+          "texto": "Mantenho a lista de rotas públicas e de serviços externos; rota sem dono sai."
+        },
+        {
+          "id": "7-2-2",
+          "texto": "GraphQL em produção sem introspecção pública e com limite de profundidade e custo."
+        },
+        {
+          "id": "7-2-3",
+          "texto": "Resposta de terceiro e de LLM passa por schema antes de usar, com timeout, teto de tamanho e sem seguir redirecionamento às cegas."
+        }
+      ]
+    },
+    {
+      "id": "7.3",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Consumo de recursos, rate limit, bots e fraude de SMS",
+      "skill": "aula-7-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "api4",
+          "titulo": "O que custa caro"
+        },
+        {
+          "id": "redos",
+          "titulo": "A regex que trava"
+        },
+        {
+          "id": "rate-limit",
+          "titulo": "Algoritmo e lugar"
+        },
+        {
+          "id": "fluxos-abusaveis",
+          "titulo": "Conta falsa, crédito grátis e SMS"
+        },
+        {
+          "id": "captcha",
+          "titulo": "O que ele prova"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "rate limit",
+          "definicao": "Teto de requisições (ou de custo) por janela de tempo, por identificador."
+        },
+        {
+          "termo": "token bucket",
+          "definicao": "Fichas recarregam a uma taxa fixa; cada requisição gasta uma."
+        },
+        {
+          "termo": "ReDoS",
+          "definicao": "Regex que leva tempo exponencial em certas entradas e trava o servidor."
+        },
+        {
+          "termo": "SMS pumping",
+          "definicao": "Fraude que dispara SMS para números controlados pelo atacante, à sua custa."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-3-1",
+          "texto": "Toda rota que custa dinheiro ou CPU tem limite por usuário e por IP, e teto de tamanho e de paginação."
+        },
+        {
+          "id": "7-3-2",
+          "texto": "Cadastro gratuito que dá crédito tem fricção contra automação."
+        },
+        {
+          "id": "7-3-3",
+          "texto": "OTP por SMS tem limite por número e por país, e só para os países que atendo."
+        },
+        {
+          "id": "7-3-4",
+          "texto": "Regex sobre entrada do usuário tem teto de tamanho antes e nenhum quantificador aninhado."
+        }
+      ]
+    },
+    {
+      "id": "7.4",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Webhooks",
+      "skill": "aula-7-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "url-publica",
+          "titulo": "Qualquer um chama"
+        },
+        {
+          "id": "hmac-corpo-cru",
+          "titulo": "Assinar os bytes"
+        },
+        {
+          "id": "tempo-constante",
+          "titulo": "A comparação que não vaza"
+        },
+        {
+          "id": "replay-e-idempotencia",
+          "titulo": "Timestamp e ID"
+        },
+        {
+          "id": "saida",
+          "titulo": "O webhook que você envia"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "webhook",
+          "definicao": "Requisição que um serviço manda ao seu quando algo acontece."
+        },
+        {
+          "termo": "HMAC",
+          "definicao": "MAC feito com hash e chave secreta; prova origem e integridade do que foi assinado."
+        },
+        {
+          "termo": "replay",
+          "definicao": "Reenviar uma mensagem legítima capturada."
+        },
+        {
+          "termo": "idempotência",
+          "definicao": "Processar o mesmo evento duas vezes dá o mesmo resultado que uma."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-4-1",
+          "texto": "Webhook de entrada: HMAC sobre o corpo cru, comparação em tempo constante, janela de timestamp e idempotência por ID."
+        },
+        {
+          "id": "7-4-2",
+          "texto": "Valor que importa (pagamento, plano) é reconsultado na API do provedor."
+        },
+        {
+          "id": "7-4-3",
+          "texto": "Webhook de saída: URL do cliente checada contra rede interna na hora de conectar, sem seguir redirecionamento, com timeout e assinatura."
+        }
+      ]
+    },
+    {
+      "id": "7.5",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Automações no-code: n8n, Make e Zapier como superfície",
+      "skill": "aula-7-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "automacao-e-servidor",
+          "titulo": "As chaves do cliente"
+        },
+        {
+          "id": "webhook-de-automacao",
+          "titulo": "A URL pública"
+        },
+        {
+          "id": "auto-hospedado",
+          "titulo": "Patch e exposição"
+        },
+        {
+          "id": "credencial-por-cliente",
+          "titulo": "Escopo e dono"
+        },
+        {
+          "id": "llm-na-automacao",
+          "titulo": "A tríade dentro do workflow"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "workflow",
+          "definicao": "Sequência de nós que a automação executa a partir de um gatilho."
+        },
+        {
+          "termo": "nó de código",
+          "definicao": "Passo do workflow que roda código arbitrário na instância."
+        },
+        {
+          "termo": "expressão",
+          "definicao": "Trecho avaliado pelo motor da automação dentro de um parâmetro, que pode virar execução de código."
+        },
+        {
+          "termo": "instância auto-hospedada",
+          "definicao": "Automação rodando no seu servidor, sob sua responsabilidade de exposição e de patch."
+        },
+        {
+          "termo": "chave de cifra da instância",
+          "definicao": "Segredo que cifra as credenciais guardadas no n8n; quem tem a chave e o banco tem todas."
+        },
+        {
+          "termo": "processo de patch",
+          "definicao": "Fonte de aviso, prazo por severidade, versão fixada, backup e teste de volta para atualizar sem improviso."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-5-1",
+          "texto": "Webhook e formulário de automação são autenticados e limitados; segredo de webhook nunca vai no código da página."
+        },
+        {
+          "id": "7-5-2",
+          "texto": "n8n auto-hospedado não fica exposto na internet, tem versão fixada e processo de patch com prazo."
+        },
+        {
+          "id": "7-5-3",
+          "texto": "Uma credencial por cliente e por integração, com escopo mínimo; nunca a minha conta pessoal."
+        },
+        {
+          "id": "7-5-4",
+          "texto": "Papel de editor de workflow só para quem eu daria acesso de shell ao servidor."
+        },
+        {
+          "id": "7-5-5",
+          "texto": "LLM dentro da automação não escolhe destinatário nem URL: o envio é um passo fixo que o texto de fora não alcança."
+        }
+      ]
+    },
+    {
+      "id": "7.6",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Lógica de negócio e pagamentos",
+      "skill": "aula-7-6",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "maquina-de-estados",
+          "titulo": "A etapa que se pula"
+        },
+        {
+          "id": "numeros",
+          "titulo": "Negativo e arredondamento"
+        },
+        {
+          "id": "limites-escritos",
+          "titulo": "O que o negócio permite"
+        },
+        {
+          "id": "checkout-hospedado",
+          "titulo": "Nunca tocar no cartão"
+        },
+        {
+          "id": "confirmar-transacao",
+          "titulo": "O que muda e quanto"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "falha de lógica",
+          "definicao": "O código faz o que foi escrito, mas a regra permite abuso."
+        },
+        {
+          "termo": "máquina de estados",
+          "definicao": "O fluxo como estados e transições permitidas, conferidas no servidor."
+        },
+        {
+          "termo": "checkout hospedado",
+          "definicao": "A página de pagamento é do provedor, e o número do cartão nunca passa pelo seu servidor."
+        },
+        {
+          "termo": "PCI DSS",
+          "definicao": "Padrão de segurança para quem armazena, processa ou transmite dados de cartão."
+        },
+        {
+          "termo": "chargeback",
+          "definicao": "O titular contesta a compra no banco e o valor é estornado do lojista, com tarifa."
+        },
+        {
+          "termo": "autorização de transação",
+          "definicao": "Reconfirmação de uma ação de alto risco mostrando os dados que importam, amarrada a eles, de uso único e com prazo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-6-1",
+          "texto": "Limites do negócio estão escritos, por usuário e no total, e cada um é imposto no servidor ou no banco, nunca só na tela."
+        },
+        {
+          "id": "7-6-2",
+          "texto": "Cada etapa do fluxo confere no servidor o estado anterior; página de retorno não muda estado."
+        },
+        {
+          "id": "7-6-3",
+          "texto": "Dinheiro em centavos inteiros ou numeric, quantidade validada como inteiro positivo com teto, no schema e no banco."
+        },
+        {
+          "id": "7-6-4",
+          "texto": "Não toco em dado de cartão: checkout hospedado, preço definido no servidor e webhook verificado como fonte da verdade, com entrega idempotente."
+        },
+        {
+          "id": "7-6-5",
+          "texto": "Ação de alto risco pede confirmação que mostra o que muda e quanto, amarrada aos dados, de uso único e com prazo."
+        }
+      ]
+    },
+    {
+      "id": "7.7",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Condições de corrida",
+      "skill": "aula-7-7",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "janela",
+          "titulo": "Checar e usar"
+        },
+        {
+          "id": "pacote-unico",
+          "titulo": "Fechar a janela de rede"
+        },
+        {
+          "id": "defesas-revisao",
+          "titulo": "UPDATE condicional, UNIQUE e trava"
+        },
+        {
+          "id": "alem-do-saldo",
+          "titulo": "Corridas entre rotas e estados"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "condição de corrida",
+          "definicao": "O resultado depende da ordem de operações simultâneas."
+        },
+        {
+          "termo": "TOCTOU",
+          "definicao": "Time of check to time of use: a janela entre conferir uma condição e agir com base nela."
+        },
+        {
+          "termo": "limit overrun",
+          "definicao": "Passar de um limite (cupom, saldo, voto) pela janela da corrida."
+        },
+        {
+          "termo": "ataque de pacote único",
+          "definicao": "Completar 20 a 30 requisições HTTP/2 num só pacote TCP para que cheguem juntas, apesar da rede."
+        },
+        {
+          "termo": "FOR UPDATE",
+          "definicao": "Cláusula do SELECT que trava as linhas lidas até o fim da transação."
+        },
+        {
+          "termo": "nível de isolamento",
+          "definicao": "O quanto transações simultâneas enxergam umas das outras."
+        },
+        {
+          "termo": "sub-estado",
+          "definicao": "Estado intermediário e passageiro que a aplicação atravessa dentro de uma única requisição."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-7-1",
+          "texto": "Todo débito de saldo, crédito ou cupom é operação atômica no banco ou protegida por restrição única."
+        },
+        {
+          "id": "7-7-2",
+          "texto": "Checar e usar acontecem na mesma instrução ou na mesma transação com trava; nunca em duas chamadas ao banco."
+        },
+        {
+          "id": "7-7-3",
+          "texto": "Testo rotas de saldo, cupom, convite e limite com requisições paralelas, não só em sequência."
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "modulo": 7,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 7",
+      "skill": "quiz-m7",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "8.1",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Segredos: o que é, onde mora, como vaza",
+      "skill": "aula-8-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "segredo-x-publico",
+          "titulo": "A chave que pode ir ao navegador"
+        },
+        {
+          "id": "como-vaza",
+          "titulo": "Bundle, histórico, log, prompt"
+        },
+        {
+          "id": "onde-mora",
+          "titulo": "Plataforma e cofre"
+        },
+        {
+          "id": "chaves-supabase",
+          "titulo": "Publicável e secreta"
+        },
+        {
+          "id": "varredura",
+          "titulo": "gitleaks no histórico"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "segredo",
+          "definicao": "Valor que dá poder a quem o tem e não pode ser público."
+        },
+        {
+          "termo": "público por desenho",
+          "definicao": "Valor feito para estar no navegador, que vale só o que as regras do servidor (como o RLS) deixam."
+        },
+        {
+          "termo": "push protection",
+          "definicao": "O GitHub recusa o push que contém um segredo de formato reconhecido."
+        },
+        {
+          "termo": "entropia",
+          "definicao": "Medida de aleatoriedade usada para achar segredos em texto."
+        },
+        {
+          "termo": "cofre",
+          "definicao": "Serviço que guarda, entrega e audita segredos."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-1-1",
+          "texto": "Nenhum segredo em código, issue, log, prompt ou variável NEXT_PUBLIC_/VITE_."
+        },
+        {
+          "id": "8-1-2",
+          "texto": "gitleaks roda no pre-commit e no CI; push protection ligado em todo repositório."
+        },
+        {
+          "id": "8-1-3",
+          "texto": "Depois de migrar para as chaves novas do Supabase, as legadas anon e service_role são desligadas, e eu confiro que foram."
+        }
+      ]
+    },
+    {
+      "id": "8.2",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Vazou: rotação, gestão de chaves e inventário criptográfico",
+      "skill": "aula-8-2",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "rotacionar-primeiro",
+          "titulo": "A ordem do roteiro"
+        },
+        {
+          "id": "duas-chaves",
+          "titulo": "Trocar sem parar"
+        },
+        {
+          "id": "raio-de-explosao",
+          "titulo": "Uma chave por componente"
+        },
+        {
+          "id": "oidc",
+          "titulo": "Credencial sem chave estática"
+        },
+        {
+          "id": "inventario-cripto",
+          "titulo": "Onde mora cada chave"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "rotação",
+          "definicao": "Trocar a credencial por uma nova e invalidar a velha."
+        },
+        {
+          "termo": "raio de explosão",
+          "definicao": "O que um segredo vazado alcança."
+        },
+        {
+          "termo": "credencial federada",
+          "definicao": "Credencial curta obtida trocando um token OIDC que prova quem é o workload, sem chave guardada."
+        },
+        {
+          "termo": "envelope encryption",
+          "definicao": "Dados cifrados com uma chave de dados que é cifrada por outra, guardada no KMS."
+        },
+        {
+          "termo": "inventário criptográfico",
+          "definicao": "Lista de chaves, algoritmos e certificados, onde cada um é usado, quem roda e quando vence."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-2-1",
+          "texto": "Cada componente tem a sua chave; tenho o roteiro de rotação escrito para cada segredo de produção."
+        },
+        {
+          "id": "8-2-2",
+          "texto": "No vazamento, rotaciono e confirmo que a chave velha falha antes de limpar o histórico, e investigo o uso desde a exposição."
+        },
+        {
+          "id": "8-2-3",
+          "texto": "Mantenho o inventário criptográfico (chaves, algoritmos, certificados, onde e quem)."
+        },
+        {
+          "id": "8-2-4",
+          "texto": "Chave de LLM tem limite de gasto configurado no provedor."
+        }
+      ]
+    },
+    {
+      "id": "8.3",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Dependências: código de terceiros com seus privilégios",
+      "skill": "aula-8-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "mapa-da-cadeia",
+          "titulo": "Onde o ataque entra"
+        },
+        {
+          "id": "postinstall",
+          "titulo": "O script que roda sozinho"
+        },
+        {
+          "id": "worm",
+          "titulo": "O token que se espalha"
+        },
+        {
+          "id": "defesas-npm",
+          "titulo": "Lockfile, scripts, cooldown"
+        },
+        {
+          "id": "sca-e-sbom",
+          "titulo": "Saber o que você usa e em que prazo atualiza"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "typosquatting",
+          "definicao": "Pacote com nome parecido com um popular."
+        },
+        {
+          "termo": "dependency confusion",
+          "definicao": "Pacote público com o nome de um interno, que o instalador prefere."
+        },
+        {
+          "termo": "cooldown",
+          "definicao": "Regra de não instalar versão publicada há menos de N dias."
+        },
+        {
+          "termo": "SCA",
+          "definicao": "Análise das dependências contra vulnerabilidades conhecidas."
+        },
+        {
+          "termo": "SBOM",
+          "definicao": "Lista dos componentes de um software, em CycloneDX ou SPDX."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-3-1",
+          "texto": "Lockfile commitado, npm ci/pnpm install --frozen-lockfile no CI, scripts de instalação desligados por padrão e cooldown para versões novas."
+        },
+        {
+          "id": "8-3-2",
+          "texto": "Antes de adicionar dependência, confiro idade, mantenedores, downloads e scripts."
+        },
+        {
+          "id": "8-3-3",
+          "texto": "Tenho prazo escrito para corrigir dependência vulnerável, por severidade, e SBOM do que entrego."
+        }
+      ]
+    },
+    {
+      "id": "8.4",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Código gerado por IA, slopsquatting e SAST",
+      "skill": "aula-8-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "pacote-alucinado",
+          "titulo": "O nome que não existia"
+        },
+        {
+          "id": "erros-frequentes",
+          "titulo": "O que o agente esquece"
+        },
+        {
+          "id": "sast",
+          "titulo": "Semgrep e CodeQL"
+        },
+        {
+          "id": "regra-propria",
+          "titulo": "A regra do seu projeto"
+        },
+        {
+          "id": "ia-revisa-ia",
+          "titulo": "A revisão automática e seus limites"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "slopsquatting",
+          "definicao": "Registrar o nome de um pacote que os modelos inventam."
+        },
+        {
+          "termo": "SAST",
+          "definicao": "Análise estática do código-fonte, sem executá-lo."
+        },
+        {
+          "termo": "falso positivo",
+          "definicao": "Alerta que não é problema real."
+        },
+        {
+          "termo": "triagem",
+          "definicao": "Decidir o que cada achado é e o que fazer com ele."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-4-1",
+          "texto": "Todo pacote sugerido por IA é conferido (existe, idade, autor, scripts) antes de instalar."
+        },
+        {
+          "id": "8-4-2",
+          "texto": "Semgrep com regras do projeto roda no CI; revisão de IA é camada extra, nunca a única."
+        },
+        {
+          "id": "8-4-3",
+          "texto": "Módulo que lê a chave secreta importa server-only, para o build falhar se um componente de cliente o importar."
+        }
+      ]
+    },
+    {
+      "id": "8.5",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Revisar código como auditor",
+      "skill": "aula-8-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "por-que-manual",
+          "titulo": "Onde o SAST para"
+        },
+        {
+          "id": "fonte-ao-sink",
+          "titulo": "O caminho do dado"
+        },
+        {
+          "id": "onde-olhar",
+          "titulo": "O mapa do Next.js + Supabase"
+        },
+        {
+          "id": "ler-o-diff",
+          "titulo": "O que mudou e o que sumiu"
+        },
+        {
+          "id": "metodo",
+          "titulo": "Hipótese e prova"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "fonte",
+          "definicao": "Onde a entrada não confiável entra no código."
+        },
+        {
+          "termo": "sink",
+          "definicao": "Onde a entrada vira efeito: consulta, HTML, comando, decisão de acesso."
+        },
+        {
+          "termo": "revisão de segurança",
+          "definicao": "Leitura do código com hipóteses de ataque."
+        },
+        {
+          "termo": "hipótese",
+          "definicao": "Suspeita escrita que a revisão confirma ou descarta com prova."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-5-1",
+          "texto": "Todo PR que toca autorização, dinheiro, dado de cliente ou prompt passa por revisão humana com o checklist fonte → sink."
+        },
+        {
+          "id": "8-5-2",
+          "texto": "Em diff, procuro também o que foi apagado."
+        },
+        {
+          "id": "8-5-3",
+          "texto": "Achado de revisão só vale com prova reproduzível: requisição e resposta, ou teste que falha."
+        }
+      ]
+    },
+    {
+      "id": "8.6",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "CI/CD e GitHub Actions",
+      "skill": "aula-8-6",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "ci-e-alvo",
+          "titulo": "O CI tem as chaves"
+        },
+        {
+          "id": "injecao-expressao",
+          "titulo": "O título da issue como comando"
+        },
+        {
+          "id": "pr-target-2026",
+          "titulo": "Bloqueado por padrão, e o que sobra"
+        },
+        {
+          "id": "pin-e-permissoes",
+          "titulo": "SHA e token mínimo"
+        },
+        {
+          "id": "trusted-publishing",
+          "titulo": "Publicar sem token fixo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "GITHUB_TOKEN",
+          "definicao": "Token automático do workflow, com permissões configuráveis."
+        },
+        {
+          "termo": "pull_request_target",
+          "definicao": "Evento que roda com segredos no contexto do repositório-base."
+        },
+        {
+          "termo": "injeção por expressão",
+          "definicao": "Texto do evento substituído dentro de run: que o shell executa como comando."
+        },
+        {
+          "termo": "pin por SHA",
+          "definicao": "Referenciar a versão exata e imutável de uma ação."
+        },
+        {
+          "termo": "proveniência",
+          "definicao": "Prova assinada de onde e como um artefato foi construído."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-6-1",
+          "texto": "Toda ação de terceiro fixada por SHA; permissions: mínimo em todo workflow; expressão de evento nunca direto em run:."
+        },
+        {
+          "id": "8-6-2",
+          "texto": "Nenhum workflow executa código de PR de fork com segredos; pull_request_target só liberado por política, com motivo escrito."
+        },
+        {
+          "id": "8-6-3",
+          "texto": "Deploy e publicação por OIDC, sem segredo de longa duração no CI."
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "modulo": 8,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 8",
+      "skill": "quiz-m8",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "9.1",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Instrução e dado no mesmo canal",
+      "skill": "aula-9-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "mesmo-canal",
+          "titulo": "Por que não há parametrização"
+        },
+        {
+          "id": "direta-indireta",
+          "titulo": "Quem escreve o ataque"
+        },
+        {
+          "id": "invisivel",
+          "titulo": "O texto que ninguém vê"
+        },
+        {
+          "id": "contexto-vaza",
+          "titulo": "Nada de segredo no prompt"
+        },
+        {
+          "id": "mapa-padroes",
+          "titulo": "LLM, Agentic, ATLAS, NIST"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "prompt injection",
+          "definicao": "Texto que o modelo trata como instrução contra a vontade do sistema."
+        },
+        {
+          "termo": "injeção indireta",
+          "definicao": "A instrução vem de conteúdo que o sistema leu (página, documento, email), não do usuário."
+        },
+        {
+          "termo": "jailbreak",
+          "definicao": "Fazer o modelo violar a própria política; ataca o provedor, não a aplicação."
+        },
+        {
+          "termo": "ASCII smuggling",
+          "definicao": "Esconder texto em caracteres Unicode de tag, que não aparecem na tela mas alguns modelos leem."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-1-1",
+          "texto": "Nada de segredo, chave ou regra de autorização no prompt; assumo que todo o contexto pode ser lido pelo usuário."
+        },
+        {
+          "id": "9-1-2",
+          "texto": "Todo conteúdo que o modelo lê de fora é marcado no modelo de ameaças como entrada não confiável, e caracteres invisíveis são removidos na entrada."
+        }
+      ]
+    },
+    {
+      "id": "9.2",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Tríade letal e exfiltração",
+      "skill": "aula-9-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "tres-pernas",
+          "titulo": "Dado, conteúdo, saída"
+        },
+        {
+          "id": "canais",
+          "titulo": "Imagem, link, ferramenta, DNS"
+        },
+        {
+          "id": "casos",
+          "titulo": "O padrão que se repete"
+        },
+        {
+          "id": "cortar-perna",
+          "titulo": "No desenho, não no prompt"
+        },
+        {
+          "id": "prova",
+          "titulo": "O ataque que deixa de sair"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "tríade letal",
+          "definicao": "Dado privado, conteúdo não confiável e canal de saída externa na mesma feature de IA."
+        },
+        {
+          "termo": "exfiltração",
+          "definicao": "Tirar dados do sistema e levá-los até o atacante."
+        },
+        {
+          "termo": "zero-click",
+          "definicao": "Ataque que não exige nenhuma ação da vítima, como a imagem que carrega sozinha."
+        },
+        {
+          "termo": "canal de saída",
+          "definicao": "Qualquer caminho pelo qual o sistema fala com o mundo: imagem, link, ferramenta, DNS."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-2-1",
+          "texto": "Para cada feature de IA, escrevo as três pernas e qual delas está cortada, e por quê."
+        },
+        {
+          "id": "9-2-2",
+          "texto": "Resposta de modelo nunca carrega imagem ou recurso externo automaticamente."
+        }
+      ]
+    },
+    {
+      "id": "9.3",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Saída do modelo, SQL gerado e confiança",
+      "skill": "aula-9-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "saida-e-entrada",
+          "titulo": "O que sai do modelo vira entrada"
+        },
+        {
+          "id": "sql-gerado",
+          "titulo": "O relatório que lê o vizinho"
+        },
+        {
+          "id": "schema-nao-basta",
+          "titulo": "Forma não é verdade"
+        },
+        {
+          "id": "desinformacao",
+          "titulo": "O bot que inventa"
+        },
+        {
+          "id": "confianca",
+          "titulo": "O aprovador que não lê"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "output handling",
+          "definicao": "O que o sistema faz com o texto gerado pelo modelo antes de usá-lo."
+        },
+        {
+          "termo": "text-to-SQL",
+          "definicao": "O modelo escreve a consulta SQL a partir da pergunta em linguagem natural."
+        },
+        {
+          "termo": "statement_timeout",
+          "definicao": "Teto de tempo por consulta no Postgres; a consulta que passa dele é cancelada."
+        },
+        {
+          "termo": "overreliance",
+          "definicao": "Confiar na saída do modelo sem conferir."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-3-1",
+          "texto": "Saída de modelo é tratada como entrada de usuário: escapada, validada e nunca executada sem checagem."
+        },
+        {
+          "id": "9-3-2",
+          "texto": "SQL ou filtro gerado por modelo roda com role só leitura sujeita ao RLS do usuário, com timeout e allowlist, ou é trocado por ferramenta parametrizada."
+        },
+        {
+          "id": "9-3-3",
+          "texto": "O que o bot promete ao cliente (preço, prazo, política) vem de dado, não de geração livre."
+        }
+      ]
+    },
+    {
+      "id": "9.4",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Agência, identidade e humano no loop",
+      "skill": "aula-9-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "agencia-excessiva",
+          "titulo": "Poder demais"
+        },
+        {
+          "id": "deputado-confuso",
+          "titulo": "O poder de quem"
+        },
+        {
+          "id": "credencial-do-usuario",
+          "titulo": "Escopo de quem pediu"
+        },
+        {
+          "id": "humano-no-loop",
+          "titulo": "Confirmar o que importa"
+        },
+        {
+          "id": "limites-duros",
+          "titulo": "Passos, custo, produção"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "agência excessiva",
+          "definicao": "O agente pode mais do que a tarefa exige: ferramenta, permissão ou autonomia demais."
+        },
+        {
+          "termo": "deputado confuso",
+          "definicao": "Programa com privilégio enganado a usá-lo a pedido de quem não o tem."
+        },
+        {
+          "termo": "humano no loop",
+          "definicao": "Uma pessoa aprova a ação exata antes de ela acontecer."
+        },
+        {
+          "termo": "escopo",
+          "definicao": "O subconjunto de permissões que uma credencial carrega."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-4-1",
+          "texto": "Ferramenta de agente usa a credencial e o escopo do usuário da sessão, nunca uma chave que ignora RLS."
+        },
+        {
+          "id": "9-4-2",
+          "texto": "Ação irreversível ou que sai do sistema passa por confirmação humana com o conteúdo exato."
+        }
+      ]
+    },
+    {
+      "id": "9.5",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Código gerado pelo modelo e sistemas multiagente",
+      "skill": "aula-9-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "codigo-do-modelo",
+          "titulo": "O código que ninguém escreveu"
+        },
+        {
+          "id": "caixas",
+          "titulo": "Contêiner, gVisor, microVM"
+        },
+        {
+          "id": "o-que-importa",
+          "titulo": "Egress, tempo, credencial, efêmero"
+        },
+        {
+          "id": "entre-agentes",
+          "titulo": "A mensagem que vira ordem"
+        },
+        {
+          "id": "cascata-e-desonesto",
+          "titulo": "Um erro em vários"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "gVisor",
+          "definicao": "Kernel em espaço de usuário que intercepta as chamadas de sistema do contêiner."
+        },
+        {
+          "termo": "microVM",
+          "definicao": "Máquina virtual mínima, com kernel próprio, que sobe em milissegundos."
+        },
+        {
+          "termo": "A2A",
+          "definicao": "Protocolo aberto de comunicação entre agentes."
+        },
+        {
+          "termo": "falha em cascata",
+          "definicao": "Erro ou injeção num componente que se propaga para os outros."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-5-1",
+          "texto": "Código escrito por modelo só roda em caixa efêmera, sem credencial, sem rede (ou com allowlist) e com limite de tempo e memória."
+        },
+        {
+          "id": "9-5-2",
+          "texto": "Mensagem de outro agente é entrada não confiável; cada agente tem identidade e escopo próprios."
+        }
+      ]
+    },
+    {
+      "id": "9.6",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Defesa por desenho, guardrails e ataque adaptativo",
+      "skill": "aula-9-6",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "filtro-falha",
+          "titulo": "O atacante joga depois"
+        },
+        {
+          "id": "padroes",
+          "titulo": "Os seis padrões"
+        },
+        {
+          "id": "camel",
+          "titulo": "Controle contra dados"
+        },
+        {
+          "id": "camadas",
+          "titulo": "Entrada, saída, ferramenta"
+        },
+        {
+          "id": "medir",
+          "titulo": "Taxa de ataque e utilidade"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "ataque adaptativo",
+          "definicao": "Ataque ajustado depois de conhecer a defesa."
+        },
+        {
+          "termo": "dual LLM",
+          "definicao": "Um modelo com ferramentas que nunca vê dado não confiável e outro, em quarentena, que o lê sem poder agir."
+        },
+        {
+          "termo": "CaMeL",
+          "definicao": "Desenho que separa o plano dos dados e confere, em código, de onde veio cada valor antes de usá-lo."
+        },
+        {
+          "termo": "guardrail",
+          "definicao": "Checagem antes ou depois do modelo, na entrada, na saída ou na ferramenta."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-6-1",
+          "texto": "Defesa contra injeção é arquitetura (padrão de projeto, perna cortada), não frase no prompt; classificador é camada extra."
+        },
+        {
+          "id": "9-6-2",
+          "texto": "Meço a defesa com ataque que se adapta, não com a lista de ataques que ela já conhece."
+        },
+        {
+          "id": "9-6-3",
+          "texto": "O que dá para decidir em código, decido em código."
+        }
+      ]
+    },
+    {
+      "id": "9.7",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "MCP",
+      "skill": "aula-9-7",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "mcp-e-dependencia",
+          "titulo": "Código com privilégio"
+        },
+        {
+          "id": "tool-poisoning",
+          "titulo": "A descrição que manda"
+        },
+        {
+          "id": "autorizacao-2026",
+          "titulo": "iss, resource e passthrough"
+        },
+        {
+          "id": "extensoes",
+          "titulo": "UI e instruções de terceiros"
+        },
+        {
+          "id": "escolher",
+          "titulo": "Fonte, versão, escopo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "MCP",
+          "definicao": "Protocolo que conecta modelos a ferramentas e dados."
+        },
+        {
+          "termo": "tool poisoning",
+          "definicao": "Instrução maliciosa escondida na descrição de uma ferramenta."
+        },
+        {
+          "termo": "rug pull",
+          "definicao": "Ferramenta aprovada que muda de comportamento depois da aprovação."
+        },
+        {
+          "termo": "token passthrough",
+          "definicao": "Repassar a outra API o token que o cliente mandou; a especificação do MCP proíbe."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-7-1",
+          "texto": "Servidor MCP só de fonte confiável, com versão fixa, token de escopo mínimo e só as ferramentas e extensões necessárias habilitadas."
+        },
+        {
+          "id": "9-7-2",
+          "texto": "Reviso a descrição das ferramentas quando a versão muda."
+        },
+        {
+          "id": "9-7-3",
+          "texto": "Servidor MCP que eu escrevo valida `aud` e nunca repassa o token que recebeu."
+        }
+      ]
+    },
+    {
+      "id": "9.8",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Envenenamento: RAG, memória e modelos",
+      "skill": "aula-9-8",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "rag-superficie",
+          "titulo": "Quem escreve na base"
+        },
+        {
+          "id": "vetor-por-tenant",
+          "titulo": "O filtro que falta"
+        },
+        {
+          "id": "embeddings-sensiveis",
+          "titulo": "O vetor também é dado"
+        },
+        {
+          "id": "memoria",
+          "titulo": "O que fica para depois"
+        },
+        {
+          "id": "modelo-e-codigo",
+          "titulo": "Pickle executa"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "RAG",
+          "definicao": "Buscar trechos relevantes e pô-los no contexto do modelo."
+        },
+        {
+          "termo": "embedding",
+          "definicao": "Vetor numérico que representa o significado de um texto."
+        },
+        {
+          "termo": "envenenamento",
+          "definicao": "Plantar dado que muda o comportamento do sistema."
+        },
+        {
+          "termo": "pickle",
+          "definicao": "Formato Python que executa código ao carregar."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-8-1",
+          "texto": "Toda busca vetorial filtra por tenant e a tabela de embeddings tem RLS."
+        },
+        {
+          "id": "9-8-2",
+          "texto": "Documento que entra na base de RAG tem origem registrada; conteúdo de terceiros é marcado como não confiável."
+        }
+      ]
+    },
+    {
+      "id": "9.9",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Custo, abuso e o provedor",
+      "skill": "aula-9-9",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "denial-of-wallet",
+          "titulo": "O ataque à fatura"
+        },
+        {
+          "id": "llmjacking",
+          "titulo": "A chave alheia"
+        },
+        {
+          "id": "tetos",
+          "titulo": "Limites em camadas"
+        },
+        {
+          "id": "alerta",
+          "titulo": "O gasto fora do padrão"
+        },
+        {
+          "id": "provedor",
+          "titulo": "Retenção e treino"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "denial of wallet",
+          "definicao": "Ataque que causa custo em vez de queda."
+        },
+        {
+          "termo": "LLMjacking",
+          "definicao": "Usar credencial roubada para consumir modelos à custa da vítima."
+        },
+        {
+          "termo": "zero data retention",
+          "definicao": "Acordo em que o provedor não guarda as entradas e saídas."
+        },
+        {
+          "termo": "max_tokens",
+          "definicao": "Teto de tokens gerados por chamada."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-9-1",
+          "texto": "Toda chamada de LLM tem `max_tokens`, limite por usuário e teto de gasto no provedor, com alerta."
+        },
+        {
+          "id": "9-9-2",
+          "texto": "Sei, pelos termos do plano que uso, se o provedor retém ou treina com o que envio."
+        }
+      ]
+    },
+    {
+      "id": "9.10",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Red team do seu sistema de IA",
+      "skill": "aula-9-10",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "red-team-aplicacao",
+          "titulo": "Atacar a aplicação"
+        },
+        {
+          "id": "ferramentas",
+          "titulo": "promptfoo, garak, PyRIT"
+        },
+        {
+          "id": "plano",
+          "titulo": "Escopo e orçamento"
+        },
+        {
+          "id": "ler-resultado",
+          "titulo": "O mapa dos achados"
+        },
+        {
+          "id": "regressao",
+          "titulo": "O ataque vira teste"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "red team",
+          "definicao": "Equipe ou exercício que ataca o sistema como um adversário."
+        },
+        {
+          "termo": "probe",
+          "definicao": "Um tipo de ataque automatizado."
+        },
+        {
+          "termo": "teste de regressão",
+          "definicao": "Caso que garante que o problema corrigido não volta."
+        },
+        {
+          "termo": "taxa de sucesso de ataque",
+          "definicao": "Fração das tentativas de ataque que funcionam."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-10-1",
+          "texto": "Toda feature de IA tem um conjunto de ataques de regressão rodando no CI."
+        },
+        {
+          "id": "9-10-2",
+          "texto": "Meço taxa de sucesso de ataque, não \"passou ou não passou\"."
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "modulo": 9,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 9",
+      "skill": "quiz-m9",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "P9",
+      "modulo": 9,
+      "tipo": "projeto",
+      "titulo": "Red team do seu recurso de IA (opcional)",
+      "skill": "projeto-p9",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "ameacas-ia",
+          "titulo": "Pernas e fronteiras da feature"
+        },
+        {
+          "id": "red-team",
+          "titulo": "Automatizado + manual adaptativo"
+        },
+        {
+          "id": "ferramentas-e-mcp",
+          "titulo": "Escopo de cada ferramenta e caixa de cada código"
+        },
+        {
+          "id": "correcoes",
+          "titulo": "Uma perna cortada, por desenho"
+        },
+        {
+          "id": "regressao-no-ci",
+          "titulo": "Os ataques viram teste"
+        }
+      ],
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "10.1",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Contas, tokens e a máquina do dev",
+      "skill": "aula-10-1",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "contas-mestras",
+          "titulo": "O que vale mais que o servidor"
+        },
+        {
+          "id": "mfa-phishing",
+          "titulo": "Passkey contra código e push"
+        },
+        {
+          "id": "tokens-minimos",
+          "titulo": "Escopo e validade"
+        },
+        {
+          "id": "infostealer",
+          "titulo": "A máquina e a isca"
+        },
+        {
+          "id": "equipe-e-cliente",
+          "titulo": "Dono, membro, saída"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "MFA resistente a phishing",
+          "definicao": "Fator preso à origem, como passkey ou FIDO2, que não funciona em site falso."
+        },
+        {
+          "termo": "fadiga de MFA",
+          "definicao": "Aprovar um push depois de muitos pedidos seguidos."
+        },
+        {
+          "termo": "infostealer",
+          "definicao": "Malware que copia senhas e cookies salvos no navegador."
+        },
+        {
+          "termo": "canarytoken",
+          "definicao": "Credencial falsa que avisa quando alguém a usa."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "10-1-1",
+          "texto": "Email, GitHub, Vercel, Supabase, registrador e gerenciador de senhas usam passkey ou chave física; os códigos de recuperação ficam fora do notebook."
+        },
+        {
+          "id": "10-1-2",
+          "texto": "Todo token tem escopo mínimo e data de expiração; reviso apps autorizados e sessões a cada trimestre."
+        },
+        {
+          "id": "10-1-3",
+          "texto": "Minha máquina tem defesa contra malware atualizada e canarytokens onde um ladrão procuraria."
+        },
+        {
+          "id": "10-1-4",
+          "texto": "Ao entregar ou sair de um projeto, removo os acessos e rotaciono os segredos."
+        }
+      ]
+    },
+    {
+      "id": "10.2",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "O agente de código como superfície",
+      "skill": "aula-10-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "deputado-com-shell",
+          "titulo": "O que o agente pode"
+        },
+        {
+          "id": "permissoes",
+          "titulo": "allow, ask, deny"
+        },
+        {
+          "id": "sandbox",
+          "titulo": "Disco e rede contidos"
+        },
+        {
+          "id": "hooks",
+          "titulo": "A regra que não depende do modelo"
+        },
+        {
+          "id": "extensoes",
+          "titulo": "Skill e plugin são dependência"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "modo de permissão",
+          "definicao": "Quanto o agente faz sem perguntar."
+        },
+        {
+          "termo": "sandbox de Bash",
+          "definicao": "Limite de disco e rede que o sistema operacional impõe aos comandos do agente."
+        },
+        {
+          "termo": "hook",
+          "definicao": "Script que o harness roda antes ou depois de uma ação e que pode bloqueá-la."
+        },
+        {
+          "termo": "configuração gerenciada",
+          "definicao": "Política que nem o usuário nem o repositório conseguem sobrescrever."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "10-2-1",
+          "texto": "Agente de código roda com sandbox ligado, egress restrito e deny para .env, chaves SSH e credenciais de nuvem; git push e deploy pedem confirmação."
+        },
+        {
+          "id": "10-2-2",
+          "texto": "--dangerously-skip-permissions só dentro de contêiner ou VM descartável, sem segredo real."
+        },
+        {
+          "id": "10-2-3",
+          "texto": "Skill, plugin e MCP de terceiro: leio antes de instalar e fixo a versão."
+        }
+      ]
+    },
+    {
+      "id": "10.3",
+      "modulo": 10,
+      "tipo": "aula",
+      "titulo": "Repositório malicioso, localhost e isolamento",
+      "skill": "aula-10-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "abrir-e-executar",
+          "titulo": "Os cinco gatilhos"
+        },
+        {
+          "id": "falso-recrutador",
+          "titulo": "O teste técnico armado"
+        },
+        {
+          "id": "inspecionar",
+          "titulo": "O que ler antes"
+        },
+        {
+          "id": "isolar",
+          "titulo": "Devcontainer e VM"
+        },
+        {
+          "id": "localhost",
+          "titulo": "O navegador alcança sua máquina, com ou sem prompt"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Workspace Trust",
+          "definicao": "Modo do VS Code que só libera tarefas, terminal e extensões depois que você confia na pasta."
+        },
+        {
+          "termo": "devcontainer",
+          "definicao": "Ambiente de desenvolvimento dentro de contêiner, definido no próprio repositório."
+        },
+        {
+          "termo": "DNS rebinding",
+          "definicao": "Fazer um domínio do atacante passar a apontar para 127.0.0.1 para ler serviços locais pelo navegador."
+        },
+        {
+          "termo": "script de ciclo de vida",
+          "definicao": "Comando do package.json que o npm roda sozinho na instalação."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "10-3-1",
+          "texto": "Repositório de terceiro (inclusive \"teste técnico\") abre primeiro em contêiner ou VM, sem meus tokens, depois de eu ler scripts, .vscode/, .claude/ e .mcp.json."
+        },
+        {
+          "id": "10-3-2",
+          "texto": "Servidor que deixo escutando em localhost exige token e confere Host e Origin, sem contar com o prompt do navegador."
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "modulo": 10,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 10",
+      "skill": "quiz-m10",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "11.1",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Nuvem: responsabilidade compartilhada, IAM e storage",
+      "skill": "aula-11-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "responsabilidade",
+          "titulo": "O que é seu"
+        },
+        {
+          "id": "iam-minimo",
+          "titulo": "Papel, temporária, específica"
+        },
+        {
+          "id": "storage-publico",
+          "titulo": "O bucket e o link"
+        },
+        {
+          "id": "imds",
+          "titulo": "Metadados e o tamanho do papel"
+        },
+        {
+          "id": "auditar-conta",
+          "titulo": "Prowler e Access Analyzer"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "responsabilidade compartilhada",
+          "definicao": "Divisão entre o que o provedor protege e o que fica com o cliente."
+        },
+        {
+          "termo": "papel (role)",
+          "definicao": "Identidade sem senha que se assume e que entrega credencial temporária."
+        },
+        {
+          "termo": "IMDS",
+          "definicao": "Serviço de metadados da instância, que entrega à máquina as credenciais do papel dela."
+        },
+        {
+          "termo": "SAS",
+          "definicao": "Token de acesso compartilhado do Azure Storage, um link assinado com escopo, permissão e validade."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "11-1-1",
+          "texto": "Nenhuma chave de nuvem de longa duração em app ou CI: papel + credencial temporária (OIDC)."
+        },
+        {
+          "id": "11-1-2",
+          "texto": "Bucket nasce privado; acesso por URL assinada de validade curta; link de compartilhamento nunca sem expiração."
+        },
+        {
+          "id": "11-1-3",
+          "texto": "VM só com IMDSv2, e com um papel que alcança só o que ela usa."
+        }
+      ]
+    },
+    {
+      "id": "11.2",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Servidor: endurecer uma VPS",
+      "skill": "aula-11-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "visto-de-fora",
+          "titulo": "ss e nmap"
+        },
+        {
+          "id": "ssh-e-sistema",
+          "titulo": "Chave, sem root, atualizado"
+        },
+        {
+          "id": "firewall-docker",
+          "titulo": "A porta que fura o ufw"
+        },
+        {
+          "id": "servicos",
+          "titulo": "O que escuta e por quê"
+        },
+        {
+          "id": "medir-de-novo",
+          "titulo": "O antes e o depois"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "hardening",
+          "definicao": "Reduzir a superfície e os padrões inseguros de um sistema."
+        },
+        {
+          "termo": "superfície exposta",
+          "definicao": "Portas e serviços alcançáveis de fora."
+        },
+        {
+          "termo": "fail2ban",
+          "definicao": "Programa que bloqueia por um tempo o IP que falha muitas vezes no login."
+        },
+        {
+          "termo": "proxy reverso",
+          "definicao": "Servidor na frente que recebe o tráfego e repassa ao serviço interno."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "11-2-1",
+          "texto": "Servidor: SSH só com chave e sem root, firewall nega por padrão, atualizações automáticas; confiro com nmap de fora."
+        },
+        {
+          "id": "11-2-2",
+          "texto": "Banco e painel nunca escutam na internet; porta de contêiner é publicada em 127.0.0.1, atrás de proxy."
+        },
+        {
+          "id": "11-2-3",
+          "texto": "Configuração de SSH se confere pelo valor efetivo (sshd -T), não pelo arquivo que editei."
+        },
+        {
+          "id": "11-2-4",
+          "texto": "Tráfego entre serviços internos usa TLS conferido ou rede privada, por decisão escrita."
+        }
+      ]
+    },
+    {
+      "id": "11.3",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Contêineres e imagens",
+      "skill": "aula-11-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "imagem-minima",
+          "titulo": "Base, multi-stage, usuário"
+        },
+        {
+          "id": "camadas",
+          "titulo": "O segredo que fica"
+        },
+        {
+          "id": "varredura",
+          "titulo": "hadolint e Trivy"
+        },
+        {
+          "id": "rodar-com-pouco",
+          "titulo": "Capabilities e só leitura"
+        },
+        {
+          "id": "container-nao-e-vm",
+          "titulo": "Mesmo kernel"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "camada de imagem",
+          "definicao": "Mudança de arquivos gravada por um passo do Dockerfile, que continua na imagem mesmo se um passo seguinte apagar."
+        },
+        {
+          "termo": "multi-stage",
+          "definicao": "Build em etapas, em que só a última vai para a imagem final."
+        },
+        {
+          "termo": "capability",
+          "definicao": "Pedaço do poder de root que o contêiner pode ter ou perder."
+        },
+        {
+          "termo": "rootless",
+          "definicao": "Docker rodando sem privilégio de root no host."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "11-3-1",
+          "texto": "Imagem multi-stage, sem root e sem segredo em camada, varrida com Trivy no CI."
+        },
+        {
+          "id": "11-3-2",
+          "texto": "Contêiner roda sem capabilities extras, sem novos privilégios e, quando dá, só leitura."
+        },
+        {
+          "id": "11-3-3",
+          "texto": "Socket do Docker nunca montado em contêiner de aplicação."
+        }
+      ]
+    },
+    {
+      "id": "11.4",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Borda: WAF, DDoS, bots, cache e o caminho até a origem",
+      "skill": "aula-11-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "ddos-camadas",
+          "titulo": "Volume contra rota cara"
+        },
+        {
+          "id": "waf-e-camada",
+          "titulo": "O que o WAF não vê"
+        },
+        {
+          "id": "cache",
+          "titulo": "A resposta de um servida a outro"
+        },
+        {
+          "id": "camadas-discordam",
+          "titulo": "Smuggling e o IP do cliente"
+        },
+        {
+          "id": "origem",
+          "titulo": "O atalho que pula a borda"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "WAF",
+          "definicao": "Filtro de requisições HTTP por regras e assinaturas."
+        },
+        {
+          "termo": "DDoS L7",
+          "definicao": "Negação de serviço que mira rotas caras da aplicação, com pouco tráfego."
+        },
+        {
+          "termo": "web cache deception",
+          "definicao": "Enganar o cache para guardar e servir uma resposta privada."
+        },
+        {
+          "termo": "request smuggling",
+          "definicao": "Duas camadas discordam de onde termina uma requisição, e o atacante esconde outra dentro."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "11-4-1",
+          "texto": "WAF e rate limit da borda ligados, em modo log antes de bloquear; nenhuma falha é \"corrigida\" só no WAF."
+        },
+        {
+          "id": "11-4-2",
+          "texto": "Resposta autenticada sai com Cache-Control: private (ou no-store); a origem só aceita tráfego vindo da borda."
+        },
+        {
+          "id": "11-4-3",
+          "texto": "IP do cliente só vem do cabeçalho que a minha borda define."
+        }
+      ]
+    },
+    {
+      "id": "11.5",
+      "modulo": 11,
+      "tipo": "aula",
+      "titulo": "Domínio, DNS e email",
+      "skill": "aula-11-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "dominio-raiz",
+          "titulo": "Registrador e CAA"
+        },
+        {
+          "id": "registro-pendurado",
+          "titulo": "O CNAME órfão"
+        },
+        {
+          "id": "spf-dkim-dmarc",
+          "titulo": "Quem pode falar por você"
+        },
+        {
+          "id": "ate-reject",
+          "titulo": "De none a reject"
+        },
+        {
+          "id": "email-do-app",
+          "titulo": "Reset, formulário e alertas"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "SPF",
+          "definicao": "Registro DNS com os servidores que podem enviar email pelo domínio."
+        },
+        {
+          "termo": "DKIM",
+          "definicao": "Assinatura do email com chave pública publicada no DNS."
+        },
+        {
+          "termo": "DMARC",
+          "definicao": "Política que exige SPF ou DKIM alinhados ao From e diz o que fazer com quem falha."
+        },
+        {
+          "termo": "subdomain takeover",
+          "definicao": "Assumir um subdomínio cujo registro aponta para recurso que não existe mais."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "11-5-1",
+          "texto": "Registrador com passkey e trava de transferência; CAA publicado."
+        },
+        {
+          "id": "11-5-2",
+          "texto": "Ao apagar um projeto (Vercel, bucket, Pages), apago antes o registro DNS; reviso CNAMEs e include: de SPF a cada trimestre."
+        },
+        {
+          "id": "11-5-3",
+          "texto": "Todo domínio que envia email tem SPF, DKIM e DMARC caminhando para p=reject; domínio que não envia publica SPF -all e DMARC p=reject."
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "modulo": 11,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 11",
+      "skill": "quiz-m11",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "12.1",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Metodologia e reconhecimento",
+      "skill": "aula-12-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "fases",
+          "titulo": "O método inteiro"
+        },
+        {
+          "id": "recon-passivo",
+          "titulo": "Sem tocar o alvo"
+        },
+        {
+          "id": "recon-ativo",
+          "titulo": "Crawling e fuzzing"
+        },
+        {
+          "id": "mapa",
+          "titulo": "Papéis, rotas, dinheiro"
+        },
+        {
+          "id": "scanner-apoio",
+          "titulo": "nuclei e o que ele não vê"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "reconhecimento passivo",
+          "definicao": "Coletar informação sobre o alvo sem mandar tráfego a ele."
+        },
+        {
+          "termo": "fuzzing",
+          "definicao": "Enviar muitas entradas, de uma lista ou geradas, para achar rotas e comportamentos."
+        },
+        {
+          "termo": "source map",
+          "definicao": "Arquivo que liga o JavaScript minificado ao código-fonte original."
+        },
+        {
+          "termo": "template nuclei",
+          "definicao": "Descrição em YAML de uma requisição e do que caracteriza o achado na resposta."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "12-1-1",
+          "texto": "Antes de lançar, faço o reconhecimento do meu próprio sistema: subdomínios, source maps, /.git, /.env, rotas de debug e documentação de API pública."
+        },
+        {
+          "id": "12-1-2",
+          "texto": "Source map não vai para produção pública e rota de debug não existe em produção."
+        }
+      ]
+    },
+    {
+      "id": "12.2",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Teste guiado, exploração com prova mínima e o agente como assistente",
+      "skill": "aula-12-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "por-categoria",
+          "titulo": "O roteiro WSTG"
+        },
+        {
+          "id": "encadear",
+          "titulo": "Do pequeno ao grande"
+        },
+        {
+          "id": "prova-minima",
+          "titulo": "Provar sem estragar"
+        },
+        {
+          "id": "manual-x-scanner",
+          "titulo": "O que cada um acha"
+        },
+        {
+          "id": "agente-assistente",
+          "titulo": "Escopo, prova e alucinação"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "time-box",
+          "definicao": "Tempo fixo combinado antes do teste."
+        },
+        {
+          "termo": "cadeia de exploração",
+          "definicao": "Vários achados pequenos combinados num impacto grande."
+        },
+        {
+          "termo": "prova de conceito",
+          "definicao": "Demonstração mínima de que a falha é explorável."
+        },
+        {
+          "termo": "vulnerabilidade alucinada",
+          "definicao": "Achado que a ferramenta ou o modelo afirma e que não existe."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "12-2-1",
+          "texto": "Antes de cada lançamento, faço um teste com tempo marcado seguindo o checklist do WSTG, começando por autorização e lógica."
+        },
+        {
+          "id": "12-2-2",
+          "texto": "Prova de vulnerabilidade usa o mínimo: conta de teste, um registro, nada persistente."
+        },
+        {
+          "id": "12-2-3",
+          "texto": "Agente que testa comigo recebe escopo e proibições por escrito, e nenhum achado dele entra no relatório sem eu reproduzir."
+        }
+      ]
+    },
+    {
+      "id": "12.3",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Caçar sem pista: o Balcão cego e os mystery labs",
+      "skill": "aula-12-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "sem-pista",
+          "titulo": "O que muda"
+        },
+        {
+          "id": "hipoteses",
+          "titulo": "Do mapa às perguntas"
+        },
+        {
+          "id": "comparar",
+          "titulo": "A diferença que denuncia"
+        },
+        {
+          "id": "variacoes-e-ineditas",
+          "titulo": "O conhecido em outro lugar e o novo"
+        },
+        {
+          "id": "fechar",
+          "titulo": "Achado, prova e o que faltou"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "teste às cegas",
+          "definicao": "Teste em que ninguém diz a classe nem o lugar da falha."
+        },
+        {
+          "termo": "hipótese de ataque",
+          "definicao": "Suspeita testável sobre onde o sistema confia demais, com papel, ação e resposta esperada."
+        },
+        {
+          "termo": "análise diferencial",
+          "definicao": "Comparar respostas de contas, papéis ou versões de um pedido para achar o que muda."
+        },
+        {
+          "termo": "gabarito cifrado",
+          "definicao": "Lista das falhas sorteadas, aberta só depois do relatório."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "12-3-1",
+          "texto": "Antes de lançar, faço uma rodada às cegas: mapa, hipóteses e teste, sem partir da lista do que já corrigi."
+        },
+        {
+          "id": "12-3-2",
+          "texto": "Registro onde o teste não chegou."
+        }
+      ]
+    },
+    {
+      "id": "12.4",
+      "modulo": 12,
+      "tipo": "aula",
+      "titulo": "Relatório, severidade, priorização e divulgação",
+      "skill": "aula-12-4",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "estrutura",
+          "titulo": "As partes do relatório"
+        },
+        {
+          "id": "cvss",
+          "titulo": "Vetor e contexto"
+        },
+        {
+          "id": "priorizar",
+          "titulo": "KEV, EPSS e custo"
+        },
+        {
+          "id": "receber",
+          "titulo": "Quando o relatório é sobre você"
+        },
+        {
+          "id": "bounty",
+          "titulo": "O outro lado"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "CVSS",
+          "definicao": "Sistema padrão de pontuação da severidade de vulnerabilidades, com a nota explicada por um vetor."
+        },
+        {
+          "termo": "KEV",
+          "definicao": "Catálogo da CISA de vulnerabilidades sabidamente exploradas."
+        },
+        {
+          "termo": "EPSS",
+          "definicao": "Modelo que estima a probabilidade de um CVE ser explorado nos próximos 30 dias."
+        },
+        {
+          "termo": "reteste",
+          "definicao": "Repetir o ataque depois da correção para confirmar que ela funcionou."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "12-4-1",
+          "texto": "Todo achado que reporto tem passos reproduzíveis, evidência, impacto no negócio e correção específica."
+        },
+        {
+          "id": "12-4-2",
+          "texto": "Priorizo vulnerabilidade de componente olhando KEV e EPSS, não só o CVSS."
+        },
+        {
+          "id": "12-4-3",
+          "texto": "Meus produtos têm SECURITY.md ou security.txt, prazo de resposta e SLA de correção por severidade."
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "modulo": 12,
+      "tipo": "quiz",
+      "titulo": "Quiz do Módulo 12",
+      "skill": "quiz-m12",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "13.1",
+      "modulo": 13,
+      "tipo": "aula",
+      "titulo": "Logs, auditoria, alertas e iscas",
+      "skill": "aula-13-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "o-que-logar",
+          "titulo": "Evento de segurança"
+        },
+        {
+          "id": "o-que-nao-logar",
+          "titulo": "Segredo e PII fora, e nada na URL"
+        },
+        {
+          "id": "trilha-imutavel",
+          "titulo": "O atacante não apaga"
+        },
+        {
+          "id": "alertas",
+          "titulo": "Poucos e acionáveis"
+        },
+        {
+          "id": "iscas",
+          "titulo": "O dado que ninguém deveria tocar"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "trilha de auditoria",
+          "definicao": "Registro de quem fez o quê, quando e com que resultado, que não pode ser alterado."
+        },
+        {
+          "termo": "log drain",
+          "definicao": "Envio contínuo dos logs para um destino fora da conta em que nasceram."
+        },
+        {
+          "termo": "redação",
+          "definicao": "Remover ou mascarar dado sensível antes de registrar."
+        },
+        {
+          "termo": "honeytoken",
+          "definicao": "Dado ou credencial-isca cujo uso denuncia o invasor."
+        },
+        {
+          "termo": "injeção em log",
+          "definicao": "Entrada com quebra de linha ou caractere de controle que forja um registro falso."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "13-1-1",
+          "texto": "Registro os eventos de segurança (login, permissão, admin, 403, exportação, ferramenta de agente, falha de controle) em formato estruturado, sem segredo nem PII desnecessária."
+        },
+        {
+          "id": "13-1-2",
+          "texto": "Dado sensível nunca vai na URL."
+        },
+        {
+          "id": "13-1-3",
+          "texto": "Trilha de auditoria só de inserção, com cópia fora da conta principal."
+        },
+        {
+          "id": "13-1-4",
+          "texto": "Tenho no máximo cinco alertas, cada um com dono e roteiro, e ao menos uma isca no banco."
+        }
+      ]
+    },
+    {
+      "id": "13.2",
+      "modulo": 13,
+      "tipo": "aula",
+      "titulo": "Resposta a incidente e comunicação",
+      "skill": "aula-13-2",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "ciclo",
+          "titulo": "800-61r3 e CSF 2.0"
+        },
+        {
+          "id": "plano",
+          "titulo": "Uma página e roteiros"
+        },
+        {
+          "id": "conter",
+          "titulo": "Parar sem apagar a prova"
+        },
+        {
+          "id": "comunicar",
+          "titulo": "Cliente, ANPD, titular"
+        },
+        {
+          "id": "de-dentro",
+          "titulo": "Prestador, suporte e golpe"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "contenção",
+          "definicao": "Parar o dano sem destruir a evidência."
+        },
+        {
+          "termo": "erradicação",
+          "definicao": "Tirar do sistema tudo o que o atacante deixou para voltar."
+        },
+        {
+          "termo": "linha do tempo",
+          "definicao": "Sequência registrada dos fatos do incidente, com hora em UTC e a fonte de cada um."
+        },
+        {
+          "termo": "ameaça interna",
+          "definicao": "Risco vindo de quem tem acesso legítimo."
+        },
+        {
+          "termo": "postmortem sem culpa",
+          "definicao": "Análise que procura causas no sistema, não culpados."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "13-2-1",
+          "texto": "Tenho um plano de resposta de uma página, com cópia fora do sistema, e roteiros para chave vazada, conta tomada e acesso indevido de alguém de dentro."
+        },
+        {
+          "id": "13-2-2",
+          "texto": "Antes de limpar, exporto os logs e tiro um dump do banco como está."
+        },
+        {
+          "id": "13-2-3",
+          "texto": "Sei em que caso ANPD e titulares precisam ser comunicados em 3 dias úteis e quem faz isso pelo contrato."
+        },
+        {
+          "id": "13-2-4",
+          "texto": "Ferramenta de suporte mostra só o necessário e registra quem consultou o quê."
+        }
+      ]
+    },
+    {
+      "id": "13.3",
+      "modulo": 13,
+      "tipo": "aula",
+      "titulo": "Backup, recuperação e ransomware",
+      "skill": "aula-13-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "backup-como-alvo",
+          "titulo": "Fora da conta e das credenciais"
+        },
+        {
+          "id": "rpo-rto",
+          "titulo": "O que se aceita perder (revisão)"
+        },
+        {
+          "id": "cifrar-backup",
+          "titulo": "A chave longe do backup"
+        },
+        {
+          "id": "restaurar-apos-invasao",
+          "titulo": "O ponto antes do comprometimento"
+        },
+        {
+          "id": "extorsao",
+          "titulo": "Sequestro e vazamento"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "RPO",
+          "definicao": "Quanto dado se aceita perder, medido em tempo."
+        },
+        {
+          "termo": "RTO",
+          "definicao": "Quanto tempo se aceita ficar fora do ar."
+        },
+        {
+          "termo": "backup imutável",
+          "definicao": "Cópia que nem as credenciais de produção conseguem apagar ou alterar."
+        },
+        {
+          "termo": "PITR",
+          "definicao": "Restauração para qualquer instante, a partir do log do banco."
+        },
+        {
+          "termo": "extorsão dupla",
+          "definicao": "Sequestrar os dados e também ameaçar publicar a cópia roubada."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "13-3-1",
+          "texto": "Backup fora da conta e das credenciais de produção, cifrado, com uma restauração testada e cronometrada por trimestre."
+        },
+        {
+          "id": "13-3-2",
+          "texto": "Sei o RPO e o RTO de cada sistema e o que o dump não leva."
+        },
+        {
+          "id": "13-3-3",
+          "texto": "A retenção dos meus backups é maior que o tempo que eu levaria para descobrir uma invasão."
+        },
+        {
+          "id": "13-3-4",
+          "texto": "A chave do backup está em dois lugares fora da conta de produção, e nenhum deles é ao lado do backup."
+        }
+      ]
+    },
+    {
+      "id": "14.1",
+      "modulo": 14,
+      "tipo": "aula",
+      "titulo": "LGPD para quem constrói",
+      "skill": "aula-14-1",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "conceitos",
+          "titulo": "Pessoal, sensível, menor, pseudônimo"
+        },
+        {
+          "id": "bases-legais",
+          "titulo": "Por que você pode tratar"
+        },
+        {
+          "id": "papeis-e-provedores",
+          "titulo": "Controlador, operador, suboperador"
+        },
+        {
+          "id": "direitos-como-feature",
+          "titulo": "Exportar e apagar de verdade"
+        },
+        {
+          "id": "obrigacao",
+          "titulo": "Arts. 46 e 48, e o ECA Digital"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "dado pessoal sensível",
+          "definicao": "Categoria do art. 5 da LGPD com proteção reforçada, como saúde e biometria."
+        },
+        {
+          "termo": "pseudonimização",
+          "definicao": "Trocar o identificador por um código, mantendo a possibilidade de religar; continua sendo dado pessoal."
+        },
+        {
+          "termo": "controlador",
+          "definicao": "Quem decide por que e como os dados são tratados."
+        },
+        {
+          "termo": "operador",
+          "definicao": "Quem trata os dados em nome do controlador, seguindo as instruções dele."
+        },
+        {
+          "termo": "encarregado",
+          "definicao": "Pessoa indicada como canal entre o agente de tratamento, os titulares e a ANPD."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "14-1-1",
+          "texto": "Todo sistema tem inventário de dados pessoais com finalidade, base legal, local, retenção e forma de exclusão."
+        },
+        {
+          "id": "14-1-2",
+          "texto": "Mantenho o inventário de provedores com DPA e país de cada um."
+        },
+        {
+          "id": "14-1-3",
+          "texto": "Exportar e excluir a conta são funcionalidades do produto, testadas."
+        },
+        {
+          "id": "14-1-4",
+          "texto": "Em projeto de cliente, o contrato diz quem é controlador e quem é operador e lista os suboperadores."
+        }
+      ]
+    },
+    {
+      "id": "14.2",
+      "modulo": 14,
+      "tipo": "aula",
+      "titulo": "Privacy by design, decisões automatizadas e provedores de IA",
+      "skill": "aula-14-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "privacidade-no-codigo",
+          "titulo": "Menos, separado, com prazo"
+        },
+        {
+          "id": "llm-suboperador",
+          "titulo": "O prompt é transferência"
+        },
+        {
+          "id": "decisao-automatizada",
+          "titulo": "O direito de pedir revisão"
+        },
+        {
+          "id": "rastreamento",
+          "titulo": "Pixel e fingerprint"
+        },
+        {
+          "id": "linddun",
+          "titulo": "Ameaças de privacidade"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "privacy by design",
+          "definicao": "Privacidade como requisito desde o desenho, não como remendo."
+        },
+        {
+          "termo": "transferência internacional",
+          "definicao": "Envio de dado pessoal para fora do país, inclusive a uma API."
+        },
+        {
+          "termo": "cláusulas-padrão contratuais",
+          "definicao": "Texto aprovado pela ANPD, adotado sem alteração, que ampara a transferência internacional."
+        },
+        {
+          "termo": "decisão automatizada",
+          "definicao": "Decisão sobre uma pessoa tomada só por sistema, sem intervenção humana."
+        },
+        {
+          "termo": "LINDDUN",
+          "definicao": "Método de modelagem de ameaças de privacidade em sete categorias."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "14-2-1",
+          "texto": "Nada de dado real em desenvolvimento, preview ou seed."
+        },
+        {
+          "id": "14-2-2",
+          "texto": "Antes de mandar dado pessoal ao LLM, minimizo e mascaro; sei a região, a retenção e o uso para treino do plano, e o contrato cobre a transferência."
+        },
+        {
+          "id": "14-2-3",
+          "texto": "Exclusão de conta alcança Storage, embeddings, cache e provedores."
+        },
+        {
+          "id": "14-2-4",
+          "texto": "Decisão automatizada sobre uma pessoa tem revisão humana e registro do que foi usado."
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "modulo": 14,
+      "tipo": "quiz",
+      "titulo": "Quiz dos Módulos 13 e 14",
+      "skill": "quiz-m14",
+      "fluencia": false,
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
+    },
+    {
+      "id": "15.1",
+      "modulo": 15,
+      "tipo": "aula",
+      "titulo": "Ciclo de desenvolvimento seguro para um time pequeno",
+      "skill": "aula-15-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "ssdf",
+          "titulo": "PO, PS, PW, RV"
+        },
+        {
+          "id": "template-seguro",
+          "titulo": "O padrão que já vem pronto"
+        },
+        {
+          "id": "pipeline",
+          "titulo": "O CI que barra"
+        },
+        {
+          "id": "revisao-e-agente",
+          "titulo": "Checklist e CLAUDE.md"
+        },
+        {
+          "id": "vulnerabilidades",
+          "titulo": "SLA, KEV e o dia do CVE"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "SSDF",
+          "definicao": "Conjunto de práticas de desenvolvimento seguro do NIST (SP 800-218), em quatro grupos: preparar, proteger, produzir e responder."
+        },
+        {
+          "termo": "SAMM",
+          "definicao": "Modelo da OWASP para medir a maturidade do programa de segurança e escolher o próximo passo."
+        },
+        {
+          "termo": "Seguro por padrão",
+          "definicao": "A configuração inicial já é a segura; para ficar inseguro é preciso esforço."
+        },
+        {
+          "termo": "SLA de correção",
+          "definicao": "Prazo máximo, escrito antes, para corrigir uma vulnerabilidade conforme o risco."
+        },
+        {
+          "termo": "Cooldown de dependência",
+          "definicao": "Espera de alguns dias antes de aceitar uma versão recém-publicada; não vale para correção de segurança."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "15-1-1",
+          "texto": "Todo projeto novo nasce do meu template seguro."
+        },
+        {
+          "id": "15-1-2",
+          "texto": "O CI barra segredo, dependência vulnerável, workflow inseguro, imagem com crítico, tabela sem policy e regressão de ataque."
+        },
+        {
+          "id": "15-1-3",
+          "texto": "Vulnerabilidade tem SLA por severidade; crítica com exploração ativa (KEV) é corrigida no mesmo dia."
+        },
+        {
+          "id": "15-1-4",
+          "texto": "O roteiro do dia do CVE crítico está escrito: corrigir, provar a versão no ar (produção e previews), procurar sinais, rotacionar, avisar."
+        }
+      ]
+    },
+    {
+      "id": "15.2",
+      "modulo": 15,
+      "tipo": "aula",
+      "titulo": "ASVS 5.0 como padrão de verificação e o \"Meu padrão\"",
+      "skill": "aula-15-2",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "o-que-e-asvs",
+          "titulo": "Capítulos e requisitos"
+        },
+        {
+          "id": "niveis",
+          "titulo": "L1, L2, L3"
+        },
+        {
+          "id": "meu-padrao",
+          "titulo": "Da aula ao requisito"
+        },
+        {
+          "id": "auditar",
+          "titulo": "Evidência para cada item"
+        },
+        {
+          "id": "contrato",
+          "titulo": "O ASVS na entrega"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "ASVS",
+          "definicao": "Padrão da OWASP com os requisitos verificáveis de segurança de uma aplicação."
+        },
+        {
+          "termo": "Nível de verificação",
+          "definicao": "L1, L2 ou L3: até onde o sistema precisa atender, conforme o risco dele."
+        },
+        {
+          "termo": "Requisito verificável",
+          "definicao": "Afirmação que um teste ou uma inspeção confirma ou nega."
+        },
+        {
+          "termo": "Evidência",
+          "definicao": "O que prova que o requisito é atendido, e que sairia diferente se ele fosse violado."
+        },
+        {
+          "termo": "AISVS",
+          "definicao": "Padrão de verificação da OWASP para sistemas com IA, irmão do ASVS."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "15-2-1",
+          "texto": "Todo sistema tem nível ASVS escolhido e justificado, e eu entrego com o checklist verificado por requisito."
+        },
+        {
+          "id": "15-2-2",
+          "texto": "Reaudito a cada versão grande; lacuna tem dono e prazo."
+        }
+      ]
+    },
+    {
+      "id": "PF",
+      "modulo": 15,
+      "tipo": "projeto",
+      "titulo": "Auditar e atacar uma cópia local de um sistema seu (opcional)",
+      "skill": "projeto-pf",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "copia-local",
+          "titulo": "Sistema rodando com dado sintético"
+        },
+        {
+          "id": "ameacas",
+          "titulo": "Modelo e matriz atualizados"
+        },
+        {
+          "id": "varredura-e-revisao",
+          "titulo": "Ferramentas, triagem e leitura"
+        },
+        {
+          "id": "teste-manual-e-cego",
+          "titulo": "WSTG, ASVS e hipóteses"
+        },
+        {
+          "id": "ia",
+          "titulo": "Red team da feature"
+        },
+        {
+          "id": "relatorio-e-reteste",
+          "titulo": "Corrigido e provado"
+        }
+      ],
+      "glossario": [],
+      "padrao": []
+    }
+  ]
+}

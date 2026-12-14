@@ -1,0 +1,92 @@
+# Laboratório da 11.2: roteiro
+
+Duas máquinas: a **`vps`**, que é o alvo e vai ser endurecida, e a **de fora**, de onde saem o `nmap` e o ssh-audit. A de fora é a VM `oficina` (o kit instala os dois lá). Se a `oficina` não alcançar o IP da `vps` (acontece com o Multipass sobre VirtualBox, que isola as VMs), meça do host. Nunca meça de dentro da própria `vps`: o `nmap` contra si mesmo não passa pelo firewall e mente.
+
+O kit tem `~/oficina/kit/lab-11-2/medir.sh <ip> <rotulo>`, que roda os comandos de fora e guarda em `~/oficina/evidencias/11-2-<rotulo>/`. Faça a primeira medição à mão para ver o que ele roda.
+
+## 1. Subir e medir antes
+
+No host:
+
+```
+multipass launch 24.04 --name vps --cpus 2 --memory 2G --disk 10G
+multipass snapshot vps --name crua     # com a VM parada: multipass stop vps, e depois multipass start vps
+multipass info vps                     # anote o IPv4
+```
+
+Dentro da `vps` (`multipass shell vps`):
+
+```
+sudo apt update && sudo apt install -y lynis
+sudo lynis audit system --quick | tail -40     # anote o "Hardening index"
+sudo ss -tulpn
+```
+
+De fora:
+
+```
+nmap -p- <ip-da-vps>
+ssh-audit <ip-da-vps>
+```
+
+Perguntas para responder antes de seguir: quais linhas do `ss` aparecem no `nmap`, quais não, e por quê?
+
+## 2. SSH
+
+1. Crie um usuário próprio com `sudo` e uma chave só deste laboratório, gerada na máquina de fora (`ssh-keygen -t ed25519 -f ~/.ssh/lab-11-2`). Não use a chave do seu GitHub: a oficina não tem credencial sua.
+2. Ponha a chave pública em `~/.ssh/authorized_keys` do usuário e **entre com ela** numa segunda janela. Deixe essa janela aberta até o fim.
+3. Crie `/etc/ssh/sshd_config.d/10-endurecer.conf`:
+
+```
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+```
+
+4. `sudo sshd -t && sudo systemctl restart ssh`, e confira o que vale: `sudo sshd -T | grep -Ei 'passwordauth|kbdinter|permitroot'`.
+5. Prove de fora que a senha morreu: `ssh -o PubkeyAuthentication=no <usuario>@<ip>` tem de ser recusado sem nem perguntar a senha.
+6. Algoritmos: leia o que o ssh-audit marcou como `[fail]` e aplique o guia da própria ferramenta para a sua versão do Ubuntu. Rode de novo. Se o `multipass shell` parar de entrar depois disso, é o cliente do Multipass que não fala os algoritmos que sobraram: use a sua chave, e anote a lição (endurecer quebra cliente antigo, e se descobre testando).
+
+O `multipass shell` entra por SSH com o usuário `ubuntu`. Se você usar `AllowUsers`, inclua os dois usuários; se esquecer, volte ao snapshot.
+
+## 3. Firewall, atualização e fail2ban
+
+```
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH          # antes do enable
+sudo ufw enable
+sudo ufw status verbose
+```
+
+- Abra 80 e 443 só se for pôr algo lá. Porta aberta sem serviço aparece fechada no `nmap`, não some.
+- `systemctl status unattended-upgrades` e `cat /etc/apt/apt.conf.d/20auto-upgrades`: confira que está ligado. Veja em `50unattended-upgrades` de quais origens ele atualiza, e o que fica de fora.
+- `ls /var/run/reboot-required`: se existir, o servidor está rodando um kernel velho.
+- `sudo apt install -y fail2ban` e `sudo fail2ban-client status sshd`.
+
+## 4. A porta que fura o firewall
+
+Instale o Docker pelo repositório oficial (o kit traz `~/oficina/kit/lab-11-2/instalar-docker.sh`, para copiar à `vps` com `multipass transfer`). Depois, na `vps`:
+
+```
+docker run -d --name banco -e POSTGRES_PASSWORD=so-deste-lab -p 5432:5432 postgres:17
+sudo ufw status            # a 5432 não está liberada em lugar nenhum
+sudo ss -tlnp | grep 5432  # em que endereço escuta?
+```
+
+De fora, `nmap -p 5432 <ip>`: **open**. Guarde a saída. Agora corrija:
+
+```
+docker rm -f banco
+docker run -d --name banco -e POSTGRES_PASSWORD=so-deste-lab -p 127.0.0.1:5432:5432 postgres:17
+```
+
+De fora de novo: não está mais aberta. De dentro, o banco continua respondendo em `127.0.0.1`. Pergunta para pensar: se quem usa o banco é outro contêiner, por que publicar a porta?
+
+## 5. Medir depois
+
+Repita as quatro medições e monte a tabela: medida, antes, depois, o que mudou. Escolha três sugestões do Lynis que você **não** vai seguir e escreva por quê.
+
+## 6. Limpar
+
+`multipass delete vps --purge`, no host. Guarde só a pasta de evidências.

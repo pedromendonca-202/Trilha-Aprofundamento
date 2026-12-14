@@ -1,0 +1,570 @@
+{
+  "$comment": "Mapa da trilha de Arquitetura: a ordem das unidades, os marcos de cada uma (os mesmos ids da skill), se exige fluência, e o que o site lê no build (glossario, padrao).",
+  "versao": 1,
+  "modulos": [
+    {
+      "id": 0,
+      "titulo": "Como funciona a trilha"
+    },
+    {
+      "id": 1,
+      "titulo": "Pensar como arquiteto"
+    },
+    {
+      "id": 2,
+      "titulo": "Fronteiras e estilos"
+    },
+    {
+      "id": 3,
+      "titulo": "Comunicação e contratos"
+    },
+    {
+      "id": 4,
+      "titulo": "Dados"
+    },
+    {
+      "id": 5,
+      "titulo": "Confiabilidade, escala e recuperação"
+    },
+    {
+      "id": 6,
+      "titulo": "SaaS para clientes e segurança"
+    },
+    {
+      "id": 7,
+      "titulo": "Arquitetura de sistemas de IA"
+    },
+    {
+      "id": 8,
+      "titulo": "Estudos de caso"
+    },
+    {
+      "id": 9,
+      "titulo": "Evoluir e entregar"
+    }
+  ],
+  "aulas": [
+    {
+      "id": "0.1",
+      "modulo": 0,
+      "tipo": "aula",
+      "titulo": "Como funciona a trilha",
+      "skill": "aula-0-1",
+      "fluencia": false,
+      "milestones": [
+        {
+          "id": "formato",
+          "titulo": "O formato da trilha"
+        },
+        {
+          "id": "oficina-criada",
+          "titulo": "Oficina e caderno criados"
+        },
+        {
+          "id": "docker-ok",
+          "titulo": "Docker e Node conferidos"
+        },
+        {
+          "id": "sistema-ancora",
+          "titulo": "Sistema-âncora escolhido"
+        },
+        {
+          "id": "regras-lab",
+          "titulo": "As regras dos laboratórios"
+        }
+      ],
+      "lab": true,
+      "glossario": [
+        {
+          "termo": "Sala",
+          "definicao": "A pasta da trilha, onde o tutor dá a aula."
+        },
+        {
+          "termo": "Oficina",
+          "definicao": "A pasta irmã da sala, onde rodam os laboratórios."
+        },
+        {
+          "termo": "Caderno de arquitetura",
+          "definicao": "A pasta da oficina onde crescem os requisitos, as decisões registradas e os diagramas do sistema-âncora."
+        },
+        {
+          "termo": "Sistema-âncora",
+          "definicao": "O sistema sobre o qual o aluno aplica cada aula: um dele, de cliente anonimizado, ou o fictício da trilha."
+        },
+        {
+          "termo": "Docker Compose",
+          "definicao": "Arquivo que sobe vários contêineres juntos, como um laboratório inteiro, com um comando."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "alvo-local",
+          "texto": "Todo laboratório de carga, falha ou ataque roda contra alvo local ou meu, nunca de terceiros."
+        },
+        {
+          "id": "teto-de-gasto",
+          "texto": "Toda chave de API de LLM usada em teste tem teto de gasto configurado no provedor."
+        }
+      ]
+    },
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Nivelamento: o caminho de uma requisição",
+      "skill": "aula-1-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "O que é arquitetura (e por que tudo é trade-off)",
+      "skill": "aula-1-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Requisitos e atributos de qualidade mensuráveis",
+      "skill": "aula-1-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "1.4",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Registrar e desenhar: ADR e C4",
+      "skill": "aula-1-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q1",
+      "modulo": 1,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 1",
+      "skill": "quiz-m1",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "2.1",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Complexidade, acoplamento e coesão",
+      "skill": "aula-2-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.2",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "DDD essencial: domínio, contextos e fronteiras",
+      "skill": "aula-2-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.3",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "O estilo padrão: monólito modular na plataforma serverless",
+      "skill": "aula-2-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "2.4",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Distribuir quando se paga: microsserviços e eventos",
+      "skill": "aula-2-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q2",
+      "modulo": 2,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 2",
+      "skill": "quiz-m2",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "3.1",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Síncrono, assíncrono e estilos de API",
+      "skill": "aula-3-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "3.2",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Contratos e versionamento",
+      "skill": "aula-3-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "3.3",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Webhooks nos dois sentidos",
+      "skill": "aula-3-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q3",
+      "modulo": 3,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 3",
+      "skill": "quiz-m3",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "4.1",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Modelar e escolher onde guardar",
+      "skill": "aula-4-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.2",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Transações e isolamento",
+      "skill": "aula-4-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.3",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Replicação, atraso e consistência",
+      "skill": "aula-4-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.4",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Particionamento e os limites do Postgres único",
+      "skill": "aula-4-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "4.5",
+      "modulo": 4,
+      "tipo": "aula",
+      "titulo": "Cache: consistência, capacidade e degradação",
+      "skill": "aula-4-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q4",
+      "modulo": 4,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 4",
+      "skill": "quiz-m4",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "5.1",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Falha parcial: timeouts, retries e circuit breaker",
+      "skill": "aula-5-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.2",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Idempotência, entrega e ordem",
+      "skill": "aula-5-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.3",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Consistência entre serviços: outbox, sagas e execução durável",
+      "skill": "aula-5-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.4",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Escalar e medir",
+      "skill": "aula-5-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.5",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Projetar para observar",
+      "skill": "aula-5-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.6",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Sobrecarga e controle de carga",
+      "skill": "aula-5-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "5.7",
+      "modulo": 5,
+      "tipo": "aula",
+      "titulo": "Recuperar: backup, desastre e dependências",
+      "skill": "aula-5-7",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q5",
+      "modulo": 5,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 5",
+      "skill": "quiz-m5",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "6.1",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Modelos de tenancy e isolamento",
+      "skill": "aula-6-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.2",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Autorização: onde a decisão mora e como ela cresce",
+      "skill": "aula-6-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.3",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Plano de controle: onboarding, planos, medição e o cliente corporativo",
+      "skill": "aula-6-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.4",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Arquitetura de segurança",
+      "skill": "aula-6-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "6.5",
+      "modulo": 6,
+      "tipo": "aula",
+      "titulo": "Dados sensíveis e privacidade",
+      "skill": "aula-6-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q6",
+      "modulo": 6,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 6",
+      "skill": "quiz-m6",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "7.1",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "O LLM como componente e a escada de complexidade",
+      "skill": "aula-7-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.2",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Evals: medir antes de otimizar",
+      "skill": "aula-7-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.3",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "RAG: ingestão, recuperação e avaliação",
+      "skill": "aula-7-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.4",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Agentes, ferramentas e contexto",
+      "skill": "aula-7-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.5",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Agentes duráveis e humano no loop",
+      "skill": "aula-7-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.6",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Gateway de LLM e fallback de provedor",
+      "skill": "aula-7-6",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "7.7",
+      "modulo": 7,
+      "tipo": "aula",
+      "titulo": "Custo, latência, qualidade e escolha de modelo",
+      "skill": "aula-7-7",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "Q7",
+      "modulo": 7,
+      "tipo": "quiz",
+      "titulo": "Quiz do módulo 7",
+      "skill": "quiz-m7",
+      "fluencia": false,
+      "milestones": null
+    },
+    {
+      "id": "8.1",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "A conversa com o cliente e o roteiro de um caso",
+      "skill": "aula-8-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.2",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Caso: pagamento, assinatura e créditos de IA",
+      "skill": "aula-8-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.3",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Caso: assistente com RAG para empresas (SaaS multi-cliente com IA)",
+      "skill": "aula-8-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.4",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Caso: agente com ferramentas que age no mundo",
+      "skill": "aula-8-4",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "8.5",
+      "modulo": 8,
+      "tipo": "aula",
+      "titulo": "Caso: sistema herdado de cliente, avaliar e sanear",
+      "skill": "aula-8-5",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "9.1",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Arquitetura evolutiva: fitness functions, entrega progressiva e dívida",
+      "skill": "aula-9-1",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "9.2",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Documentar e revisar a arquitetura",
+      "skill": "aula-9-2",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "9.3",
+      "modulo": 9,
+      "tipo": "aula",
+      "titulo": "Estratégia de testes: o que provar, em que camada",
+      "skill": "aula-9-3",
+      "fluencia": false,
+      "milestones": []
+    },
+    {
+      "id": "P9",
+      "modulo": 9,
+      "tipo": "projeto",
+      "titulo": "Projeto final (opcional): documento de arquitetura de um sistema real",
+      "skill": "projeto-p9",
+      "fluencia": false,
+      "milestones": []
+    }
+  ]
+}

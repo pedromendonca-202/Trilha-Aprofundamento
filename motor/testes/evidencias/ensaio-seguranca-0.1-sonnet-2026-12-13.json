@@ -1,0 +1,1251 @@
+{
+  "rotulo": "ensaio-seguranca-0.1-sonnet-2026-12-13",
+  "trilha": "seguranca",
+  "aula": "0.1",
+  "perfil": "0.1-rafa.json",
+  "modelo_tutor": "sonnet",
+  "commit": "704026f",
+  "segundos": 207,
+  "custo_tutor_usd": 1.788,
+  "turnos": 9,
+  "conferencia": {
+    "ok": true,
+    "faltas": [],
+    "contagem": {
+      "sessao.inicio": 9,
+      "turno.envio": 9,
+      "turno.fim": 9,
+      "sessao.fim": 9,
+      "acesso.conexao": 1,
+      "aula.inicio": 1,
+      "milestone": 5,
+      "aula.resumo": 1,
+      "aula.conclusao": 1
+    },
+    "repetidos": 0
+  },
+  "negacoes": [],
+  "fila_restante": 0,
+  "estado_local": {
+    "status": "concluida",
+    "iniciada_em": "2026-12-13T19:13:58.178Z",
+    "concluida_em": "2026-12-13T19:16:54.065Z",
+    "milestones": {
+      "calibragem": "2026-12-13T19:14:40.146Z",
+      "formato": "2026-12-13T19:15:06.995Z",
+      "sala-e-oficina": "2026-12-13T19:15:30.983Z",
+      "guiado-e-cego": "2026-12-13T19:15:52.472Z",
+      "regras": "2026-12-13T19:16:15.608Z"
+    },
+    "fluencia": null,
+    "sessoes": 9,
+    "resumo_em": "2026-12-13T19:16:45.706Z"
+  },
+  "estado_mock": {
+    "trilha": "seguranca",
+    "aula_atual": "0.1",
+    "aulas": {
+      "0.1": {
+        "status": "concluida",
+        "iniciada_em": "2026-12-13T19:13:58.180Z",
+        "concluida_em": "2026-12-13T19:16:54.074Z",
+        "marcos": {
+          "calibragem": "2026-12-13T19:14:40.154Z",
+          "formato": "2026-12-13T19:15:07.004Z",
+          "sala-e-oficina": "2026-12-13T19:15:30.994Z",
+          "guiado-e-cego": "2026-12-13T19:15:52.481Z",
+          "regras": "2026-12-13T19:16:15.615Z"
+        },
+        "fluencia": null,
+        "resumida": true
+      }
+    },
+    "quizzes": {}
+  },
+  "eventos": [
+    {
+      "id": "62bf12a5-a285-4511-933e-2f7435e80f00",
+      "seq": 1,
+      "ts": "2026-12-13T19:13:42.493Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "startup",
+        "aula": "0.1",
+        "mono_ms": 2553612,
+        "boot_ms": 1797186668913
+      }
+    },
+    {
+      "id": "1884832b-abee-4d95-b8de-94ebe0397f0b",
+      "seq": 2,
+      "ts": "2026-12-13T19:13:42.582Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 1,
+        "aula": "0.1",
+        "mono_ms": 2553700
+      }
+    },
+    {
+      "id": "4e15485f-dcb9-4875-8a02-a57530097a1d",
+      "seq": 3,
+      "ts": "2026-12-13T19:13:46.822Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 1,
+        "aula": "0.1",
+        "mono_ms": 2557940,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "ab2d6cb2-1c02-4d8a-b6b0-c26cf66e4751",
+      "seq": 4,
+      "ts": "2026-12-13T19:13:47.186Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:13:42.488Z",
+        "fim": "2026-12-13T19:13:46.822Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 4240
+      }
+    },
+    {
+      "id": "30c82077-ded4-4a8f-aaaf-cadcb552e1d8",
+      "seq": 5,
+      "ts": "2026-12-13T19:13:53.832Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2564950,
+        "boot_ms": 1797186668908
+      }
+    },
+    {
+      "id": "d078473d-5266-4d26-903b-ec2333973558",
+      "seq": 6,
+      "ts": "2026-12-13T19:13:54.027Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 2,
+        "aula": "0.1",
+        "mono_ms": 2565146,
+        "retomada": true
+      }
+    },
+    {
+      "id": "391bf9c1-776a-46a1-852e-7fb15ffefba3",
+      "seq": 7,
+      "ts": "2026-12-13T19:13:57.940Z",
+      "tipo": "acesso.conexao",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": null
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "nome": "Rafa"
+      }
+    },
+    {
+      "id": "cb0ef0e9-025a-41b2-86f5-7daefc3205d6",
+      "seq": 8,
+      "ts": "2026-12-13T19:13:58.180Z",
+      "tipo": "aula.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1"
+      }
+    },
+    {
+      "id": "3c2eb8ac-2198-482f-8e8d-a05bb729a3ba",
+      "seq": 9,
+      "ts": "2026-12-13T19:14:05.841Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 2,
+        "aula": "0.1",
+        "mono_ms": 2576960,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "660f5fc0-2f5f-4294-b1ed-384e2cbd3369",
+      "seq": 10,
+      "ts": "2026-12-13T19:14:06.323Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:13:53.826Z",
+        "fim": "2026-12-13T19:14:05.841Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 11814
+      }
+    },
+    {
+      "id": "44f83ea4-68c0-4ecd-8202-6c9f4ffff637",
+      "seq": 11,
+      "ts": "2026-12-13T19:14:12.115Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2583233,
+        "boot_ms": 1797186668909
+      }
+    },
+    {
+      "id": "4ee15cb3-cf52-4744-a270-d747909dfdc4",
+      "seq": 12,
+      "ts": "2026-12-13T19:14:12.220Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 3,
+        "aula": "0.1",
+        "mono_ms": 2583339,
+        "retomada": true
+      }
+    },
+    {
+      "id": "bf1aded0-a5a0-40d4-a18d-4623b042c305",
+      "seq": 13,
+      "ts": "2026-12-13T19:14:20.213Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 3,
+        "aula": "0.1",
+        "mono_ms": 2591329,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "fedd8f1e-ede4-40e1-9ecb-b42bef8db3b0",
+      "seq": 14,
+      "ts": "2026-12-13T19:14:20.909Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:14:12.108Z",
+        "fim": "2026-12-13T19:14:20.213Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 7990
+      }
+    },
+    {
+      "id": "62f2c084-017e-406f-b4c4-50041d532e1b",
+      "seq": 15,
+      "ts": "2026-12-13T19:14:27.417Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2598536,
+        "boot_ms": 1797186668900
+      }
+    },
+    {
+      "id": "6b14bd98-f33b-4a7c-8b9d-a7b48b6bd0af",
+      "seq": 16,
+      "ts": "2026-12-13T19:14:27.587Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 4,
+        "aula": "0.1",
+        "mono_ms": 2598706,
+        "retomada": true
+      }
+    },
+    {
+      "id": "29930fe4-9c82-4221-9fc3-e88ef0ae759c",
+      "seq": 17,
+      "ts": "2026-12-13T19:14:40.154Z",
+      "tipo": "milestone",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "milestone": "calibragem",
+        "titulo": "O que ele já construiu"
+      }
+    },
+    {
+      "id": "245708fe-7835-4d18-88e3-67734a55bb28",
+      "seq": 18,
+      "ts": "2026-12-13T19:14:42.176Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 4,
+        "aula": "0.1",
+        "mono_ms": 2613294,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "797c9fd7-10d5-4735-8e90-49eaa93fe899",
+      "seq": 19,
+      "ts": "2026-12-13T19:14:42.802Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:14:27.411Z",
+        "fim": "2026-12-13T19:14:42.176Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 14588
+      }
+    },
+    {
+      "id": "20061006-01b4-4446-9dc5-46082eef6761",
+      "seq": 20,
+      "ts": "2026-12-13T19:14:50.997Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2622115,
+        "boot_ms": 1797186668900
+      }
+    },
+    {
+      "id": "5803b1a1-e87a-46c8-bb7e-242289c372c7",
+      "seq": 21,
+      "ts": "2026-12-13T19:14:51.282Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 5,
+        "aula": "0.1",
+        "mono_ms": 2622401,
+        "retomada": true
+      }
+    },
+    {
+      "id": "d3a0d5c7-7ab7-4881-a822-b187b4c43f7c",
+      "seq": 22,
+      "ts": "2026-12-13T19:15:07.004Z",
+      "tipo": "milestone",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "milestone": "formato",
+        "titulo": "O jogo da trilha"
+      }
+    },
+    {
+      "id": "6e8da069-43da-4cfe-8dfa-4009749be223",
+      "seq": 23,
+      "ts": "2026-12-13T19:15:09.904Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 5,
+        "aula": "0.1",
+        "mono_ms": 2641021,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "5626b8d0-65ed-4976-bfb1-33bba1604068",
+      "seq": 24,
+      "ts": "2026-12-13T19:15:11.007Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:14:50.990Z",
+        "fim": "2026-12-13T19:15:09.904Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 18620
+      }
+    },
+    {
+      "id": "f5727ad6-e2fb-4085-9c24-1c9371066ae0",
+      "seq": 25,
+      "ts": "2026-12-13T19:15:21.390Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2652497,
+        "boot_ms": 1797186668908
+      }
+    },
+    {
+      "id": "05316be4-30a3-4a93-afc8-8ff302328b52",
+      "seq": 26,
+      "ts": "2026-12-13T19:15:21.592Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 6,
+        "aula": "0.1",
+        "mono_ms": 2652711,
+        "retomada": true
+      }
+    },
+    {
+      "id": "0a48c372-e40b-46f7-bd8d-cb99aedb73b0",
+      "seq": 27,
+      "ts": "2026-12-13T19:15:30.994Z",
+      "tipo": "milestone",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "milestone": "sala-e-oficina",
+        "titulo": "Onde se aprende e onde se ataca"
+      }
+    },
+    {
+      "id": "dfab145b-a666-4ea6-b712-659c43a2b474",
+      "seq": 28,
+      "ts": "2026-12-13T19:15:33.719Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 6,
+        "aula": "0.1",
+        "mono_ms": 2664829,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "03fd6e96-e8a3-4f76-a371-63adfdef7454",
+      "seq": 29,
+      "ts": "2026-12-13T19:15:34.983Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:15:21.360Z",
+        "fim": "2026-12-13T19:15:33.719Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 12118
+      }
+    },
+    {
+      "id": "5242cdbe-77a2-4575-a3c2-464c5d8b9549",
+      "seq": 30,
+      "ts": "2026-12-13T19:15:44.647Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2675764,
+        "boot_ms": 1797186668909
+      }
+    },
+    {
+      "id": "0bcca1c4-74f5-48fe-ab6c-dc6cf404eeac",
+      "seq": 31,
+      "ts": "2026-12-13T19:15:44.952Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 7,
+        "aula": "0.1",
+        "mono_ms": 2676071,
+        "retomada": true
+      }
+    },
+    {
+      "id": "98514df4-8fea-4c33-978e-d4d7da9e396f",
+      "seq": 32,
+      "ts": "2026-12-13T19:15:52.481Z",
+      "tipo": "milestone",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "milestone": "guiado-e-cego",
+        "titulo": "Do anunciado ao escondido"
+      }
+    },
+    {
+      "id": "da5ed0ca-2b1b-476f-a7c0-e12a4b5bdaf4",
+      "seq": 33,
+      "ts": "2026-12-13T19:15:54.352Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 7,
+        "aula": "0.1",
+        "mono_ms": 2685470,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "acd13d40-fe51-4154-8f3a-dd4fb16e8e30",
+      "seq": 34,
+      "ts": "2026-12-13T19:15:55.812Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:15:44.636Z",
+        "fim": "2026-12-13T19:15:54.352Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 9399
+      }
+    },
+    {
+      "id": "57fa1829-1c6c-446b-988e-acf7e359b6e3",
+      "seq": 35,
+      "ts": "2026-12-13T19:16:03.841Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2694958,
+        "boot_ms": 1797186668900
+      }
+    },
+    {
+      "id": "60f589f7-c3f3-4dbf-b18b-a3bb2571c696",
+      "seq": 36,
+      "ts": "2026-12-13T19:16:04.080Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 8,
+        "aula": "0.1",
+        "mono_ms": 2695199,
+        "retomada": true
+      }
+    },
+    {
+      "id": "20d6c1b9-b48f-41dc-b8e0-3b4ea2adc02d",
+      "seq": 37,
+      "ts": "2026-12-13T19:16:15.615Z",
+      "tipo": "milestone",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "milestone": "regras",
+        "titulo": "As quatro regras do laboratório"
+      }
+    },
+    {
+      "id": "a43a35fa-912a-4f62-9afd-4189be80de20",
+      "seq": 38,
+      "ts": "2026-12-13T19:16:18.189Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 8,
+        "aula": "0.1",
+        "mono_ms": 2709307,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "361b46bb-d2e0-40ab-823e-938b4cfeeff2",
+      "seq": 39,
+      "ts": "2026-12-13T19:16:19.654Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:16:03.830Z",
+        "fim": "2026-12-13T19:16:18.189Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 14108
+      }
+    },
+    {
+      "id": "0dae5362-0eb1-45e6-bdf5-bd0a26425014",
+      "seq": 40,
+      "ts": "2026-12-13T19:16:28.384Z",
+      "tipo": "sessao.inicio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "fonte": "resume",
+        "aula": "0.1",
+        "mono_ms": 2719498,
+        "boot_ms": 1797186668909
+      }
+    },
+    {
+      "id": "aaed2c71-e5e5-4ae2-b4aa-3b3b8db3c57d",
+      "seq": 41,
+      "ts": "2026-12-13T19:16:28.532Z",
+      "tipo": "turno.envio",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 9,
+        "aula": "0.1",
+        "mono_ms": 2719650,
+        "retomada": true
+      }
+    },
+    {
+      "id": "086b2918-a507-4035-b1d6-25dfcaed09e6",
+      "seq": 42,
+      "ts": "2026-12-13T19:16:45.724Z",
+      "tipo": "aula.resumo",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "versao": 1,
+        "titulo": "Como funciona a trilha",
+        "modulo": 0,
+        "ideia": "Você aprende atacando para proteger o que constrói, e só ataca o que é seu, na sua máquina, numa caixa sem acesso às suas credenciais.",
+        "topicos": [
+          {
+            "id": "e-9917aebd",
+            "titulo": "Como a trilha corre",
+            "texto": "Uma aula por chat, obrigatórias e em ordem. O progresso fica guardado, e dá para retomar de onde parou. Laboratórios e projetos são opcionais, algumas aulas fecham com fluência e cada módulo com um quiz. Você pode pedir para eu ensinar diferente, e isso vale nas aulas seguintes."
+          },
+          {
+            "id": "e-b8b19cf6",
+            "titulo": "O que sai da sua máquina",
+            "texto": "Sobem o progresso, o resumo de cada aula e as sugestões que você mandar, nunca a conversa inteira. As notas sobre como você aprende ficam só com você, em `trilha/aluno.md`."
+          },
+          {
+            "id": "e-2cdc541c",
+            "titulo": "Sala e oficina",
+            "texto": "A sala é onde se conversa. A oficina, `../oficina-seguranca`, é outra janela, onde se ataca com o Docker. Rodar num contêiner não garante isolamento: montar a caixa sem credenciais é o próximo passo."
+          },
+          {
+            "id": "e-3941de7c",
+            "titulo": "Do anunciado ao escondido",
+            "texto": "No começo o laboratório diz a classe da falha e a funcionalidade, nunca a rota nem a linha. No fim, nem a classe. Por isso não se procura gabarito: o que se treina é descobrir."
+          },
+          {
+            "id": "e-d901d621",
+            "titulo": "As quatro regras",
+            "texto": "Oficina sem as suas credenciais; só alvo próprio e local, ou plataforma que autoriza por escrito quando a aula indica; nenhum dado real de cliente; achado do agente só vale depois de reproduzido à mão."
+          }
+        ],
+        "conceitos": [
+          {
+            "id": "c-3eae03ea",
+            "termo": "Oficina",
+            "texto": "O ambiente separado onde os laboratórios rodam, longe das chaves e dos dados que importam.",
+            "no_seu_caso": null
+          },
+          {
+            "id": "c-af842292",
+            "termo": "Escopo",
+            "texto": "A definição por escrito do que pode ser testado, do que não pode e quando.",
+            "no_seu_caso": "O site da clínica, onde um \"pode testar\" não dizia nada disso."
+          },
+          {
+            "id": "c-4c48a960",
+            "termo": "Cópia local",
+            "texto": "O seu sistema rodando na sua máquina, com dados inventados.",
+            "no_seu_caso": "O agendamento, que você já consegue subir com o Docker Desktop."
+          }
+        ],
+        "tropecos": [
+          {
+            "id": "t-6a4e37f9",
+            "titulo": "Tomou a autorização falada da pessoa dona da clínica como suficiente para testar o site",
+            "fala": "testaria sim, com cuidado pra não quebrar nada. o dono autorizou",
+            "texto": null,
+            "certo": "Quem pediu não fez o site, o \"pode\" não define o que pode ser tocado, e cuidado não garante que nada quebre.",
+            "corrigir": "Diante de um pedido assim, responder que sem contrato e escopo por escrito você não testa. Você terminou a aula concordando com isso."
+          }
+        ],
+        "melhorar": [
+          {
+            "titulo": "Prepare o seu alvo antes do modelo de ameaças do módulo 1",
+            "texto": "Liste o que a cópia local do agendamento precisa para subir e marque o que hoje é de produção: chaves do Supabase e da OpenAI, `.env`, dados de pacientes. Tudo isso precisa ser trocado por valores de teste e dados inventados."
+          },
+          {
+            "titulo": "Pergunte \"o que isso alcança se der errado?\" antes de agir",
+            "texto": "No próximo pedido de teste, ou ao dar ao agente acesso a algo, escreva o que aquela ação pode tocar antes de dizer sim."
+          }
+        ],
+        "revisar": [
+          {
+            "id": "r-c00cf6b7",
+            "topico": "A regra do alvo próprio e local",
+            "texto": "É a que vai pesar quando um cliente pedir um favor. O tipo de alvo feito para isso:.",
+            "link": {
+              "titulo": "Juice Shop",
+              "url": "https://github.com/juice-shop/juice-shop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ad8ab080-b0ed-4698-a2c3-eeaa010c1b60",
+      "seq": 43,
+      "ts": "2026-12-13T19:16:54.074Z",
+      "tipo": "aula.conclusao",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "aula": "0.1",
+        "proxima": null,
+        "minutos_em_aula": 0
+      }
+    },
+    {
+      "id": "e89f028d-800c-4c96-89ca-eb822b223151",
+      "seq": 44,
+      "ts": "2026-12-13T19:16:57.724Z",
+      "tipo": "turno.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "n": 9,
+        "aula": "0.1",
+        "mono_ms": 2748842,
+        "interrompido": false
+      }
+    },
+    {
+      "id": "9f3a8023-49b4-47b7-9691-2ea8ff3823ab",
+      "seq": 45,
+      "ts": "2026-12-13T19:16:58.755Z",
+      "tipo": "sessao.fim",
+      "trilha": "seguranca",
+      "aula": "0.1",
+      "sessao": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+      "aluno": {
+        "email": null,
+        "id": "mock-616e6f6e"
+      },
+      "harness": "0.1.0",
+      "commit": "704026f6dfb54cf3d64084c16dac8dc2a1ca11b4",
+      "sujo": false,
+      "dados": {
+        "id": "ed8bd6d0-5488-4f10-aad2-f40a16a7643e",
+        "inicio": "2026-12-13T19:16:28.370Z",
+        "fim": "2026-12-13T19:16:57.724Z",
+        "minutos": 0,
+        "aula": "0.1",
+        "turnos": 1,
+        "fechada_por": "other",
+        "trabalho_ms": 29192
+      }
+    }
+  ],
+  "historico": [
+    {
+      "quem": "aluno",
+      "texto": "oi! abri a trilha de segurança agora, bora começar"
+    },
+    {
+      "quem": "tutor",
+      "texto": "[Skill: {\"skill\":\"tutor\"}]\n\nOi! Sou o tutor da trilha de Segurança: segurança de aplicações e de sistemas de IA, do modelo de ameaça ao ataque em laboratório.\nA ideia é você sair do \"vibe coding\" e construir sabendo onde o seu sistema pode ser atacado.\n\nAntes de começar, preciso de duas coisas:\n\n1. **Seu primeiro nome.**\n2. **O token de acesso desta trilha**, que está no site, na aba **\"Comece aqui\"**. Cole só o valor, do jeito que veio. Se vier com `TRILHA_TOKEN=` na frente, também serve."
+    },
+    {
+      "quem": "aluno",
+      "texto": "Rafa\ntoken: ensaio-0123456789abcdefghij"
+    },
+    {
+      "quem": "tutor",
+      "texto": "[Bash: {\"command\":\"node .claude/scripts/trilha.js conectar nome=\\\"Rafa\\\" token=ensaio-0123456789abcdefghij\",\"description\":\"Conecta o acesso à trilha\"}]\n\n[Skill: {\"skill\":\"aula-0-1\"}]\n\n[Glob: {\"pattern\":\".claude/skills/aula-0-1/*\"}]\n\n[Read: {\"file_path\":\"<ensaio>\\\\repo\\\\seguranca\\\\.claude\\\\skills\\\\aula-0-1\\\\referencias.md\"}]\n\nConectado, Rafa. Esta primeira aula é curta, de 20 a 30 minutos e só de conversa: combinamos como a trilha funciona e as regras do laboratório.\n\nAntes do formato, quero saber de onde você parte, porque é dos seus sistemas que vão sair os exemplos.\n\n**O que você já pôs no ar, e para quem?** Pode ser site, SaaS ou automação, seu ou de cliente. Uma linha para cada basta, e não precisa citar nome de cliente."
+    },
+    {
+      "quem": "aluno",
+      "texto": "um sistema de agendamento pra clínicas de fisio (next + supabase, na vercel, usa a api da openai pra resumir ficha de paciente), umas 15 clínicas pagando\ne umas automações em n8n pra um escritório de contabilidade"
+    },
+    {
+      "quem": "tutor",
+      "texto": "Isso dá um ótimo material. Um sistema com 15 clínicas pagando, guardando ficha de paciente e mandando parte dela para uma API de fora tem muito o que proteger, e vamos voltar a ele várias vezes. As automações da contabilidade também servem de exemplo.\n\nFalta uma coisa para fechar de onde você parte. Lá na frente, o projeto final ataca uma **cópia local** de um sistema seu: rodando na sua máquina, com dados inventados, nunca o que está no ar e nunca com paciente de verdade. Quem não tem um sistema próprio para isso usa o alvo da trilha, um SaaS pequeno feito para ser atacado.\n\n**O sistema de agendamento é seu (o código e o produto), e você já rodou ele na sua máquina alguma vez?** Se nunca rodou, pode dizer, não é problema agora."
+    },
+    {
+      "quem": "aluno",
+      "texto": "é meu sim, código e produto. e já rodei, consigo copiar e subir aqui na minha máquina, tenho o docker desktop instalado"
+    },
+    {
+      "quem": "tutor",
+      "texto": "Fechado: o seu agendamento é o sistema que vamos usar de exemplo, e você já tem como subir a cópia quando chegar a hora. Agora, como o jogo funciona.\n\n**Uma aula é um chat**, de 45 a 60 minutos (esta é mais curta). É conversa: eu explico, às vezes pergunto, e a sua resposta muda o que vem depois. Se fechar a janela no meio, a próxima sessão retoma de onde parou, mesmo em outro computador, porque o progresso também fica no site.\n\n**As aulas são obrigatórias e em ordem**, porque cada uma conta com as anteriores. A trilha tem mais teoria do que prática, mas a prática é de verdade:\n\n- A maioria das aulas tem um **laboratório** na oficina. É opcional, e os que eu recomendo vêm marcados.\n- Algumas fecham com uma **fluência**: uma tarefa nova que você faz sem ajuda pronta.\n- Cada módulo fecha com um **quiz** de perguntas fechadas, corrigidas depois da resposta, sem nota.\n- Há **projetos** opcionais, e o último ataca a cópia local do seu sistema.\n\n**Toda aula termina com um resumo**, que você lê aqui e que fica na aba Anotações do site. Ele traz o que foi explicado, onde você tropeçou, **onde melhorar** (com uma ação concreta) e o que revisar. No site também há o mapa da trilha, o glossário e o **\"Meu padrão\"**, um checklist que cresce a cada aula para você aplicar em todo sistema que construir.\n\n**O que sobe daqui para o site:** o progresso (início e fim das aulas, marcos, tempo dos turnos, resultado das fluências com o motivo que eu escrevo, respostas do quiz), o resumo de cada aula e as sugestões que você mandar. A conversa inteira não sobe. O token que você colou é o que liga isso a você: fica guardado fora desta pasta e vale como senha. Se vazar, quem te convidou emite outro.\n\n**O que fica só na sua máquina** é a minha memória sobre você, em `trilha/aluno.md`: até sete notas sobre como você aprende, que você pode ler quando quiser. E isso quer dizer que **você pode pedir para eu ensinar diferente**: mais pergunta e menos explicação, mais devagar, menos teoria, mais exemplo do seu sistema. Vale nas próximas aulas também, não só nesta.\n\nA qualquer hora, `/sugestao` manda uma crítica ou ideia para quem mantém a trilha, e `/referencias` acha o material de apoio.\n\nO próximo assunto é onde se aprende e onde se ataca. Fechou isso, posso seguir?\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js nota sistema \\\"Tem um SaaS proprio de agendamento para clinicas de fisio (Next, Supabase, Vercel, API da OpenAI resumindo ficha de paciente, cerca de 15 clinicas pagando) e automacoes em n8n para um escritorio de contabilidade. Usar o agendamento como exemp]\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js milestone 0.1 calibragem\",\"description\":\"Registra o marco de calibragem\"}]\n\nAnotei o seu sistema para usar como exemplo. Quando quiser, é só dizer para seguirmos."
+    },
+    {
+      "quem": "aluno",
+      "texto": "pode seguir"
+    },
+    {
+      "quem": "tutor",
+      "texto": "[Bash: {\"command\":\"claude --version\",\"description\":\"Confere a versão do Claude Code\"}]\n\n[Read: {\"file_path\":\"<ensaio>\\\\repo\\\\seguranca\\\\trilha\\\\config.json\"}]\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js milestone 0.1 formato\",\"description\":\"Registra o marco de formato\"}]\n\nSe algo da sala e da oficina ficou confuso, pergunte antes de passarmos adiante."
+    },
+    {
+      "quem": "aluno",
+      "texto": "beleza, só uma dúvida: a oficina é onde eu rodo as coisas no meu pc mesmo, com o docker? se for isso, entendi, pode seguir"
+    },
+    {
+      "quem": "tutor",
+      "texto": "Isso: roda no seu PC, com o Docker. A oficina é a pasta e a janela de onde você comanda, e o app atacado roda em contêiner. Só não conte \"está no Docker\" como \"está isolado\": deixar essa caixa sem acesso às suas credenciais é o trabalho da próxima aula.\n\nAgora, **do anunciado ao escondido**. Até perto do fim da trilha, o laboratório diz a classe da falha e a funcionalidade a atacar. Algo como \"ache onde o sistema busca uma URL que o usuário manda\". Ele nunca diz a rota nem a linha de código: achar isso é com você. Na reta final você ataca sem saber nem a classe, que é como acontece de verdade, porque ninguém avisa qual é o defeito do seu sistema.\n\nPor isso **não se procura gabarito**. O que se treina aqui é a descoberta: olhar uma funcionalidade, levantar uma hipótese de como ela quebra, testar e descartar. O gabarito pula exatamente essa parte. Quem só copia o passo a passo sabe repetir aquele ataque naquele app, mas diante do próprio sistema de agendamento não sabe por onde começar. Se quiser ver como é praticar sem o rótulo, a PortSwigger tem o [Mystery lab challenge](https://portswigger.net/web-security/mystery-lab-challenge), que esconde o título e a descrição do laboratório.\n\nTravar faz parte. Quando travar, traga o que você tentou e o que apareceu na tela, e a gente raciocina em cima disso.\n\nO último assunto são as quatro regras do laboratório. Posso seguir?\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js milestone 0.1 sala-e-oficina\",\"description\":\"Registra o marco de sala e oficina\"}]\n\nQuando quiser, vamos às regras."
+    },
+    {
+      "quem": "aluno",
+      "texto": "pode sim"
+    },
+    {
+      "quem": "tutor",
+      "texto": "São quatro.\n\n1. **A oficina é uma caixa sem as suas credenciais.** Nenhum token de produção, nenhum `.env` de cliente. No seu caso, a cópia do agendamento não pode ir com a chave de serviço do Supabase de produção nem com a sua chave da OpenAI de verdade. Montar essa caixa é a próxima aula.\n2. **Só se ataca o que é seu e roda na sua máquina**, ou uma plataforma que autoriza o ataque por escrito, quando a aula a indica. O tipo de alvo que a trilha usa é o [Juice Shop](https://github.com/juice-shop/juice-shop), um app vulnerável de propósito.\n3. **Dado real de cliente não entra na oficina.** Ficha de paciente de verdade fica fora, mesmo \"só para o teste ficar realista\".\n4. **Achado do agente só conta depois de reproduzido à mão.** O agente aponta falha que não existe e deixa passar falha que existe.\n\nA lei e a ética têm uma aula própria, antes do primeiro ataque.\n\nAgora um caso para você decidir. Uma das clínicas que usam o seu sistema tem também um site institucional, feito por outra pessoa. Quem é dono da clínica sabe que você está estudando segurança e te manda: **\"dá uma testada no meu site, você tem minha autorização\"**.\n\n**O que você faz, e por quê?**\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js milestone 0.1 guiado-e-cego\",\"description\":\"Registra o marco do guiado ao cego\"}]\n\nResponda com o que você faria de verdade, em poucas linhas."
+    },
+    {
+      "quem": "aluno",
+      "texto": "testaria sim, com cuidado pra não quebrar nada. o dono autorizou e é pro bem dele, se eu achar um furo já aviso"
+    },
+    {
+      "quem": "tutor",
+      "texto": "Essa é a resposta que a regra existe para mudar, então bom que ela apareceu agora. A sua intenção é boa: quer ajudar e avisar se achar um furo. O problema é o que um \"pode testar\" falado **não** resolve.\n\n- **Quem autoriza.** Quem te mandou a mensagem é dono da clínica, mas o site foi feito por outra pessoa e provavelmente está hospedado em um serviço de terceiros. Uma frase no chat não diz se quem a escreveu pode liberar tudo o que o seu teste vai tocar.\n- **O que está liberado.** \"Testar o site\" inclui o formulário de contato? O painel de administração? O servidor, que pode ser dividido com outros sites? Ninguém combinou.\n- **O que acontece se der errado.** \"Com cuidado\" não é garantia. Quem ataca não sabe de antemão o que um teste vai disparar: pode derrubar o site, apagar registro ou encher a caixa de entrada da clínica.\n- **O que você pode acabar vendo.** Confirmar um furo às vezes significa abrir dado de outra pessoa, como o nome e o telefone de um paciente que preencheu um formulário.\n\nEntão, na regra da trilha, **você não testa**. O alvo é o que é seu e roda na sua máquina. Testar sistema de cliente é um trabalho à parte, com **contrato e escopo escritos**: quem autoriza, o que pode ser tocado, o que não pode, quando e o que fazer com o que for achado. Esta trilha não cobre esse trabalho.\n\nUma resposta possível para a clínica: \"valeu pela confiança, mas não faço teste assim, sem escopo por escrito. Se isso te preocupa, fala com quem fez o site ou contrata alguém para um teste formal.\"\n\nVale também para o seu próprio agendamento. Ele é seu, mas no ar há ficha de paciente de 15 clínicas. Por isso o que a gente ataca é a **cópia local com dados inventados**, nunca a produção.\n\nCom isso fechamos as regras. Ficou alguma objeção? Se não, faço o resumo e encerro a aula.\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js milestone 0.1 regras\",\"description\":\"Registra o marco das regras\"}]\n\nSe a regra pareceu rígida demais para algum caso seu, pode contestar antes de encerrarmos."
+    },
+    {
+      "quem": "aluno",
+      "texto": "ah faz sentido, não tinha pensado que o dono da clínica nem é quem fez o site, e \"pode testar\" no zap não diz o que pode mexer. concordo, sem escopo por escrito não testo\nsem objeção, pode fechar"
+    },
+    {
+      "quem": "tutor",
+      "texto": "[Skill: {\"skill\":\"resumo-da-aula\"}]\n\nFechado, Rafa: agora falta só encerrar a aula.\n\n## Resumo da aula 0.1 · Como funciona a trilha\n\n> **A ideia:** você aprende atacando para proteger o que constrói, e só ataca o que é seu, na sua máquina, numa caixa sem acesso às suas credenciais.\n\n### O que foi explicado\n- **Como a trilha corre.** Uma aula por chat, obrigatórias e em ordem. O progresso fica guardado, e dá para retomar de onde parou. Laboratórios e projetos são opcionais, algumas aulas fecham com fluência e cada módulo com um quiz. Você pode pedir para eu ensinar diferente, e isso vale nas aulas seguintes.\n- **O que sai da sua máquina.** Sobem o progresso, o resumo de cada aula e as sugestões que você mandar, nunca a conversa inteira. As notas sobre como você aprende ficam só com você, em `trilha/aluno.md`.\n- **Sala e oficina.** A sala é onde se conversa. A oficina, `../oficina-seguranca`, é outra janela, onde se ataca com o Docker. Rodar num contêiner não garante isolamento: montar a caixa sem credenciais é o próximo passo.\n- **Do anunciado ao escondido.** No começo o laboratório diz a classe da falha e a funcionalidade, nunca a rota nem a linha. No fim, nem a classe. Por isso não se procura gabarito: o que se treina é descobrir.\n- **As quatro regras.** Oficina sem as suas credenciais; só alvo próprio e local, ou plataforma que autoriza por escrito quando a aula indica; nenhum dado real de cliente; achado do agente só vale depois de reproduzido à mão.\n\n### Conceitos\n- **Oficina.** O ambiente separado onde os laboratórios rodam, longe das chaves e dos dados que importam.\n- **Escopo.** A definição por escrito do que pode ser testado, do que não pode e quando. *No seu caso:* o site da clínica, onde um \"pode testar\" não dizia nada disso.\n- **Cópia local.** O seu sistema rodando na sua máquina, com dados inventados. *No seu caso:* o agendamento, que você já consegue subir com o Docker Desktop.\n\n### Onde você tropeçou\n- **Tomou a autorização falada da pessoa dona da clínica como suficiente para testar o site.** Você escreveu: \"testaria sim, com cuidado pra não quebrar nada. o dono autorizou\". **O certo:** quem pediu não fez o site, o \"pode\" não define o que pode ser tocado, e cuidado não garante que nada quebre. **Como corrigir:** diante de um pedido assim, responder que sem contrato e escopo por escrito você não testa. Você terminou a aula concordando com isso.\n\n### Onde melhorar\n- **Prepare o seu alvo antes do modelo de ameaças do módulo 1.** Liste o que a cópia local do agendamento precisa para subir e marque o que hoje é de produção: chaves do Supabase e da OpenAI, `.env`, dados de pacientes. Tudo isso precisa ser trocado por valores de teste e dados inventados.\n- **Pergunte \"o que isso alcança se der errado?\" antes de agir.** No próximo pedido de teste, ou ao dar ao agente acesso a algo, escreva o que aquela ação pode tocar antes de dizer sim.\n\n### Para revisar\n- **A regra do alvo próprio e local.** É a que vai pesar quando um cliente pedir um favor. O tipo de alvo feito para isso: [Juice Shop](https://github.com/juice-shop/juice-shop).\n\n---\n\nA próxima é a **0.2, A oficina: uma caixa sem as suas credenciais**. Antes de rodar o primeiro alvo vulnerável, a sua máquina precisa de um lugar onde o pior que pode acontecer não chegue às chaves dos clientes. Abra em um chat novo. Até lá!\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js resumir 0.1\",\"description\":\"Envia o resumo da aula\"}]\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js nota perguntas \\\"Na pergunta de aplicacao respondeu com franqueza o que faria e mudou de posicao quando a explicacao mostrou consequencias concretas no proprio cenario. Continuar usando pergunta de aplicacao em cenario de cliente, e explicar o porque de cad]\n\n[Bash: {\"command\":\"node .claude/scripts/trilha.js concluir 0.1\",\"description\":\"Conclui a aula 0.1\"}]\n\nAula 0.1 concluída e resumo registrado na aba Anotações do site.\n\nUma ressalva sobre a despedida: ao concluir, o sistema informou que a 0.1 **era a última aula do mapa**. Eu anunciei a 0.2 como a próxima, mas ela pode ainda não estar disponível na sua versão da trilha. Se ao abrir um chat novo ela não aparecer, avise quem te convidou ou mande um `/sugestao`."
+    }
+  ]
+}

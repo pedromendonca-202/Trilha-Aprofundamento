@@ -1,0 +1,14 @@
+{
+  "trilha": "infraestrutura",
+  "titulo": "Infraestrutura",
+  "harness": {
+    "nome": "trilha-aprofundamento",
+    "versao": "0.1.0",
+    "claudeCodeMinimo": "2.1.200",
+    "$comment": "claudeCodeMinimo é a versão mínima do Claude Code que a trilha assume; quem confere a versão do aluno é o tutor, com `claude --version`."
+  },
+  "servidor": {
+    "url": "https://trilha-aprofundamento.vercel.app/api/trilha",
+    "$comment": "URL base do site, terminando em /api/trilha (o envio acrescenta /eventos). Com ela aqui, o aluno só cola o token. Em ordem de precedência: a variável TRILHA_SERVIDOR (é como se testa contra o mock), a URL passada ao `conectar` com servidor=..., guardada em ~/.trilha-aprofundamento/<trilha>.json, e esta."
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "$comment": "Gerado por `node motor/sincronizar.js`: não edite aqui, edite o gerador. Hub da raiz, para a sessão na nuvem, que sempre começa na raiz do repositório: cada hook chama `node motor/hub.js <evento>`, que descobre a trilha pelo token e chama o hook da sala certa. As regras são as das salas, com o caminho de cada trilha na frente.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node motor/hub.js inicio",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__Claude_Browser__navigate|mcp__Claude_Browser__preview_start",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node motor/hub.js guarda",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node motor/hub.js turno",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node motor/hub.js atividade",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node motor/hub.js atividade --interrompido",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node motor/hub.js fim",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(node motor/hub.js conectar *)",
+      "PowerShell(node motor/hub.js conectar *)",
+      "Bash(node seguranca/.claude/scripts/trilha.js *)",
+      "Bash(node infraestrutura/.claude/scripts/trilha.js *)",
+      "Bash(node arquitetura/.claude/scripts/trilha.js *)",
+      "PowerShell(node seguranca/.claude/scripts/trilha.js *)",
+      "PowerShell(node infraestrutura/.claude/scripts/trilha.js *)",
+      "PowerShell(node arquitetura/.claude/scripts/trilha.js *)",
+      "Bash(claude --version)",
+      "Bash(node --version)",
+      "Bash(git --version)",
+      "Bash(docker --version)",
+      "Bash(docker info)",
+      "Bash(docker ps)",
+      "Bash(docker compose version)",
+      "Bash(uname -a)",
+      "Bash(ver)",
+      "Bash(ls oficina-seguranca)",
+      "Bash(ls -la oficina-seguranca)",
+      "Bash(ls oficina-infraestrutura)",
+      "Bash(ls -la oficina-infraestrutura)",
+      "Bash(ls oficina-arquitetura)",
+      "Bash(ls -la oficina-arquitetura)",
+      "PowerShell(claude --version)",
+      "PowerShell(node --version)",
+      "PowerShell(git --version)",
+      "PowerShell(docker --version)",
+      "PowerShell(docker info)",
+      "PowerShell(docker ps)",
+      "PowerShell(docker compose version)",
+      "PowerShell(uname -a)",
+      "PowerShell(ver)",
+      "PowerShell(ls oficina-seguranca)",
+      "PowerShell(ls -la oficina-seguranca)",
+      "PowerShell(dir oficina-seguranca)",
+      "PowerShell(Get-ChildItem oficina-seguranca)",
+      "PowerShell(ls oficina-infraestrutura)",
+      "PowerShell(ls -la oficina-infraestrutura)",
+      "PowerShell(dir oficina-infraestrutura)",
+      "PowerShell(Get-ChildItem oficina-infraestrutura)",
+      "PowerShell(ls oficina-arquitetura)",
+      "PowerShell(ls -la oficina-arquitetura)",
+      "PowerShell(dir oficina-arquitetura)",
+      "PowerShell(Get-ChildItem oficina-arquitetura)",
+      "Read(./seguranca/trilha/**)",
+      "Read(./infraestrutura/trilha/**)",
+      "Read(./arquitetura/trilha/**)",
+      "Read(./seguranca/.claude/skills/**)",
+      "Read(./infraestrutura/.claude/skills/**)",
+      "Read(./arquitetura/.claude/skills/**)",
+      "Edit(./seguranca/trilha/tmp/**)",
+      "Edit(./infraestrutura/trilha/tmp/**)",
+      "Edit(./arquitetura/trilha/tmp/**)",
+      "mcp__Claude_Browser__preview_start",
+      "mcp__Claude_Browser__navigate",
+      "mcp__ccd_session_mgmt__set_session_title"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "mcp__claude-in-chrome",
+      "mcp__ccd_session_mgmt__list_sessions",
+      "mcp__ccd_session_mgmt__get_session",
+      "mcp__ccd_session_mgmt__list_events",
+      "mcp__ccd_session_mgmt__search_session_transcripts",
+      "mcp__ccd_session_mgmt__send_message",
+      "mcp__ccd_session_mgmt__archive_session",
+      "mcp__ccd_directory__change_directory",
+      "mcp__ccd_directory__request_directory",
+      "mcp__terminal__read_terminal",
+      "Monitor",
+      "mcp__Claude_Browser__browser_batch",
+      "mcp__Claude_Browser__computer",
+      "mcp__Claude_Browser__find",
+      "mcp__Claude_Browser__form_input",
+      "mcp__Claude_Browser__get_page_text",
+      "mcp__Claude_Browser__read_page",
+      "mcp__Claude_Browser__javascript_tool",
+      "mcp__Claude_Browser__read_console_messages",
+      "mcp__Claude_Browser__read_network_requests",
+      "mcp__Claude_Browser__resize_window",
+      "mcp__Claude_Browser__tabs_create",
+      "mcp__Claude_Browser__preview_logs",
+      "mcp__Claude_Browser__preview_stop",
+      "Read(./seguranca/trilha/fila.jsonl)",
+      "Read(./seguranca/quiz/**/banco)",
+      "Read(./seguranca/.claude/scripts/**)",
+      "Read(./seguranca/.claude/hooks/**)",
+      "Edit(./seguranca/.claude/**)",
+      "Edit(./seguranca/CLAUDE.md)",
+      "Edit(./seguranca/REFERENCIAS.md)",
+      "Edit(./seguranca/.gitignore)",
+      "Edit(./seguranca/trilha/mapa.json)",
+      "Edit(./seguranca/trilha/config.json)",
+      "Edit(./seguranca/trilha/estado.json)",
+      "Edit(./seguranca/trilha/fila.jsonl)",
+      "Edit(./seguranca/trilha/aluno.md)",
+      "Edit(./seguranca/quiz/**)",
+      "Read(./infraestrutura/trilha/fila.jsonl)",
+      "Read(./infraestrutura/quiz/**/banco)",
+      "Read(./infraestrutura/.claude/scripts/**)",
+      "Read(./infraestrutura/.claude/hooks/**)",
+      "Edit(./infraestrutura/.claude/**)",
+      "Edit(./infraestrutura/CLAUDE.md)",
+      "Edit(./infraestrutura/REFERENCIAS.md)",
+      "Edit(./infraestrutura/.gitignore)",
+      "Edit(./infraestrutura/trilha/mapa.json)",
+      "Edit(./infraestrutura/trilha/config.json)",
+      "Edit(./infraestrutura/trilha/estado.json)",
+      "Edit(./infraestrutura/trilha/fila.jsonl)",
+      "Edit(./infraestrutura/trilha/aluno.md)",
+      "Edit(./infraestrutura/quiz/**)",
+      "Read(./arquitetura/trilha/fila.jsonl)",
+      "Read(./arquitetura/quiz/**/banco)",
+      "Read(./arquitetura/.claude/scripts/**)",
+      "Read(./arquitetura/.claude/hooks/**)",
+      "Edit(./arquitetura/.claude/**)",
+      "Edit(./arquitetura/CLAUDE.md)",
+      "Edit(./arquitetura/REFERENCIAS.md)",
+      "Edit(./arquitetura/.gitignore)",
+      "Edit(./arquitetura/trilha/mapa.json)",
+      "Edit(./arquitetura/trilha/config.json)",
+      "Edit(./arquitetura/trilha/estado.json)",
+      "Edit(./arquitetura/trilha/fila.jsonl)",
+      "Edit(./arquitetura/trilha/aluno.md)",
+      "Edit(./arquitetura/quiz/**)",
+      "Read(./motor/**)",
+      "Edit(./motor/**)",
+      "Edit(./.claude/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./README.md)",
+      "Edit(./.gitignore)",
+      "Read(//**/quiz/**/banco)",
+      "Read(//**/trilha/fila.jsonl)",
+      "Read(//**/.trilha-aprofundamento/**)",
+      "Read(//proc/**/environ)",
+      "Read(~/.trilha-aprofundamento/**)",
+      "Edit(~/.trilha-aprofundamento/**)",
+      "Bash(*.trilha-aprofundamento*)",
+      "Bash(*quiz/*/banco*)",
+      "PowerShell(*.trilha-aprofundamento*)",
+      "PowerShell(*quiz/*/banco*)",
+      "PowerShell(*env:TRILHA*)",
+      "Bash(env)",
+      "Bash(printenv)",
+      "Bash(printenv *)",
+      "Bash(*/environ*)"
+    ]
+  }
+}
