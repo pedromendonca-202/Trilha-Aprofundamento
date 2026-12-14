@@ -1,0 +1,8 @@
+{
+  "name": "m3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pasta de trabalho do Módulo 3. O pacote argon2 é para quem não quiser o crypto.argon2 do Node.",
+  "dependencies": { "argon2": "0.45.2" }
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Laboratórios do Módulo 3: ./kit m3 <lab>   (o mesmo que ./oficina m3 <lab>)
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$DIR/ferramentas/oficina.mjs" "$@"

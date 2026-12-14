@@ -207,6 +207,8 @@ O servidor achava a conta pela dona e mandava o link também ao segundo endereç
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada. O ataque dos passos 1 e 2 ele faz em dois labs gratuitos da PortSwigger: [Basic password reset poisoning](https://portswigger.net/web-security/host-header/exploiting/password-reset-poisoning/lab-host-header-basic-password-reset-poisoning), pelo `Host`, e [Password reset poisoning via middleware](https://portswigger.net/web-security/authentication/other-mechanisms/lab-password-reset-poisoning-via-middleware), pelo `X-Forwarded-Host`. No lugar da escuta, lá se usa o registro de acessos do *exploit server* do próprio lab. A correção (passos 3 e 4) fica para depois, sem prejuízo da aula; num app dele, o fim desta seção diz o que procurar.
+
 Na oficina, contra o Balcão, uns 30 minutos, com o servidor de escuta (`./balcao escuta`) e a caixa de email local do kit (Mailpit). A falha é o envenenamento do link de reset; a funcionalidade é o "esqueci minha senha" do painel admin.
 
 1. Peça um reset para a sua conta de admin de teste, abra o email na caixa local e compare o link com a requisição que você mandou, no Burp. *Esperado:* o endereço do link é o mesmo de um cabeçalho da requisição.

@@ -198,7 +198,7 @@ Twilio e Cloudflare, julho e agosto de 2022: SMS em massa para funcionários, co
 
 ## Laboratório
 
-Opcional, na oficina, uns 25 minutos, com o exemplo do SimpleWebAuthn (versão fixada pelo kit) e o navegador de laboratório. Passkey só funciona em contexto seguro, e `localhost` conta como um: no host, abra o túnel do kit até a porta 8000 da caixa e acesse `http://localhost:8000`.
+Opcional, na oficina, uns 25 minutos, com o exemplo do SimpleWebAuthn (versão fixada pelo kit) e o navegador de laboratório. Passkey só funciona em contexto seguro, e `localhost` conta como um. Na caixa, `cd ~/oficina/kit && ./oficina subir passkeys`; no navegador, `http://localhost:8000`. Quem usa a VM deixa aberto, no computador, `node oficina-kit/tunel.mjs`; com o Docker Desktop não precisa. O código do exemplo fica na caixa, em `~/alvos/SimpleWebAuthn/example`.
 
 1. Nas ferramentas de desenvolvedor, ache o painel WebAuthn e ligue um autenticador virtual, para não criar passkey de verdade no seu aparelho. Registre e faça login. *Esperado:* "Authenticator registered!" e depois "User authenticated!". Se aparecer uma janela do sistema pedindo digital ou PIN, o autenticador virtual não está ligado nesta aba. Ignore o erro "(Autofill)" que o console mostra ao abrir a página, aqui e no passo 2: é o exemplo tentando preencher sozinho. O resultado que vale é o do botão.
 2. Antes de rodar, preveja: o mesmo servidor, aberto por `http://127.0.0.1:8000`, aceita o login? Tente. *Esperado:* `SecurityError: 127.0.0.1 is an invalid domain`. Nada chegou à rota `/verify-authentication`: quem recusou foi o navegador.

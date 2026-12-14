@@ -237,6 +237,8 @@ O relatório lista três causas, e as três são desta aula: as contas não tinh
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada, e o kit não tem outro login para esta aula. O passo 1 vale como está. O ataque do passo 2 ele faz em dois labs gratuitos da PortSwigger: [Username enumeration via different responses](https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses), pela mensagem, e [Username enumeration via response timing](https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-response-timing), pelo tempo, com um limite por IP que se contorna por cabeçalho. Na edição Community o Intruder do Burp é lento, mas dá conta. A correção e a medição no Balcão (passos 3 e 4) ficam para depois, sem prejuízo da aula.
+
 Na oficina, contra o login do Balcão. Uns 40 minutos.
 
 1. Escreva a regra de antiautomação do login em três linhas: o que se conta, por qual chave (conta, IP, par) e o que acontece em cada limite. *Esperado:* cada linha diz um número e uma consequência, e nenhuma tranca a conta de vez em poucos erros.

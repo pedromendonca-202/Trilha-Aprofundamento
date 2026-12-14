@@ -276,6 +276,8 @@ Foi exatamente isso: falha de objeto, na forma mais pura. Note o que não houve:
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada. O acesso por objeto do passo 3 ele faz hoje no lab 01 do vulnerable-node: na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node` (`http://127.0.0.1:8888` no Docker Desktop); entre como `alice` / `alice123` e, no Repeater, peça `/orders/1`. *Esperado:* o pedido é do `bob`, com cartão e CVV. Para corrigir, o roteiro está em `~/alvos/vulnerable-node/docs/labs/01-bola-idor.md`, e depois vem `./oficina refazer vulnerable-node`. O acesso por função, no lab gratuito [User role controlled by request parameter](https://portswigger.net/web-security/access-control/lab-user-role-controlled-by-request-parameter), da PortSwigger. A matriz e o teste gerado dela (passos 2, 4 e 5) valem hoje num app dele, como diz o fim desta seção; no Balcão, ficam para depois, sem prejuízo da aula.
+
 Na oficina, contra o Balcão local, com o Burp. É a prática central desta aula e leva mais de uma hora; combine que ele faça fora do relógio. Você dá a classe e a funcionalidade, nunca a rota.
 
 1. Com `./balcao contas`, pegue as contas semeadas: dono e atendente da loja A, dono da loja B e o admin. *Esperado:* ele entra com cada uma em um perfil de navegador ou janela separada. Se as sessões se misturarem, é o mesmo navegador guardando um cookie por cima do outro.
@@ -291,7 +293,7 @@ Na oficina, contra o Balcão local, com o Burp. É a prática central desta aula
 
 Ele traz `matriz.md`, as duas saídas do teste (vermelha e verde) e o diff do DAL. Passa se os acessos indevidos funcionam antes e, depois, as rotas voltam 403 ou 404, a action proibida não muda nada no banco e o teste gerado da matriz fica verde; `./balcao conferir 5.1` confirma de fora. Peça que ele explique uma linha do DAL.
 
-Sem o Balcão à mão, os passos 2 a 5 valem num app dele em `localhost`, com duas contas de teste em clientes diferentes. Extra, para repetir o ataque em outro alvo feito para isso: o lab 01 do vulnerable-node e a cesta alheia do Juice Shop.
+Sem o Balcão à mão, os passos 2 a 5 valem num app dele em `localhost`, com duas contas de teste em clientes diferentes. Extra, para repetir o ataque em outro alvo feito para isso: a cesta alheia do Juice Shop.
 
 ## Para fixar
 

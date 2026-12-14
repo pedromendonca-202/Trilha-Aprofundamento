@@ -26,7 +26,7 @@ Confira no estado se a 5.4 foi concluída; se não, sugira fazê-la antes, porqu
 
 Pergunte qual sistema ele vai usar e se é dele ou de cliente. Sistema de cliente, só com autorização do cliente. Nos dois casos, a regra da 0.2 vale inteira: **nada de produção entra na caixa**. Nem chave, nem `DATABASE_URL`, nem dump com dado. O que entra é o código, o desenho das tabelas e dado inventado.
 
-Ajude a escolher o tamanho. Um sistema com dez tabelas cabe no projeto; um com oitenta, não. Se for grande, comece pelo pedaço que guarda dado de cliente e escreva o que ficou de fora. Sem sistema próprio, ele faz no Balcão inteiro, com todas as tabelas, e não só as das aulas.
+Ajude a escolher o tamanho. Um sistema com dez tabelas cabe no projeto; um com oitenta, não. Se for grande, comece pelo pedaço que guarda dado de cliente e escreva o que ficou de fora. Sem sistema próprio, ele faz no Balcão inteiro, com todas as tabelas, e não só as das aulas. O Balcão ainda não foi publicado: até lá, quem não tem sistema próprio usa as óticas da 5.3 e 5.4, com mais tabelas criadas por ele, ou deixa o P5, que é opcional, para depois.
 
 Se o sistema dele não usa Supabase, o projeto vale do mesmo jeito onde houver Postgres: o advisor vira as perguntas da 5.3 feitas à mão, e a suíte roda só pela porta que existe.
 

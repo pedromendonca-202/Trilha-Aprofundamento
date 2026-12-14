@@ -1,0 +1,38 @@
+# Aula 3.4: serviço com quatro versões da mesma rota. Use ./kit m3 jwt
+name: oficina-m3-jwt
+
+services:
+  jwt:
+    build:
+      context: ../..
+      dockerfile: m3/jwt/Dockerfile
+    image: oficina-m3-jwt:local
+    container_name: m3-jwt
+    environment: { M3_SENHA: "${M3_SENHA:?use ./kit m3 jwt}" }
+    networks: [lab]
+    volumes: [dados:/dados]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4304/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  borda:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    container_name: m3-jwt-borda
+    command: caddy reverse-proxy --from :80 --to m3-jwt:4304
+    networks: [lab, default]
+    ports: ["${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:4304:80"]
+    depends_on: [jwt]
+    mem_limit: 96m
+
+networks:
+  lab:
+    external: true
+
+volumes:
+  dados:

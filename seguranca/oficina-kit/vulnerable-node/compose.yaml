@@ -1,0 +1,65 @@
+# Por cima do docker-compose.yml do vulnerable-node (cr0hn/vulnerable-node, commit fixado em ferramentas/alvos.mjs).
+# O original publica em todas as interfaces e deixa os contêineres com saída. Aqui tudo fica só na rede interna
+# "lab", e a borda publica no IP da caixa. O ./oficina subir vulnerable-node grava em ~/alvos/vulnerable-node um
+# .env que junta os dois arquivos: por isso "docker compose build web" e "docker compose logs web" naquela pasta
+# já valem com esta configuração, e o que você editar no docker-compose.yml de lá continua valendo.
+name: oficina-vulnerable-node
+
+services:
+  db:
+    image: postgres:16.16-alpine3.25@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+    networks: !override [lab]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+
+  mongo:
+    image: mongo:7.0.50@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02
+    command: ["--quiet", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    networks: !override [lab]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    healthcheck:
+      interval: 5s
+      timeout: 10s
+      retries: 40
+
+  imds:
+    build:
+      additional_contexts: &base
+        "node:22-slim": docker-image://node:22.24.0-trixie-slim@sha256:8aab0e10f343ab58893adc2250a47ec2bd1d3bf0d255e2d971a3045abbaea4e1
+    networks: !override [lab]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+
+  vault:
+    build:
+      additional_contexts: *base
+    networks: !override [lab]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+
+  web:
+    build:
+      additional_contexts: *base
+    container_name: vulnerable-node
+    ports: !reset []
+    networks: !override [lab]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  borda:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    container_name: vn-borda
+    command: caddy reverse-proxy --from :80 --to vulnerable-node:3000
+    networks: [lab, default]
+    ports: ["${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:8888:80"]
+    depends_on: [web]
+    mem_limit: 96m
+
+networks:
+  lab:
+    external: true

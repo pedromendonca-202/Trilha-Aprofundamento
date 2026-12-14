@@ -233,7 +233,9 @@ Em outubro de 2023, o mesmo laboratório mostrou o outro erro, o do marco `id-x-
 
 ## Laboratório
 
-Na oficina, com o Keycloak do kit (`./oficina subir keycloak`, que mostra o endereço e a senha do painel), o servidor de escuta (`./balcao escuta`) e o navegador de laboratório no Burp. Uns 45 minutos, fora os labs do passo 5.
+**O que dá para fazer hoje:** tudo. O app Balcão ainda não foi publicado, mas este laboratório usa só o Keycloak e a escuta, que já vêm no kit. A página `localhost:3000`, do passo 2, não abrir é o esperado.
+
+Na oficina, com o Keycloak do kit, o servidor de escuta e o navegador de laboratório no Burp. Uns 45 minutos, fora os labs do passo 5. Na caixa, em `~/oficina/kit`: `./oficina subir keycloak` (baixa uns 270 MB e leva até dois minutos para subir), que mostra o endereço e a senha do painel, e, em outro terminal da caixa, `./balcao escuta`. O Keycloak fica em `http://localhost:8180`, no navegador e no `curl` (a 8080 do computador é do Burp). Quem usa a VM deixa aberto, no computador, `node oficina-kit/tunel.mjs`.
 
 1. Crie o realm `lab`, a usuária `ana` (com senha, email e nome) e o cliente público `balcao-lab` (*Client authentication* desligado), com PKCE `S256` e `redirect_uri` exato `http://localhost:3000/callback`.
 2. Gere o par do PKCE, complete a URL de autorização abaixo, abra, faça o login e ache no Burp a volta com `code` e `state`. Veja se veio `iss`. *Esperado:* veio. Se a página `localhost:3000` não abrir, tudo bem: o código está na barra de endereço, no fim.
@@ -243,13 +245,13 @@ Na oficina, com o Keycloak do kit (`./oficina subir keycloak`, que mostra o ende
    ```
 
    ```
-   http://localhost:8080/realms/lab/protocol/openid-connect/auth?response_type=code&client_id=balcao-lab&redirect_uri=http://localhost:3000/callback&scope=openid&state=INVENTE_UM&nonce=INVENTE_OUTRO&code_challenge=COLE_O_CHALLENGE&code_challenge_method=S256
+   http://localhost:8180/realms/lab/protocol/openid-connect/auth?response_type=code&client_id=balcao-lab&redirect_uri=http://localhost:3000/callback&scope=openid&state=INVENTE_UM&nonce=INVENTE_OUTRO&code_challenge=COLE_O_CHALLENGE&code_challenge_method=S256
    ```
 
 3. Troque o código com `curl`, mandando o `verifier`. Copie só o valor de `code`, inteiro, com os pontos que ele tem no meio; `state`, `session_state` e `iss` não entram. Troque de novo o mesmo código; troque outro código com `verifier` errado. Anote as recusas. *Esperado:* a primeira devolve os tokens; a segunda, `Code not valid`; a terceira, `PKCE verification failed`. Se já a primeira der `Code not valid`, o código venceu: no Keycloak ele dura 1 minuto. Pegue outro.
 
    ```bash
-   curl -s http://localhost:8080/realms/lab/protocol/openid-connect/token \
+   curl -s http://localhost:8180/realms/lab/protocol/openid-connect/token \
      -d grant_type=authorization_code -d client_id=balcao-lab \
      -d redirect_uri=http://localhost:3000/callback \
      -d code=COLE_O_CODE -d code_verifier=COLE_O_VERIFIER

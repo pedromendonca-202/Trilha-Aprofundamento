@@ -1,0 +1,54 @@
+# Aula 3.2: dois Postgres com TLS e o mesmo nome de rede (banco.lab). Use ./kit m3 tls
+name: oficina-m3-tls
+
+x-banco: &banco
+  image: postgres:17.12-alpine3.25@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+  networks: [lab]
+  environment:
+    POSTGRES_USER: aluno
+    POSTGRES_PASSWORD: ${M3_SENHA:?use ./kit m3 tls}
+    POSTGRES_DB: lab
+  # A chave montada é do seu usuário; o Postgres só aceita chave dele, com permissão 600. Por isso a cópia.
+  entrypoint:
+    - sh
+    - -c
+    - |
+      install -d -o postgres -g postgres -m 700 /tls
+      install -o postgres -g postgres -m 600 /certs/$$QUEM.key /tls/servidor.key
+      install -o postgres -g postgres -m 644 /certs/$$QUEM.crt /tls/servidor.crt
+      echo "create table origem (quem text); insert into origem values ('$$QUEM');" > /docker-entrypoint-initdb.d/origem.sql
+      exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/tls/servidor.crt -c ssl_key_file=/tls/servidor.key
+  volumes: ["./gerado:/certs:ro"]
+  tmpfs: ["/var/lib/postgresql/data"]
+  mem_limit: 192m
+  healthcheck:
+    test: ["CMD-SHELL", "psql -h 127.0.0.1 -U aluno -d lab -tAc 'select quem from origem' | grep -q ."]
+    interval: 2s
+    timeout: 3s
+    retries: 40
+
+services:
+  banco-real:
+    <<: *banco
+    container_name: m3-banco-real
+    environment: { POSTGRES_USER: aluno, POSTGRES_PASSWORD: "${M3_SENHA}", POSTGRES_DB: lab, PGPASSWORD: "${M3_SENHA}", QUEM: real }
+
+  banco-impostor:
+    <<: *banco
+    container_name: m3-banco-impostor
+    environment: { POSTGRES_USER: aluno, POSTGRES_PASSWORD: "${M3_SENHA}", POSTGRES_DB: lab, PGPASSWORD: "${M3_SENHA}", QUEM: impostor }
+
+  psql:
+    image: postgres:17.12-alpine3.25@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+    container_name: m3-psql
+    networks: [lab]
+    working_dir: /certs
+    environment: { PGUSER: aluno, PGDATABASE: lab, PGPASSWORD: "${M3_SENHA}", PGCONNECT_TIMEOUT: "10" }
+    volumes: ["./gerado/ca-kit.crt:/certs/ca-kit.crt:ro"]
+    entrypoint: ["sleep", "infinity"]
+    init: true
+    mem_limit: 64m
+
+networks:
+  lab:
+    external: true

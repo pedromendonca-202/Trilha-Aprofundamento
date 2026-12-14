@@ -1,0 +1,8 @@
+# O Threat Dragon manda o navegador trocar http por https (upgrade-insecure-requests e HSTS). Aqui não há
+# TLS: pelo IP da VM a página ficaria em branco. A borda tira só isso; o resto da política continua.
+:80 {
+	reverse_proxy threat-dragon:3000 {
+		header_down Content-Security-Policy ";?\s*upgrade-insecure-requests" ""
+		header_down -Strict-Transport-Security
+	}
+}

@@ -298,6 +298,8 @@ Conte no marco `terceiros`, depois da explicação do SRI, e pergunte: SRI teria
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada, e o kit não tem outro alvo para esta aula. Os quatro passos valem hoje num projeto Next.js vazio, como explica o último parágrafo desta seção. Quem não quer montar o projeto agora faz só o passo 4 e vê uma CSP ser contornada no lab gratuito [Reflected XSS protected by CSP, with CSP bypass](https://portswigger.net/web-security/cross-site-scripting/content-security-policy/lab-csp-bypass), da PortSwigger, que é difícil: vale ler a solução depois de tentar. Repetir no Balcão fica para depois, sem prejuízo da aula.
+
 Na oficina, no navegador do Burp. É ★. Uns 60 minutos, fora da sala.
 
 1. No Balcão, some ao `proxy.ts` a CSP estrita com nonce, como `Content-Security-Policy-Report-Only` (troque o nome nas duas linhas `set`). O arquivo já renova a sessão do Supabase: acrescente, não substitua. Como o Balcão roda em modo de desenvolvimento, `script-src` precisa também de `'unsafe-eval'`, e `style-src`, de `'unsafe-inline'` no lugar do nonce: é o que a doc do Next.js usa em desenvolvimento. Navegue por loja, painel e chatbot e anote as violações no console. *Esperado:* aparecem pelo menos as chamadas ao Supabase, e você soma os endereços em `connect-src`. *Se o login parar:* a sessão deixou de ser renovada; volte e veja se a resposta que leva os cookies é a mesma que leva a CSP. Ajuste até não haver violação legítima.

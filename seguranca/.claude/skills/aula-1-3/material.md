@@ -1,6 +1,6 @@
 # Material da aula 1.3: o esqueleto do `modelo-de-ameacas.md`
 
-Apoio para o laboratório. Você mostra a estrutura quando ele for começar; não preenche nada por ele. O arquivo é escrito na caixa, em `~/oficina/modelo-de-ameacas.md`, e guardado no host em `oficina-seguranca/` com `multipass transfer`, porque a trilha volta a ele (9.1, P9, 14.2 e PF) e restaurar o snapshot o apagaria. O formato das tabelas é fixo porque o `./oficina conferir 1.3` lê o arquivo: nomes das seções, colunas e ids precisam bater.
+Apoio para o laboratório. Você mostra a estrutura quando ele for começar; não preenche nada por ele. O arquivo é escrito na caixa, em `~/oficina/modelo-de-ameacas.md`, e guardado no computador, em `oficina-seguranca/`, pelo comando do passo 7, porque a trilha volta a ele (9.1, P9, 14.2 e PF) e refazer a caixa o apagaria. O formato das tabelas é fixo porque o `./oficina conferir 1.3` lê o arquivo: nomes das seções, colunas e ids precisam bater.
 
 ## STRIDE por elemento (a regra de bolso)
 
@@ -40,7 +40,7 @@ Versão: <data> · Quem modelou: <nome> · Sistema: real | Balcão
 
 ### Diagrama
 
-<Mermaid (flowchart) ou o nome do JSON do Threat Dragon, guardado em oficina-seguranca/ no host, com as fronteiras desenhadas.>
+<Mermaid (flowchart) ou o nome do JSON do Threat Dragon, guardado em oficina-seguranca/ no computador, com as fronteiras desenhadas.>
 
 ## 2. Fronteiras de confiança
 
@@ -58,7 +58,7 @@ Entradas não confiáveis, uma linha cada: <o que o LLM devolve, o que chega no 
 
 ## 4. Árvore de ataque (uma, para o objetivo que mais assusta)
 
-<Lista com hífens, fora de bloco de código: objetivo na raiz; caminhos com OU e E; a folha mais barata marcada.>
+<Em lista com hífens: objetivo na raiz; caminhos com OU e E; a folha mais barata marcada.>
 
 ## 5. Top 5
 
@@ -72,7 +72,7 @@ Entradas não confiáveis, uma linha cada: <o que o LLM devolve, o que chega no 
 
 ## A árvore da seção 4, em lista
 
-Na aula a árvore aparece num bloco de código, só para alinhar o desenho. No arquivo, escreva a árvore como lista com hífens, fora de bloco de código: o conferidor não lê o que está dentro do bloco. O recuo mostra quem está embaixo de quem. A forma é esta, com o exemplo da aula (copie só as linhas, sem as crases em volta):
+Na aula a árvore aparece desenhada num bloco de código. No arquivo, o mais simples é a lista com hífens (o conferidor também aceita bloco de código e Mermaid). O recuo mostra quem está embaixo de quem. A forma é esta, com o exemplo da aula (copie só as linhas, sem as crases em volta):
 
 ```markdown
 - OBJETIVO: ler a agenda e os telefones de outra barbearia
@@ -112,6 +112,6 @@ A fronteira entre dois clientes na mesma tabela não tem caixa nem seta: ela só
 
 ## O que o conferidor checa (e o que só você confere)
 
-O `./oficina conferir 1.3` confere a forma: as seis seções existem; todo fluxo com "sim" em "cruza fronteira" aparece como alvo de ao menos uma linha da tabela STRIDE; há a linha "Entradas não confiáveis" citando o LLM, o webhook e as automações (ou dizendo que o sistema não tem um deles); a árvore da seção 4 está escrita, fora de bloco de código; o top 5 tem cinco linhas com dono e ação preenchidos; e não há nada com cara de chave ou token no arquivo. O que ele não confere, e você confere: se as ameaças são do sistema dele e concretas ("um bot dispara mil pedidos por minuto") em vez de rótulo ("tampering no fluxo"), e se a fronteira entre tenants aparece quando o sistema tem mais de um cliente no mesmo banco.
+O `./oficina conferir 1.3` confere a forma: as seis seções existem; todo fluxo com "sim" em "cruza fronteira" aparece como alvo de ao menos uma linha da tabela STRIDE; há a linha "Entradas não confiáveis" citando o LLM, o webhook e as automações (ou dizendo que o sistema não tem um deles); a árvore da seção 4 está escrita; o top 5 tem cinco linhas com dono e ação preenchidos; e não há nada com cara de chave ou token no arquivo. O que ele não confere, e você confere: se as ameaças são do sistema dele e concretas ("um bot dispara mil pedidos por minuto") em vez de rótulo ("tampering no fluxo"), e se a fronteira entre tenants aparece quando o sistema tem mais de um cliente no mesmo banco.
 
 Se o `conferir 1.3` não existir no kit dele, passem por esta mesma lista à mão, na ordem: seções, setas que cruzam fronteira, linha das entradas não confiáveis, árvore, top 5. Leva cinco minutos e vale o mesmo.

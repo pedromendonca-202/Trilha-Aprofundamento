@@ -1,0 +1,15 @@
+{
+  // Para abrir a mesma caixa pelo VS Code (opcional). Leia antes a parte "VS Code" do README.md desta pasta:
+  // os dois "dev.containers.*" precisam estar nas SUAS configurações; aqui dentro eles não têm efeito.
+  "name": "Oficina da trilha Segurança",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "caixa",
+  "workspaceFolder": "/home/ubuntu/oficina",
+  "remoteUser": "ubuntu",
+  // A caixa tem usuário próprio: não trocar o uid para o do seu computador.
+  "updateRemoteUserUID": false,
+  "overrideCommand": false,
+  "shutdownAction": "none",
+  // A extensão repassa o agente SSH do seu computador. Zerado para tudo que o VS Code abrir aqui dentro.
+  "remoteEnv": { "SSH_AUTH_SOCK": "", "GIT_ASKPASS": "", "VSCODE_GIT_IPC_HANDLE": "", "VSCODE_GIT_ASKPASS_NODE": "", "VSCODE_GIT_ASKPASS_MAIN": "" }
+}

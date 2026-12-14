@@ -308,6 +308,8 @@ Foi exatamente isso: arquivo é dado, e bucket sem regra é tabela sem RLS. Duas
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada, e a PortSwigger não tem laboratório de Supabase. O que vale hoje é o sistema da ótica, no fim desta seção, montado na caixa, que já tem a Supabase CLI: ele põe os trechos errados da aula um a um, vê o linter acusar (ou não) com o comando do passo 1, e corrige. Com o Docker Desktop, o Studio (`54323`) não abre no navegador do computador: crie a Ana por `POST /auth/v1/signup`, com o `curl` da 5.2, dentro da caixa. Caçar as falhas num app que ele não escreveu fica para depois, sem prejuízo da aula.
+
 Na oficina, no Balcão, com o login anônimo ligado para o carrinho (é assim que ele vem). De uma hora a uma hora e meia. Você dá a classe e a funcionalidade, nunca o lugar. Tudo contra o Balcão local.
 
 1. Na pasta do Balcão, rode `supabase db advisors --type security --level info` e guarde a saída. Depois o `splinter.sql` que o kit traz, com `psql`. *Esperado:* ERROR para a policy que lê `user_metadata` e para a view, WARN para a função; na segunda saída, avisos a mais. Se não sair nada, confira na linha `Target:` qual banco ele leu.

@@ -1,0 +1,29 @@
+# Keycloak da aula 4.3, em modo de desenvolvimento. O endereço é um só, no navegador e no curl da caixa:
+# http://localhost:8180. No computador do aluno a 8080 é do Burp, então ela não pode ser a do Keycloak lá.
+# Administrador de laboratório: admin / admin-do-lab
+name: oficina-keycloak
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43
+    container_name: keycloak
+    command: start-dev --http-port=8080
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin-do-lab
+      KC_HEALTH_ENABLED: "true"
+      JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+    ports:
+      - "127.0.0.1:8180:8080"
+      - "127.0.0.1:8080:8080"    # para o curl da aula, rodado de dentro da caixa
+      - "${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:8180:8080"
+    volumes: [dados:/opt/keycloak/data]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  dados:

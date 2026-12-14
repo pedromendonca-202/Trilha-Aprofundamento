@@ -1,0 +1,4 @@
+#!/bin/sh
+# Repassa o comando ao Balcão, que fica em ~/oficina/balcao: ./balcao ajuda
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$DIR/ferramentas/oficina.mjs" balcao "$@"

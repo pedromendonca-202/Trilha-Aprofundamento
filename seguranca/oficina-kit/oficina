@@ -1,0 +1,4 @@
+#!/bin/sh
+# O comando da oficina. Rode dentro da caixa, na pasta ~/oficina/kit: ./oficina ajuda
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$DIR/ferramentas/oficina.mjs" "$@"

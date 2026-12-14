@@ -1,0 +1,35 @@
+# Juice Shop só na rede interna "lab"; a borda (proxy) é quem publica a porta, só no IP da caixa.
+# Não volta sozinho quando a VM religa: suba de novo (o IP da VM pode ter mudado).
+# Uso direto: OFICINA_IP=<ip da caixa> docker compose up -d     ou: ./oficina subir juice-shop
+name: oficina-juice-shop
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+    container_name: juice-shop
+    networks: [lab]
+    mem_limit: 768m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      # A imagem é distroless: sem shell nem curl, só o Node.
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+
+  borda:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    container_name: juice-borda
+    command: caddy reverse-proxy --from :80 --to juice-shop:3000
+    networks: [lab, default]
+    ports:
+      # Nunca publicar sem endereço: "3000:80" abriria em todas as interfaces.
+      - "${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:${JUICE_PORTA:-3000}:80"
+    depends_on: [juice-shop]
+    mem_limit: 96m
+
+networks:
+  lab:
+    external: true

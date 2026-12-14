@@ -262,6 +262,14 @@ Conte depois do marco `websocket`: é a tabela dele acontecendo, linha de baixo.
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 a 5 usam o Balcão, que ainda não foi publicado. Hoje ele faz os mesmos ataques em três labs gratuitos da PortSwigger, que autoriza o ataque (pede só uma conta), prevendo antes de cada um: chega? Leva o cookie? Dá para ler?
+
+- (b) mudar estado pela vítima: [CSRF vulnerability with no defenses](https://portswigger.net/web-security/csrf/lab-no-defenses);
+- (c) CORS que reflete qualquer origem: [CORS vulnerability with basic origin reflection](https://portswigger.net/web-security/cors/lab-basic-origin-reflection-attack);
+- (d) WebSocket: o do passo 6.
+
+Nos três a página de ataque mora em outro domínio e o ataque passa; peça que ele ache no History o `SameSite` do cookie e explique por quê. O caso do cookie `Lax` com a página em outra porta do mesmo site é o que fica para o Balcão, sem prejuízo da aula.
+
 Na oficina, no navegador do Burp. É ★. Uns 60 minutos, fora da sala. A vítima é a dona da loja de teste, logada numa aba; a página de ataque é dele, em outra porta (`./balcao atacante` serve a pasta `atacante/`). Outra porta é outra origem e o **mesmo site**: a página faz o papel de um subdomínio invadido, com uma diferença: por dividir o host, ela também lê no `document.cookie` os cookies sem `HttpOnly` da loja. Um subdomínio não leria; não use esse atalho. Antes de cada ataque, ele prevê: chega? Leva o cookie? Dá para ler?
 
 1. (a) Da página de ataque, `fetch` numa página autenticada do Balcão. *Esperado:* a requisição aparece no History com 200, e o console mostra "blocked by CORS policy".

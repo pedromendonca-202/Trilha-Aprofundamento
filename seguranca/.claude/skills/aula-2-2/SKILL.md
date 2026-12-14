@@ -179,6 +179,8 @@ Okta, setembro e outubro de 2023. Uma credencial de conta de serviço, salva no 
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada, então a correção do passo 3 fica para depois, sem prejuízo da aula. Os passos 1 e 2 ele faz no vulnerable-node do kit, que mistura os dois caminhos: na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node` (`http://127.0.0.1:8888` no Docker Desktop). Entre como `alice` / `alice123` e, em Account, clique em "Generate API token". No DevTools, anote os atributos do cookie `nodebazaar.sid` e, antes de rodar, preveja o que o console mostra em `document.cookie` e em `localStorage.nodebazaar_token`. *Esperado:* o cookie tem `HttpOnly`, então o `document.cookie` vem vazio; e o token aparece inteiro no `localStorage`, ao alcance de qualquer script. Anote também o que falta no cookie: `Secure`, `SameSite` e o prefixo `__Host-`. O passo 4 vale como está.
+
 Na oficina, no navegador do Burp, com o Balcão. Uns 20 minutos.
 
 1. Faça login na loja e no painel admin, que fica em `/admin`; as contas dos dois saem em `./balcao contas`. No DevTools, em Application, Cookies, veja os cookies de cada um e anote nome e atributos. *Esperado:* o da loja começa com `sb-` (caminho A); o do painel é do BFF do Balcão (caminho B).

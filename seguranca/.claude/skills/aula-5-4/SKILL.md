@@ -327,6 +327,8 @@ Opcional; conte depois de `fora-do-banco`, se ele trabalha com agentes. Em 2025,
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada, mas os seis passos valem hoje com o sistema das óticas da 5.3, na caixa: o último parágrafo desta seção diz o que pôr nele, e onde o texto fala em `./balcao resetar` use `supabase db reset`. Fazer o mesmo no Balcão, com mais tabelas, fica para depois, sem prejuízo da aula.
+
 Na oficina, no Balcão, com as correções das aulas 5.1 a 5.3 aplicadas (quem pulou roda `./balcao aplicar 5.1`, depois `5.2` e `5.3`). De uma hora e meia a duas. Ele pode escrever com o agente da oficina, mas antes de cada `supabase test db` diz a você o que espera ver.
 
 1. **Preparo.** Crie `supabase/tests/000-preparo.sql`, o primeiro a rodar, por ordem alfabética:

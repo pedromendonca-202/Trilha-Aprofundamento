@@ -226,6 +226,8 @@ Ligue de volta: a sessão valia a senha e o segundo fator juntos. O que teria di
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada. A falha do passo 1, o servidor que lê a identidade do token sem conferir a assinatura, ele explora hoje no lab gratuito [JWT authentication bypass via unverified signature](https://portswigger.net/web-security/jwt/lab-jwt-authentication-bypass-via-unverified-signature), da PortSwigger: troque o `sub` da carga pelo do administrador, sem reassinar. E procura a mesma falha num projeto dele, como diz o fim desta seção. A medição da revogação (passos 3 e 4) fica para depois, sem prejuízo da aula.
+
 Na oficina, contra o Balcão. Uns 40 minutos.
 
 1. Ache a rota de servidor que decide quem é o usuário sem validar o token; a funcionalidade é o relatório da loja. Entre como dona da loja Aurora no navegador de laboratório, copie o cookie que começa com `sb-` (se houver `.0` e `.1`, junte os valores), abra o JSON e troque a identidade pela do dono da outra loja, sem reassinar nada. O id dele você lê do mesmo jeito, entrando como ele: o laboratório é seu. Mande o resultado com `curl`, num cookie só, sem o `.0` no nome, e peça a **outra** loja no endereço:

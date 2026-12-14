@@ -249,6 +249,26 @@ O registro oficial do CVE anota que o Lovable contesta: para ele, proteger os da
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O Balcão ainda não foi publicado, e com ele vêm o `./balcao lab 5.2` e a parte final (o componente que conecta como `postgres`). Os cinco estados, de (a) a (e), que são o coração da aula, ele faz hoje num projeto montado à mão na caixa, que já tem a Supabase CLI: o último parágrafo desta seção diz as tabelas e os grants. A PortSwigger não tem laboratório de RLS. A parte do Balcão fica para depois, sem prejuízo da aula.
+
+Na caixa, só com as peças que esta aula usa (o download passa de 1 GB na primeira vez):
+
+```
+cd ~/oficina/kit && ./oficina parar tudo
+mkdir -p ~/oficina/rls && cd ~/oficina/rls && supabase init
+supabase start -x studio,realtime,storage-api,imgproxy,edge-runtime,logflare,vector,postgres-meta,mailpit
+```
+
+*Esperado:* no fim, uma tabela com a URL do banco e a chave `Publishable`. Se o `supabase init` perguntar algo, Enter aceita o padrão. O SQL entra com `psql postgresql://postgres:postgres@127.0.0.1:54322/postgres`. Se o primeiro `curl` depois de criar as tabelas vier com `PGRST205`, a API ainda não as viu: espere alguns segundos. Ana e Beto nascem pela API, porque o Studio não sobe aqui:
+
+```
+PUB=COLE_A_CHAVE_PUBLISHABLE
+curl -s -X POST http://127.0.0.1:54321/auth/v1/signup -H "apikey: $PUB" \
+  -H 'content-type: application/json' -d '{"email":"ana@a.test","password":"senha-do-lab"}'
+```
+
+`supabase stop`, na mesma pasta, desliga e guarda os dados.
+
 Na oficina, com Supabase local (`supabase start`; API em `127.0.0.1:54321`, banco em `54322`) e o projeto `rls-notas`, que o kit prepara com `./balcao lab 5.2`: as tabelas `notas`, `membros` e `organizacoes`, com os grants que todo projeto antigo tem, as organizações A e B e as usuárias `ana@a.test` (de A) e `beto@b.test` (de B). Leva cerca de uma hora; combine que ele faça fora do relógio da aula. Antes de cada passo, ele diz o que espera; depois guarda o comando e a saída.
 
 - (a) **Sem RLS.** `curl` só com a chave publicável em `notas`. *Esperado:* todas as notas, de A e de B. Se vier `42501`, falta o grant para `anon`.

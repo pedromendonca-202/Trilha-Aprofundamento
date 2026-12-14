@@ -1,0 +1,40 @@
+# Caixa da oficina em contêiner. Suba com: node devcontainer/caixa.mjs subir
+name: oficina-caixa
+
+services:
+  caixa:
+    build:
+      context: ..
+      dockerfile: devcontainer/Dockerfile
+    image: oficina-caixa:local
+    container_name: oficina-caixa
+    hostname: oficina
+    # Custo assumido: Docker dentro de contêiner exige privilégio. Quem tiver root aqui dentro tem um
+    # caminho até a VM do Docker Desktop. É uma caixa mais fraca que a VM do Multipass (README.md).
+    # O que ela nunca faz: montar /var/run/docker.sock ou qualquer pasta do seu computador.
+    privileged: true
+    stop_grace_period: 30s
+    environment:
+      OFICINA_PASSAGENS: "3000 3001 4000 4400 5678 8000 8025 45401 45403 45404"
+    ports:
+      # Serviços que a trilha abre em http://localhost (o navegador só trata localhost como contexto seguro).
+      - "127.0.0.1:4000:14000"    # servidor de escuta
+      - "127.0.0.1:8000:18000"    # exemplo de passkeys (4.5)
+      # Alvos: abra por http://127.0.0.1:<porta>, para os cookies não se misturarem com os do Balcão.
+      - "127.0.0.1:3080:3000"     # Juice Shop
+      - "127.0.0.1:8888:8888"     # vulnerable-node
+      - "127.0.0.1:8082:8082"     # Threat Dragon
+      - "127.0.0.1:4304:4304"     # serviço de JWT (3.4)
+      - "127.0.0.1:8180:8180"     # Keycloak (4.3). Nunca a 8080: no computador do aluno ela é do Burp
+    volumes:
+      - casa:/home/ubuntu
+      - docker:/var/lib/docker
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  casa:
+  docker:
