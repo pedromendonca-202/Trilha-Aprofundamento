@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Três cuidados que valem para a aula inteira. Primeiro: a documentação do Claude Code muda quase toda semana e cita versão mínima para muita coisa (credenciais escondidas no sandbox, `strictAllowlist`, as travas contra configuração de repositório). Tudo aqui foi lido entre 11 e 13/12/2026, e nesse intervalo a página de sandboxing foi dividida em quatro; antes de afirmar um detalhe, abra a página, e se o `claude --version` dele for antigo, o comportamento pode não existir. Segundo: o que vale para o Claude Code vale como ideia para Cursor, Gemini CLI e Codex, mas não com estes nomes de chave; se ele usa outro agente, a pergunta é onde fica cada uma das quatro camadas (regra, sandbox, hook, política que o repositório não muda) no agente dele. Terceiro: nada destas páginas autoriza rodar `--dangerously-skip-permissions` fora de caixa descartável, nem quando a página da Trail of Bits diz que é o modo deles: eles o pagam com sandbox.
+Três cuidados que valem para a aula inteira. Primeiro: a documentação do Claude Code muda quase toda semana e cita versão mínima para muita coisa (credenciais escondidas no sandbox, `strictAllowlist`, as travas contra configuração de repositório). Tudo aqui foi lido entre 11 e 14/12/2026, e nesse intervalo a página de sandboxing foi dividida em quatro; antes de afirmar um detalhe, abra a página, e se o `claude --version` dele for antigo, o comportamento pode não existir. Segundo: o que vale para o Claude Code vale como ideia para Cursor, Gemini CLI e Codex, mas não com estes nomes de chave; se ele usa outro agente, a pergunta é onde fica cada uma das quatro camadas (regra, sandbox, hook, política que o repositório não muda) no agente dele. Terceiro: nada destas páginas autoriza rodar `--dangerously-skip-permissions` fora de caixa descartável, nem quando a página da Trail of Bits diz que é o modo deles: eles o pagam com sandbox.
 
 ## Citadas
 
@@ -21,6 +21,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 Use o Willison só para relembrar as três pernas; ele já leu na 9.2. A página de Security é o mapa da aula: cada camada que ela lista é um marco.
 
 **marco `permissoes`**
+
+- **Anthropic, *Choose a permission mode*** — Claude Code Docs, sem data · ~5 min de leitura (a tabela do começo e "Which mode a session starts in")
+  https://code.claude.com/docs/en/permission-modes
+  Os seis modos numa tabela, o `auto` como ponto de partida no terminal e no VS Code, e o aviso de que o bypass é só para contêiner ou VM.
 
 - **Anthropic, *Configure permissions*, seção "What a Bash rule doesn't match"** — Claude Code Docs, sem data · ~3 min de leitura (a seção)
   https://code.claude.com/docs/en/permissions#bash-rule-limits
@@ -54,9 +58,21 @@ A precedência de chaves simples (gerenciada, linha de comando, local, projeto, 
   https://github.com/anthropics/sandbox-runtime
   O componente aberto por baixo do sandbox do Claude Code, que serve para cercar qualquer processo, inclusive servidores MCP locais, sem contêiner.
 
-A página "Set up Bash sandboxing", na seção "Allow a website or server", avisa para evitar domínio amplo como `github.com`, porque um comando pode mandar para um host liberado tudo o que leu. É a resposta da pergunta de aplicação: para o push, o caminho é o agente não ter o push (fazê-lo ele mesmo, ou pedir confirmação), não abrir o domínio.
+- **Anthropic, *Set up Bash sandboxing*** — Claude Code Docs, sem data · ~8 min de leitura
+  https://code.claude.com/docs/en/sandbox-setup
+  Ligar, testar com os dois comandos que a aula mostra, recusar site fora da lista, esconder credenciais e fechar a nova tentativa fora da cerca.
+
+A seção "Allow a website or server" dessa última página avisa para evitar domínio amplo como `github.com`, porque um comando pode mandar para um host liberado tudo o que leu. É a resposta da pergunta de aplicação: para o push, o caminho é o agente não ter o push (fazê-lo ele mesmo, ou pedir confirmação), não abrir o domínio.
 
 **marco `hooks`**
+
+- **Anthropic, *Hooks reference*, seção "Block the action when a hook fails"** — Claude Code Docs, sem data · ~3 min de leitura (a seção)
+  https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+  O detalhe que derruba política escrita com pressa: hook que falha deixa a ação seguir, a não ser com `"onFailure": "block"` (versão 2.1.295 em diante).
+
+- **Anthropic, *Deploy managed settings*** — Claude Code Docs, sem data · ~5 min de leitura (o começo e a tabela de arquivos)
+  https://code.claude.com/docs/en/managed-settings
+  Onde mora a configuração gerenciada em cada sistema e por que nada abaixo dela a desfaz.
 
 - **Anthropic, *Hooks reference*, seção "PreToolUse decision control"** — Claude Code Docs, sem data · ~5 min de leitura (a seção)
   https://code.claude.com/docs/en/hooks#pretooluse-decision-control
@@ -67,6 +83,10 @@ A página "Set up Bash sandboxing", na seção "Allow a website or server", avis
   A frase que motiva a política gerenciada: o `disableAllHooks` do projeto vence o do usuário, e só o nível gerenciado protege os hooks gerenciados.
 
 **marco `extensoes`**
+
+- **Anthropic, *Plugin security and trust*** — Claude Code Docs, sem data · ~6 min de leitura
+  https://code.claude.com/docs/en/plugins/security
+  O que um plugin pode trazer, o que roda fora das regras e do sandbox, e a lista do que ler antes de instalar. A tabela da aula sai daqui.
 
 - **Trail of Bits, *claude-code-config*** — GitHub, sem licença declarada · ~15 min de leitura (o README)
   https://github.com/trailofbits/claude-code-config
@@ -100,4 +120,10 @@ O artigo não diz qual CVE é qual falha: não atribua. O ponto para o aluno é 
   https://www.youtube.com/watch?v=TWhKGqYQT9g&hl=en&persist_hl=1&t=1108s
   Os caminhos por onde um agente comprometido manda dado para fora, inclusive por consulta DNS, que é o motivo de o sandbox cortar a rede inteira e não só o `curl`.
 
-Ofereça o primeiro trecho depois da previsão do `deputado-com-shell`, e o segundo depois da pergunta de aplicação do `sandbox`. O áudio da palestra é ruim em alguns momentos, e o próprio autor avisa isso na descrição. Para quem quiser a palestra inteira no fechamento, o capítulo "Agent configuration attacks" (31:48) é o que mais conversa com o caso real.
+Se for oferecer uma coisa só, que seja o texto do Willison, no fechamento. Dos vídeos, ofereça o primeiro trecho depois da previsão do `deputado-com-shell`, e o segundo depois da pergunta de aplicação do `sandbox`. O áudio da palestra é ruim em alguns momentos, e o próprio autor avisa isso na descrição. Para quem quiser a palestra inteira no fechamento, o capítulo "Agent configuration attacks" (31:48) é o que mais conversa com o caso real.
+
+**fechamento**
+
+- **Simon Willison, *Living dangerously with Claude*** — simonwillison.net, 22/10/2025 · ~8 min de leitura
+  https://simonwillison.net/2025/Oct/22/living-dangerously-with-claude/
+  A melhor porta de entrada para quem usa agente todo dia: por que rodar sem perguntas é tão bom, por que é tão perigoso, e por que a saída dele é o sandbox, com a rede como a parte difícil. Palestra em slides comentados, sem jargão.

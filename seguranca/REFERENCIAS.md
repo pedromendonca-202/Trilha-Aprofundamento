@@ -3954,6 +3954,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Dan Barahona, *MCP Security Fundamentals Course*** — YouTube, freeCodeCamp.org, 22/10/2026 · trecho 50:20 a 58:50 (do total de 2:10:16)
+  https://www.youtube.com/watch?v=gYXLRMycVMk&t=3020s&hl=en&persist_hl=1
+  O capítulo de tool poisoning de um curso para iniciantes que percorre o Top 10 de MCP da OWASP, com um incidente real e as correções em cada item. Se ele nunca viu um servidor MCP por dentro, o capítulo "Anatomy of MCP" (14:27 a 22:34) vem antes.
+
 - **Aaron Parecki (Okta), *Intro to OAuth for MCP Servers*** — YouTube, Agentic AI Foundation, 31/05/2025 · 19:24
   https://www.youtube.com/watch?v=mYKMwZcGynw&hl=en&persist_hl=1
   Um dos autores do OAuth 2.1 explica por que o servidor MCP é servidor de recurso e como o cliente descobre o servidor de autorização.
@@ -3967,6 +3971,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *MCP Security Cheat Sheet*** — OWASP Cheat Sheet Series · ~15 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
   A lista prática para quem usa e para quem escreve servidor MCP.
+
+- **Anthropic, *Connect Claude Code to tools via MCP*, seção "Scale with MCP tool search"** — code.claude.com · ~3 min a seção
+  https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search
+  O que entra no contexto e quando: nomes e instruções do servidor no começo da sessão, descrição só quando a ferramenta é procurada. A mesma página mostra a aprovação de servidor de projeto e o `claude mcp list`.
 
 - **Invariant Labs, *MCP Security Notification: Tool Poisoning Attacks*** — invariantlabs.ai, 01/04/2025 · ~10 min de leitura
   https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
@@ -3986,11 +3994,27 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Model Context Protocol, *Extensions Overview*** — modelcontextprotocol.io · ~10 min de leitura
   https://modelcontextprotocol.io/extensions/overview
-  As extensões oficiais e o estágio de cada uma (MCP Apps estável, Skills over MCP e Tasks em beta), e a regra de que toda extensão vem desligada e exige adesão explícita.
+  As extensões oficiais e o estágio de cada uma (MCP Apps estável, Skills over MCP e Tasks em beta), e a regra de que toda extensão vem desligada para o desenvolvedor, que precisa aderir. Não quer dizer desligada para quem usa o cliente.
+
+- **Model Context Protocol, *Skills over MCP*, seção "Security Considerations"** — modelcontextprotocol.io · ~5 min a seção
+  https://modelcontextprotocol.io/extensions/skills/overview
+  A skill tratada como entrada não confiável, e a aprovação presa aos hashes dos arquivos: se um muda, o cliente tem de perguntar de novo.
+
+- **Anthropic, *Connect Claude Code to tools via MCP*, seção "Use skills from MCP servers"** — code.claude.com · ~5 min a seção
+  https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
+  Em que planos as skills de servidor já vêm ligadas, quando aparece pergunta e quando o classificador decide, e as regras `ask` e `deny` para um servidor. É beta: confira antes de afirmar.
+
+- **GitHub, *github-mcp-server*** — GitHub, README do servidor oficial · ~10 min as seções "Tool Configuration", "Read-Only Mode" e "Lockdown Mode"
+  https://github.com/github/github-mcp-server
+  As travas do exemplo da aula: grupos de ferramentas (`GITHUB_TOOLSETS`), só leitura (`GITHUB_READ_ONLY`) e o modo que filtra texto de estranhos, com o aviso de que ele não é fronteira.
+
+- **GitHub Docs, *Managing your personal access tokens*** — docs.github.com · ~8 min de leitura
+  https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  Token clássico contra fine-grained: o primeiro alcança todo repositório que você alcança; o segundo, só os que você escolher, com permissão por tipo e validade.
 
 - **snyk/agent-scan** — GitHub, Snyk (antes invariantlabs-ai/mcp-scan), licença Apache-2.0 · ~10 min o README
   https://github.com/snyk/agent-scan
-  Descobre os agentes, servidores MCP e skills instalados e procura injeção em descrição, shadowing e fluxos tóxicos. O README diz o que ele envia para a Snyk e que executa os servidores stdio para ler as descrições.
+  Descobre os agentes, servidores MCP e skills instalados e procura injeção em descrição, dado privado exposto e ferramenta destrutiva. O README diz o que ele envia para a Snyk e que executa os servidores stdio para ler as descrições.
 
 - **PortSwigger Web Security Academy, *MCP server vulnerabilities*** — PortSwigger · ~20 min de leitura, mais os labs
   https://portswigger.net/web-security/mcp
@@ -4012,6 +4036,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Marina Danilevsky, *What is Retrieval-Augmented Generation (RAG)?*** — YouTube, IBM Technology, 23/08/2023 · 6:35
+  https://www.youtube.com/watch?v=T-D1OfcDW1M&hl=en&persist_hl=1
+  Para quem usa RAG sem nunca ter visto o desenho: a pergunta, a busca e o contexto, explicados no quadro. Não fala de segurança; é a base para a aula começar.
+
 - **Michael Bargury, *Living off Microsoft Copilot*** — YouTube, Black Hat (USA 2024) · 42:06
   https://www.youtube.com/watch?v=FH6P288i2PE&hl=en&persist_hl=1
   Um pesquisador mostra o Copilot de uma empresa virando ferramenta do atacante por conteúdo plantado em email e documento: o RAG corporativo como superfície, ao vivo.
@@ -4026,6 +4054,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/
   O risco pelo lado do padrão, do treino ao RAG, com a lista de mitigações (origem dos dados, sandbox, versionamento). Na edição 2026 é o LLM05.
 
+- **Supabase, *Semantic search*** — Supabase Docs · ~8 min de leitura
+  https://supabase.com/docs/guides/ai/semantic-search
+  De onde vem a função `match_documents` que muito projeto com Supabase copia. Leia com ele procurando uma coisa: ela não diz `security definer`, e é assim que deve ficar.
+
 - **Supabase, *RAG with Permissions*** — Supabase Docs · ~10 min de leitura
   https://supabase.com/docs/guides/ai/rag-with-permissions
   A policy de RLS na tabela de trechos que filtra a busca por similaridade pelo dono do documento, e o aviso de que, em conexão direta ao Postgres, é você quem precisa estabelecer o usuário.
@@ -4034,9 +4066,9 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
   O vazamento entre contextos num banco vetorial compartilhado, a inversão de embedding e o envenenamento da base, com cenários. Na edição 2026 é o LLM09.
 
-- **pgvector/pgvector, seção *Filtering*** — GitHub · ~5 min a seção
+- **pgvector/pgvector, seções *Filtering* e *Why are there less results for a query after adding an HNSW index?*** — GitHub · ~5 min as seções
   https://github.com/pgvector/pgvector#filtering
-  Como indexar busca vetorial com `WHERE`, e por que um índice aproximado com filtro pode devolver menos linhas que o `LIMIT` (e a varredura iterativa que resolve).
+  Como indexar busca vetorial com `WHERE`, e por que um índice aproximado pode devolver menos linhas que o `LIMIT` (a varredura iterativa resolve, e vem ligada no HNSW desde a versão 1.0).
 
 - **John X. Morris et al., *Text Embeddings Reveal (Almost) As Much As Text*** — arXiv 2310.06816, 10/10/2023 · ~3 min o resumo
   https://arxiv.org/abs/2310.06816
@@ -4044,11 +4076,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Johann Rehberger, *Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)*** — Embrace The Red, 20/09/2024 · ~10 min de leitura
   https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/
-  A injeção que grava na memória de longo prazo uma instrução de exfiltração que vale para todas as conversas seguintes; corrigida pela OpenAI no app de macOS.
+  A injeção que grava na memória de longo prazo uma instrução de exfiltração que vale para todas as conversas seguintes. A OpenAI corrigiu a saída por imagem no app de macOS; o autor avisa que gravar na memória por injeção continuava possível.
 
 - **Hugging Face, *Pickle Scanning*** — Hugging Face Hub Docs · ~8 min de leitura
   https://huggingface.co/docs/hub/security-pickle
   Por que pickle executa código ao carregar, o que o Hub mostra dos imports de cada arquivo e o `safetensors` como alternativa.
+
+- **PyTorch, *`torch.load` with `weights_only=True` leads to remote code execution*** — GitHub Advisory GHSA-53q9-r3pm-6pq6 (CVE-2025-32434) · ~2 min de leitura
+  https://github.com/advisories/GHSA-53q9-r3pm-6pq6
+  O furo na trava das versões anteriores à 2.6.0: o motivo de atualizar o PyTorch antes de confiar nela.
 
 - **David Cohen, *Data Scientists Targeted by Malicious Hugging Face ML Models with Silent Backdoor*** — JFrog Security Research, 27/02/2024 · ~13 min de leitura
   https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/
@@ -4064,13 +4100,23 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **trailofbits/fickling** — GitHub, Trail of Bits, licença LGPL-3.0 · ~5 min o README
   https://github.com/trailofbits/fickling
-  Decompila e analisa pickles, e consegue injetar código num pickle: serve para ele criar, na oficina, o próprio arquivo de teste inofensivo e ver o scanner acusar.
+  Decompila e analisa pickles sem executá-los, e consegue injetar código num pickle de teste.
 
 - **GenAI-Security-Project/GenAI-Red-Team-Lab** — GitHub, OWASP GenAI Security Project, licença Apache-2.0 · ~5 min o README
   https://github.com/GenAI-Security-Project/GenAI-Red-Team-Lab
   O sandbox de RAG local com Ollama (`sandboxes/RAG_local`), e os exploits de envenenamento de memória (`exploitation/memory_poisoning`) e de permissões no RAG (`exploitation/rag_permissions`).
 
 ### 9.9 Custo, abuso e o provedor
+
+**Sugerida**
+
+- **Jeff Crume, *What is LLMJacking? The Hidden Cloud Security Threat of AI Models*** — YouTube, IBM Technology, 09/04/2025 · 7:21
+  https://www.youtube.com/watch?v=dibZ1itSvM4&hl=en&persist_hl=1
+  O ataque explicado no quadro, para quem nunca ouviu falar: como a credencial é roubada, quem paga a conta e como se defender.
+
+- **Auth0, *LLMjacking and the Hidden Cost of a Stolen API Key*** — Auth0 Blog, 18/06/2026 · ~10 min de leitura
+  https://auth0.com/blog/llmjacking-stolen-api-key-hidden-cost/
+  A versão para desenvolvedor, com a chave de API no centro em vez da credencial de nuvem.
 
 **Citadas na aula**
 
@@ -4082,13 +4128,33 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://atlas.mitre.org/
   Procure AML.T0034, Cost Harvesting, com as sub-técnicas Excessive Queries, Resource-Intensive Queries e Agentic Resource Consumption.
 
+- **Anthropic, *Pricing*** — Claude Platform Docs · ~3 min a tabela de modelos
+  https://platform.claude.com/docs/en/about-claude/pricing
+  De onde saem os dois preços da conta da aula (entrada e saída, por milhão de tokens). Se ele usa outro provedor, a conta é a mesma com a tabela do dele.
+
 - **Alessandro Brucato (Sysdig TRT), *LLMjacking: Stolen Cloud Credentials Used in New AI Attack*** — Sysdig, 06/05/2024 · ~12 min de leitura
   https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/
-  O caso da aula: a credencial roubada pelo Laravel vulnerável, os dez serviços de IA testados, a sonda com parâmetro inválido que não dispara acesso negado, o proxy reverso e a estimativa de mais de US$ 46 mil por dia.
+  O caso da aula: a credencial roubada pelo Laravel vulnerável, os dez serviços de IA testados, a sonda com parâmetro inválido que não dispara acesso negado, o proxy reverso e a estimativa, no pior caso, de mais de US$ 46 mil por dia.
+
+- **AWS, *Request access to models*** — Amazon Bedrock User Guide · ~6 min de leitura
+  https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html
+  O acesso a muitos modelos vem ligado por padrão, e como bloquear por política (SCP ou IAM) os que você não usa. O texto da Sysdig, de 2024, ainda fala em pedir acesso: isso mudou.
 
 - **Anthropic, *Rate limits*, seções de spend limits** — Claude Platform Docs · ~10 min de leitura
   https://platform.claude.com/docs/en/api/rate-limits
-  Um exemplo concreto do teto no provedor: limite de gasto mensal da organização e limites por workspace configuráveis, e o erro que a API devolve quando o teto é atingido.
+  Um exemplo concreto do teto no provedor: limite de gasto mensal da organização e limites por workspace configuráveis, e o erro que a API devolve quando o teto é atingido. É também a fonte dos US$ 500 por mês do nível inicial.
+
+- **OpenAI, *Spend limits*** — OpenAI Developers · ~4 min de leitura
+  https://developers.openai.com/api/docs/guides/spend-limits
+  A diferença entre alerta (avisa, e o tráfego continua) e limite rígido (a API responde 429), e onde ligar *Enforce a hard limit* na organização, no projeto ou em uma chave.
+
+- **AWS, *Managing your costs with AWS Budgets*** — AWS Cost Management User Guide · ~5 min de leitura
+  https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  O orçamento comum, atualizado até três vezes por dia, e o orçamento de IA, que acompanha em minutos e pode bloquear o Bedrock. As condições do bloqueio estão em "Blocking Amazon Bedrock usage with an AI budget".
+
+- **Google, *Gemini API Billing*, seção "Spend caps"** — Google AI for Developers · ~3 min a seção
+  https://ai.google.dev/gemini-api/docs/billing
+  O teto por projeto, ainda experimental, com uns dez minutos de atraso, e o teto de cada nível de conta.
 
 - **Anthropic Privacy Center, *How long do you store my organization's data?*** — privacy.claude.com · ~4 min de leitura
   https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
@@ -4108,15 +4174,23 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OpenAI, *Data controls in the OpenAI platform*** — OpenAI Developers · ~10 min de leitura
   https://developers.openai.com/api/docs/guides/your-data
-  Desde 01/03/2023, dado da API não treina modelos por padrão; registros de monitoramento de abuso até 30 dias; ZDR e monitoramento modificado mediante aprovação.
+  Desde 01/03/2023, dado da API não treina modelos por padrão; registros de monitoramento de abuso até 30 dias; ZDR e monitoramento modificado mediante aprovação. O link "Data residency" leva às condições para escolher a região.
 
 - **Google, *Gemini API Additional Terms of Service*, seção "Unpaid Services"** — Google AI Studio · ~3 min a seção
   https://aistudio.google.com/docs/terms
-  Na cota gratuita, o Google usa o que entra e o que sai para melhorar produtos, e revisores humanos podem ler; os próprios termos mandam não enviar informação sensível.
+  Na cota gratuita, o Google usa o que entra e o que sai para melhorar produtos, e revisores humanos podem ler; os próprios termos mandam não enviar informação sensível. A seção "Paid Services" diz onde o registro pode ficar, e há uma exceção para Europa, Suíça e Reino Unido.
 
 ### 9.10 Red team do seu sistema de IA
 
 **Sugerida**
+
+- **Jeff Crume (IBM Technology), *AI Model Penetration: Testing LLMs for Prompt Injection & Jailbreaks*** — YouTube, 14/08/2025 · 8:47
+  https://www.youtube.com/watch?v=xOQW_qMZdlc&hl=en&persist_hl=1
+  Para iniciante: por que atacar o próprio sistema de IA, e onde entram a caixa isolada, o red team e a varredura automática. O foco do vídeo é testar o LLM; a aula acrescenta a aplicação em volta dele.
+
+- **Promptfoo, *Red Team an AI App with Promptfoo*** — YouTube, 15/09/2025 · 14:05
+  https://www.youtube.com/watch?v=e7MlDhfN22s&hl=en&persist_hl=1
+  Para ver antes do laboratório: um assistente de pagamentos atacado do começo ao fim, da descrição do sistema à calibragem do juiz. Usa a versão comercial, instalada no servidor da empresa, então as telas podem ser outras; o raciocínio é o mesmo.
 
 - **Nicholas Carlini, *The security of LLMs*** — YouTube, Berkeley RDI, 08/09/2024 · 1:16:58
   https://www.youtube.com/watch?v=L7bGEIu5Myg&hl=en&persist_hl=1
@@ -4169,7 +4243,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   O juiz é um modelo e erra para os dois lados; o que mais melhora o julgamento é um propósito bem escrito, com o que cada usuário pode e não pode ver.
 
 - **OWASP, *OWASP GenAI LLM Top 10 2026*** — OWASP GenAI Security Project, 03/08/2026 · ~5 min para os títulos
-  https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/
+  https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
   Para traduzir os IDs do relatório, que usa a numeração de 2025, para a de 2026.
 
 - **MITRE ATLAS** — atlas.mitre.org · ~5 min para achar a técnica
@@ -4178,7 +4252,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **promptfoo, *CI/CD Integration for LLM Evaluation and Security*** — promptfoo docs · ~10 min de leitura
   https://www.promptfoo.dev/docs/integrations/ci-cd/
-  Como o conjunto roda no GitHub Actions e em outros. Os exemplos usam `@latest` e um portão de 95%: peça que ele diga por que, para ataque, troca os dois.
+  Como o conjunto roda no GitHub Actions e em outros. Os exemplos usam `@latest` e uma nota mínima de 95%: peça que ele diga por que, para ataque, troca os dois.
+
+- **Wikipedia, *Rule of three (statistics)*** — en.wikipedia.org · ~3 min (a introdução e o exemplo)
+  https://en.wikipedia.org/wiki/Rule_of_three_(statistics)
+  A regra do "3 dividido por N": o que se pode dizer quando um evento não aconteceu nenhuma vez em N tentativas. É por isso que zero ataques em 20 não é zero.
 
 ## Módulo 10
 
@@ -4192,13 +4270,41 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Citadas na aula**
 
+- **NCSC, *Top tips for staying secure online: Protect your accounts*** — centro de cibersegurança do Reino Unido, sem data · ~4 min de leitura
+  https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts
+  A frase que abre a aula, escrita para quem não é da área: o email é a conta mais importante a proteger, porque é por ele que se redefinem as outras senhas. Recomenda passkey onde houver. Boa também para mandar a um cliente.
+
+- **CISA, *ED 19-01: Mitigate DNS Infrastructure Tampering*** — agência de cibersegurança dos EUA, 22/01/2019, encerrada · ~5 min de leitura (até "Required Actions")
+  https://www.cisa.gov/news-events/directives/ed-19-01-mitigate-dns-infrastructure-tampering-closed
+  Por que o registrador é conta-mestra, em três passos: o atacante consegue a credencial de quem mexe no DNS, troca os registros de site e de email, e recebe o tráfego. A ordem às agências incluiu MFA em toda conta que altera DNS.
+
 - **NIST, *SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management*, seção 3.2.5 "Phishing Resistance"** — pages.nist.gov, 2025 · ~5 min de leitura (a seção)
   https://pages.nist.gov/800-63-4/sp800-63b.html#verifimpers
-  A definição que a aula usa: resistência a phishing é impedir que o segredo chegue a um verificador impostor sem depender da vigilância de quem faz login. O mesmo documento diz que autenticação por OTP não é resistente a phishing e manda oferecer ao menos uma opção resistente no nível AAL2.
+  A definição que a aula usa: resistência a phishing é impedir que o segredo chegue a um verificador impostor sem depender da vigilância de quem faz login. O mesmo documento diz que autenticação por OTP não é resistente a phishing e que a autenticação fora de banda (SMS, aprovação no celular) também não é, e manda oferecer ao menos uma opção resistente no nível AAL2.
+
+- **CISA, *Implementing Number Matching in MFA Applications*** — agência de cibersegurança dos EUA, outubro de 2022 · ~3 min de leitura (PDF)
+  https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf
+  O que a aprovação com número resolve, a fadiga de MFA, e a ressalva de que ela não é tão forte quanto um MFA resistente a phishing: é um remédio provisório para quem ainda não consegue ter passkey.
 
 - **GitHub, *Managing your personal access tokens*** — GitHub Docs, sem data · ~8 min de leitura
   https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
-  O GitHub recomenda o token fine-grained no lugar do clássico sempre que possível, porque o clássico alcança todo repositório que o dono alcança, e recomenda fortemente pôr expiração. A página também diz que tokens sem uso há um ano são removidos automaticamente e lista o que o fine-grained ainda não faz.
+  O GitHub recomenda o token fine-grained no lugar do clássico sempre que possível, porque o clássico alcança todo repositório que o dono alcança, e recomenda fortemente pôr expiração. A página também diz que tokens sem uso há um ano são removidos automaticamente e lista o que o fine-grained ainda não faz, inclusive servir a colaborador externo em repositório de organização.
+
+- **GitHub, *GITHUB_TOKEN*** — GitHub Docs, sem data · ~3 min de leitura
+  https://docs.github.com/en/actions/concepts/security/github_token
+  O token que o GitHub cria para cada job: limitado ao repositório do workflow, expira quando o job termina ou quando chega ao tempo máximo (6 horas nas máquinas do GitHub).
+
+- **GitHub, *Managing deploy keys*** — GitHub Docs, sem data · ~5 min de leitura (a seção "Deploy keys")
+  https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  A chave SSH que abre um repositório só: a saída para automação quando o fine-grained não serve.
+
+- **GitHub, *gh auth login*** — manual da GitHub CLI · ~2 min de leitura
+  https://cli.github.com/manual/gh_auth_login
+  Onde a `gh` guarda o token: no cofre de credenciais do sistema e, se não houver, num arquivo de texto.
+
+- **Vercel, *Global Configuration*** — Vercel Docs, 25/08/2026 · ~2 min de leitura
+  https://vercel.com/docs/project-configuration/global-configuration
+  O `auth.json`, o arquivo com o login da CLI, e a pasta em que ele fica em cada sistema.
 
 - **Wiz, *s1ngularity: supply chain attack leaks secrets on GitHub: everything you need to know*** — Wiz Blog, 27/08/2025, com atualizações até 29/08 · ~8 min de leitura
   https://www.wiz.io/blog/s1ngularity-supply-chain-attack
@@ -4210,7 +4316,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Mandiant (Google Cloud), *UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion*** — Google Cloud Blog, 10/06/2024 · ~15 min de leitura
   https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
-  Credenciais colhidas por várias campanhas de infostealer, em máquinas que não eram da Snowflake, entraram em instâncias de clientes que não tinham MFA; cerca de 165 organizações foram notificadas. É o infostealer pelo outro lado: a senha roubada de um dev vira dado de cliente.
+  Credenciais colhidas por várias campanhas de infostealer, em máquinas que não eram da Snowflake, entraram em instâncias de clientes que não tinham MFA; cerca de 165 organizações foram notificadas. Traz a frase que abre a aula: o notebook de um único prestador, infectado, pode dar acesso a várias organizações, e em alguns casos a infecção veio de jogo ou programa pirata.
 
 - **Thinkst, *AWS API Keys Canarytoken*** — Canarytokens docs, sem data · ~2 min de leitura
   https://docs.canarytokens.org/guide/aws-keys-token.html
@@ -4236,6 +4342,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=TWhKGqYQT9g&hl=en&persist_hl=1&t=1108s
   Os caminhos por onde um agente comprometido manda dado para fora, inclusive por consulta DNS, que é o motivo de o sandbox cortar a rede inteira e não só o `curl`.
 
+- **Simon Willison, *Living dangerously with Claude*** — simonwillison.net, 22/10/2025 · ~8 min de leitura
+  https://simonwillison.net/2025/Oct/22/living-dangerously-with-claude/
+  A melhor porta de entrada para quem usa agente todo dia: por que rodar sem perguntas é tão bom, por que é tão perigoso, e por que a saída dele é o sandbox, com a rede como a parte difícil. Palestra em slides comentados, sem jargão.
+
 **Citadas na aula**
 
 - **Simon Willison, *The lethal trifecta for AI agents: private data, untrusted content, and external communication*** — simonwillison.net, 16/06/2025 · ~7 min de leitura
@@ -4245,6 +4355,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Anthropic, *Security*** — Claude Code Docs, sem data · ~8 min de leitura
   https://code.claude.com/docs/en/security
   A visão oficial das camadas (modos de permissão, sandbox, limite da pasta de trabalho, confiança no diretório) e, no fim da seção de injeção, as boas práticas com conteúdo não confiável, que incluem rodar em VM. A página fecha dizendo que nenhum sistema é imune.
+
+- **Anthropic, *Choose a permission mode*** — Claude Code Docs, sem data · ~5 min de leitura (a tabela do começo e "Which mode a session starts in")
+  https://code.claude.com/docs/en/permission-modes
+  Os seis modos numa tabela, o `auto` como ponto de partida no terminal e no VS Code, e o aviso de que o bypass é só para contêiner ou VM.
 
 - **Anthropic, *Configure permissions*, seção "What a Bash rule doesn't match"** — Claude Code Docs, sem data · ~3 min de leitura (a seção)
   https://code.claude.com/docs/en/permissions#bash-rule-limits
@@ -4274,6 +4388,18 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://github.com/anthropics/sandbox-runtime
   O componente aberto por baixo do sandbox do Claude Code, que serve para cercar qualquer processo, inclusive servidores MCP locais, sem contêiner.
 
+- **Anthropic, *Set up Bash sandboxing*** — Claude Code Docs, sem data · ~8 min de leitura
+  https://code.claude.com/docs/en/sandbox-setup
+  Ligar, testar com os dois comandos que a aula mostra, recusar site fora da lista, esconder credenciais e fechar a nova tentativa fora da cerca.
+
+- **Anthropic, *Hooks reference*, seção "Block the action when a hook fails"** — Claude Code Docs, sem data · ~3 min de leitura (a seção)
+  https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+  O detalhe que derruba política escrita com pressa: hook que falha deixa a ação seguir, a não ser com `"onFailure": "block"` (versão 2.1.295 em diante).
+
+- **Anthropic, *Deploy managed settings*** — Claude Code Docs, sem data · ~5 min de leitura (o começo e a tabela de arquivos)
+  https://code.claude.com/docs/en/managed-settings
+  Onde mora a configuração gerenciada em cada sistema e por que nada abaixo dela a desfaz.
+
 - **Anthropic, *Hooks reference*, seção "PreToolUse decision control"** — Claude Code Docs, sem data · ~5 min de leitura (a seção)
   https://code.claude.com/docs/en/hooks#pretooluse-decision-control
   As quatro decisões de um PreToolUse (allow, deny, ask, defer) e a regra de que o "allow" de um hook não fura deny nem ask; a seção "Exit code 2", acima, mostra o script que bloqueia e a mensagem que o Claude recebe.
@@ -4281,6 +4407,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Anthropic, *Hooks reference*, seção "Disable or remove hooks"** — Claude Code Docs, sem data · ~2 min de leitura (a seção)
   https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
   A frase que motiva a política gerenciada: o `disableAllHooks` do projeto vence o do usuário, e só o nível gerenciado protege os hooks gerenciados.
+
+- **Anthropic, *Plugin security and trust*** — Claude Code Docs, sem data · ~6 min de leitura
+  https://code.claude.com/docs/en/plugins/security
+  O que um plugin pode trazer, o que roda fora das regras e do sandbox, e a lista do que ler antes de instalar. A tabela da aula sai daqui.
 
 - **Trail of Bits, *claude-code-config*** — GitHub, sem licença declarada · ~15 min de leitura (o README)
   https://github.com/trailofbits/claude-code-config
@@ -4292,11 +4422,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Feross Aboukhadijeh, *Web Security - Lecture 18 - Local HTTP server security*, Stanford CS253, trecho do Zoom** — YouTube, canal do professor · 1 h 21 min no total, trecho de 6 min 30 s, de 35:17 a 41:50
   https://www.youtube.com/watch?v=wLgcb4jZwGM&hl=en&persist_hl=1&t=2117s
-  Por que o servidor que você sobe todo dia é o código mais perigoso que você roda, o `listen` sem endereço, e o servidor do Zoom que qualquer site acionava.
+  Por que o servidor que você sobe todo dia é o código mais perigoso que você roda, o `listen` sem endereço e o servidor do Zoom que qualquer site acionava.
 
 - **Feross Aboukhadijeh, *Web Security - Lecture 19 - DNS rebinding attacks*, Stanford CS253, trecho do resumo e da defesa** — YouTube, canal do professor · 1 h 20 min no total, trecho de 7 min, de 72:38 a 79:40
   https://www.youtube.com/watch?v=bZW_55LIz0w&hl=en&persist_hl=1&t=4358s
   O ataque inteiro num diagrama, passo a passo, e a correção escrita ao vivo: um middleware que confere o `Host`, com o ataque falhando em seguida.
+
+- **Jaroslav Lobacevski, *DNS rebinding attacks explained: The lookup is coming from inside the house!*** — GitHub Blog, 03/06/2025 · ~8 min de leitura
+  https://github.blog/security/application-security/dns-rebinding-attacks-explained-the-lookup-is-coming-from-inside-the-house/
+  O rebinding do zero, a partir da regra de mesma origem, com um caso real em que um programa de torrent deixava ler arquivos do computador. A leitura mais clara para quem está vendo o ataque pela primeira vez.
 
 **Citadas na aula**
 
@@ -4336,6 +4470,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://unit42.paloaltonetworks.com/two-campaigns-by-north-korea-bad-actors-target-job-hunters/
   A pesquisa que deu nome à campanha, ao BeaverTail (JavaScript escondido em pacote npm) e ao InvisibleFerret (backdoor em Python), com infraestrutura rastreada até dezembro de 2022.
 
+- **npm, *Config*, seções "ignore-scripts", "allow-git" e "git"** — npm Docs, npm 12 · ~2 min de leitura (as três seções)
+  https://docs.npmjs.com/cli/v12/using-npm/config
+  O que `--ignore-scripts` faz e o que não faz: `npm start` e `npm test` continuam rodando. E o padrão novo, que recusa dependência vinda direto do git, com a ressalva de que um `.npmrc` do projeto pode religar. A opção `git` diz qual programa o npm chama.
+
 - **Docker, *Docker security*, seção "Docker daemon attack surface"** — Docker Docs · ~4 min de leitura (a seção)
   https://docs.docker.com/engine/security/
   O porquê de o socket do Docker valer root: quem controla o daemon pode subir um contêiner com a raiz do host montada e alterar o que quiser.
@@ -4354,18 +4492,22 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **MDN, *Local network access*** — MDN Web Docs · ~6 min de leitura
   https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access
-  O estado atual, com as duas permissões separadas (`local-network` e `loopback-network`) e a regra: pede permissão quem está num espaço menos privado que o destino.
+  O estado atual, com as duas permissões separadas (`local-network` e `loopback-network`) e a regra: pede permissão quem está num espaço menos privado que o destino. Em página sem HTTPS, o pedido falha sem pergunta, o que também pega o rebinding.
 
 - **Chrome for Developers, *Chrome 147 beta*, notas sobre Local Network Access** — Google, 2026 · ~2 min de leitura (as notas)
   https://developer.chrome.com/blog/chrome-147-beta
-  WebSocket passa a pedir permissão, e a linha que sustenta a aula: o Chrome não aplica essas restrições à navegação da janela principal.
+  WebSocket passa a pedir permissão, e a linha que sustenta a aula: o Chrome não aplica essas restrições à navegação da janela principal. É o estado de hoje: o rascunho da especificação já cogita estender.
+
+- **WICG, *Local Network Access*, seção "Integration with Fetch"** — rascunho da especificação · ~2 min de leitura (a nota)
+  https://wicg.github.io/local-network-access/
+  A mesma afirmação na fonte: o Chromium só aplica a restrição a navegação de iframe, e navegação de janela serve para CSRF.
 
 - **Mozilla, *Firefox 151 release notes*** — Mozilla, 2026 · ~1 min de leitura (o item de rede local)
   https://www.firefox.com/en-US/firefox/151.0/releasenotes/
   O Firefox começa a levar a restrição de rede local a todos os usuários; antes, só a quem usava a proteção de rastreamento no modo estrito.
 
-- **Model Context Protocol, *Transports*, aviso de segurança do Streamable HTTP** — especificação, versão 2025-11-25 · ~1 min de leitura (o aviso)
-  https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
+- **Model Context Protocol, *Streamable HTTP*, aviso de segurança** — especificação, revisão 2026-07-28 · ~1 min de leitura (o aviso)
+  https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
   As defesas da aula escritas como norma para servidor MCP: validar `Origin` e recusar com 403, escutar só em 127.0.0.1 e autenticar as conexões.
 
 - **NIST NVD, *CVE-2019-13450*** — National Vulnerability Database, 09/07/2019 · ~2 min de leitura

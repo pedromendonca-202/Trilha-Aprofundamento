@@ -18,6 +18,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
   A lista prática para quem usa e para quem escreve servidor MCP.
 
+- **Anthropic, *Connect Claude Code to tools via MCP*, seção "Scale with MCP tool search"** — code.claude.com · ~3 min a seção
+  https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search
+  O que entra no contexto e quando: nomes e instruções do servidor no começo da sessão, descrição só quando a ferramenta é procurada. A mesma página mostra a aprovação de servidor de projeto e o `claude mcp list`.
+
 **marco `tool-poisoning`**
 
 - **Invariant Labs, *MCP Security Notification: Tool Poisoning Attacks*** — invariantlabs.ai, 01/04/2025 · ~10 min de leitura
@@ -46,15 +50,31 @@ Peça que ele leia só a seção "Token Handling" da especificação e o bloco "
 
 - **Model Context Protocol, *Extensions Overview*** — modelcontextprotocol.io · ~10 min de leitura
   https://modelcontextprotocol.io/extensions/overview
-  As extensões oficiais e o estágio de cada uma (MCP Apps estável, Skills over MCP e Tasks em beta), e a regra de que toda extensão vem desligada e exige adesão explícita.
+  As extensões oficiais e o estágio de cada uma (MCP Apps estável, Skills over MCP e Tasks em beta), e a regra de que toda extensão vem desligada para o desenvolvedor, que precisa aderir. Não quer dizer desligada para quem usa o cliente.
+
+- **Model Context Protocol, *Skills over MCP*, seção "Security Considerations"** — modelcontextprotocol.io · ~5 min a seção
+  https://modelcontextprotocol.io/extensions/skills/overview
+  A skill tratada como entrada não confiável, e a aprovação presa aos hashes dos arquivos: se um muda, o cliente tem de perguntar de novo.
+
+- **Anthropic, *Connect Claude Code to tools via MCP*, seção "Use skills from MCP servers"** — code.claude.com · ~5 min a seção
+  https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
+  Em que planos as skills de servidor já vêm ligadas, quando aparece pergunta e quando o classificador decide, e as regras `ask` e `deny` para um servidor. É beta: confira antes de afirmar.
 
 **marco `escolher`**
 
+- **GitHub, *github-mcp-server*** — GitHub, README do servidor oficial · ~10 min as seções "Tool Configuration", "Read-Only Mode" e "Lockdown Mode"
+  https://github.com/github/github-mcp-server
+  As travas do exemplo da aula: grupos de ferramentas (`GITHUB_TOOLSETS`), só leitura (`GITHUB_READ_ONLY`) e o modo que filtra texto de estranhos, com o aviso de que ele não é fronteira.
+
+- **GitHub Docs, *Managing your personal access tokens*** — docs.github.com · ~8 min de leitura
+  https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  Token clássico contra fine-grained: o primeiro alcança todo repositório que você alcança; o segundo, só os que você escolher, com permissão por tipo e validade.
+
 - **snyk/agent-scan** — GitHub, Snyk (antes invariantlabs-ai/mcp-scan), licença Apache-2.0 · ~10 min o README
   https://github.com/snyk/agent-scan
-  Descobre os agentes, servidores MCP e skills instalados e procura injeção em descrição, shadowing e fluxos tóxicos. O README diz o que ele envia para a Snyk e que executa os servidores stdio para ler as descrições.
+  Descobre os agentes, servidores MCP e skills instalados e procura injeção em descrição, dado privado exposto e ferramenta destrutiva. O README diz o que ele envia para a Snyk e que executa os servidores stdio para ler as descrições.
 
-Leia com ele o aviso do README antes de rodar: é uma ferramenta de terceiro que vai executar os servidores dele e mandar as descrições para fora. A decisão de rodar é dele; a alternativa manual vale o mesmo para a aula.
+Leia com ele o aviso do README antes de rodar: é uma ferramenta de terceiro que vai executar os servidores dele e mandar as descrições para fora. A decisão de rodar é dele; a alternativa manual vale o mesmo para a aula. Da versão 0.6 em diante, a lista de riscos mudou e o shadowing não aparece mais com nome próprio: não prometa que ela o acha.
 
 **laboratório**
 
@@ -83,6 +103,14 @@ Leia com ele o aviso do README antes de rodar: é uma ferramenta de terceiro que
 ## Sugeridas
 
 Regra do relógio: o curto (até uns cinco minutos ou um trecho recortado) pode pausar a aula colado ao marco; o longo, um só, no fechamento.
+
+**marco `tool-poisoning`**
+
+- **Dan Barahona, *MCP Security Fundamentals Course*** — YouTube, freeCodeCamp.org, 22/10/2026 · trecho 50:20 a 58:50 (do total de 2:10:16)
+  https://www.youtube.com/watch?v=gYXLRMycVMk&t=3020s&hl=en&persist_hl=1
+  O capítulo de tool poisoning de um curso para iniciantes que percorre o Top 10 de MCP da OWASP, com um incidente real e as correções em cada item. Se ele nunca viu um servidor MCP por dentro, o capítulo "Anatomy of MCP" (14:27 a 22:34) vem antes.
+
+Diga o corte em voz alta: é um capítulo, não o curso. O curso inteiro é bom dever de casa para quem vai escrever servidor MCP.
 
 **fechamento**
 

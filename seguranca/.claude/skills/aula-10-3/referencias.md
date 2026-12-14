@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Dois cuidados que valem para a aula inteira. O primeiro é de versão: três peças desta aula mudaram em 2025 e 2026 (o bloqueio de scripts no npm, a tarefa automática do VS Code e o pedido de permissão dos navegadores para a rede local). Tudo aqui foi lido em 13/12/2026; se o que ele vê na tela for diferente, abra a página e fique com o comportamento de hoje. O segundo é de segurança: as páginas da Microsoft e da Unit 42 trazem indicadores de repositórios e pacotes maliciosos reais. Ninguém baixa nem abre nada daquela lista, nem na oficina; o repositório armadilha do kit existe para isso.
+Dois cuidados que valem para a aula inteira. O primeiro é de versão: três peças desta aula mudaram em 2025 e 2026 (o bloqueio de scripts no npm, a tarefa automática do VS Code e o pedido de permissão dos navegadores para a rede local). Tudo aqui foi lido em 13 e 14/12/2026; se o que ele vê na tela for diferente, abra a página e fique com o comportamento de hoje. O segundo é de segurança: as páginas da Microsoft e da Unit 42 trazem indicadores de repositórios e pacotes maliciosos reais. Ninguém baixa nem abre nada daquela lista, nem na oficina; o repositório armadilha do kit existe para isso.
 
 ## Citadas
 
@@ -52,6 +52,16 @@ A 8.3 já tratou do bloqueio de scripts de dependência; aqui o ponto é outro: 
 
 Conte a campanha pelo que as duas fontes dizem. A atribuição à Coreia do Norte é da Unit 42, com as ressalvas dela; não é o ponto da aula.
 
+**marco `inspecionar`**
+
+- **npm, *Config*, seções "ignore-scripts", "allow-git" e "git"** — npm Docs, npm 12 · ~2 min de leitura (as três seções)
+  https://docs.npmjs.com/cli/v12/using-npm/config
+  O que `--ignore-scripts` faz e o que não faz: `npm start` e `npm test` continuam rodando. E o padrão novo, que recusa dependência vinda direto do git, com a ressalva de que um `.npmrc` do projeto pode religar. A opção `git` diz qual programa o npm chama.
+
+Testado em 14/12/2026 num contêiner, com npm 12.2.3: com `allow-git=all` e `git=./f/g.sh` no `.npmrc` e uma dependência `git+https`, o `npm install --ignore-scripts` executou o arquivo do repositório; com `--allow-git=none`, parou em `EALLOWGIT` e nada rodou.
+
+A lista do que ler vem das duas fontes do `falso-recrutador` e das páginas do `abrir-e-executar`; a recomendação de revisar o repositório antes de rodar script, instalar ou executar tarefa está no texto da Microsoft.
+
 **marco `isolar`**
 
 - **Docker, *Docker security*, seção "Docker daemon attack surface"** — Docker Docs · ~4 min de leitura (a seção)
@@ -74,18 +84,22 @@ Conte a campanha pelo que as duas fontes dizem. A atribuição à Coreia do Nort
 
 - **MDN, *Local network access*** — MDN Web Docs · ~6 min de leitura
   https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access
-  O estado atual, com as duas permissões separadas (`local-network` e `loopback-network`) e a regra: pede permissão quem está num espaço menos privado que o destino.
+  O estado atual, com as duas permissões separadas (`local-network` e `loopback-network`) e a regra: pede permissão quem está num espaço menos privado que o destino. Em página sem HTTPS, o pedido falha sem pergunta, o que também pega o rebinding.
 
 - **Chrome for Developers, *Chrome 147 beta*, notas sobre Local Network Access** — Google, 2026 · ~2 min de leitura (as notas)
   https://developer.chrome.com/blog/chrome-147-beta
-  WebSocket passa a pedir permissão, e a linha que sustenta a aula: o Chrome não aplica essas restrições à navegação da janela principal.
+  WebSocket passa a pedir permissão, e a linha que sustenta a aula: o Chrome não aplica essas restrições à navegação da janela principal. É o estado de hoje: o rascunho da especificação já cogita estender.
+
+- **WICG, *Local Network Access*, seção "Integration with Fetch"** — rascunho da especificação · ~2 min de leitura (a nota)
+  https://wicg.github.io/local-network-access/
+  A mesma afirmação na fonte: o Chromium só aplica a restrição a navegação de iframe, e navegação de janela serve para CSRF.
 
 - **Mozilla, *Firefox 151 release notes*** — Mozilla, 2026 · ~1 min de leitura (o item de rede local)
   https://www.firefox.com/en-US/firefox/151.0/releasenotes/
   O Firefox começa a levar a restrição de rede local a todos os usuários; antes, só a quem usava a proteção de rastreamento no modo estrito.
 
-- **Model Context Protocol, *Transports*, aviso de segurança do Streamable HTTP** — especificação, versão 2025-11-25 · ~1 min de leitura (o aviso)
-  https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
+- **Model Context Protocol, *Streamable HTTP*, aviso de segurança** — especificação, revisão 2026-07-28 · ~1 min de leitura (o aviso)
+  https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
   As defesas da aula escritas como norma para servidor MCP: validar `Origin` e recusar com 403, escutar só em 127.0.0.1 e autenticar as conexões.
 
 - **NIST NVD, *CVE-2019-13450*** — National Vulnerability Database, 09/07/2019 · ~2 min de leitura
@@ -102,10 +116,16 @@ Regra do relógio: curto (até uns sete minutos) pode pausar a aula colado ao ma
 
 - **Feross Aboukhadijeh, *Web Security - Lecture 18 - Local HTTP server security*, Stanford CS253, trecho do Zoom** — YouTube, canal do professor · 1 h 21 min no total, trecho de 6 min 30 s, de 35:17 a 41:50
   https://www.youtube.com/watch?v=wLgcb4jZwGM&hl=en&persist_hl=1&t=2117s
-  Por que o servidor que você sobe todo dia é o código mais perigoso que você roda, o `listen` sem endereço, e o servidor do Zoom que qualquer site acionava.
+  Por que o servidor que você sobe todo dia é o código mais perigoso que você roda, o `listen` sem endereço e o servidor do Zoom que qualquer site acionava.
 
 - **Feross Aboukhadijeh, *Web Security - Lecture 19 - DNS rebinding attacks*, Stanford CS253, trecho do resumo e da defesa** — YouTube, canal do professor · 1 h 20 min no total, trecho de 7 min, de 72:38 a 79:40
   https://www.youtube.com/watch?v=bZW_55LIz0w&hl=en&persist_hl=1&t=4358s
   O ataque inteiro num diagrama, passo a passo, e a correção escrita ao vivo: um middleware que confere o `Host`, com o ataque falhando em seguida.
 
-Ofereça o do Zoom depois da pergunta de conceito do marco, e o do rebinding antes do laboratório, porque o middleware da aula é o do bloco 7. As aulas são de 2019, anteriores ao pedido de permissão dos navegadores: o ataque e a defesa continuam iguais, o que mudou está nas fontes citadas. As duas aulas inteiras são a indicação de fechamento para quem quiser fundo.
+Ofereça o do Zoom depois da pergunta de conceito do marco, e o do rebinding antes do laboratório, porque o middleware da aula é o do bloco 7. As aulas são de 2019, anteriores ao pedido de permissão dos navegadores: o ataque e a defesa continuam iguais, o que mudou está nas fontes citadas. As duas aulas inteiras ficam para quem quiser ir fundo; para os outros, o fechamento é o texto do GitHub.
+
+**fechamento**
+
+- **Jaroslav Lobacevski, *DNS rebinding attacks explained: The lookup is coming from inside the house!*** — GitHub Blog, 03/06/2025 · ~8 min de leitura
+  https://github.blog/security/application-security/dns-rebinding-attacks-explained-the-lookup-is-coming-from-inside-the-house/
+  O rebinding do zero, a partir da regra de mesma origem, com um caso real em que um programa de torrent deixava ler arquivos do computador. A leitura mais clara para quem está vendo o ataque pela primeira vez.

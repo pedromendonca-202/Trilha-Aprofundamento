@@ -2,25 +2,57 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Dois cuidados que valem para a aula inteira. Tudo aqui foi aberto e conferido em 11/12/2026, e quase tudo é em inglês. Painéis de conta mudam de lugar e de nome (GitHub, Vercel, Supabase, provedores de LLM): não dite caminho de menu; diga o que procurar ("tokens", "aplicativos autorizados", "sessões", "log de segurança") e deixe ele achar. E os incidentes são contados pelo que a fonte diz, nem uma linha a mais: nada de valor de resgate, nome de pessoa ou detalhe que não está no texto.
+Dois cuidados que valem para a aula inteira. Tudo aqui foi aberto e conferido entre 11 e 14/12/2026, e quase tudo é em inglês. Painéis de conta mudam de lugar e de nome (GitHub, Vercel, Supabase, provedores de LLM): não dite caminho de menu; diga o que procurar ("tokens", "aplicativos autorizados", "sessões", "log de segurança") e deixe ele achar. E os incidentes são contados pelo que a fonte diz, nem uma linha a mais: nada de valor de resgate, nome de pessoa ou detalhe que não está no texto.
 
 ## Citadas
 
 Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, sem parar a aula.
 
+**marco `contas-mestras`**
+
+- **NCSC, *Top tips for staying secure online: Protect your accounts*** — centro de cibersegurança do Reino Unido, sem data · ~4 min de leitura
+  https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts
+  A frase que abre a aula, escrita para quem não é da área: o email é a conta mais importante a proteger, porque é por ele que se redefinem as outras senhas. Recomenda passkey onde houver. Boa também para mandar a um cliente.
+
+- **CISA, *ED 19-01: Mitigate DNS Infrastructure Tampering*** — agência de cibersegurança dos EUA, 22/01/2019, encerrada · ~5 min de leitura (até "Required Actions")
+  https://www.cisa.gov/news-events/directives/ed-19-01-mitigate-dns-infrastructure-tampering-closed
+  Por que o registrador é conta-mestra, em três passos: o atacante consegue a credencial de quem mexe no DNS, troca os registros de site e de email, e recebe o tráfego. A ordem às agências incluiu MFA em toda conta que altera DNS.
+
+Da CISA, use só os três passos do começo; o resto é prazo para órgão do governo americano. O mecanismo do DNS é da 11.5.
+
 **marco `mfa-phishing`**
 
 - **NIST, *SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management*, seção 3.2.5 "Phishing Resistance"** — pages.nist.gov, 2025 · ~5 min de leitura (a seção)
   https://pages.nist.gov/800-63-4/sp800-63b.html#verifimpers
-  A definição que a aula usa: resistência a phishing é impedir que o segredo chegue a um verificador impostor sem depender da vigilância de quem faz login. O mesmo documento diz que autenticação por OTP não é resistente a phishing e manda oferecer ao menos uma opção resistente no nível AAL2.
+  A definição que a aula usa: resistência a phishing é impedir que o segredo chegue a um verificador impostor sem depender da vigilância de quem faz login. O mesmo documento diz que autenticação por OTP não é resistente a phishing e que a autenticação fora de banda (SMS, aprovação no celular) também não é, e manda oferecer ao menos uma opção resistente no nível AAL2.
 
 A 4.5 já explicou o proxy de phishing e o WebAuthn por dentro; aqui só volta a régua. Não entre em AAL e em requisitos federais: o que importa é a frase de que OTP não resiste, e por quê.
+
+- **CISA, *Implementing Number Matching in MFA Applications*** — agência de cibersegurança dos EUA, outubro de 2022 · ~3 min de leitura (PDF)
+  https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf
+  O que a aprovação com número resolve, a fadiga de MFA, e a ressalva de que ela não é tão forte quanto um MFA resistente a phishing: é um remédio provisório para quem ainda não consegue ter passkey.
 
 **marco `tokens-minimos`**
 
 - **GitHub, *Managing your personal access tokens*** — GitHub Docs, sem data · ~8 min de leitura
   https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
-  O GitHub recomenda o token fine-grained no lugar do clássico sempre que possível, porque o clássico alcança todo repositório que o dono alcança, e recomenda fortemente pôr expiração. A página também diz que tokens sem uso há um ano são removidos automaticamente e lista o que o fine-grained ainda não faz.
+  O GitHub recomenda o token fine-grained no lugar do clássico sempre que possível, porque o clássico alcança todo repositório que o dono alcança, e recomenda fortemente pôr expiração. A página também diz que tokens sem uso há um ano são removidos automaticamente e lista o que o fine-grained ainda não faz, inclusive servir a colaborador externo em repositório de organização.
+
+- **GitHub, *GITHUB_TOKEN*** — GitHub Docs, sem data · ~3 min de leitura
+  https://docs.github.com/en/actions/concepts/security/github_token
+  O token que o GitHub cria para cada job: limitado ao repositório do workflow, expira quando o job termina ou quando chega ao tempo máximo (6 horas nas máquinas do GitHub).
+
+- **GitHub, *Managing deploy keys*** — GitHub Docs, sem data · ~5 min de leitura (a seção "Deploy keys")
+  https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  A chave SSH que abre um repositório só: a saída para automação quando o fine-grained não serve.
+
+- **GitHub, *gh auth login*** — manual da GitHub CLI · ~2 min de leitura
+  https://cli.github.com/manual/gh_auth_login
+  Onde a `gh` guarda o token: no cofre de credenciais do sistema e, se não houver, num arquivo de texto.
+
+- **Vercel, *Global Configuration*** — Vercel Docs, 25/08/2026 · ~2 min de leitura
+  https://vercel.com/docs/project-configuration/global-configuration
+  O `auth.json`, o arquivo com o login da CLI, e a pasta em que ele fica em cada sistema.
 
 - **Wiz, *s1ngularity: supply chain attack leaks secrets on GitHub: everything you need to know*** — Wiz Blog, 27/08/2025, com atualizações até 29/08 · ~8 min de leitura
   https://www.wiz.io/blog/s1ngularity-supply-chain-attack
@@ -36,7 +68,7 @@ O s1ngularity é caso da 8.3 (cadeia de suprimentos); aqui ele entra só pelo qu
 
 - **Mandiant (Google Cloud), *UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion*** — Google Cloud Blog, 10/06/2024 · ~15 min de leitura
   https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
-  Credenciais colhidas por várias campanhas de infostealer, em máquinas que não eram da Snowflake, entraram em instâncias de clientes que não tinham MFA; cerca de 165 organizações foram notificadas. É o infostealer pelo outro lado: a senha roubada de um dev vira dado de cliente.
+  Credenciais colhidas por várias campanhas de infostealer, em máquinas que não eram da Snowflake, entraram em instâncias de clientes que não tinham MFA; cerca de 165 organizações foram notificadas. Traz a frase que abre a aula: o notebook de um único prestador, infectado, pode dar acesso a várias organizações, e em alguns casos a infecção veio de jogo ou programa pirata.
 
 - **Thinkst, *AWS API Keys Canarytoken*** — Canarytokens docs, sem data · ~2 min de leitura
   https://docs.canarytokens.org/guide/aws-keys-token.html
@@ -46,7 +78,7 @@ O s1ngularity é caso da 8.3 (cadeia de suprimentos); aqui ele entra só pelo qu
   https://docs.canarytokens.org/guide/mcp-token.html
   Uma configuração de servidor MCP falsa que parece dar acesso a infraestrutura; o alerta sai quando um cliente MCP conecta ou quando chama uma ferramenta, conforme a escolha na criação. A página sugere os lugares onde esses arquivos costumam ficar, como `.claude/` e `.cursor/`.
 
-Na fluência, o disparo de teste da chave AWS pode rodar na oficina, com a imagem oficial da AWS CLI e a chave passada por variável de ambiente, porque a oficina não tem AWS CLI instalada nem deve ter credencial de verdade. O da configuração MCP dispara quando um cliente conecta: numa pasta de teste da oficina, com o arquivo como `.mcp.json`, aprovar o servidor no Claude Code basta, se ele escolheu alertar na conexão. A isca de verdade fica no notebook dele, não na oficina.
+Na fluência, o disparo de teste da chave AWS roda na oficina pelo comando da aula, com a imagem oficial da AWS CLI, porque a oficina não tem AWS CLI instalada nem deve ter credencial de verdade. O da configuração MCP dispara quando um cliente conecta: numa pasta de teste da oficina, com o arquivo como `.mcp.json`, aprovar o servidor no Claude Code basta, se ele escolheu alertar na conexão. A isca de verdade fica no notebook dele, não na oficina.
 
 **marco `equipe-e-cliente`**
 
