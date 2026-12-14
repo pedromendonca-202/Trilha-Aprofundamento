@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Esta aula depende quase toda da documentação do Supabase, que muda de nome de seção e de comando com frequência (o `supabase db advisors` já tem sucessor anunciado, o `supabase issues`). Abra a página antes de citar um detalhe. Os nomes dos lints são estáveis: são os arquivos do repositório do splinter. Uma diferença que confunde: o lint `0024` se chama `rls_policy_always_true` no repositório e `permissive_rls_policy` na página de Advisors; é o mesmo. Todas as URLs foram conferidas em 11/12/2026.
+Esta aula depende quase toda da documentação do Supabase, que muda de nome de seção e de comando com frequência. Abra a página antes de citar um detalhe. Os nomes dos lints são estáveis: são os do repositório do splinter. Duas diferenças que confundem: o lint `0024` se chama `rls_policy_always_true` no repositório e `permissive_rls_policy` na página de Advisors, e é o mesmo; a página diz que ele acusa SELECT com `true`, mas o SQL do lint deixa SELECT de fora de propósito. E a lista da página é maior que a do CLI: na 3.6.0, `supabase db advisors` não traz o `0025`, o `0028` nem o `0029` (conferido rodando, 14/12/2026). Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -17,7 +17,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   A doc do próprio Supabase: `raw_user_meta_data` o usuário altera com `updateUser()` e não serve para autorização; `raw_app_meta_data` não; e o aviso de que o JWT não reflete a mudança até ser renovado.
 
 - **Supabase, *Custom Claims & Role-based Access Control (RBAC)*** — Supabase Docs · ~12 min de leitura
-  https://supabase.com/docs/guides/database/postgres/custom-claims-and-role-based-access-control-rbac
+  https://supabase.com/docs/guides/api/custom-claims-and-role-based-access-control-rbac
   O caminho certo para papel no JWT: tabela de papéis e um Custom Access Token Hook que põe a claim no token antes de ele ser emitido.
 
 **marco `anonimos`**
@@ -37,7 +37,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   A receita da aula na fonte: `search_path = ''`, nomes qualificados, nunca num schema exposto; e `security_invoker = true` para view no Postgres 15+.
 
 - **Supabase, *Advisors* — lints `0010_security_definer_view`, `0011_function_search_path_mutable`, `0016_materialized_view_in_api` e `0028_anon_security_definer_function_executable`** — Supabase Docs · ~3 min por lint
-  https://supabase.com/docs/guides/database/database-advisors
+  https://supabase.com/docs/guides/observability/advisors
   Cada lint com o porquê e a correção; o `0016` é onde a doc diz que view materializada não pode ser protegida por RLS.
 
 **marco `realtime-e-storage`**
@@ -48,11 +48,15 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Supabase, *Realtime Authorization*** — Supabase Docs · ~10 min de leitura
   https://supabase.com/docs/guides/realtime/authorization
-  Policies em `realtime.messages`, `realtime.topic()`, `private: true` no cliente, a validação feita quando o cliente entra no canal e o aviso de desligar o acesso público para valer.
+  Policies em `realtime.messages`, a de SELECT para ouvir e a de INSERT para mandar, `realtime.topic()`, `private: true` no cliente, a validação feita quando o cliente entra no canal e o aviso de desligar o acesso público para valer.
 
 - **Supabase, *Secure configuration of Supabase products*** — Supabase Docs · ~2 min de leitura
   https://supabase.com/docs/guides/security/product-security
   O índice dos guias de endurecimento por produto (Auth, banco, Storage, Realtime); é a lista que ele relê antes de pôr um sistema no ar.
+
+- **Supabase, *GraphQL*** — Supabase Docs · ~4 min de leitura (as seções de introspecção e de permissões)
+  https://supabase.com/docs/guides/graphql
+  A outra porta para as mesmas tabelas: quem vê o quê segue os grants, e desde o `pg_graphql` 1.6.0 a introspecção vem desligada.
 
 **Desempenho (dentro do marco `security-definer` ou onde a conversa cair)**
 
@@ -64,7 +68,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Supabase, *splinter*** — GitHub, licença PostgreSQL · ~5 min o README, cada lint um arquivo SQL curto
   https://github.com/supabase/splinter
-  O linter por trás do Security Advisor; o README explica que, rodados por `psql` sem `pgrst.db_schemas` definido, os lints de exposição na API só olham o schema `public`, armadilha para quem expõe outros schemas.
+  O linter por trás do Security Advisor, inteiro no arquivo `splinter.sql`, com os lints que o CLI não traz. O README explica que, rodados por `psql` sem `pgrst.db_schemas` definido, os lints de exposição na API só olham o schema `public`: armadilha para quem expõe outros schemas.
 
 - **Supabase CLI, *supabase db advisors*** — referência do CLI · ~3 min de leitura
   https://supabase.com/docs/reference/cli/supabase-db-advisors
@@ -76,7 +80,7 @@ O `--fail-on` é o gancho para o CI da 5.4 e da 15.1: o mesmo comando que ele ro
 
 - **Simon Willison, *Official statement from Tea on their data leak*** — simonwillison.net, 26/07/2025 · ~3 min de leitura
   https://simonwillison.net/2025/Jul/26/official-statement-from-tea/
-  A nota da empresa (bucket legado, cerca de 72 mil imagens, umas 13 mil de selfies e documentos), o comentário de que o código era anterior ao vibe coding e a atualização de 28/07 sobre a segunda exposição.
+  A nota da empresa (bucket legado, cerca de 72 mil imagens, umas 13 mil de selfies e documentos, o fim do pedido de documento em 2023), a localização nas fotos, o comentário de que o código era anterior ao vibe coding e a atualização de 28/07 sobre a segunda exposição.
 
 ## Sugeridas
 
@@ -89,3 +93,11 @@ Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao m
   O capítulo "Enabling security_invoker to enforce RLS on Views": a view que mostrava tudo passa a respeitar o RLS com uma opção.
 
 Ofereça depois da pergunta de conceito do marco. Se ele quiser o vídeo inteiro no fechamento, é o mesmo link sem o `&t=`: policies que atravessam tabelas relacionadas, para SELECT, DELETE e INSERT.
+
+**marco `realtime-e-storage`**
+
+- **Supabase, *Getting Started with File Storage on Supabase*** — YouTube, canal oficial do Supabase, abr/2026 · 7 min 56 s no total, trecho de 2 min 45 s, de 5:11 ao fim
+  https://www.youtube.com/watch?v=ch2UGHMreB0&hl=en&persist_hl=1&t=311
+  Bom para quem nunca viu um bucket: os capítulos "Setting RLS policies" e "Testing out the policy", com a policy escrita e testada na tela.
+
+Ofereça se ele nunca usou Storage; o vídeo inteiro, do zero, fica para ver em casa. Na volta, peça que ele diga como a policy do vídeo ficaria com uma pasta por ótica.

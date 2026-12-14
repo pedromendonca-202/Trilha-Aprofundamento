@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Quase tudo aqui é em inglês. A única em português é o vídeo da sugerida. O Top 10:2025 tem tradução pt-BR no repositório da OWASP (https://github.com/OWASP/Top10 , pasta `2025/docs/pt-BR`); ofereça se ele preferir ler em português.
+Quase tudo aqui é em inglês; URLs abertas em 14/12/2026. A única em português é o vídeo longo da sugerida. O exemplo do build foi gerado com Vite 8.4.2, e o template do `.git` e o gabarito do `.env` (passo 5) rodaram com o nuclei 3.11.1 contra um servidor local: acham o arquivo publicado e ficam quietos num app que responde 200 a tudo. O Top 10:2025 tem tradução pt-BR no repositório da OWASP (https://github.com/OWASP/Top10 , pasta `2025/docs/pt-BR`); ofereça se ele preferir ler em português.
 
 ## Citadas
 
@@ -12,7 +12,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **InfoQ, *Claude Code Source via npm Source Map File*** — infoq.com, abr/2026 · ~6 min de leitura
   https://www.infoq.com/news/2026/04/claude-code-source-leak/
-  O caso real: a versão publicada com o source map, por que ele foi junto (o runtime gerava por padrão), o que a empresa declarou e as três formas simples de evitar.
+  O caso real: a versão publicada com o source map, para onde o mapa apontava, o que a empresa declarou e as três formas simples de evitar. A matéria diz que o Bun gera source map por padrão; a documentação do Bun diz o contrário.
+
+- **Bun Docs, *Bundler*, opção `sourcemap`** — bun.com · 1 min (a opção)
+  https://bun.com/docs/bundler
+  O padrão é `none`, sem source map. Por isso a aula não afirma por que o mapa foi gerado no caso real.
 
 - **Next.js Docs, *productionBrowserSourceMaps*** — nextjs.org · 2 min
   https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps
@@ -26,11 +30,19 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://vite.dev/guide/env-and-mode
   Variável com prefixo `VITE_` vai para o código do cliente; o exemplo da página mostra a que vaza e a que não vaza.
 
+- **Vercel Docs, *Protected Source Maps*** — vercel.com · ~3 min de leitura
+  https://vercel.com/docs/deployment-protection/protected-source-maps
+  Os `.map` respondem 404 a quem não tem acesso ao projeto: ligado de fábrica em projeto novo, opcional nos antigos.
+
 - **arthaud/git-dumper** — GitHub · 2 min (o README)
   https://github.com/arthaud/git-dumper
   A ferramenta que reconstrói um repositório a partir de um `.git` publicado num site. Só para entender o que o atacante faz; não rode contra site de ninguém.
 
 Na Aplicação do marco, a resposta boa procura no bundle e no mapa o que não devia estar no cliente (chave, rota interna, regra de negócio que só o servidor devia ter). Source map sozinho num site de vitrine é achado de severidade baixa.
+
+- **OWASP ASVS 5.0.0, capítulo V13 Configuration, seção V13.4** — GitHub do OWASP, mai/2025 · ~3 min (a seção)
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x22-V13-Configuration.md
+  A lista verificável desta aula: `.git` fora do ar (13.4.1), debug desligado (13.4.2), sem listagem de pasta (13.4.3), sem `TRACE` (13.4.4) e documentação interna fechada (13.4.5).
 
 **marco `so-o-necessario`**
 
@@ -40,17 +52,21 @@ Na Aplicação do marco, a resposta boa procura no bundle e no mapa o que não d
 
 - **Vercel Docs, *Deployment Protection*** — vercel.com · ~5 min de leitura
   https://vercel.com/docs/deployment-protection
-  Como proteger os deploys de preview, que é onde dado real aparece sem ninguém lembrar.
+  Como proteger os deploys de preview, que é onde dado real aparece sem ninguém lembrar. Projeto novo já nasce com a Standard Protection; nos antigos, confira.
 
 **marco `contas-padrao`**
 
 - **Supabase Docs, *Self-Hosting with Docker*, seção "Configuring and securing Supabase"** — supabase.com · ~5 min (a seção)
   https://supabase.com/docs/guides/self-hosting/docker#configuring-and-securing-supabase
-  O passo que manda gerar segredos e chaves próprios antes de subir. O `.env.example` do repositório traz em maiúsculas o aviso de trocar todos os valores padrão.
+  O passo que manda gerar segredos e chaves próprios antes de subir. O `.env.example` do repositório traz em maiúsculas o aviso de trocar todos os valores padrão, e a `SERVICE_ROLE_KEY` dele já vem assinada com o `JWT_SECRET` do exemplo.
+
+- **Grafana, *Configure Grafana*, opção `admin_password`** — grafana.com · 1 min (a opção)
+  https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/
+  O `admin`/`admin` de que todo mundo fala, na documentação oficial de uma ferramenta muito instalada: é o padrão até alguém trocar.
 
 - **cr0hn/vulnerable-node, *Lab 09: Debug mode + verbose errors*** — GitHub, 2026 · ~4 min de leitura
   https://github.com/cr0hn/vulnerable-node/blob/master/docs/labs/09-misconfig-debug.md
-  O roteiro original do lab. Ele diz que o código trata tudo que não é `"1"` como desligado; o passo 1 do laboratório mostra que a variável ausente liga o debug, porque o padrão no `config.js` é `"1"`.
+  O roteiro original do lab. Ele diz que o código trata tudo que não é `"1"` como desligado; o passo 2 do laboratório mostra que a variável ausente liga o debug, porque o padrão no `config.js` é `"1"`, e que com o debug desligado a mensagem do Postgres continua na tela, porque o tratador do `server.js` manda `err.message` sempre.
 
 **marco `mensagens`**
 
@@ -74,16 +90,24 @@ Na Aplicação do marco, a resposta boa procura no bundle e no mapa o que não d
 
 - **ProjectDiscovery, *Matchers*** — docs.projectdiscovery.io · ~5 min de leitura
   https://docs.projectdiscovery.io/templates/reference/matchers
-  Como combinar status e regex no corpo com `matchers-condition: and`, que é o template do passo 4.
+  Como combinar status e regex no corpo com `matchers-condition: and`, que é o template do passo 5.
 
 Depois da Previsão, o argumento está na primeira frase da página do baseline: ele não ataca, e quem não ataca não pede caminho que ninguém linkou.
+
+Gabarito do passo 5, para você conferir o do aluno, não para entregar: o mesmo template do `.git`, com o caminho `/.env` e a expressão `(?m)^[A-Z_]+=.+`.
 
 ## Sugeridas
 
 **marco `publicado-sem-querer`**
 
+- **Ostorlab Academy, *Exposed .git Folders and Backup Files: How Source Code Leaks*** — YouTube, dez/2026, em inglês · 5 min 18 s
+  https://www.youtube.com/watch?v=yCqYSX5EgAc&hl=en&persist_hl=1
+  Aula curta para iniciante, com uma loja inventada: como a pasta `.git` vai parar no servidor, como um estranho remonta o código e o histórico, e por que cópias de segurança e `.env` vazam do mesmo jeito. Os capítulos terminam com como conferir o seu.
+
+Cabe no meio da aula, depois da explicação do marco. O próximo é longo e fica para o fechamento.
+
 - **Solyd Offensive Security, *Essas são as PIORES FALHAS! OWASP Top 10 2025 - Hacker Profissional Explica TUDO*** — YouTube, em português · 13 min 34 s
   https://www.youtube.com/watch?v=WYSXGax0r5w&hl=en&persist_hl=1
   Panorama do Top 10:2025 em português, com a misconfiguração no 2º lugar. Bom para quem quer ver o módulo inteiro de cima.
 
-É longo para pausar a aula: ofereça no fechamento, uma vez.
+Ofereça no fechamento, uma vez.

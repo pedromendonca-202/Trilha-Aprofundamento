@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Tudo em inglês. URLs abertas em 11/12/2026. Os números de produto desta aula mudam: limites do Supabase Auth (página atualizada em 04/12/2026), 1 MB da Server Action, 4,5 MB do corpo na Vercel, 5 minutos do token do Turnstile. Antes de citar um deles, confira a página; não afirme de memória número que não está aqui.
+Quase tudo em inglês; dois vídeos são em português. URLs abertas em 14/12/2026. Os números de produto desta aula mudam: limites do Supabase Auth, 1 MB da Server Action, 4,5 MB do corpo e 300 s de duração na Vercel, 5 minutos do token do Turnstile, 5 segundos do `timeout` do `@upstash/ratelimit` (versão 2.2.4). Antes de citar um deles, confira a página; não afirme de memória número que não está aqui.
 
 ## Citadas
 
@@ -22,7 +22,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Vercel, *Functions limitations*** — vercel.com, docs · ~5 min de leitura
   https://vercel.com/docs/functions/limitations
-  Corpo de requisição até 4,5 MB por padrão, e os outros limites da função.
+  Corpo de requisição até 4,5 MB por padrão, duração padrão de 300 s, e os outros limites da função.
+
+- **Supabase, *CLI config*, `api.max_rows`** — supabase.com, docs · ~1 min, só o item
+  https://supabase.com/docs/guides/local-development/cli/config
+  O teto de linhas da API, 1.000 por padrão. A aula testou num PostgREST 16.7 que ele vale por nível da consulta aninhada.
 
 **marco `redos`**
 
@@ -32,7 +36,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **vulnerable-node, *Lab 14: ReDoS*** — cr0hn, GitHub
   https://github.com/cr0hn/vulnerable-node/blob/master/docs/labs/14-redos.md
-  O laboratório da aula, com os tempos medidos (24, 28 e 31 dígitos) e as correções propostas.
+  O laboratório da aula, com o roteiro, os tempos do autor e as correções propostas.
+
+- **Zod, *Defining schemas*, seção "abort"** — zod.dev, docs do Zod 4 · ~1 min, só a seção
+  https://zod.dev/api
+  Por padrão, o zod roda todas as checagens mesmo depois de uma falhar; `abort: true` faz parar. É a armadilha do `.max().regex()`.
 
 - **google/re2** — Google, GitHub
   https://github.com/google/re2
@@ -42,6 +50,8 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
   O caso real: a regex, a cadeia de causas, os 27 minutos, e um apêndice que explica retrocesso com desenhos.
 
+Os tempos da aula (24, 26, 28 e 30 caracteres) foram medidos em Node 24 num notebook comum, com o aquecimento que está no código: sem ele, o V8 roda a primeira execução da regex num modo mais lento, e 24 letras chegam a demorar mais que 26; no vulnerable-node, com o catálogo parado junto, em 14/12/2026. Os números da máquina do aluno serão outros; o que se confere é dobrar a cada caractere.
+
 O apêndice sobre retrocesso é o melhor trecho para quem quer entender o mecanismo; o corpo do post é sobre processo de publicação, que é o tema da 15.1. Não precisa ler tudo.
 
 **marco `rate-limit`**
@@ -49,6 +59,10 @@ O apêndice sobre retrocesso é o melhor trecho para quem quer entender o mecani
 - **Upstash, *Ratelimiting algorithms*** — upstash.com, docs · ~5 min de leitura
   https://upstash.com/docs/redis/sdks/ratelimit-ts/algorithms
   Janela fixa, janela deslizante e token bucket, com o problema da borda da janela fixa explicado.
+
+- **Upstash, *Features*, seção "Timeout"** — upstash.com, docs · ~2 min a seção
+  https://upstash.com/docs/redis/sdks/ratelimit-ts/features
+  O padrão que falha aberto, na documentação: passado o `timeout` (5 s), a requisição é liberada, e o campo `reason` diz `timeout`.
 
 - **upstash/ratelimit-js** — Upstash, GitHub (MIT)
   https://github.com/upstash/ratelimit-js
@@ -68,7 +82,11 @@ Os algoritmos são da Arquitetura 5.6. Se ele fez aquela aula, pule a explicaç�
 
 - **OWASP, *Automated Threats to Web Applications*** — owasp.org · ~10 min de leitura
   https://owasp.org/www-project-automated-threats-to-web-applications/
-  A taxonomia OAT: 21 ameaças com identificador (OAT-019 criação de contas, OAT-011 scraping, OAT-021 denial of inventory, OAT-009 contornar captcha).
+  A taxonomia OAT: 21 ameaças automatizadas, cada uma com um código. A página inicial traz o índice; os códigos da aula estão nas páginas abaixo.
+
+- **OWASP, *OAT-019 Account Creation*** — owasp.org · ~2 min de leitura
+  https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-019_Account_Creation.html
+  Criação de contas em massa. As outras da aula seguem o mesmo endereço: OAT-011 Scraping, OAT-021 Denial of Inventory, OAT-009 CAPTCHA Defeat.
 
 - **Twilio, *What is SMS Pumping Fraud?*** — twilio.com, glossário · ~4 min de leitura
   https://www.twilio.com/docs/glossary/what-is-sms-pumping-fraud
@@ -90,4 +108,30 @@ Os algoritmos são da Arquitetura 5.6. Se ele fez aquela aula, pule a explicaç�
 
 ## Sugeridas
 
-Não há vídeo curto conferido para esta aula. Para o fechamento, o apêndice do post da Cloudflare sobre retrocesso de regex (citado acima) é a leitura longa que vale a semana.
+**marco `redos`**
+
+- **Dias de Dev, *Ataque com Regex: negação de serviço com expressões regulares*** — YouTube, em português · 8:45
+  https://www.youtube.com/watch?v=MEfgCLE3Dw8&hl=en&persist_hl=1
+  Um navegador travando ao vivo com uma regex curta, e o padrão a evitar: quantificador dentro do grupo e outro logo fora.
+
+Ofereça depois da pergunta de previsão do marco, nunca antes.
+
+**marco `rate-limit`**
+
+- **Augusto Galego, *O que é um Rate Limiter?*** — YouTube, em português · 6:10
+  https://www.youtube.com/watch?v=H8gOOqC1WDQ&hl=en&persist_hl=1
+  Para que serve, o custo de errar o número para o cliente legítimo, e os três lugares onde ele pode morar.
+
+**marco `fluxos-abusaveis`**
+
+- **Bird, *SMS Pumping Explained: The Fraud Scheme Aimed at Your OTP Form*** — YouTube · 2:11
+  https://www.youtube.com/watch?v=gn876fqEmQ0&hl=en&persist_hl=1
+  O golpe em dois minutos, por quem vende SMS; a parte final é sobre o produto deles.
+
+**Fechamento**
+
+- **ByteByteGo, *Rate Limiter System Design: Token Bucket, Leaky Bucket, Scaling*** — YouTube · 7:46
+  https://www.youtube.com/watch?v=YXkOdWBwqaA&hl=en&persist_hl=1
+  Os algoritmos desenhados e o problema do contador com vários servidores. Para quem não fez a Arquitetura 5.6.
+
+Para quem prefere ler, o apêndice do post da Cloudflare sobre retrocesso de regex (citado acima) é a leitura longa que vale a semana.

@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Tudo aqui está em inglês. Todas as URLs foram abertas em 11/12/2026. O site do API Security Top 10 mudou de casa: os links antigos em `owasp.org/API-Security/...` redirecionam para `api-security.owasp.org`, que é o que vai abaixo.
+Tudo aqui está em inglês. Todas as URLs foram abertas em 14/12/2026. O site do API Security Top 10 mudou de casa: os links antigos em `owasp.org/API-Security/...` redirecionam para `api-security.owasp.org`, que é o que vai abaixo.
 
 ## Citadas
 
@@ -42,7 +42,9 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://github.blog/news-insights/the-library/public-key-security-vulnerability-and-mitigation/
   O comunicado do caso: usuário explorou o formulário de chave pública para entrar na organização `rails`; correção cerca de uma hora depois.
 
-O post do GitHub não usa a expressão "mass assignment" nem nomeia o usuário; a ligação com a falha vem da issue e dos comentários dele. Conte como está aqui e não acrescente detalhe técnico de como o formulário foi explorado.
+O post dá a causa ("a failure to properly check incoming form parameters, a problem known as the mass-assignment vulnerability") e diz que três contas foram comprometidas; ele não nomeia o usuário. O mantenedor que responde que a responsabilidade é de quem escreve a aplicação é o `fxn`, em 03/03/2012. Não acrescente detalhe técnico de como o formulário foi explorado.
+
+**Laboratório e previsão deste marco.** O PATCH com `plano` foi testado num PostgREST 16.7 com RLS e a policy da aula: sem mexer no grant, 200 e o plano muda; com `grant update (nome)`, 403 com o código `42501`.
 
 **marco `exposicao`**
 
@@ -60,7 +62,7 @@ O post do GitHub não usa a expressão "mass assignment" nem nomeia o usuário; 
   https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/04-Testing_for_HTTP_Parameter_Pollution/
   Como camadas diferentes leem o mesmo parâmetro repetido de jeitos diferentes, com a tabela por servidor (primeira ocorrência, última, todas juntas).
 
-Os links `latest` e `stable` do WSTG para esta página não servem (um dá 404, o outro é uma página de redirecionamento); use o da versão 4.2. A tabela é de 2009 e não traz Node nem Next: o comportamento deles está na aula.
+A tabela do WSTG é de 2009 e não traz Node nem Next: o comportamento deles está na aula, testado no Node 24 e no Express.
 
 **marco `schema-e-documento`**
 
@@ -76,21 +78,25 @@ Os links `latest` e `stable` do WSTG para esta página não servem (um dá 404, 
 
 - **OWASP crAPI, *challenges.md*** — OWASP, GitHub
   https://github.com/OWASP/crAPI/blob/main/docs/challenges.md
-  A lista dos desafios por categoria do API Top 10; as soluções estão em `challengeSolutions.md`, que o aluno não abre antes de tentar.
+  Opcional, e maior que o VAmPI: a lista dos desafios por categoria do API Top 10; as soluções estão em `challengeSolutions.md`, que o aluno não abre antes de tentar.
 
 - **VAmPI** — erev0s, GitHub (MIT)
   https://github.com/erev0s/VAmPI
-  API pequena com o interruptor `vulnerable=1/0`: a mesma rota nas duas versões, lado a lado.
+  O alvo dos passos 1 e 2: API pequena com o interruptor `vulnerable=1/0`, a mesma rota nas duas versões, lado a lado. A imagem da aula está fixada pelo digest de 09/12/2026.
 
 ## Sugeridas
 
 **marco `mass-assignment`**
 
+- **Andrew Hoffman, *Mass Assignment Attacks Explained*** — YouTube · 7:36 no total, trecho de 4 min 37 s, de 1:35 a 6:12
+  https://www.youtube.com/watch?v=r1j0COUMTqw&t=95s&hl=en&persist_hl=1
+  O mais didático para quem está começando: um cadastro em Express, um campo `balance` a mais no corpo, e o saldo aparece no banco.
+
 - **Philippe De Ryck, *Getting API security right*, NDC London 2023** — NDC Conferences, YouTube · 51:49 no total, trecho de 2 min 53 s, de 14:20 a 17:13
   https://www.youtube.com/watch?v=7UBm8QFTaq0&t=860s&hl=en&persist_hl=1
-  O capítulo "Mass assignment vulnerabilities": o caso explicado por quem ensina segurança de API, em três minutos.
+  A alternativa ao anterior, sem código na tela: a falha e o DTO explicados por quem ensina segurança de API, em três minutos.
 
-Ofereça depois da pergunta de previsão do marco, nunca antes. O capítulo anterior, "Excessive data exposure" (9:04 a 14:20), serve igual para o marco `exposicao`, se ele quiser.
+Ofereça um dos dois, depois da pergunta de previsão do marco, nunca antes. O capítulo anterior, "Excessive data exposure" (9:04 a 14:20), serve igual para o marco `exposicao`, se ele quiser.
 
 **Fechamento**
 

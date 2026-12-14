@@ -1826,6 +1826,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=PdEutzhsrws&hl=en&persist_hl=1&t=628
   O capítulo "Enabling security_invoker to enforce RLS on Views": a view que mostrava tudo passa a respeitar o RLS com uma opção.
 
+- **Supabase, *Getting Started with File Storage on Supabase*** — YouTube, canal oficial do Supabase, abr/2026 · 7 min 56 s no total, trecho de 2 min 45 s, de 5:11 ao fim
+  https://www.youtube.com/watch?v=ch2UGHMreB0&hl=en&persist_hl=1&t=311
+  Bom para quem nunca viu um bucket: os capítulos "Setting RLS policies" e "Testing out the policy", com a policy escrita e testada na tela.
+
 **Citadas na aula**
 
 - **Supabase, *Row Level Security* — seção "`auth.jwt()`"** — Supabase Docs, atualizada em dez/2026 · ~4 min de leitura (a seção)
@@ -1833,7 +1837,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   A doc do próprio Supabase: `raw_user_meta_data` o usuário altera com `updateUser()` e não serve para autorização; `raw_app_meta_data` não; e o aviso de que o JWT não reflete a mudança até ser renovado.
 
 - **Supabase, *Custom Claims & Role-based Access Control (RBAC)*** — Supabase Docs · ~12 min de leitura
-  https://supabase.com/docs/guides/database/postgres/custom-claims-and-role-based-access-control-rbac
+  https://supabase.com/docs/guides/api/custom-claims-and-role-based-access-control-rbac
   O caminho certo para papel no JWT: tabela de papéis e um Custom Access Token Hook que põe a claim no token antes de ele ser emitido.
 
 - **Supabase, *Anonymous sign-ins*** — Supabase Docs · ~5 min de leitura
@@ -1849,7 +1853,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   A receita da aula na fonte: `search_path = ''`, nomes qualificados, nunca num schema exposto; e `security_invoker = true` para view no Postgres 15+.
 
 - **Supabase, *Advisors* — lints `0010_security_definer_view`, `0011_function_search_path_mutable`, `0016_materialized_view_in_api` e `0028_anon_security_definer_function_executable`** — Supabase Docs · ~3 min por lint
-  https://supabase.com/docs/guides/database/database-advisors
+  https://supabase.com/docs/guides/observability/advisors
   Cada lint com o porquê e a correção; o `0016` é onde a doc diz que view materializada não pode ser protegida por RLS.
 
 - **Supabase, *Control access to Storage files*** — Supabase Docs · ~8 min de leitura
@@ -1858,11 +1862,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Supabase, *Realtime Authorization*** — Supabase Docs · ~10 min de leitura
   https://supabase.com/docs/guides/realtime/authorization
-  Policies em `realtime.messages`, `realtime.topic()`, `private: true` no cliente, a validação feita quando o cliente entra no canal e o aviso de desligar o acesso público para valer.
+  Policies em `realtime.messages`, a de SELECT para ouvir e a de INSERT para mandar, `realtime.topic()`, `private: true` no cliente, a validação feita quando o cliente entra no canal e o aviso de desligar o acesso público para valer.
 
 - **Supabase, *Secure configuration of Supabase products*** — Supabase Docs · ~2 min de leitura
   https://supabase.com/docs/guides/security/product-security
   O índice dos guias de endurecimento por produto (Auth, banco, Storage, Realtime); é a lista que ele relê antes de pôr um sistema no ar.
+
+- **Supabase, *GraphQL*** — Supabase Docs · ~4 min de leitura (as seções de introspecção e de permissões)
+  https://supabase.com/docs/guides/graphql
+  A outra porta para as mesmas tabelas: quem vê o quê segue os grants, e desde o `pg_graphql` 1.6.0 a introspecção vem desligada.
 
 - **Supabase, *Row Level Security performance*** — Supabase Docs · ~6 min de leitura
   https://supabase.com/docs/guides/database/postgres/row-level-security-performance
@@ -1870,7 +1878,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Supabase, *splinter*** — GitHub, licença PostgreSQL · ~5 min o README, cada lint um arquivo SQL curto
   https://github.com/supabase/splinter
-  O linter por trás do Security Advisor; o README explica que, rodados por `psql` sem `pgrst.db_schemas` definido, os lints de exposição na API só olham o schema `public`, armadilha para quem expõe outros schemas.
+  O linter por trás do Security Advisor, inteiro no arquivo `splinter.sql`, com os lints que o CLI não traz. O README explica que, rodados por `psql` sem `pgrst.db_schemas` definido, os lints de exposição na API só olham o schema `public`: armadilha para quem expõe outros schemas.
 
 - **Supabase CLI, *supabase db advisors*** — referência do CLI · ~3 min de leitura
   https://supabase.com/docs/reference/cli/supabase-db-advisors
@@ -1878,15 +1886,23 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Simon Willison, *Official statement from Tea on their data leak*** — simonwillison.net, 26/07/2025 · ~3 min de leitura
   https://simonwillison.net/2025/Jul/26/official-statement-from-tea/
-  A nota da empresa (bucket legado, cerca de 72 mil imagens, umas 13 mil de selfies e documentos), o comentário de que o código era anterior ao vibe coding e a atualização de 28/07 sobre a segunda exposição.
+  A nota da empresa (bucket legado, cerca de 72 mil imagens, umas 13 mil de selfies e documentos, o fim do pedido de documento em 2023), a localização nas fotos, o comentário de que o código era anterior ao vibe coding e a atualização de 28/07 sobre a segunda exposição.
 
 ### 5.4 Multi-tenant e isolamento provado
 
 **Sugerida**
 
+- **IBM Technology, *Multitenancy Explained*** — YouTube, set/2019 · 3 min 1 s
+  https://www.youtube.com/watch?v=60ccSmOxpMw&hl=en&persist_hl=1
+  A ideia de vários clientes no mesmo sistema, com a analogia do prédio de apartamentos, num quadro. Para quem nunca ouviu a palavra.
+
 - **Supabase, *If you're doing authorization in your API, it's too late!*** — YouTube, canal oficial do Supabase, jun/2026 · 11 min 54 s no total, trecho de 2 min 46 s, de 4:47 a 7:33
   https://www.youtube.com/watch?v=168PHFnxkok&hl=en&persist_hl=1&t=287
   O capítulo de RBAC por projeto num app de tarefas: papéis de dono, editor e leitor que moram na membership, não no usuário.
+
+- **Tech And Lax, *Test Your Supabase Database, Not Just Your App (pgTAP)*** — YouTube, out/2026 · 7 min 40 s
+  https://www.youtube.com/watch?v=mU0H9UBIHHI&hl=en&persist_hl=1
+  A aula em vídeo, com um app de salões de beleza: uma tabela nova nasce sem RLS, os 58 testes do app continuam verdes, e o teste do banco a acha. Passa pelo primeiro teste, pelos códigos de erro e pela armadilha de testar como `postgres`.
 
 - **AWS Events, *AWS re:Invent 2019: SaaS tenant isolation patterns (ARC372-P)*** — YouTube, dez/2019 · 52 min 40 s
   https://www.youtube.com/watch?v=fuDZq-EspNA&hl=en&persist_hl=1
@@ -1920,7 +1936,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Supabase, *Test Row Level Security policies with pgTAP*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/database/postgres/testing-row-level-security
-  O passo a passo com `supabase test new` e `supabase test db`, e um prompt para usar com o agente que manda mostrar cada teste falhando quando a policy quebra, que é o teste do teste.
+  O passo a passo com `supabase test new` e `supabase test db`, um prompt para usar com o agente, e a regra que muita gente erra: apagar a policy não prova que o teste enxerga vazamento, porque sem policy tudo é negado; acrescente uma policy `using (true)` temporária e veja a suíte falhar.
 
 - **Supabase, *Advanced pgTAP Testing*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/local-development/testing/pgtap-extended
@@ -1940,7 +1956,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Supabase, *Automated testing using GitHub Actions*** — Supabase Docs · ~3 min de leitura
   https://supabase.com/docs/guides/deployment/ci/testing
-  O workflow mínimo: `supabase/setup-cli`, `supabase db start`, `supabase test db`.
+  O workflow mínimo, que roda a cada pull request: `supabase/setup-cli`, `supabase db start`, `supabase test db`.
+
+- **GitHub, *About protected branches*** — GitHub Docs · ~4 min de leitura (o começo e a seção "Require status checks before merging")
+  https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  O que transforma o X vermelho em trava: checagem obrigatória antes do merge, em que planos existe, e por que o administrador passa por cima se ninguém marcar a opção que o inclui.
 
 - **Rene Brandel (Casco), *How we hacked YC Spring 2025 batch's AI agents*** — YouTube, canal AI Engineer, jul/2025 · 17 min 32 s no total, trecho de 3 min 38 s, de 4:00 a 7:38
   https://www.youtube.com/watch?v=kv-QAuKWllQ&hl=en&persist_hl=1&t=240
@@ -2168,9 +2188,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/web-security/file-upload
   Como o atacante passa por validação de tipo mal feita (cabeçalho, extensão, conteúdo) e o pior caso no servidor, o web shell, com labs.
 
+- **OWASP ASVS 5.0.0, capítulo V5 File Handling** — GitHub do OWASP, mai/2025 · ~5 min de leitura
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x14-V5-File-Handling.md
+  Os requisitos que a aula cita, com o nível de cada um: conteúdo que combina com a extensão (5.2.2), limite do descompactado (5.2.3), limite de pixels (5.2.6), caminho gerado pelo servidor (5.3.2) e Zip Slip (5.3.3).
+
 - **Next.js, *Image Component* — seção `dangerouslyAllowSVG`** — documentação oficial · ~2 min (a seção)
   https://nextjs.org/docs/app/api-reference/components/image#dangerouslyallowsvg
   O próprio framework explica: SVG aceita `<script>`, o otimizador serve pela origem do app, e SVG não confiável nessa origem é vulnerabilidade sem `contentDispositionType` e CSP. Desde o Next.js 15, `contentDispositionType` já vem como `attachment`; antes disso era preciso ligar. A recomendação é `unoptimized`.
+
+- **Next.js, *November 2026 Security Release*, item "SVG rejection bypass in Image Optimization"** — nextjs.org, 03/11/2026 · ~2 min (o item)
+  https://nextjs.org/blog/november-2026-security-release
+  O caso recente: uma imagem tomada por AVIF passava pela recusa de SVG e chegava ao decodificador do servidor. Corrigido no 16.4.5 e no 15.5.29. O aviso diz que a falha, sozinha, não demonstra XSS nem execução de código; não exagere.
 
 - **Supabase, *Storage Access Control*** — documentação oficial · ~8 min de leitura
   https://supabase.com/docs/guides/storage/security/access-control
@@ -2186,7 +2214,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Supabase, *Creating Buckets* — seção "Restricting uploads"** — documentação oficial · ~3 min
   https://supabase.com/docs/guides/storage/buckets/creating-buckets
-  `allowedMimeTypes` e `fileSizeLimit` por bucket: a camada que o passo 2 do laboratório põe à prova. A lista é comparada com o tipo declarado no upload, não com o conteúdo.
+  `allowedMimeTypes` e `fileSizeLimit` por bucket: a camada que o passo 2 do laboratório põe à prova. A lista é comparada com o tipo declarado no upload, não com o conteúdo. Por isso ela precisa ter o formato que o seu código grava, não o que o usuário envia.
+
+- **Supabase, *Storage permissions*** — documentação oficial · ~3 min
+  https://supabase.com/docs/guides/storage/security/permissions
+  Que permissão cada operação pede: `upsert` precisa de `SELECT`, `INSERT` e `UPDATE`; listar precisa só de `SELECT`.
+
+- **Supabase, *Serving assets from Storage*** — documentação oficial · ~4 min
+  https://supabase.com/docs/guides/storage/serving/downloads
+  Os jeitos de entregar um arquivo, o parâmetro de download e a nota de que não se revoga uma URL assinada isolada.
 
 - **MDN, *Content-Disposition*** — MDN Web Docs · ~5 min
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition
@@ -2197,8 +2233,12 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   O `nosniff`, que proíbe o navegador de adivinhar o tipo e tratar como HTML o que você declarou como outra coisa.
 
 - **sharp, *Constructor* — opção `limitInputPixels`** — documentação oficial · ~2 min (a opção)
-  https://sharp.pixelplumbing.com/api-constructor
+  https://sharp.pixelplumbing.com/api-constructor/
   O limite de pixels que o sharp aplica por padrão (268.402.689, 0x3FFF ao quadrado), com o aviso de que ele confia nas dimensões declaradas no arquivo.
+
+- **Snyk, *Zip Slip Vulnerability*** — security.snyk.io, divulgado em 05/06/2018 · ~4 min de leitura
+  https://security.snyk.io/research/zip-slip-vulnerability
+  A página da divulgação: o nome do item que sai da pasta, o código vulnerável e a conferência que corrige, em várias linguagens.
 
 - **ImageTragick** — página da divulgação, 2016 · ~5 min de leitura
   https://imagetragick.com/
@@ -2216,6 +2256,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=jwzeJU_62IQ&hl=en&persist_hl=1
   Animação curta que mostra objeto virando bytes, bytes adulterados e o objeto que volta fazendo outra coisa. Bom para o painel.
 
+- **The Cyber Mentors (TCM Security), *How Does Prototype Pollution Actually Work?*, trecho "What is Prototype Pollution"** — YouTube, 2024 · vídeo de 12:40, trecho de cerca de 1 min 40 s, de 0:58 a 2:35
+  https://www.youtube.com/watch?v=XSgNXcJUr2Y&t=58s&hl=en&persist_hl=1
+  O capítulo que apresenta o ataque, para quem prefere ver a explicação de novo com outra voz.
+
 **Citadas na aula**
 
 - **OWASP, *Deserialization Cheat Sheet*** — OWASP Cheat Sheet Series · ~15 min de leitura (as seções de Python, Java e "Language-Agnostic Methods")
@@ -2230,9 +2274,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/web-security/deserialization
   Como o atacante pensa a classe: identificar o formato, mexer nos atributos, e por que gadget chain dispensa injetar código. Tem labs online, opcionais.
 
+- **MDN, *JavaScript prototype pollution*** — developer.mozilla.org · ~12 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution
+  A explicação mais didática do assunto: o que é a cadeia de protótipos, como a escrita chega ao pai e cada defesa com exemplo. É a primeira que você indica a quem nunca viu protótipo.
+
+- **OWASP, *Prototype Pollution Prevention Cheat Sheet*** — OWASP Cheat Sheet Series · ~3 min de leitura
+  https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html
+  As defesas em uma página: `Map` e `Set`, objeto sem protótipo, congelar os protótipos e a opção `--disable-proto` do Node, com o que cada uma não cobre.
+
 - **PortSwigger Web Security Academy, *Server-side prototype pollution*** — portswigger.net · ~20 min de leitura
   https://portswigger.net/web-security/prototype-pollution/server-side
-  As técnicas de detecção sem derrubar o servidor (a "Status code override" é a do laboratório) e o caminho até execução de comando pelo `child_process`.
+  As técnicas de detecção sem derrubar o servidor (a "Status code override" é a do laboratório) e o caminho até execução de comando pelo `child_process`. Parte desse último trecho envelheceu: o Node atual copia as opções para um objeto sem protótipo, e no Node 24.18 plantar `shell` ou `execArgv` não teve efeito. Plantar `NODE_OPTIONS` ainda tem: a variável herdada do protótipo chega ao processo filho e, se ele for um Node, executa código. Testado no Node 22.24 e 24.18 em qualquer chamada, e no 24.24 quando a chamada passa `env`.
 
 - **cr0hn/vulnerable-node, *Lab 13: Prototype pollution via deep merge*** — GitHub, 2026 · ~5 min de leitura
   https://github.com/cr0hn/vulnerable-node/blob/master/docs/labs/13-prototype-pollution.md
@@ -2248,23 +2300,39 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **AWS Security Blog, *China-nexus cyber threat groups rapidly exploit React2Shell vulnerability (CVE-2025-55182)*** — aws.amazon.com, dez/2025 · ~8 min de leitura
   https://aws.amazon.com/blogs/security/china-nexus-cyber-threat-groups-rapidly-exploit-react2shell-vulnerability-cve-2025-55182/
-  Exploração observada horas depois da divulgação, nos honeypots da AWS, e a observação de que vários exploits públicos eram falsos.
+  Exploração observada horas depois da divulgação, nos honeypots da AWS, e a observação de que muitos atacantes usavam exploits públicos que nem funcionavam, pela quantidade.
+
+- **Next.js, *Security Advisory: CVE-2025-66478*** — nextjs.org, 03/12/2025 (atualizado em 06/12) · ~4 min de leitura
+  https://nextjs.org/blog/CVE-2025-66478
+  O lado do Next.js: versões atingidas (15 e 16 com App Router) e as que ficaram fora, a versão corrigida de cada linha e a recomendação de trocar os segredos de quem ficou exposto.
 
 - **OWASP Top 10:2025, *A08 Software or Data Integrity Failures*** — top10.owasp.org · ~8 min de leitura
   https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/
   A categoria inteira: CDN e plugin de fonte não confiável, atualização sem assinatura, dado serializado que o cliente vê e altera; o cenário 4 é estado do usuário em objeto Java indo e voltando ao navegador.
 
 - **MDN, *Subresource Integrity*** — developer.mozilla.org · ~6 min de leitura
-  https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+  https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
   Como o atributo `integrity` funciona, o `crossorigin` que ele exige e como gerar o hash.
 
 - **Sansec, *Polyfill supply chain attack hits 100K+ sites*** — sansec.io, 25/06/2024 · ~4 min de leitura
   https://sansec.io/research/polyfill-supply-chain-attack
-  O relato original: o domínio do polyfill.io mudou de dono e o script passou a redirecionar visitantes para golpes.
+  O relato original: o domínio do polyfill.io mudou de dono e o script passou a redirecionar visitantes de celular para um site de apostas. Diz também que o arquivo era gerado conforme os cabeçalhos de cada navegador, que é o motivo de SRI não caber.
 
 - **React Team, *Denial of Service and Source Code Exposure in React Server Components*** — react.dev, 11/12/2025 (atualizado em 26/01/2026) · ~5 min de leitura
   https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components
   O segundo e o terceiro capítulo: CVEs achados por quem tentava furar o patch, correções intermediárias incompletas e a nota do próprio React de que CVE crítico costuma puxar outros.
+
+- **Next.js, *Next.js Security Update: December 11, 2025*** — nextjs.org, 11/12/2025 · ~3 min de leitura
+  https://nextjs.org/blog/security-update-2025-12-11
+  A segunda rodada pelo lado do Next.js: a tabela mostra que a negação de serviço alcançava a 13.3 em diante e a 14, que tinham ficado fora do React2Shell.
+
+- **Next.js, *Support Policy*** — nextjs.org · 2 min
+  https://nextjs.org/support-policy
+  Que versões ainda recebem correção. Se a linha do aluno não está aqui, ela pode faltar nos avisos mesmo tendo a falha.
+
+- **Next.js, *Upcoming Next.js December Security Release*** — nextjs.org, 01/12/2026 · 2 min
+  https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026
+  Exemplo de lançamento de segurança com data marcada: o aviso sai antes, para dar tempo de planejar a atualização. Veja com o aluno se o lançamento de 15/12/2026 já saiu.
 
 - **CISA, *Known Exploited Vulnerabilities Catalog*** — cisa.gov · consulta
   https://www.cisa.gov/known-exploited-vulnerabilities-catalog
@@ -2274,6 +2342,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Ostorlab Academy, *Exposed .git Folders and Backup Files: How Source Code Leaks*** — YouTube, dez/2026, em inglês · 5 min 18 s
+  https://www.youtube.com/watch?v=yCqYSX5EgAc&hl=en&persist_hl=1
+  Aula curta para iniciante, com uma loja inventada: como a pasta `.git` vai parar no servidor, como um estranho remonta o código e o histórico, e por que cópias de segurança e `.env` vazam do mesmo jeito. Os capítulos terminam com como conferir o seu.
+
 - **Solyd Offensive Security, *Essas são as PIORES FALHAS! OWASP Top 10 2025 - Hacker Profissional Explica TUDO*** — YouTube, em português · 13 min 34 s
   https://www.youtube.com/watch?v=WYSXGax0r5w&hl=en&persist_hl=1
   Panorama do Top 10:2025 em português, com a misconfiguração no 2º lugar. Bom para quem quer ver o módulo inteiro de cima.
@@ -2282,7 +2354,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **InfoQ, *Claude Code Source via npm Source Map File*** — infoq.com, abr/2026 · ~6 min de leitura
   https://www.infoq.com/news/2026/04/claude-code-source-leak/
-  O caso real: a versão publicada com o source map, por que ele foi junto (o runtime gerava por padrão), o que a empresa declarou e as três formas simples de evitar.
+  O caso real: a versão publicada com o source map, para onde o mapa apontava, o que a empresa declarou e as três formas simples de evitar. A matéria diz que o Bun gera source map por padrão; a documentação do Bun diz o contrário.
+
+- **Bun Docs, *Bundler*, opção `sourcemap`** — bun.com · 1 min (a opção)
+  https://bun.com/docs/bundler
+  O padrão é `none`, sem source map. Por isso a aula não afirma por que o mapa foi gerado no caso real.
 
 - **Next.js Docs, *productionBrowserSourceMaps*** — nextjs.org · 2 min
   https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps
@@ -2296,9 +2372,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://vite.dev/guide/env-and-mode
   Variável com prefixo `VITE_` vai para o código do cliente; o exemplo da página mostra a que vaza e a que não vaza.
 
+- **Vercel Docs, *Protected Source Maps*** — vercel.com · ~3 min de leitura
+  https://vercel.com/docs/deployment-protection/protected-source-maps
+  Os `.map` respondem 404 a quem não tem acesso ao projeto: ligado de fábrica em projeto novo, opcional nos antigos.
+
 - **arthaud/git-dumper** — GitHub · 2 min (o README)
   https://github.com/arthaud/git-dumper
   A ferramenta que reconstrói um repositório a partir de um `.git` publicado num site. Só para entender o que o atacante faz; não rode contra site de ninguém.
+
+- **OWASP ASVS 5.0.0, capítulo V13 Configuration, seção V13.4** — GitHub do OWASP, mai/2025 · ~3 min (a seção)
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x22-V13-Configuration.md
+  A lista verificável desta aula: `.git` fora do ar (13.4.1), debug desligado (13.4.2), sem listagem de pasta (13.4.3), sem `TRACE` (13.4.4) e documentação interna fechada (13.4.5).
 
 - **OWASP Top 10:2025, *A02 Security Misconfiguration*** — top10.owasp.org · ~8 min de leitura
   https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/
@@ -2306,15 +2390,19 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Vercel Docs, *Deployment Protection*** — vercel.com · ~5 min de leitura
   https://vercel.com/docs/deployment-protection
-  Como proteger os deploys de preview, que é onde dado real aparece sem ninguém lembrar.
+  Como proteger os deploys de preview, que é onde dado real aparece sem ninguém lembrar. Projeto novo já nasce com a Standard Protection; nos antigos, confira.
 
 - **Supabase Docs, *Self-Hosting with Docker*, seção "Configuring and securing Supabase"** — supabase.com · ~5 min (a seção)
   https://supabase.com/docs/guides/self-hosting/docker#configuring-and-securing-supabase
-  O passo que manda gerar segredos e chaves próprios antes de subir. O `.env.example` do repositório traz em maiúsculas o aviso de trocar todos os valores padrão.
+  O passo que manda gerar segredos e chaves próprios antes de subir. O `.env.example` do repositório traz em maiúsculas o aviso de trocar todos os valores padrão, e a `SERVICE_ROLE_KEY` dele já vem assinada com o `JWT_SECRET` do exemplo.
+
+- **Grafana, *Configure Grafana*, opção `admin_password`** — grafana.com · 1 min (a opção)
+  https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/
+  O `admin`/`admin` de que todo mundo fala, na documentação oficial de uma ferramenta muito instalada: é o padrão até alguém trocar.
 
 - **cr0hn/vulnerable-node, *Lab 09: Debug mode + verbose errors*** — GitHub, 2026 · ~4 min de leitura
   https://github.com/cr0hn/vulnerable-node/blob/master/docs/labs/09-misconfig-debug.md
-  O roteiro original do lab. Ele diz que o código trata tudo que não é `"1"` como desligado; o passo 1 do laboratório mostra que a variável ausente liga o debug, porque o padrão no `config.js` é `"1"`.
+  O roteiro original do lab. Ele diz que o código trata tudo que não é `"1"` como desligado; o passo 2 do laboratório mostra que a variável ausente liga o debug, porque o padrão no `config.js` é `"1"`, e que com o debug desligado a mensagem do Postgres continua na tela, porque o tratador do `server.js` manda `err.message` sempre.
 
 - **OWASP, *Error Handling Cheat Sheet*** — OWASP Cheat Sheet Series · ~10 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
@@ -2334,7 +2422,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **ProjectDiscovery, *Matchers*** — docs.projectdiscovery.io · ~5 min de leitura
   https://docs.projectdiscovery.io/templates/reference/matchers
-  Como combinar status e regex no corpo com `matchers-condition: and`, que é o template do passo 4.
+  Como combinar status e regex no corpo com `matchers-condition: and`, que é o template do passo 5.
 
 ### 6.7 Falhar fechado: exceções e estado parcial
 
@@ -2420,9 +2508,13 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Andrew Hoffman, *Mass Assignment Attacks Explained*** — YouTube · 7:36 no total, trecho de 4 min 37 s, de 1:35 a 6:12
+  https://www.youtube.com/watch?v=r1j0COUMTqw&t=95s&hl=en&persist_hl=1
+  O mais didático para quem está começando: um cadastro em Express, um campo `balance` a mais no corpo, e o saldo aparece no banco.
+
 - **Philippe De Ryck, *Getting API security right*, NDC London 2023** — NDC Conferences, YouTube · 51:49 no total, trecho de 2 min 53 s, de 14:20 a 17:13
   https://www.youtube.com/watch?v=7UBm8QFTaq0&t=860s&hl=en&persist_hl=1
-  O capítulo "Mass assignment vulnerabilities": o caso explicado por quem ensina segurança de API, em três minutos.
+  A alternativa ao anterior, sem código na tela: a falha e o DTO explicados por quem ensina segurança de API, em três minutos.
 
 - **Philippe De Ryck, *Getting API security right*, NDC London 2023** — NDC Conferences, YouTube · trecho de 13 min 54 s, de 9:04 a 22:58
   https://www.youtube.com/watch?v=7UBm8QFTaq0&t=544s&hl=en&persist_hl=1
@@ -2480,13 +2572,27 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP crAPI, *challenges.md*** — OWASP, GitHub
   https://github.com/OWASP/crAPI/blob/main/docs/challenges.md
-  A lista dos desafios por categoria do API Top 10; as soluções estão em `challengeSolutions.md`, que o aluno não abre antes de tentar.
+  Opcional, e maior que o VAmPI: a lista dos desafios por categoria do API Top 10; as soluções estão em `challengeSolutions.md`, que o aluno não abre antes de tentar.
 
 - **VAmPI** — erev0s, GitHub (MIT)
   https://github.com/erev0s/VAmPI
-  API pequena com o interruptor `vulnerable=1/0`: a mesma rota nas duas versões, lado a lado.
+  O alvo dos passos 1 e 2: API pequena com o interruptor `vulnerable=1/0`, a mesma rota nas duas versões, lado a lado. A imagem da aula está fixada pelo digest de 09/12/2026.
 
 ### 7.2 API: inventário, GraphQL e consumo de terceiros
+
+**Sugerida**
+
+- **Fireship, *GraphQL Explained in 100 Seconds*** — YouTube · 2:22
+  https://www.youtube.com/watch?v=eIQh02xuVw4&hl=en&persist_hl=1
+  O que é GraphQL e o que muda em relação a uma API comum. Ofereça antes do marco, só para quem nunca usou.
+
+- **Intigriti, *Bypassing GraphQL Brute Force Protections*** — YouTube · 7:12 no total, trecho de 1 min 34 s, do começo a 1:34
+  https://www.youtube.com/watch?v=1nibMxRr0Ww&hl=en&persist_hl=1
+  O que é um alias e por que ele passa por um limite que conta requisições.
+
+- **The Cyber Mentors, *GraphQL Security for Beginners*** — YouTube · 13:22
+  https://www.youtube.com/watch?v=Ic-eqZ-C_ZA&hl=en&persist_hl=1
+  Uma API GraphQL pequena, do zero: a consulta, as ligações aninhadas e a introspecção mostrando os campos que ninguém protegeu, senha inclusive.
 
 **Citadas na aula**
 
@@ -2500,11 +2606,23 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Vercel, *Deployment Protection*** — vercel.com, docs · ~6 min de leitura
   https://vercel.com/docs/deployment-protection
-  Método e escopo de proteção por projeto; o que fica público em preview e em produção depende da escolha.
+  Método e escopo de proteção por projeto; o que fica público em preview e em produção depende da escolha. Projeto novo começa com a Standard Protection.
+
+- **FastAPI, *Metadata and Docs URLs*** — fastapi.tiangolo.com, docs · ~3 min de leitura
+  https://fastapi.tiangolo.com/tutorial/metadata/
+  Na voz do framework: `/openapi.json`, `/docs` e `/redoc` são servidos por padrão, e como desligar cada um.
+
+- **VAmPI** — erev0s, GitHub (MIT)
+  https://github.com/erev0s/VAmPI
+  A API do exemplo e do passo 1 do laboratório; a rota `_debug` está na tabela do README e responde também com `vulnerable=0` (testado em 14/12/2026).
 
 - **Wiz Research, *Critical Vulnerability in AI Vibe Coding platform Base44*** — wiz.io, 29/07/2025 · ~8 min de leitura
   https://www.wiz.io/blog/critical-vulnerability-base44
   O caso real da aula: dois Swagger UI públicos, as rotas de cadastro e verificação que aceitavam só o `app_id`, correção em menos de 24 horas.
+
+- **GraphQL, *Queries*** — graphql.org, docs · ~10 min de leitura
+  https://graphql.org/learn/queries/
+  O básico, com exemplos que rodam na página: campos, argumentos e aliases. Para quem nunca viu GraphQL.
 
 - **PortSwigger Web Security Academy, *GraphQL API vulnerabilities*** — portswigger.net · ~15 min de leitura
   https://portswigger.net/web-security/graphql
@@ -2518,6 +2636,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/graphql
   O `pg_graphql` no stack do aluno: introspecção desligada por padrão desde a 1.6.0, como ligar por schema, e como tirar tabela da API revogando o grant.
 
+- **Supabase, *GraphQL Security*** — supabase.com, docs · ~2 min de leitura
+  https://supabase.com/docs/guides/graphql/security
+  O aviso que a aula repete: desligar a introspecção não restringe consulta nenhuma; quem restringe são os grants e o RLS.
+
 - **OWASP ASVS 5.0.0, capítulo V4 API and Web Service** — GitHub, tag v5.0.0
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x13-V4-API-and-Web-Service.md
   A seção de GraphQL do ASVS: limite de custo e de profundidade, introspecção em produção. Serve de checklist para o "Meu padrão".
@@ -2525,6 +2647,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *API10:2023 Unsafe Consumption of APIs*** — api-security.owasp.org · ~5 min de leitura
   https://api-security.owasp.org/editions/2023/en/0xaa-unsafe-consumption-of-apis/
   A lista do que faz o consumo ser inseguro, com as duas linhas da aula: segue redirecionamento às cegas e não tem timeout.
+
+- **MDN, *Request: redirect property*** — developer.mozilla.org · ~2 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/API/Request/redirect
+  Os três valores: `follow` (o padrão), `error` e `manual`.
+
+- **MDN, *AbortSignal: timeout()*** — developer.mozilla.org · ~2 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static
+  O prazo do `fetch` em uma linha, com o erro que ele lança.
 
 - **OWASP Cheat Sheet Series, *Server Side Request Forgery Prevention Cheat Sheet*** — cheatsheetseries.owasp.org · ~12 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
@@ -2540,6 +2670,24 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 ### 7.3 Consumo de recursos, rate limit, bots e fraude de SMS
 
+**Sugerida**
+
+- **Dias de Dev, *Ataque com Regex: negação de serviço com expressões regulares*** — YouTube, em português · 8:45
+  https://www.youtube.com/watch?v=MEfgCLE3Dw8&hl=en&persist_hl=1
+  Um navegador travando ao vivo com uma regex curta, e o padrão a evitar: quantificador dentro do grupo e outro logo fora.
+
+- **Augusto Galego, *O que é um Rate Limiter?*** — YouTube, em português · 6:10
+  https://www.youtube.com/watch?v=H8gOOqC1WDQ&hl=en&persist_hl=1
+  Para que serve, o custo de errar o número para o cliente legítimo, e os três lugares onde ele pode morar.
+
+- **Bird, *SMS Pumping Explained: The Fraud Scheme Aimed at Your OTP Form*** — YouTube · 2:11
+  https://www.youtube.com/watch?v=gn876fqEmQ0&hl=en&persist_hl=1
+  O golpe em dois minutos, por quem vende SMS; a parte final é sobre o produto deles.
+
+- **ByteByteGo, *Rate Limiter System Design: Token Bucket, Leaky Bucket, Scaling*** — YouTube · 7:46
+  https://www.youtube.com/watch?v=YXkOdWBwqaA&hl=en&persist_hl=1
+  Os algoritmos desenhados e o problema do contador com vários servidores. Para quem não fez a Arquitetura 5.6.
+
 **Citadas na aula**
 
 - **OWASP, *API4:2023 Unrestricted Resource Consumption*** — api-security.owasp.org · ~6 min de leitura
@@ -2552,7 +2700,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Vercel, *Functions limitations*** — vercel.com, docs · ~5 min de leitura
   https://vercel.com/docs/functions/limitations
-  Corpo de requisição até 4,5 MB por padrão, e os outros limites da função.
+  Corpo de requisição até 4,5 MB por padrão, duração padrão de 300 s, e os outros limites da função.
+
+- **Supabase, *CLI config*, `api.max_rows`** — supabase.com, docs · ~1 min, só o item
+  https://supabase.com/docs/guides/local-development/cli/config
+  O teto de linhas da API, 1.000 por padrão. A aula testou num PostgREST 16.7 que ele vale por nível da consulta aninhada.
 
 - **OWASP Community, *Regular expression Denial of Service - ReDoS*** — owasp.org · ~6 min de leitura
   https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS
@@ -2560,7 +2712,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **vulnerable-node, *Lab 14: ReDoS*** — cr0hn, GitHub
   https://github.com/cr0hn/vulnerable-node/blob/master/docs/labs/14-redos.md
-  O laboratório da aula, com os tempos medidos (24, 28 e 31 dígitos) e as correções propostas.
+  O laboratório da aula, com o roteiro, os tempos do autor e as correções propostas.
+
+- **Zod, *Defining schemas*, seção "abort"** — zod.dev, docs do Zod 4 · ~1 min, só a seção
+  https://zod.dev/api
+  Por padrão, o zod roda todas as checagens mesmo depois de uma falhar; `abort: true` faz parar. É a armadilha do `.max().regex()`.
 
 - **google/re2** — Google, GitHub
   https://github.com/google/re2
@@ -2573,6 +2729,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Upstash, *Ratelimiting algorithms*** — upstash.com, docs · ~5 min de leitura
   https://upstash.com/docs/redis/sdks/ratelimit-ts/algorithms
   Janela fixa, janela deslizante e token bucket, com o problema da borda da janela fixa explicado.
+
+- **Upstash, *Features*, seção "Timeout"** — upstash.com, docs · ~2 min a seção
+  https://upstash.com/docs/redis/sdks/ratelimit-ts/features
+  O padrão que falha aberto, na documentação: passado o `timeout` (5 s), a requisição é liberada, e o campo `reason` diz `timeout`.
 
 - **upstash/ratelimit-js** — Upstash, GitHub (MIT)
   https://github.com/upstash/ratelimit-js
@@ -2588,7 +2748,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP, *Automated Threats to Web Applications*** — owasp.org · ~10 min de leitura
   https://owasp.org/www-project-automated-threats-to-web-applications/
-  A taxonomia OAT: 21 ameaças com identificador (OAT-019 criação de contas, OAT-011 scraping, OAT-021 denial of inventory, OAT-009 contornar captcha).
+  A taxonomia OAT: 21 ameaças automatizadas, cada uma com um código. A página inicial traz o índice; os códigos da aula estão nas páginas abaixo.
+
+- **OWASP, *OAT-019 Account Creation*** — owasp.org · ~2 min de leitura
+  https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-019_Account_Creation.html
+  Criação de contas em massa. As outras da aula seguem o mesmo endereço: OAT-011 Scraping, OAT-021 Denial of Inventory, OAT-009 CAPTCHA Defeat.
 
 - **Twilio, *What is SMS Pumping Fraud?*** — twilio.com, glossário · ~4 min de leitura
   https://www.twilio.com/docs/glossary/what-is-sms-pumping-fraud

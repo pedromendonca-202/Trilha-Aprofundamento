@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-A folha Multi Tenant da OWASP é a espinha desta aula e foi reescrita em 2026; ela abre no topo e é longa, então diga qual seção ele procura. Os helpers de teste do basejump estão parados desde 2024, mas a página de testes avançados do Supabase ainda os recomenda e fixa a versão 0.0.6; na oficina eles entram copiados, sem internet. Todas as URLs foram conferidas em 11/12/2026.
+A folha Multi Tenant da OWASP é a espinha desta aula e foi reescrita em 2026; ela abre no topo e é longa, então diga qual seção ele procura. Os helpers de teste do basejump estão parados desde 2024, mas a página de testes avançados do Supabase ainda os recomenda e fixa a versão 0.0.6; na oficina eles entram copiados, sem internet. O arquivo de teste e as sabotagens da aula foram rodados em 14/12/2026 com o CLI 3.6.0. Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -48,7 +48,7 @@ Leia com ele, não copie: as funções usam `set search_path = public`, e a 5.3 
 
 - **Supabase, *Test Row Level Security policies with pgTAP*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/database/postgres/testing-row-level-security
-  O passo a passo com `supabase test new` e `supabase test db`, e um prompt para usar com o agente que manda mostrar cada teste falhando quando a policy quebra, que é o teste do teste.
+  O passo a passo com `supabase test new` e `supabase test db`, um prompt para usar com o agente, e a regra que muita gente erra: apagar a policy não prova que o teste enxerga vazamento, porque sem policy tudo é negado; acrescente uma policy `using (true)` temporária e veja a suíte falhar.
 
 - **Supabase, *Advanced pgTAP Testing*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/local-development/testing/pgtap-extended
@@ -70,9 +70,13 @@ Leia com ele, não copie: as funções usam `set search_path = public`, e a 5.3 
 
 - **Supabase, *Automated testing using GitHub Actions*** — Supabase Docs · ~3 min de leitura
   https://supabase.com/docs/guides/deployment/ci/testing
-  O workflow mínimo: `supabase/setup-cli`, `supabase db start`, `supabase test db`.
+  O workflow mínimo, que roda a cada pull request: `supabase/setup-cli`, `supabase db start`, `supabase test db`.
 
-O exemplo da doc usa `version: latest`; na trilha a versão é fixada (a mesma da oficina), pela regra da 8.6.
+- **GitHub, *About protected branches*** — GitHub Docs · ~4 min de leitura (o começo e a seção "Require status checks before merging")
+  https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  O que transforma o X vermelho em trava: checagem obrigatória antes do merge, em que planos existe, e por que o administrador passa por cima se ninguém marcar a opção que o inclui.
+
+O exemplo da doc usa `version: latest` e as actions por tag antiga; na trilha o CLI é fixado na versão da oficina e cada action no commit, pela regra da 8.6. Os commits da aula são os de `actions/checkout` v7.0.1 e `supabase/setup-cli` v3.2.0 (conferidos em 14/12/2026); confira se há release mais nova.
 
 **Caso real (opcional)**
 
@@ -86,6 +90,14 @@ O caso é opcional: use se o aluno trabalha com agentes ou se a conversa pedir u
 
 Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao marco; longo, um só, no fechamento.
 
+**marco `modelos-isolamento`**
+
+- **IBM Technology, *Multitenancy Explained*** — YouTube, set/2019 · 3 min 1 s
+  https://www.youtube.com/watch?v=60ccSmOxpMw&hl=en&persist_hl=1
+  A ideia de vários clientes no mesmo sistema, com a analogia do prédio de apartamentos, num quadro. Para quem nunca ouviu a palavra.
+
+Ofereça só se "tenant" ainda não assentou. O vídeo é sobre infraestrutura de nuvem, em geral, e não fala de RLS.
+
 **marco `membership`**
 
 - **Supabase, *If you're doing authorization in your API, it's too late!*** — YouTube, canal oficial do Supabase, jun/2026 · 11 min 54 s no total, trecho de 2 min 46 s, de 4:47 a 7:33
@@ -93,6 +105,14 @@ Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao m
   O capítulo de RBAC por projeto num app de tarefas: papéis de dono, editor e leitor que moram na membership, não no usuário.
 
 O vídeo é do fornecedor e defende autorização no banco; a aula defende as duas camadas (DAL e RLS). O capítulo das 10:35 se chama "The JWT caching gotcha (and why it's actually fine)"; se ele assistir, lembre o ASVS 8.3.2 e o que a 5.3 disse sobre ler o papel da tabela quando a mudança precisa valer na hora.
+
+**marco `pgtap`**
+
+- **Tech And Lax, *Test Your Supabase Database, Not Just Your App (pgTAP)*** — YouTube, out/2026 · 7 min 40 s
+  https://www.youtube.com/watch?v=mU0H9UBIHHI&hl=en&persist_hl=1
+  A aula em vídeo, com um app de salões de beleza: uma tabela nova nasce sem RLS, os 58 testes do app continuam verdes, e o teste do banco a acha. Passa pelo primeiro teste, pelos códigos de erro e pela armadilha de testar como `postgres`.
+
+É o vídeo a oferecer se ele só tiver paciência para um. Canal pequeno: os fatos da descrição batem com a doc do Supabase; número que não está aqui, diga que não foi conferido. Pode ficar para o fechamento.
 
 **fechamento**
 

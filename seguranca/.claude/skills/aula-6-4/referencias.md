@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Quase tudo em inglês. A documentação do Supabase muda com frequência: antes de citar nome de função ou opção de bucket, abra a página. O caso Tea já apareceu na 5.3; pergunte se o aluno lembra antes de recontar.
+Quase tudo em inglês; URLs abertas em 14/12/2026. A documentação do Supabase muda com frequência: antes de citar nome de função ou opção de bucket, abra a página. Os números e o código do marco `processar` foram executados com sharp 0.35.6 e file-type no Node 24, e a tabela do `svg-executa` foi conferida no Chrome. A troca de `text/html` por `text/plain` está no código do Storage do Supabase (`normalizeContentType`, em `src/storage/renderer/renderer.ts`), lido na mesma data. O caso Tea já apareceu na 5.3; pergunte se o aluno lembra antes de recontar.
 
 ## Citadas
 
@@ -18,11 +18,19 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://portswigger.net/web-security/file-upload
   Como o atacante passa por validação de tipo mal feita (cabeçalho, extensão, conteúdo) e o pior caso no servidor, o web shell, com labs.
 
+- **OWASP ASVS 5.0.0, capítulo V5 File Handling** — GitHub do OWASP, mai/2025 · ~5 min de leitura
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x14-V5-File-Handling.md
+  Os requisitos que a aula cita, com o nível de cada um: conteúdo que combina com a extensão (5.2.2), limite do descompactado (5.2.3), limite de pixels (5.2.6), caminho gerado pelo servidor (5.3.2) e Zip Slip (5.3.3).
+
 **marco `svg-executa`**
 
 - **Next.js, *Image Component* — seção `dangerouslyAllowSVG`** — documentação oficial · ~2 min (a seção)
   https://nextjs.org/docs/app/api-reference/components/image#dangerouslyallowsvg
   O próprio framework explica: SVG aceita `<script>`, o otimizador serve pela origem do app, e SVG não confiável nessa origem é vulnerabilidade sem `contentDispositionType` e CSP. Desde o Next.js 15, `contentDispositionType` já vem como `attachment`; antes disso era preciso ligar. A recomendação é `unoptimized`.
+
+- **Next.js, *November 2026 Security Release*, item "SVG rejection bypass in Image Optimization"** — nextjs.org, 03/11/2026 · ~2 min (o item)
+  https://nextjs.org/blog/november-2026-security-release
+  O caso recente: uma imagem tomada por AVIF passava pela recusa de SVG e chegava ao decodificador do servidor. Corrigido no 16.4.5 e no 15.5.29. O aviso diz que a falha, sozinha, não demonstra XSS nem execução de código; não exagere.
 
 **marco `bucket-privado`**
 
@@ -40,7 +48,15 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Supabase, *Creating Buckets* — seção "Restricting uploads"** — documentação oficial · ~3 min
   https://supabase.com/docs/guides/storage/buckets/creating-buckets
-  `allowedMimeTypes` e `fileSizeLimit` por bucket: a camada que o passo 2 do laboratório põe à prova. A lista é comparada com o tipo declarado no upload, não com o conteúdo.
+  `allowedMimeTypes` e `fileSizeLimit` por bucket: a camada que o passo 2 do laboratório põe à prova. A lista é comparada com o tipo declarado no upload, não com o conteúdo. Por isso ela precisa ter o formato que o seu código grava, não o que o usuário envia.
+
+- **Supabase, *Storage permissions*** — documentação oficial · ~3 min
+  https://supabase.com/docs/guides/storage/security/permissions
+  Que permissão cada operação pede: `upsert` precisa de `SELECT`, `INSERT` e `UPDATE`; listar precisa só de `SELECT`.
+
+- **Supabase, *Serving assets from Storage*** — documentação oficial · ~4 min
+  https://supabase.com/docs/guides/storage/serving/downloads
+  Os jeitos de entregar um arquivo, o parâmetro de download e a nota de que não se revoga uma URL assinada isolada.
 
 - **MDN, *Content-Disposition*** — MDN Web Docs · ~5 min
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition
@@ -53,8 +69,12 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 **marco `processar`**
 
 - **sharp, *Constructor* — opção `limitInputPixels`** — documentação oficial · ~2 min (a opção)
-  https://sharp.pixelplumbing.com/api-constructor
+  https://sharp.pixelplumbing.com/api-constructor/
   O limite de pixels que o sharp aplica por padrão (268.402.689, 0x3FFF ao quadrado), com o aviso de que ele confia nas dimensões declaradas no arquivo.
+
+- **Snyk, *Zip Slip Vulnerability*** — security.snyk.io, divulgado em 05/06/2018 · ~4 min de leitura
+  https://security.snyk.io/research/zip-slip-vulnerability
+  A página da divulgação: o nome do item que sai da pasta, o código vulnerável e a conferência que corrige, em várias linguagens.
 
 - **ImageTragick** — página da divulgação, 2016 · ~5 min de leitura
   https://imagetragick.com/
