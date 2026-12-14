@@ -172,7 +172,7 @@ git diff main...pr-agente | grep '^-[^-]'       # só as linhas que saíram
 git log -S 'podeEditarLoja' --oneline           # commits em que esse nome apareceu ou sumiu
 ```
 
-Num projeto comum, `main` é o ramo de onde o PR saiu. No laboratório o ramo é outro, e o diff já vem gravado em `~/oficina/pr-agente/`: passe o mesmo `grep` nesse arquivo.
+Num projeto comum, `main` é o ramo de onde o PR saiu. No laboratório, troque `pr-agente` pelo nome do ramo que você estiver revisando.
 
 **Onde confunde:** "é só refatoração, não muda comportamento". É a frase que mais merece ler o vermelho, porque ninguém espera falha ali. Outro sinal: teste alterado no mesmo PR que muda a regra. Às vezes é certo; às vezes o teste reclamava, e calaram o teste.
 
