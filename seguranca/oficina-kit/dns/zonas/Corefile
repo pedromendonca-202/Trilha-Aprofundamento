@@ -1,0 +1,10 @@
+# Só responde por estas três zonas. Para qualquer outra, recusa: não é um resolvedor aberto.
+confeitaria.test {
+    file /zonas/confeitaria.test
+}
+hospedagem.test {
+    file /zonas/hospedagem.test
+}
+provedores.test {
+    file /zonas/provedores.test
+}

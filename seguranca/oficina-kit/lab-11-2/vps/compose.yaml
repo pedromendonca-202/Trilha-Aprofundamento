@@ -1,0 +1,31 @@
+# A "vps" da 11.2. Uso: lab-11-2/vps.sh subir
+# Privilegiada, porque o laboratório liga um firewall e um Docker dentro dela. Só existe dentro da caixa: nenhuma
+# porta publicada, nenhuma pasta montada, e o endereço só se alcança de dentro da caixa.
+name: oficina-vps
+
+services:
+  vps:
+    build: .
+    image: oficina-vps:local
+    container_name: vps
+    hostname: vps
+    privileged: true
+    cgroup: private
+    tmpfs: [/run, /run/lock, /tmp]
+    # O Docker de dentro precisa de um disco que não seja o do próprio contêiner.
+    volumes: ["docker:/var/lib/docker", "containerd:/var/lib/containerd"]
+    networks: { provedor: { ipv4_address: 10.77.0.10 } }
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/22"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  docker:
+  containerd:
+
+networks:
+  provedor:
+    ipam: { config: [{ subnet: 10.77.0.0/24 }] }

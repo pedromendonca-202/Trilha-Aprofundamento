@@ -1,0 +1,1 @@
+Ponha aqui a regra que você escreveu na 8.4, com o nome chave-no-cliente.yml.

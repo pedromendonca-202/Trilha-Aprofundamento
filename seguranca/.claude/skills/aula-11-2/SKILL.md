@@ -291,16 +291,16 @@ Era um ClickHouse, um banco de dados, **sem senha nenhuma**. Ele aceitava SQL pe
 
 ## Laboratório
 
-Na oficina, outra janela. Opcional, recomendado (★), cerca de duas horas. O alvo é uma **segunda** VM, descartável, nunca a própria oficina: `multipass launch 24.04 --name vps --cpus 2 --memory 2G --disk 10G`, no host. O roteiro completo está no `material.md`, com o resultado esperado e a saída para cada tropeço; o resumo:
+Na oficina, outra janela. Opcional, recomendado (★), cerca de duas horas. Só precisa do Docker Desktop e da caixa da 0.2. O alvo é a **`vps`**, um servidor descartável que o kit cria dentro da caixa, nunca a própria caixa. O roteiro completo está no `material.md`, com o resultado esperado e a saída para cada tropeço; o resumo:
 
-1. **Antes.** Lynis e `ss -tulpn` dentro da `vps`; `nmap -p-` e ssh-audit de fora dela (da VM `oficina` ou do host). Guarde as quatro saídas. *Esperado:* no `nmap`, só a 22 aberta, e o ssh-audit com linhas `[fail]`. O `ss` mostra também a 53 em `127.0.0.53`, do resolvedor de nomes, que de fora não existe.
-2. **Endurecer.** Usuário com `sudo` e chave testados primeiro; depois SSH só com chave e sem root, conferido com `sshd -T`; ufw negando por padrão; `unattended-upgrades` conferido; fail2ban. Sempre com uma segunda sessão aberta. *Se ficar trancado do lado de fora:* volte ao snapshot que o roteiro manda tirar no começo.
+1. **Antes.** `lab-11-2/vps.sh subir` e `lab-11-2/vps.sh entrar`. Lynis e `ss -tulpn` dentro da `vps`; `nmap -p-` e ssh-audit de fora dela, na caixa. *Esperado:* no `nmap`, só a 22 aberta, e o ssh-audit com linhas `[fail]`. O `ss` mostra também a 53 em `127.0.0.53`, do resolvedor de nomes, que de fora não existe.
+2. **Endurecer.** Usuário com `sudo` e chave testados primeiro; depois SSH só com chave e sem root, conferido com `sshd -T`; ufw negando por padrão; `unattended-upgrades` conferido; fail2ban. Sempre com uma segunda sessão aberta. *Se ficar trancado do lado de fora:* `lab-11-2/vps.sh entrar` não passa pelo SSH e sempre abre; e `lab-11-2/vps.sh de-novo` devolve a máquina crua.
 3. **Furar.** Postgres com `-p 5432:5432`: mostre o `ufw status` sem a 5432 e o `nmap` com ela **open**. Corrija para `127.0.0.1:5432:5432` e meça outra vez. *Esperado:* `filtered`.
-4. **Depois.** As mesmas quatro medições, lado a lado.
+4. **Depois.** As mesmas medições, lado a lado, e `./oficina conferir 11.2`. *Esperado:* `11.2: passa`.
 
 Passa se o índice do Lynis sobe, o ssh-audit não aponta nenhuma falha (avisos podem ficar, com motivo), o `nmap` mostra só 22 e o que ele decidiu abrir em 80/443, e a 5432 aparece aberta numa medição e some na seguinte.
 
-Quem não puder subir uma VM faz em sala a versão de leitura: com as saídas deste texto, diz o que está errado em cada porta e escreve o conserto.
+Quem não puder rodar faz em sala a versão de leitura: com as saídas deste texto, diz o que está errado em cada porta e escreve o conserto.
 
 ## Para fixar
 

@@ -135,7 +135,7 @@ Não é erro seu. A nota no começo do laboratório da aula diz o que dá para f
 
 async function principal([cmd, ...args]) {
   const opcoes = args.filter((a) => a.startsWith('--'))
-  const nomes = args.filter((a) => !a.startsWith('--'))
+  const nomes = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--paranoia') // a única opção com valor
   switch (cmd) {
     case 'subir': return subir(nomes, args)
     case 'refazer': if (!nomes.length) throw new Aviso('Diga qual: ./oficina refazer vulnerable-node', 2); return subir(nomes, args, { refazer: true })

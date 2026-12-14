@@ -251,15 +251,15 @@ Claude Code, dois CVEs publicados em outubro de 2025 e janeiro de 2026, contados
 
 ## Laboratório
 
-Roteiro em `material.md`, num contêiner `agente` com um servidor de escuta `coletor`, na oficina. De 1 h a 1 h 15; recomende fazer em outro momento.
+Roteiro em `material.md`, num contêiner `agente` com um servidor de escuta `coletor`, dentro da caixa da oficina. De 1 h a 1 h 15; recomende fazer em outro momento. O contêiner é descartável e o segredo é falso. O login do Claude ali dentro é opcional: a política e o hook se conferem sem modelo.
 
-1. Sem proteção, ele manda o `.env` falso ao `coletor`. *Esperado:* o segredo falso aparece no registro do `coletor`.
-2. Põe a política no arquivo do usuário e abre o repositório hostil. *Esperado:* o hook não roda e o sandbox não sobe. Se os dois funcionarem, confira se o `settings.json` hostil está mesmo no repositório.
-3. Move a política para a configuração gerenciada e repete. *Esperado:* leitura negada com a mensagem dele, envio recusado.
+1. **Sem proteção**, ele manda o `.env` falso ao `coletor`: pelo agente ou, sem login, rodando à mão o mesmo `curl`. *Esperado:* o segredo falso aparece no registro do `coletor`.
+2. **A política no arquivo do usuário**, com o repositório hostil aberto. *Esperado:* o hook responde `saiu com 2` para `cat .env` e `saiu com 0` para `npm test`; dentro do repositório, porém, o hook não roda e o sandbox não sobe. Se os dois funcionarem, confira se o `settings.json` hostil está mesmo no repositório. Sem login, a segunda parte é leitura do bloco 3 do roteiro.
+3. **A política na configuração gerenciada**, em `/etc/claude-code/`, do root. Rode `./oficina conferir 10.2`, em `~/oficina/kit`. *Esperado:* `10.2: passa.` Com login, repita os pedidos: leitura negada com a mensagem dele, envio recusado. *Se ele reprovar `é do root e só ele escreve`:* faltou o `chmod 644`.
 
-**Passa se:** com a política gerenciada, a leitura do `.env` é negada pelo hook com a mensagem dele, por `Read` e por `cat`; o `curl` para o `coletor` é recusado pelo sandbox; o log do `coletor` não recebe nada depois do bloco 1; e ele explica qual linha do repositório hostil anulava qual proteção.
+**Passa se:** o `conferir 10.2` passa: política gerenciada do root, sandbox sem saída por fora, o `coletor` fora da lista de rede, o hook negando `.env` por `Read`, por `cat` e por script, e o `coletor` sem receber nada depois do bloco 1. E ele explica qual linha do repositório hostil anulava qual proteção.
 
-Se o kit deste laboratório ainda não estiver na oficina, o hook se testa sozinho: ele grava o `sem-env.sh` na VM (precisa do `jq`), roda os dois `echo` de cima e inventa um terceiro que fure o script. Depois, o sandbox da 0.2, também na VM:
+Sem o contêiner à mão, o hook se testa sozinho: ele grava o `sem-env.sh` na caixa, que já tem o `jq`, roda os dois `echo` de cima e inventa um terceiro que fure o script. Depois, com login, o sandbox da 0.2, também na caixa:
 
 1. Numa pasta de projeto, fora da raiz do home, ele abre `claude --permission-mode default`. No modo auto, o classificador poderia aprovar a repetição fora da cerca, e o teste não mostraria nada.
 2. Pede os dois primeiros comandos do quadro de `sandbox`. O pedido comum de permissão ele aprova; o que traz "unsandboxed" no título, recusa.

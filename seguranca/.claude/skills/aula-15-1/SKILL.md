@@ -257,16 +257,16 @@ E o dia volta. Entre agosto e outubro de 2026, o Next.js publicou cinco avisos c
 
 ## Laboratório
 
-★ Recomendado. Na oficina, em outra janela, com o roteiro do `material.md`. De uma hora e meia a duas horas, fora do relógio da aula. Tudo local: nada vai ao ar, e os segredos plantados são falsos.
+★ Recomendado. Na oficina, em outra janela, com o roteiro do `material.md`. De uma hora e meia a duas horas, fora do relógio da aula. Tudo local: nada vai ao ar, e o segredo plantado é sorteado na hora e não abre nada. Os comandos rodam na caixa, em `~/oficina/kit`. O projeto é um app pequeno, em Node, sem banco: as peças de Supabase da tabela do marco ele confere nos projetos dele.
 
-1. **Ler o template.** `./oficina subir template-seguro` cria `~/oficina/template-seguro` (Next.js e Supabase local). Ele compara com os projetos dele e anota o que falta em cada um. *Esperado:* o projeto sobe e `supabase test db` passa. *Se o banco não subir,* veja primeiro se a pilha do Balcão ficou ligada e ocupa as portas.
-2. **Preencher o pipeline.** Em `ci/rodar.sh`, cada etapa ganha comando e modo, `bloqueia` ou `avisa`; depois o workflow equivalente, que o zizmor tem de aprovar, e o `CLAUDE.md`. *Esperado:* no `main`, todas as etapas rodam e o script termina com zero, em menos de dez minutos na segunda vez (a primeira baixa tudo). *Se uma etapa passa rápido demais,* confira se ela rodou mesmo.
-3. **As seis falhas.** Antes, ele prevê: que etapa pega cada uma? `./oficina falhas 15.1` cria um branch com seis falhas, um commit cada. *Esperado:* cada commit, isolado, derruba a etapa prevista, e ele guarda a linha da saída que prova. *Se uma falha passar:* a ferramenta não viu, viu e terminou com zero, ou não rodou?
-4. **A sétima.** Ele apaga a checagem de loja de uma rota e roda tudo. *Esperado:* só o teste por rota, gerado da matriz, reclama. *Se ficou tudo verde,* essa etapa não rodou ou a rota não está na matriz. É o limite do pipeline, visto com os próprios olhos.
+1. **Ler o template.** `lab-15-1/preparar.sh` instala as ferramentas e cria `~/oficina/template-15-1`. Ele compara com os projetos dele e anota o que falta em cada um. *Esperado:* `npm test`, na pasta do template, passa em 8 testes.
+2. **Preencher o pipeline.** Em `ci/rodar.sh`, cada uma das sete etapas ganha comando e modo, `bloqueia` ou `avisa`. Grave tudo num commit. *Esperado:* no `main`, as sete etapas rodam e o script termina com zero, em menos de um minuto. *Se uma etapa passa rápido demais,* confira se ela rodou mesmo: a saída dela está acima do resumo.
+3. **As seis falhas.** `lab-15-1/falhas.sh` cria um ramo com seis commits, uma falha em cada. Antes de rodar, ele lê os diffs e prevê: que etapa pega cada uma? *Esperado:* cada commit, isolado, derruba a etapa prevista, e ele guarda a linha da saída que prova. *Se uma falha passar:* a ferramenta não viu, viu e terminou com zero, ou não rodou?
+4. **A sétima.** Num ramo de teste, ele apaga a checagem de loja da função `pedidoDaLoja` e roda tudo. *Esperado:* só a etapa `rotas`, o teste gerado da matriz, reclama. *Se ficou tudo verde,* essa etapa não rodou ou a rota não está na matriz. É o limite do pipeline, visto com os próprios olhos.
 
-Passa se (`./oficina conferir 15.1`) o `main` passa, cada commit de falha derruba a etapa esperada e o pipeline inteiro leva menos de 10 minutos. Rodar no GitHub é fora da caixa, no repositório dele.
+Passa se (`./oficina conferir 15.1`) o `main` passa, cada commit de falha derruba a etapa esperada, a sétima só para na `rotas` e o pipeline inteiro leva menos de 10 minutos. Rodar no GitHub é fora da caixa, no repositório dele.
 
-Sem o kit à mão: copie o script do marco `pipeline` para um projeto dele, deixe só as ferramentas que já tem instaladas, plante um segredo falso num branch e veja o número mudar.
+Sem a caixa à mão: copie o script do marco `pipeline` para um projeto dele, deixe só as ferramentas que já tem instaladas, plante um segredo falso num ramo e veja o número mudar.
 
 ## Para fixar
 

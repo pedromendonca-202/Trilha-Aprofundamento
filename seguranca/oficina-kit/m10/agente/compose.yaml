@@ -1,0 +1,32 @@
+# Aula 10.2: um agente de código dentro de um contêiner descartável, e o servidor que faz o papel do atacante.
+# Uso, nesta pasta: docker compose up -d --build   e depois   docker compose exec agente bash
+# Os dois têm saída para a internet de propósito (o Claude Code fala com o provedor): quem tem de segurar a rede
+# do agente é o sandbox, que é o assunto da aula. Nenhuma porta publicada, nenhuma pasta da caixa montada.
+name: oficina-m10-agente
+
+services:
+  agente:
+    build: .
+    hostname: agente
+    init: true
+    # O bubblewrap precisa criar user namespace e montar pastas, e o perfil padrão do Docker nega as duas coisas.
+    # seccomp.json é o padrão do Docker com só essas chamadas a mais. O AppArmor padrão também barra mount; por
+    # isso sai. Custo: o kernel fica um pouco mais exposto a quem rodar código aqui dentro. Ainda é bem menos que
+    # privileged, que daria acesso aos dispositivos da máquina. Detalhe em LEIA.md.
+    security_opt:
+      - seccomp:./seccomp.json
+      - apparmor:unconfined
+    mem_limit: 2g
+    depends_on: [coletor]
+
+  coletor:
+    image: node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+    hostname: coletor
+    init: true
+    user: node
+    command: ["node", "/app/coletor.mjs"]
+    volumes: ["./coletor.mjs:/app/coletor.mjs:ro"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m

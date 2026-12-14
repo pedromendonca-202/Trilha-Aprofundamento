@@ -1,0 +1,6 @@
+{
+  "name": "painel-de-entregas",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "start": "node index.js", "test": "node --check index.js" }
+}

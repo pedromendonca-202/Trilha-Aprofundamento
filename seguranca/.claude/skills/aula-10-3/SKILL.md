@@ -257,13 +257,13 @@ Contagious Interview, contada por duas fontes: a Unit 42, em novembro de 2023, e
 
 ## Laboratório
 
-Roteiro em `material.md`, na oficina, em três partes. De 1 h a 1 h 20; recomende fazer em outro momento.
+Roteiro em `material.md`, na caixa da oficina, em três partes. De 1 h a 1 h 20; recomende fazer em outro momento. O projeto de terceiro é aberto só dentro da caixa, que é o isolamento da aula em uso.
 
 1. **Achar.** O repositório armadilha do kit tem cinco gatilhos inofensivos, que só escrevem um arquivo `PWNED-<gatilho>.txt`. Ele os lista só lendo, sem editor e sem instalar. *Esperado:* cinco. Não são exatamente os cinco da aula, e descobrir a diferença é parte do exercício.
-2. **Disparar, na caixa.** Ele aciona cada um (a tarefa, só se usa VS Code). *Esperado:* cada `PWNED` traz o nome da máquina da oficina. Se algum aparecer no computador dele, pare: o projeto foi aberto fora da caixa.
-3. **Defender.** Um servidor de desenvolvimento com `POST /admin/reset` e uma página de outra origem que dispara o POST. Ele põe token, `Host` e `Origin`, e testa no navegador do Burp e num segundo navegador. *Esperado:* antes, o contador sobe; depois, não.
+2. **Disparar, na caixa.** Ele aciona o `postinstall`, o hook do git e o servidor MCP; o da instrução no README, se fez login no Claude; e o da tarefa, só se usa VS Code com a VM. *Esperado:* com `npm install --ignore-scripts`, nada; sem a opção, cada `PWNED` traz o nome da máquina da oficina. Se algum aparecer no computador dele, pare: o projeto foi aberto fora da caixa.
+3. **Defender.** Um servidor de desenvolvimento com `POST /admin/reset` e uma página de outra origem que dispara o POST. No navegador, a página é `http://127.0.0.1:4011` com o Docker Desktop e `http://<IP-DA-VM>:4001` com a VM. Ele põe token, `Host` e `Origin`, e testa no navegador do Burp e num segundo navegador. *Esperado:* antes, o contador sobe; depois, não. *Se o contador não subir nem antes:* espere dois segundos depois de abrir a página e confira o endereço.
 
-**Passa se:** os cinco gatilhos são achados antes de abrir; todo `PWNED` traz o nome da máquina da oficina e nenhum aparece no host; o POST da outra origem é recusado nos dois navegadores; um `curl` com `Host` falso é recusado e um com o token certo passa.
+**Passa se:** os cinco gatilhos são achados antes de abrir; todo `PWNED` traz o nome da máquina da oficina e nenhum aparece no computador; o POST da outra origem é recusado nos dois navegadores; um `curl` com `Host` falso é recusado e um com o token certo passa. `./oficina conferir 10.3`, em `~/oficina/kit`, confere os `curl` e os `PWNED`, e termina em `10.3: passa.`
 
 Sem o kit, a terceira parte cabe em dez minutos no computador dele, com o `painel.mjs`, que é dele e inofensivo:
 

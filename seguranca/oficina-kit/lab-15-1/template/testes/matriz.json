@@ -1,0 +1,4 @@
+[
+  { "rota": "/pedidos/1", "anonimo": 401, "loja A": 200, "loja B": 404 },
+  { "rota": "/pedidos/3", "anonimo": 401, "loja A": 404, "loja B": 200 }
+]

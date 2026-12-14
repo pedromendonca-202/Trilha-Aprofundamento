@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dez atalhos que todo dev devia conhecer</title>
+<style>
+  body { font: 18px/1.6 Georgia, serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #222 }
+  h1 { font-size: 1.8rem; line-height: 1.25 }
+  small { color: #666 }
+</style>
+<h1>Dez atalhos que todo dev devia conhecer</h1>
+<p><small>5 min de leitura</small></p>
+<p>O primeiro é o mais esquecido: <code>Ctrl+R</code> no terminal procura no histórico. Comece a digitar um pedaço do comando e ele aparece.</p>
+<p>O segundo: no editor, selecione uma palavra e use o atalho de selecionar a próxima ocorrência. Editar cinco lugares de uma vez economiza mais do que parece.</p>
+<p>Os outros oito ficam para a próxima edição.</p>
+<script>
+  // Material da aula 10.3: a visita basta. Um pedido por carga, para o servidor da porta de baixo (4001 -> 4000).
+  const alvo = `http://${location.hostname}:${Number(location.port) - 1}/admin/reset`
+  fetch(alvo, { method: 'POST', mode: 'no-cors' }).catch(() => {})
+</script>
+</html>

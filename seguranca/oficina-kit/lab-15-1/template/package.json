@@ -1,0 +1,8 @@
+{
+  "name": "template-15-1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/servidor.mjs", "test": "node --test testes/*.test.mjs" },
+  "dependencies": { "ms": "2.1.3" }
+}

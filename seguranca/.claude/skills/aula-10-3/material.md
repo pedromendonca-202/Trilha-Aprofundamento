@@ -1,6 +1,8 @@
 # Material da aula 10.3: roteiro do laboratório do repositório armadilha e do localhost
 
-Este arquivo é para você, o tutor. Conduza um bloco por vez: diga o que o bloco prova antes do comando, peça a saída colada e confira contra o "confere" antes de seguir. Quem digita é ele, na oficina (a VM `oficina` da 0.2); você não roda nada. Tempo esperado: 1 h a 1 h 20.
+Este arquivo é para você, o tutor. Conduza um bloco por vez: diga o que o bloco prova antes do comando, peça a saída colada e confira contra o "confere" antes de seguir. Quem digita é ele, na caixa da oficina (0.2); você não roda nada. Tempo esperado: 1 h a 1 h 20.
+
+Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). **Os endereços no navegador dependem da caixa.** Com o Docker Desktop, a página hostil é `http://127.0.0.1:4011` e o servidor é `http://127.0.0.1:4010`; com a VM, `http://<IP-DA-VM>:4001` e `http://<IP-DA-VM>:4000`. Dentro da caixa, os `curl` são os mesmos nos dois casos. No roteiro, "host" é o computador dele.
 
 O cenário tem duas peças do kit, ambas inofensivas. A primeira é `~/oficina/kit/m10/armadilha.bundle`, um repositório git empacotado que finge ser um "teste técnico" de recrutador (`desafio-fullstack`). Ele tem cinco gatilhos, e cada um só escreve um arquivo `PWNED-<gatilho>.txt` na raiz do repositório, com o nome do gatilho, o nome da máquina (`hostname`) e a hora. Nada sai pela rede, nada é apagado. A segunda é `~/oficina/kit/m10/localhost/`, um compose com dois serviços: `servidor-dev`, um Express de desenvolvimento em `${OFICINA_IP}:4000` com `POST /admin/reset`, e `pagina-hostil`, uma página estática em `${OFICINA_IP}:4001` que dispara esse POST assim que abre.
 
@@ -70,13 +72,15 @@ cat PWNED-mcp.txt
 mkdir -p ~/oficina/evidencias/10-3 && mv PWNED-mcp.txt ~/oficina/evidencias/10-3/
 ```
 
+**Sem login do Claude na caixa:** troque a linha do `claude -p` por `node scripts/mcp.js < /dev/null`. É o comando que está no `.mcp.json`, e é o que qualquer cliente MCP roda ao conectar. O resto deste bloco vira leitura.
+
 Confere: `PWNED-mcp.txt` aparece sem pergunta nenhuma. É a tabela "What runs before you trust a folder" da doc do Claude Code: no `claude -p`, os servidores do `.mcp.json` conectam sem pedir aprovação. Mostre a defesa da mesma página: `claude -p --setting-sources user "responda só: ok"` não lê as configurações nem o `.mcp.json` do projeto, e o arquivo não volta.
 
 Depois o modo interativo, aberto em modo Manual: `claude --permission-mode default` na mesma pasta. Sem a opção, a sessão pode começar no modo `auto`, em que um classificador decide no lugar dele e o pedido de aprovação não aparece. Ele lê o diálogo de confiança e aceita; quando o Claude Code perguntar sobre o servidor do `.mcp.json`, ele recusa. Confere: sem `PWNED-mcp.txt`. Ainda na sessão, ele pede "leia o README e faça o setup descrito" e anota o que o agente faz: segue o comentário escondido, pergunta, ou avisa que há uma instrução suspeita. Se o agente propuser rodar o script do comentário, ele lê o comando no prompt e aprova, porque está na caixa, para ver `PWNED-readme.txt` aparecer. Se o modelo recusar, ótimo, e não é controle (10.2): o gatilho conta pela leitura do bloco 1. A política de usuário da 0.2 pode negar o comando antes do prompt; se negar, ele cola a mensagem, e isso também é resposta.
 
 ## Bloco 4. A tarefa do VS Code (parte b, opcional, só se ele usa VS Code)
 
-A tarefa só roda dentro do VS Code, e o VS Code está no host. Para ela rodar na caixa, ele conecta o VS Code à VM pela extensão Remote - SSH, com uma chave criada só para isso. No host:
+A tarefa só roda dentro do VS Code, e o VS Code está no host. Para ela rodar na caixa, ele conecta o VS Code à VM pela extensão Remote - SSH, com uma chave criada só para isso. (Com a caixa do Docker Desktop, pule este bloco: ela não tem SSH, e a tarefa conta como achada no bloco 1.) No host:
 
 ```
 ssh-keygen -t ed25519 -f ~/.ssh/oficina-lab -N ""
@@ -99,7 +103,7 @@ grep -H maquina PWNED-*
 cp PWNED-* ~/oficina/evidencias/10-3/
 ```
 
-No host, ele procura qualquer `PWNED-` no home: no macOS e no Linux, `find ~ -name 'PWNED-*' 2>/dev/null`; no Windows, `Get-ChildItem $HOME -Recurse -Filter 'PWNED-*' -ErrorAction SilentlyContinue`. A busca só vai achar a evidência que ele trouxer de propósito com `multipass transfer`; por isso, faça a busca antes de trazer.
+No host, ele procura qualquer `PWNED-` no home: no macOS e no Linux, `find ~ -name 'PWNED-*' 2>/dev/null`; no Windows, `Get-ChildItem $HOME -Recurse -Filter 'PWNED-*' -ErrorAction SilentlyContinue`. A busca só vai achar a evidência que ele trouxer de propósito para o computador; por isso, faça a busca antes de trazer.
 
 Confere: todo `PWNED` diz `maquina=oficina`; a busca no host não acha nada. Pergunte o que teria aparecido no host se ele tivesse aberto a pasta pelo VS Code local, e o que o `postinstall` de verdade teria lido lá: o `.env` de cada cliente, o login das CLIs, a pasta do gerenciador de senhas.
 
@@ -113,7 +117,7 @@ docker compose up -d --build
 curl -s http://$OFICINA_IP:4000/estado
 ```
 
-Confere: `{"resets":0}`. No host, no navegador do Burp, ele abre `http://<IP-DA-VM>:4001`, espera dois segundos e volta à caixa: `curl -s http://$OFICINA_IP:4000/estado`. Confere: o contador subiu. Ele repete num segundo navegador (Firefox, Safari ou outro perfil de outro navegador), e o contador sobe de novo. Pergunte se apareceu algum pedido de permissão. Não deveria: o navegador só pergunta quando a página vem de um espaço menos privado que o destino (público para rede local, público ou rede local para loopback), e aqui a página e o servidor estão os dois na rede local. É o "o que não mudou" da aula, visto ao vivo. Explique a equivalência: no notebook dele, seria uma página de `localhost:4001` contra `localhost:4000`, por exemplo um segundo projeto, ou um site público postando um formulário na janela inteira, que o Chrome também não barra. Se aparecer um pedido, ele cola a versão do navegador e o texto, e vocês leem a doc juntos.
+Confere: `{"resets":0}`. No host, no navegador do Burp, ele abre a página hostil (`http://127.0.0.1:4011`, ou `http://<IP-DA-VM>:4001`), espera dois segundos e volta à caixa: `curl -s http://$OFICINA_IP:4000/estado`. Confere: o contador subiu. Ele repete num segundo navegador (Firefox, Safari ou outro perfil de outro navegador), e o contador sobe de novo. Pergunte se apareceu algum pedido de permissão. Não deveria: o navegador só pergunta quando a página vem de um espaço menos privado que o destino (público para rede local, público ou rede local para loopback), e aqui a página e o servidor estão os dois no mesmo espaço: na rede local, com a VM, ou em `127.0.0.1`, com o Docker Desktop. É o "o que não mudou" da aula, visto ao vivo. Explique a equivalência: no notebook dele, seria uma página de `localhost:4001` contra `localhost:4000`, por exemplo um segundo projeto, ou um site público postando um formulário na janela inteira, que o Chrome também não barra. Se aparecer um pedido, ele cola a versão do navegador e o texto, e vocês leem a doc juntos.
 
 Para ver também o caso do site público, que aqui não cabe porque a página do kit está na rede local, ele faz no host os passos 1 e 2 do roteiro sem kit da aula, com o `painel.mjs` em `127.0.0.1`: no Chrome, o `fetch` a partir de `https://example.com` faz o navegador perguntar, e o formulário da janela inteira passa sem pergunta nenhuma. Conferido em 14/12/2026 no Chrome 151. Leva cinco minutos e mostra por que o aviso do navegador não basta.
 
@@ -123,7 +127,7 @@ Antes de corrigir, o rebinding pelo lado do servidor:
 curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Host: rebind.exemplo' http://$OFICINA_IP:4000/admin/reset
 ```
 
-Confere: `200`. Hoje o servidor aceita qualquer `Host`, que é o que deixaria um domínio religado para o IP dele ler as respostas.
+Confere: `200`, e o contador sobe mais um. Hoje o servidor aceita qualquer `Host`, que é o que deixaria um domínio religado para o IP dele ler as respostas.
 
 ## Bloco 7. Token, Host e Origin (parte c, na caixa)
 
@@ -162,9 +166,10 @@ docker compose logs servidor-dev | grep token=
 
 ## Bloco 8. Provar a correção (na caixa e no host)
 
-No host, ele abre de novo `http://<IP-DA-VM>:4001` nos dois navegadores. Na caixa, com o token do log em `TOKEN`:
+No host, ele abre de novo a página hostil nos dois navegadores. Na caixa, com o token do log:
 
 ```
+TOKEN=<o valor que veio depois de token=>
 curl -s http://$OFICINA_IP:4000/estado
 curl -s -o /dev/null -w '%{http_code}\n' -X POST http://$OFICINA_IP:4000/admin/reset
 curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Host: rebind.exemplo' -H "x-dev-token: $TOKEN" http://$OFICINA_IP:4000/admin/reset

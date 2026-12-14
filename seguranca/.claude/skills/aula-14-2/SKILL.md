@@ -252,16 +252,17 @@ Conte depois do marco `llm-suboperador`. A lição é a da 14.1, em escala gigan
 
 ## Laboratório
 
-Na oficina, contra o Balcão, umas três horas, em mais de uma sessão se preciso. Leia o `material.md` com ele: tem o roteiro, a ordem e o extra. Só com o titular fictício que o kit cria, nunca com a conta de uma pessoa real.
+Na oficina, com a **lojinha** do kit (a mesma da 13.1 e da 13.3; não é preciso ter feito aquelas), umas duas horas. Leia o `material.md` com ele: tem o roteiro, a ordem e o extra. Só com a titular fictícia que o kit cria, nunca com a conta de uma pessoa real. Os comandos rodam na caixa, em `~/oficina/kit`.
 
-1. **A prova.** Rode `./balcao titular semear`, que cria um cliente de teste com rastro espalhado, e escreva a consulta que acha tudo o que o sistema sabe dele. *Esperado:* ele aparece em vários tipos de lugar, incluindo texto livre e arquivo. Se só vier o cadastro, falta procurar por nome, email e CPF, e não só pelo ID.
-2. **A exclusão.** Implemente "excluir minha conta", com retomada, e troque o ID por pseudônimo na auditoria da 13.1. *Esperado:* a prova do passo 1 volta só com uma linha, a do registro da exclusão, que guarda o ID e mais nada; não apague essa linha, ela só sai quando vence o último backup que contém a pessoa. Nome, email ou CPF em qualquer lugar é falha. E a contagem da auditoria não diminui. Se o Auth recusar apagar o usuário, sobrou arquivo dele no Storage.
-3. **A retenção.** Crie o job que apaga os pedidos de lojas canceladas há mais de 90 dias, com teste pgTAP dos dois lados do prazo. *Esperado:* 91 dias some, 89 fica. Se as duas sumirem, confira se a conta parte da data do cancelamento.
-4. **A decisão.** Na triagem de pedidos suspeitos, acrescente o registro, o pedido de revisão e a tela em que uma pessoa decide. *Esperado:* a decisão da pessoa aparece ao lado da automática, sem apagá-la.
+1. **A prova.** `lojinha/lojinha.sh subir` e `lojinha/lojinha.sh titular`, que cria uma cliente de teste com rastro espalhado. Escreva a consulta que acha tudo o que o sistema sabe dela. *Esperado:* ela aparece em vários tipos de lugar, incluindo texto livre e arquivo. Se só vier o cadastro, falta procurar por nome, email e CPF, e não só pelo ID.
+2. **A exclusão.** Escreva `~/oficina/lojinha/app/excluir.mjs`, que recebe o ID, segue a ordem do marco e pode ser retomado, e rode com `lojinha/lojinha.sh excluir <id>`. *Esperado:* a prova do passo 1 volta só com o registro da exclusão, que guarda o ID e mais nada. Nome, email ou CPF em qualquer lugar é falha. A contagem de `eventos` não diminui.
+3. **A retenção.** Crie a função `reter_lojas(dias)`, que apaga os pedidos de lojas canceladas há mais tempo que isso. *Esperado:* 91 dias some, 89 fica, loja ativa fica. Se todas sumirem, confira se a conta parte da data do cancelamento.
+4. **Confira.** `./oficina conferir 14.2`. Ele cria outra titular, trava a pasta de arquivos no meio da exclusão, destrava e retoma. *Esperado:* `14.2: passa`. No fim, `lojinha/lojinha.sh parar`.
+5. **A decisão, no papel.** Numa decisão automática de um sistema dele (ou a triagem de pedidos suspeitos de uma loja), ele desenha o registro, o pedido de revisão e a tela em que uma pessoa decide. *Esperado:* a decisão da pessoa aparece ao lado da automática, sem apagá-la, e a tela mostra o que a decisão usou.
 
-Passa se (`./balcao verificar 14.2`): fora o registro da exclusão, a prova não acha o titular em tabela, bucket, trecho nem cache; a auditoria guarda só o pseudônimo e continua recusando UPDATE e DELETE; a exclusão interrompida no meio termina ao rodar de novo; o job apaga 91 dias e poupa 89; a decisão pode ser revista e mostra o que usou. Ele entrega também, por escrito, o que fica nos backups e por quanto tempo.
+Passa se o `conferir` passa, ele tem a tabela de lugares (apaga, desliga da pessoa ou guarda, por quê e até quando) e entrega, por escrito, o que fica nos backups e por quanto tempo.
 
-Sem o Balcão à mão, o exercício é no papel, com o inventário da 14.1: para cada linha, o que acontece na exclusão (apaga, desliga da pessoa, guarda), em que passo, por quê e até quando; e o parágrafo que ele mandaria ao titular sobre os backups. O SQL do teste de retenção roda em qualquer Postgres local.
+Sem a caixa à mão, o exercício é no papel, com o inventário da 14.1: para cada linha, o que acontece na exclusão (apaga, desliga da pessoa, guarda), em que passo, por quê e até quando; e o parágrafo que ele mandaria ao titular sobre os backups. O SQL do teste de retenção roda em qualquer Postgres local.
 
 ## Para fixar
 

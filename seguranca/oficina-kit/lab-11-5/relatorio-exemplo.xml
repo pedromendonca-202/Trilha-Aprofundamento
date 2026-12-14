@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Relatório agregado de DMARC inventado, para treinar a leitura (aula 11.5). Três origens: uma sua e certa, uma
+     sua e sem alinhamento, uma que não é sua. Endereços de documentação (RFC 5737). -->
+<feedback>
+  <report_metadata>
+    <org_name>provedor-de-email.example</org_name>
+    <email>dmarc-noreply@provedor-de-email.example</email>
+    <report_id>2026121400001</report_id>
+    <date_range><begin>1796947200</begin><end>1797033599</end></date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>confeitaria.test</domain><adkim>r</adkim><aspf>r</aspf><p>none</p><sp>none</sp>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>198.51.100.10</source_ip><count>412</count>
+      <policy_evaluated><disposition>none</disposition><dkim>pass</dkim><spf>pass</spf></policy_evaluated>
+    </row>
+    <identifiers><header_from>confeitaria.test</header_from><envelope_from>confeitaria.test</envelope_from></identifiers>
+    <auth_results>
+      <dkim><domain>confeitaria.test</domain><selector>correio1</selector><result>pass</result></dkim>
+      <spf><domain>confeitaria.test</domain><result>pass</result></spf>
+    </auth_results>
+  </record>
+  <record>
+    <row>
+      <source_ip>198.51.100.130</source_ip><count>1280</count>
+      <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated>
+    </row>
+    <identifiers><header_from>confeitaria.test</header_from><envelope_from>devolucoes.boletim.provedores.test</envelope_from></identifiers>
+    <auth_results>
+      <dkim><domain>boletim.provedores.test</domain><selector>s1</selector><result>pass</result></dkim>
+      <spf><domain>devolucoes.boletim.provedores.test</domain><result>pass</result></spf>
+    </auth_results>
+  </record>
+  <record>
+    <row>
+      <source_ip>203.0.113.77</source_ip><count>63</count>
+      <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated>
+    </row>
+    <identifiers><header_from>confeitaria.test</header_from><envelope_from>confeitaria.test</envelope_from></identifiers>
+    <auth_results>
+      <spf><domain>confeitaria.test</domain><result>softfail</result></spf>
+    </auth_results>
+  </record>
+</feedback>

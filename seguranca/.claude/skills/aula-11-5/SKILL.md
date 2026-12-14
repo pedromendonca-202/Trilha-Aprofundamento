@@ -244,16 +244,26 @@ Havia uma segunda porta. O SPF do domínio principal da Swatch ainda citava, num
 
 ## Laboratório
 
-Nos domínios **dele**, só com consultas públicas de DNS; nada é reivindicado. Opcional, uns 40 minutos. Se o domínio é de um cliente, só com o cliente sabendo.
+Duas partes, as duas só com consultas públicas de DNS: primeiro um domínio inventado, que o kit serve dentro da caixa, com erros de propósito; depois os domínios **dele**. Opcional, uns 40 minutos. Nada é reivindicado. Se o domínio é de um cliente, só com o cliente sabendo. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Os comandos rodam na caixa, em `~/oficina/kit`.
 
-1. **SPF e DMARC.** Rode o checkdmarc: `docker run --rm python:3.13-slim sh -c "pip install -q checkdmarc && checkdmarc <dominio>"`. Se o kit já tiver `~/oficina/kit/lab-11-5/auditar.sh <dominio>`, ele faz os passos 1 e 2 juntos. *Esperado:* um JSON longo. Procure `spf`, com `valid` e `dns_lookups` (até 10), e `dmarc`, com a política e os avisos. *Se disser que não existe registro:* esse é o achado.
-2. **Subdomínios.** Liste os nomes pelo painel de DNS e pelo `https://crt.sh/?q=%25.<dominio>`. Para cada um, `dig +short CNAME <nome>` (no Windows, `nslookup -type=CNAME <nome>`). Escreva ao lado: o que é, de quem é, ainda existe? *Esperado:* ao menos um "não lembro". *Se o crt.sh não responder:* é comum; siga com a lista do painel. Pendurado se remove, não se testa.
-3. **DKIM.** Não se descobre de fora, porque falta o nome da chave. Abra um email real do sistema dele, ache `d=` e `s=` em `DKIM-Signature` e consulte `dig +short TXT <s>._domainkey.<d>` (no Windows, `nslookup -type=TXT <s>._domainkey.<d>`). *Esperado:* um texto com `p=` e a chave. *Se o `d=` não for o domínio dele:* o provedor assina com o nome dele mesmo, e a correção é ligar o domínio próprio.
-4. **O plano.** Se não houver política melhor, publique `p=none` com `rua` numa caixa que existe, de preferência no mesmo domínio. *Esperado:* o primeiro relatório em um ou dois dias, se o domínio envia email todo dia. *Se não vier nenhum:* confira a caixa e, se ela for de outro domínio, a autorização. Escreva o caminho até `reject`: quem envia, o que falta alinhar, datas e o sinal que autoriza cada degrau.
+1. **Auditar a Confeitaria.** A `confeitaria.test` não existe na internet.
 
-Sem domínio próprio, use a zona `confeitaria.test` (`./oficina subir dns`), se o kit já a tiver. Sem ela, faça os passos 2 e 4 sobre as saídas mostradas nos marcos: funciona, porque o que se treina é ler.
+   ```bash
+   ./oficina subir dns
+   lab-11-5/auditar.sh confeitaria.test
+   ```
 
-Ele traz o relatório e o plano. Passa se o SPF é válido com no máximo 10 consultas, a chave DKIM do provedor aparece, há DMARC com política e `rua`, e todo subdomínio tem destino conhecido, sem nenhum pendurado (ou com o registro já removido).
+   *Esperado:* o SPF aparece como `INVÁLIDO`, com 12 consultas para um limite de 10; o DMARC tem `pct`, que saiu do padrão; e o `natal.confeitaria.test` aparece como `SUSPEITO`, porque o destino não existe mais. *Se a zona não responder:* repita o `subir dns`.
+2. **Corrigir.** Edite `dns/zonas/confeitaria.test`, com `nano`. Os comentários do arquivo dizem quem ainda é usado. Tire do SPF quem não envia mais e o termo que não serve para nada (os emails saem pelo provedor, não pelo servidor do site), tire o `pct` e o registro pendurado, e acrescente um CAA. Rode `./oficina refazer dns` e `./oficina conferir 11.5`. *Esperado:* `11.5: passa`. *Se disser que a zona não responde:* há erro de escrita no arquivo; `./oficina logs dns` mostra a linha.
+3. **O domínio dele.** `lab-11-5/auditar.sh <dominio>`. *Esperado:* as mesmas três partes. Se disser que não existe registro de SPF ou DMARC, esse é o achado. *Se o crt.sh não responder:* é comum; exporte os nomes do painel de DNS para um arquivo, um por linha, leve-o para a caixa com `node oficina-kit/devcontainer/caixa.mjs levar nomes.txt .` e rode com `--nomes ~/nomes.txt`. Ao lado de cada subdomínio, escreva: o que é, de quem é, ainda existe? Pendurado se remove, não se testa.
+4. **DKIM.** Não se descobre de fora, porque falta o nome da chave. Abra um email real do sistema dele, ache `d=` e `s=` em `DKIM-Signature` e consulte `dig +short TXT <s>._domainkey.<d>`. *Esperado:* um texto com `p=` e a chave. *Se o `d=` não for o domínio dele:* o provedor assina com o nome dele mesmo, e a correção é ligar o domínio próprio.
+5. **O plano.** Se não houver política melhor, publique `p=none` com `rua` numa caixa que existe, de preferência no mesmo domínio. *Esperado:* o primeiro relatório em um ou dois dias, se o domínio envia email todo dia. *Se não vier nenhum:* confira a caixa e, se ela for de outro domínio, a autorização. Para treinar a leitura, `lab-11-5/relatorio-exemplo.xml` traz três origens: uma certa, uma dele e sem alinhamento, uma que não é dele. Escreva o caminho até `reject`: quem envia, o que falta alinhar, datas e o sinal que autoriza cada degrau.
+
+No fim, `./oficina parar dns`. Sem domínio próprio, os passos 1, 2 e 5 bastam: o plano é para a Confeitaria.
+
+Ele traz o relatório e o plano. Passa se o `conferir` passa e, no domínio dele, o SPF é válido com no máximo 10 consultas, a chave DKIM do provedor aparece, há DMARC com política e `rua`, e todo subdomínio tem destino conhecido, sem nenhum pendurado (ou com o registro já removido).
+
+Sem a caixa à mão, só com Docker: `docker run --rm python:3.13.9-slim-trixie sh -c "pip install -q checkdmarc==6.0.4 && checkdmarc <dominio>"` mostra o SPF e o DMARC, e `nslookup -type=CNAME <nome>`, no Windows, mostra cada destino.
 
 ## Para fixar
 

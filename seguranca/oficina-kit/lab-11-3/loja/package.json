@@ -1,0 +1,6 @@
+{
+  "name": "loja-11-3",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "build": "node construir.js", "start": "node servidor.js" }
+}

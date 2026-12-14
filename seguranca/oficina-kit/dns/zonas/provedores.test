@@ -1,0 +1,19 @@
+; Os serviços de email que a Confeitaria usa, ou já usou. Cada include: do SPF cai aqui, e alguns puxam outros.
+$ORIGIN provedores.test.
+$TTL 60
+@        IN SOA  ns1 suporte (2026121401 3600 600 86400 60)
+@        IN NS   ns1
+ns1      IN A    192.0.2.53
+mx1      IN A    192.0.2.25
+mx       IN A    192.0.2.26
+_spf.correio  IN TXT "v=spf1 include:_spf1.correio.provedores.test include:_spf2.correio.provedores.test -all"
+_spf1.correio IN TXT "v=spf1 ip4:198.51.100.0/26 -all"
+_spf2.correio IN TXT "v=spf1 ip4:198.51.100.64/26 -all"
+_spf.boletim  IN TXT "v=spf1 include:_spf1.boletim.provedores.test -all"
+_spf1.boletim IN TXT "v=spf1 ip4:198.51.100.128/27 -all"
+_spf.loja     IN TXT "v=spf1 ip4:198.51.100.160/28 -all"
+_spf.suporte  IN TXT "v=spf1 include:_spf1.suporte.provedores.test -all"
+_spf1.suporte IN TXT "v=spf1 ip4:198.51.100.176/28 -all"
+; Serviço cancelado em 2024: ninguém mais envia por aqui.
+_spf.antigo   IN TXT "v=spf1 ip4:198.51.100.192/28 -all"
+_spf.faturas  IN TXT "v=spf1 ip4:198.51.100.208/28 -all"

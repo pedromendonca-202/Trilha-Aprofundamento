@@ -1,0 +1,5 @@
+# Os nomes que o painel de DNS da Confeitaria mostra (a zona .test não existe no crt.sh).
+confeitaria.test
+www.confeitaria.test
+blog.confeitaria.test
+natal.confeitaria.test

@@ -25,6 +25,9 @@ services:
       - "127.0.0.1:8888:8888"     # vulnerable-node
       - "127.0.0.1:8082:8082"     # Threat Dragon
       - "127.0.0.1:4304:4304"     # serviço de JWT (3.4)
+      - "127.0.0.1:8081:8081"     # WAF (11.4)
+      - "127.0.0.1:4010:4000"     # servidor de dev da 10.3 (na VM, 4000; aqui a 4000 é da escuta)
+      - "127.0.0.1:4011:4001"     # página hostil da 10.3 (na VM, 4001)
       - "127.0.0.1:8180:8180"     # Keycloak (4.3). Nunca a 8080: no computador do aluno ela é do Burp
     volumes:
       - casa:/home/ubuntu

@@ -222,17 +222,17 @@ Volte à pergunta do começo. O plano cobria a máquina que quebra; ninguém tin
 
 ## Laboratório
 
-Na oficina, contra o Postgres do Balcão, com dado inventado. Cerca de 1 h 30 min. O roteiro completo, com comandos e o que dizer em cada ponto, está em `material.md`: abra-o antes de começar.
+Na oficina, com a **lojinha** do kit (a mesma da 13.1; não é preciso ter feito aquela) e dado inventado. Cerca de 1 h 30 min. O roteiro completo, com comandos e o que dizer em cada ponto, está em `material.md`: abra-o antes de começar. Os comandos rodam na caixa, em `~/oficina/kit`.
 
-1. **Cofre.** `./balcao cofre subir`; escreva o `backup.sh` (dump em quatro arquivos, depois restic) e rode: cópia 1. Anote as contagens. *Esperado:* a cópia aparece em `restic snapshots`, e o dump tem as contas do Auth.
-2. **Vida e invasão.** `./balcao desastre plantar`: há uso normal, e alguém entra. Rode o `backup.sh` de novo. *Esperado:* duas cópias na lista.
-3. **O ataque ao backup.** Com tudo o que o contêiner do app tem, tente alcançar e apagar o repositório. Depois, com a credencial do próprio `backup.sh`. *Esperado:* 401 na primeira, 403 na segunda, e a cópia 1 ainda na lista. Com a segunda, ele consegue **ler** tudo; peça que explique por quê. Se a cópia sumiu, o cofre não subiu em modo só de acréscimo.
-4. **Desastre.** `./balcao desastre apagar`, cronômetro ligado. Guarde a prova, ache a hora do plantio, escolha a cópia, prepare um banco novo, restaure nele e reaplique o que é seu em `auth` e `storage`. *Esperado:* o `diff` das duas cópias mostra objetos que ninguém do time criou, e a restauração termina sem erro. Se parar em `permission denied for table buckets_vectors`, faltaram os dois `-x` no dump de dados.
-5. **Conferência.** Contagens, o que foi plantado, credenciais trocadas, os pedidos legítimos do intervalo trazidos. No banco novo, crie uma conta, suba um logo e tente apagar a auditoria com a chave secreta. *Esperado:* os dois primeiros funcionam, o terceiro é recusado. Pare o cronômetro.
+1. **Cofre.** `lojinha/lojinha.sh cofre`; escreva o `backup.sh` (dump em três arquivos, depois restic) e rode: cópia 1. *Esperado:* a cópia aparece em `restic snapshots`.
+2. **Vida e invasão.** `lojinha/lojinha.sh desastre plantar`: há uso normal, e alguém entra. Rode o `backup.sh` de novo. *Esperado:* duas cópias na lista.
+3. **O ataque ao backup.** Sem a credencial do cofre, tente alcançar o repositório. Depois, com a credencial do próprio `backup.sh`, tente apagar a cópia 1. *Esperado:* 401 na primeira, 403 na segunda, e a cópia 1 ainda na lista. Com a segunda, ele consegue **ler** tudo; peça que explique por quê. Se a cópia sumiu, o cofre não subiu em modo só de acréscimo.
+4. **Desastre.** `lojinha/lojinha.sh desastre apagar`, cronômetro ligado. Guarde a prova, compare as cópias, escolha uma, prepare um banco novo e restaure nele. *Esperado:* o `diff` das duas cópias mostra objetos que ninguém do time criou, e a restauração termina sem erro.
+5. **Conferência.** Traga os pedidos legítimos do intervalo, troque a senha da conta do app, anote os tempos e rode `./oficina conferir 13.3`. *Esperado:* `13.3: passa`.
 
-Passa se (`./balcao conferir 13.3`): nenhuma das duas credenciais apaga a cópia 1; o banco novo tem as contagens da cópia 1 mais os pedidos legítimos, sem nada do que foi plantado; e o tempo está anotado. Ele mostra a recusa do cofre, o `diff` que entregou o plantio e o RTO medido.
+Passa se a credencial do backup não apaga a cópia 1; o banco novo tem as contagens da cópia 1 mais os pedidos legítimos, sem nada do que foi plantado; a senha antiga não entra; e RTO e RPO estão anotados. Ele mostra a recusa do cofre, o `diff` que entregou o plantio e o RTO medido.
 
-Sem o Balcão à mão: num app dele em `localhost`, com o Supabase local e dados inventados, ele faz um dump, cria à mão um usuário e uma função "estranha", faz o segundo dump, compara os dois com `diff` e restaura o primeiro num segundo projeto local: outra pasta, `supabase init` e outras portas no arquivo de configuração, para os dois não brigarem. Os comandos de dump e de volta são os das seções 1 e 4 do `material.md`. Os passos do cofre ficam para depois.
+Sem a caixa à mão: num app dele em `localhost`, com o Supabase local e dados inventados, ele faz um dump (`supabase db dump -f schema.sql`, e outro com `--data-only -f data.sql`), cria à mão um usuário e uma função "estranha", faz o segundo dump, compara os dois com `diff` e restaura o primeiro num segundo projeto local: outra pasta, `supabase init` e outras portas no arquivo de configuração, para os dois não brigarem. Os passos do cofre ficam para depois.
 
 ## Para fixar
 

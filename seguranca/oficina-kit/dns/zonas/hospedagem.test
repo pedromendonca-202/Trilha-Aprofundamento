@@ -1,0 +1,8 @@
+; A empresa de hospedagem. Quem apaga um projeto libera o nome para o próximo que pedir.
+$ORIGIN hospedagem.test.
+$TTL 60
+@        IN SOA  ns1 suporte (2026121401 3600 600 86400 60)
+@        IN NS   ns1
+ns1      IN A    192.0.2.53
+loja-confeitaria IN A 192.0.2.20
+blog-confeitaria IN A 192.0.2.21

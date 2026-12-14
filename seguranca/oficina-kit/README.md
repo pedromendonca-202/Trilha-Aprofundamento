@@ -2,7 +2,7 @@
 
 Os arquivos prontos dos laboratórios. Tudo aqui roda **dentro da caixa** montada na aula 0.2, nunca direto no seu computador: os alvos são vulneráveis de propósito.
 
-**O que esta versão traz:** a caixa e os laboratórios dos módulos 0 a 4 que não usam o Balcão, o app da trilha, e os do Módulo 8 (8.1, 8.3, 8.4 e 8.6). O Balcão e os módulos seguintes chegam em atualizações; até lá, a aula diz o que dá para fazer.
+**O que esta versão traz:** a caixa e os laboratórios dos módulos 0 a 4 que não usam o Balcão, o app da trilha, os do Módulo 8 (8.1, 8.3, 8.4 e 8.6), os do Módulo 10 (10.2 e 10.3), os do Módulo 11 (11.2 a 11.5) e os da 13.1, 13.3, 14.2 e 15.1. O Balcão e os módulos seguintes chegam em atualizações; até lá, a aula diz o que dá para fazer.
 
 ## Montar a caixa
 

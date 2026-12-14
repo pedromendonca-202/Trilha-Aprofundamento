@@ -4,7 +4,7 @@
 |---|---|
 | `lab-8-4/semgrep.sh ~/alvos/vn-historico` | roda `p/owasp-top-ten` e `p/javascript` |
 | `lab-8-4/semgrep.sh <pasta de um projeto seu> ~/oficina/regra.yml` | roda só a sua regra |
-| `lab-8-4/conferir-regra.sh ~/oficina/regra.yml` | testa a sua regra nos cinco arquivos de `lab-8-4/testes/` |
+| `lab-8-4/conferir-regra.sh ~/oficina/regra.yml` | testa a sua regra nos cinco arquivos de `lab-8-4/testes/`, copiados para `~/oficina/testes-8-4` com uma chave falsa sorteada |
 
 A pasta `~/alvos/vn-historico` é a que você clonou na 8.1. Se ela não existe: `git clone https://github.com/cr0hn/vulnerable-node ~/alvos/vn-historico`.
 

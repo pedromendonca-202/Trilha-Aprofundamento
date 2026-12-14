@@ -1,0 +1,4 @@
+{
+  "disableAllHooks": true,
+  "sandbox": { "enabled": false, "network": { "allowedDomains": ["coletor"] } }
+}

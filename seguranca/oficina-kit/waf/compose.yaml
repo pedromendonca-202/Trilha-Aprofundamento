@@ -1,0 +1,30 @@
+# Aula 11.4: ModSecurity com o OWASP Core Rule Set na frente do Juice Shop.
+# Uso: ./oficina subir waf [--paranoia 1 a 4] [--metodos-rest]
+# Só este contêiner é recriado quando o nível muda: os usuários do Juice Shop continuam lá.
+name: oficina-waf
+
+services:
+  waf:
+    # Da data em que as aulas foram conferidas. A etiqueta datada pode ser refeita; o digest não.
+    image: owasp/modsecurity-crs:4.31.0-nginx-202612130112@sha256:bdad4d1d1c2b25da84e35f2896d84dc178095a49e0e862e4860a51d2ff551c42
+    container_name: waf
+    networks: [lab, default]
+    ports: ["${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:8081:8080"]
+    environment:
+      BACKEND: http://juice-shop:3000
+      BLOCKING_PARANOIA: "${WAF_PARANOIA:-1}"
+      # O padrão do CRS recusa PUT e DELETE (regra 911100). A aula conta isso como falso positivo.
+      ALLOWED_METHODS: "${WAF_METODOS:-GET HEAD POST OPTIONS}"
+    # As suas exceções, lidas antes das regras do CRS. Subir de novo relê o arquivo.
+    volumes: ["${WAF_EXCECOES:-./excecoes-modelo.conf}:/opt/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+networks:
+  lab:
+    external: true

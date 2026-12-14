@@ -290,18 +290,40 @@ A correção é esta aula: chave revogada, imagens refeitas com multi-stage ou *
 
 ## Laboratório
 
-Na oficina, outra janela, com o Dockerfile do Balcão. Opcional, recomendado (★), cerca de uma hora. Dive, hadolint e Trivy rodam por imagem fixada pelo kit.
+Na oficina, outra janela, com uma loja pequena que vem no kit. Opcional, recomendado (★), cerca de uma hora. Os segredos dela são sorteados na hora e não abrem nada. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Os comandos rodam na caixa, em `~/oficina/kit`.
 
-1. **Atacar.** Construa como está (`./balcao imagem antes`). No dive, ache a camada em que algo entrou e a em que sumiu. Com `docker save` e `tar`, leia o conteúdo, como no marco `camadas`. Rode `docker run --rm --entrypoint id <imagem>`. *Esperado:* dois segredos na tela e `uid=0(root)`. *Se o `tar` não achar nada:* o caminho dentro da camada não começa com barra; procure o nome certo com `tar -tf`.
-2. **Varrer.** hadolint no Dockerfile e Trivy na imagem (vulnerabilidade, segredo e configuração). *Esperado:* o Trivy acha um dos segredos e silencia sobre o outro. Anote o que **você** achou e a ferramenta não.
-3. **Corrigir.** Multi-stage, `.dockerignore`, segredo de build por `--mount=type=secret` (com o arquivo fora da pasta do projeto), `USER node`. Reconstrua (`./balcao imagem depois`) e repita os passos 1 e 2. *Esperado:* nada no `tar`, `uid=1000(node)`. *Se o segredo ainda aparecer:* veja o que o `COPY --from` trouxe e se o `.env*` está no `.dockerignore`.
-4. **Rodar com pouco.** `--cap-drop ALL`, `--security-opt no-new-privileges`, `--read-only` e os tmpfs que o erro pedir. Confira `CapEff` e `CapBnd` em `/proc/1/status` e faça um pedido na loja. *Se o contêiner morrer ao subir:* `docker logs` diz em que pasta ele tentou gravar.
+1. **Olhar por dentro.** `lab-11-3/loja.sh preparar` e `lab-11-3/loja.sh antes` constroem a imagem `loja:antes`, com o Dockerfile como um agente o escreveu. Preveja: o `.env` foi apagado na última linha; ele está na imagem? Depois:
 
-Ele traz: o segredo lido da imagem antiga, o que a ferramenta não viu, as duas saídas do `id` e o `/proc/1/status`. Peça que explique uma linha do Dockerfile novo, à sua escolha.
+   ```bash
+   docker run --rm loja:antes ls -a
+   docker run --rm --entrypoint id loja:antes
+   mkdir ~/oficina/pilha && docker save loja:antes | tar -xf - -C ~/oficina/pilha
+   for c in ~/oficina/pilha/blobs/sha256/*; do tar -xOf "$c" app/.env 2>/dev/null; done
+   docker history --no-trunc loja:antes | grep -o 'NPM_TOKEN=npm_[A-Za-z0-9]*'
+   rm -rf ~/oficina/pilha
+   ```
 
-Passa se a imagem nova roda sem root, nenhuma camada tem o segredo (no dive e no `tar`, não só no Trivy), o Trivy não aponta crítico com correção disponível e o app funciona com o disco só de leitura. `./balcao verificar 11.3` confirma de fora.
+   *Esperado:* o `ls` não mostra `.env`; o `id` responde `uid=0(root)`; o laço imprime as duas linhas do `.env`; e o histórico entrega o token do build. No `lab-11-3/dive.sh loja:antes`, ache a camada em que o `.env` entrou e a em que sumiu (setas mudam de camada, Tab vai para os arquivos, Ctrl+C sai). *Se o `tar` não achar nada:* o caminho dentro da camada não começa com barra.
+2. **Varrer.** `lab-11-3/hadolint.sh ~/oficina/loja-11-3/Dockerfile` e `lab-11-3/trivy.sh loja:antes --severity HIGH,CRITICAL`. Na primeira vez, o Trivy baixa a lista de falhas. *Esperado:* o Trivy acha o `GITHUB_TOKEN` no `.env`, pelo formato, e o `ARG` com nome de segredo. Sobre a `WEBHOOK_SENHA`, que está na mesma camada, ele não diz nada. Anote o que **você** achou e a ferramenta não. A lista de falhas do sistema é longa, e quase nenhuma tem correção publicada (`affected`): é o marco `varredura`.
+3. **Corrigir.** Em `~/oficina/loja-11-3/`, escreva o `.dockerignore` e mude o `Dockerfile`: dois estágios, o token por `--mount=type=secret,id=token_registro`, só `dist` e `servidor.js` no segundo estágio, e `USER node`. O Python e o compilador não vão para o segundo. O arquivo do token já fica fora da pasta do projeto, em `~/oficina/token-11-3.txt`. Construa com `lab-11-3/loja.sh depois` e repita os passos 1 e 2 em `loja:depois`. *Esperado:* nada no laço nem no histórico, `uid=1000(node)`, e a imagem cai de cerca de 820 MB para perto de 350 MB. *Se o build parar em `falta NPM_TOKEN`:* o `--mount` e o `NPM_TOKEN="$(cat /run/secrets/token_registro)"` precisam estar no mesmo `RUN` do build. *Se o segredo ainda aparecer:* veja o que o `COPY --from` trouxe e se o `.env*` está no `.dockerignore`.
+4. **Rodar com pouco.** Primeiro sem ajuda: `docker run --rm --read-only loja:depois`. *Esperado:* ela cai com `EROFS` e o caminho que tentou gravar, `/tmp/visitas.txt`. Dê só isso:
 
-Sem o Balcão à mão, tudo vale com um app dele, um `.env` de valores inventados e o Dockerfile do marco `camadas`.
+   ```bash
+   docker run -d --rm --name loja --read-only --tmpfs /tmp --cap-drop ALL \
+     --security-opt no-new-privileges -p 127.0.0.1:8085:8080 loja:depois
+   docker exec loja grep -E 'CapEff|CapBnd' /proc/1/status
+   curl -s http://localhost:8085
+   docker rm -f loja
+   ```
+
+   *Esperado:* as duas linhas com zeros e a vitrine em HTML. *Se o contêiner morrer ao subir:* repita sem o `-d`, e o erro aparece na tela.
+5. **Confira.** `./oficina conferir 11.3`. *Esperado:* `11.3: passa`. No fim, `lab-11-3/loja.sh apagar`, que também libera os cerca de 2 GB da lista de falhas do Trivy.
+
+Ele traz: o segredo lido da imagem antiga (o nome, não o valor), o que a ferramenta não viu, as duas saídas do `id` e o `/proc/1/status`. Peça que explique uma linha do Dockerfile novo, à sua escolha.
+
+Passa se a imagem nova roda sem root, nenhuma camada tem o segredo (no dive e no `tar`, não só no Trivy), o Trivy não aponta crítico com correção disponível e o app funciona com o disco só de leitura.
+
+Sem o kit à mão, tudo vale com um app dele, um `.env` de valores inventados e o Dockerfile do marco `camadas`.
 
 ## Para fixar
 

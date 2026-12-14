@@ -1,0 +1,20 @@
+; A zona da Confeitaria, um domínio inventado (aula 11.5). É este arquivo que você corrige.
+; Depois de salvar: ./oficina refazer dns
+$ORIGIN confeitaria.test.
+$TTL 60
+@        IN SOA  ns1 dono (2026121401 3600 600 86400 60)
+@        IN NS   ns1
+ns1      IN A    192.0.2.53
+@        IN A    192.0.2.10
+@        IN MX   10 mx1.provedores.test.
+
+; Site e aplicativos
+www      IN CNAME loja-confeitaria.hospedagem.test.
+blog     IN CNAME blog-confeitaria.hospedagem.test.
+; Campanha do Natal passado. O projeto na hospedagem já foi apagado.
+natal    IN CNAME campanha-natal-2025.hospedagem.test.
+
+; Email
+@        IN TXT  "v=spf1 a mx include:_spf.correio.provedores.test include:_spf.boletim.provedores.test include:_spf.loja.provedores.test include:_spf.suporte.provedores.test include:_spf.antigo.provedores.test include:_spf.faturas.provedores.test ~all"
+correio1._domainkey IN TXT "v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo="
+_dmarc   IN TXT  "v=DMARC1; p=none; pct=25; rua=mailto:dmarc@confeitaria.test"

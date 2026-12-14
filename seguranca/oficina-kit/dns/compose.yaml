@@ -1,0 +1,18 @@
+# Aula 11.5: DNS com a zona confeitaria.test, para quem não tem domínio próprio. Os erros são de propósito.
+# Uso: ./oficina subir dns     Depois de editar dns/zonas/confeitaria.test: ./oficina refazer dns
+name: oficina-dns
+
+services:
+  dns:
+    image: coredns/coredns:1.15.0@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
+    container_name: dns-confeitaria
+    command: ["-conf", "/zonas/Corefile"]
+    volumes: ["./zonas:/zonas:ro"]
+    ports:
+      - "${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:53:53/udp"
+      - "${OFICINA_IP:?defina OFICINA_IP com o IP da caixa}:53:53/tcp"
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m

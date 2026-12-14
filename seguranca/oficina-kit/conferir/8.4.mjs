@@ -1,7 +1,8 @@
 // Aula 8.4: a regra do aluno contra os cinco arquivos de teste. Uso: ./oficina conferir 8.4 <regra.yml>
-import { existsSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { Aviso, KIT, Relatorio, docker, versoes } from '../ferramentas/comum.mjs'
+import { Aviso, KIT, OFICINA, Relatorio, docker, versoes } from '../ferramentas/comum.mjs'
 import { garantir } from '../ferramentas/binarios.mjs'
 
 export const ESPERADO = {
@@ -19,13 +20,22 @@ export function analisar(r, arquivos) {
   }
 }
 
+/** Copia os arquivos de teste para ~/oficina/testes-8-4 e põe neles uma chave falsa com o tamanho de uma real, sorteada agora. */
+function prepararTestes() {
+  const pasta = join(OFICINA, 'testes-8-4'), literal = join(pasta, 'cliente-literal.tsx')
+  rmSync(pasta, { recursive: true, force: true })
+  cpSync(join(KIT, 'lab-8-4', 'testes'), pasta, { recursive: true })
+  writeFileSync(literal, readFileSync(literal, 'utf8').replace('EXEMPLO_FALSO', randomBytes(16).toString('hex').slice(0, 31)))
+  return pasta
+}
+
 export async function conferir([regra]) {
   const arq = resolve(regra ?? '')
   if (!regra || !existsSync(arq)) throw new Aviso('Diga o arquivo da regra: lab-8-4/conferir-regra.sh regra.yml', 2)
   garantir('semgrep')
   const r = new Relatorio('8.4', `Conferência da 8.4: ${arq}`)
   const res = docker(['run', '--rm', '--network', 'none', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '-e', 'HOME=/tmp', '-e', 'SEMGREP_ENABLE_VERSION_CHECK=0',
-    '-v', `${join(KIT, 'lab-8-4', 'testes')}:/src:ro`, '-v', `${arq}:/regra.yml:ro`, '-w', '/src', versoes().IMAGEM_SEMGREP,
+    '-v', `${prepararTestes()}:/src:ro`, '-v', `${arq}:/regra.yml:ro`, '-w', '/src', versoes().IMAGEM_SEMGREP,
     'semgrep', 'scan', '--metrics=off', '--no-git-ignore', '--config', '/regra.yml', '--json', '.'], { capturar: true, tolera: true })
   let j
   try { j = JSON.parse(res.saida) } catch {}

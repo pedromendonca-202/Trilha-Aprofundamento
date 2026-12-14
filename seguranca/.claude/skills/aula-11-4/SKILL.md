@@ -252,30 +252,34 @@ Do outro lado, o Cloudflare aumentou de 128 KB para 1 MB o pedaço do corpo que 
 
 ## Laboratório
 
-Na oficina, outra janela, contra o Juice Shop, a loja feita para ser atacada. Opcional, uns 40 minutos. Os comandos rodam na VM e supõem `OFICINA_IP` definido, como na 0.2.
+Na oficina, outra janela, contra o Juice Shop, a loja feita para treino. Opcional, uns 40 minutos. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Os comandos rodam na caixa, em `~/oficina/kit`.
 
-1. `./oficina subir waf` põe o CRS na frente da loja, no nível 1. Se o kit ainda não tiver o comando, faça à mão:
+1. **Subir.** `./oficina subir waf` põe o CRS na frente da loja, no nível 1. A loja fica só na `lab`, a rede interna da 0.2; quem publica a porta é o WAF. Guarde o endereço e um `curl` que só mostra o código da resposta:
 
    ```bash
-   docker run -d --name loja --network lab bkimminich/juice-shop:v20.5.0
-   docker network create waf
-   docker create --name waf --network waf -p $OFICINA_IP:8081:8080 \
-     -e BACKEND=http://loja:3000 -e BLOCKING_PARANOIA=1 \
-     owasp/modsecurity-crs:4.31.0-nginx-202612130112
-   docker network connect lab waf
-   docker start waf
+   ./oficina subir waf
+   B=http://$OFICINA_IP:8081
+   ver() { curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: loja.lab' "$@"; }
+   ver $B/
    ```
 
-   A loja fica só na `lab`, a rede interna da 0.2, sem saída para a internet. O WAF fica nas duas redes, como a `borda` de lá.
+   *Esperado:* `200`. No navegador, a mesma loja abre em `http://127.0.0.1:8081` (na VM, `http://<IP-DA-VM>:8081`). O `Host` com nome é de propósito: o CRS dá pontos a quem põe IP no endereço, e isso distorce a medida. *Se vier 502:* a loja ainda está subindo; espere um minuto. *Se vier 000:* a variável `B` é do terminal em que você a criou; defina de novo.
+2. **Medir.** Antes de cada linha, preveja o código.
 
-   No Burp, em *Settings > Network > DNS > Hostname resolution overrides*, aponte `loja.lab` para o IP da VM. No navegador do Burp, abra `http://loja.lab:8081`, crie uma conta e entre. *Esperado:* a loja funciona. Use o nome, não o IP: o CRS dá pontos a quem põe IP no endereço, e isso distorce a medida. *Se vier 502:* a loja ainda está subindo; espere um minuto. *Se o nome não for encontrado:* confira o mapeamento no Burp; ele vale só para o projeto aberto.
-2. Antes de disparar, preveja o código de cada um. Depois mande, pelo Repeater: injeção de SQL no login (`' OR 1=1--` no email), XSS na busca (`/rest/products/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E`, que é `<script>alert(1)</script>` codificado para URL), `/redirect?to=../../../../etc/passwd` e a cesta de outro cliente (`/rest/basket/1`, com o seu token). *Esperado:* 403, 403, 403 e 200, com a cesta alheia inteira. *Se vier 500:* o WAF deixou passar e quem quebrou foi a loja. *Se vier 400:* o nginx recusou antes do CRS.
-3. Veja quem barrou: `docker logs waf`, procurando `"ruleId"` e `"message"`. *Esperado:* várias regras somando pontos e, no fim, a 949110, que é a soma.
-4. Suba o nível: `./oficina subir waf --paranoia 3`, ou `docker rm -f waf` e, de novo, o `create`, o `connect` e o `start`, agora com `BLOCKING_PARANOIA=3`. Aja como cliente de verdade. No Repeater, mande `GET /rest/products/search?q=%C3%A1gua`, que é "água" codificado. *Esperado:* 403, pela regra 920272. A caixa de busca da tela não serve para isso: ela filtra a lista no navegador, e o texto nem chega ao WAF. Depois, na tela, escreva uma avaliação. *Esperado:* recusada também. Ela já era recusada no nível 1, porque usa `PUT` (regra 911100).
-5. Escolha um falso positivo e escreva a exceção: qual regra, em que caminho, em que campo.
-6. Limpe: `docker rm -f waf loja && docker network rm waf`. A rede `lab` fica, porque outras aulas a usam.
+   ```bash
+   ver -H 'content-type: application/json' -d "{\"email\":\"' OR 1=1--\",\"password\":\"x\"}" $B/rest/user/login   # injeção de SQL no login
+   ver "$B/rest/products/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E"     # <script>alert(1)</script> na busca
+   ver "$B/redirect?to=../../../../etc/passwd"                             # caminho que sobe pastas
+   ver "$B/rest/products/search?q=%C3%A1gua"                               # "água" na busca
+   ```
 
-Ele traz a tabela ataque × nível. Passa se cada linha diz bloqueado ou passou e por quê, a cesta alheia passa em todos os níveis, e há pelo menos um falso positivo com a exceção escrita. Sem Docker à mão, a tabela do marco `waf-e-camada` serve: ele explica as quatro linhas e escreve a exceção para o acento.
+   *Esperado:* 403, 403, 403 e 200. Falta a linha que mais importa, a cesta de outro cliente: quem a mede é o conferidor, no passo 5, com dois clientes que ele cria. *Se vier 500:* o WAF deixou passar e quem quebrou foi a loja. *Se vier 400:* o nginx recusou antes do CRS.
+3. **Ver quem barrou.** `docker logs waf 2>&1 | grep -o '"ruleId":"[0-9]*"' | sort | uniq -c`. *Esperado:* várias regras, cada uma somando pontos, e a 949110, que é a soma e quem bloqueia. Com `./oficina logs waf` você lê a mensagem de cada uma.
+4. **Subir o nível e consertar o estrago.** `./oficina subir waf --paranoia 3` e repita a busca por "água". *Esperado:* 403, pela regra 920272: naquele nível, só passam caracteres do inglês. Agora escreva a exceção em `~/oficina/waf-excecoes.conf`, que já traz um molde comentado: este caminho (`/rest/products/search`), esta regra (`920272`), este campo (`q`). Rode `./oficina subir waf --paranoia 3` outra vez e repita. *Esperado:* a busca por "água" volta a 200, e a do `<script>` continua 403. *Se o WAF não subir:* há erro de escrita no arquivo; `./oficina logs waf` mostra a linha.
+5. **Confira.** `./oficina conferir 11.4`. *Esperado:* `11.4: passa`, com a linha que diz que a cesta de outra pessoa passa pelo WAF. Se ele disser que a exceção está larga, ela desligou a regra em mais lugares do que a busca.
+6. **Limpe:** `./oficina parar waf` e `./oficina parar juice-shop`.
+
+Ele traz a tabela ataque × nível e a exceção. Passa se cada linha diz bloqueado ou passou e por quê, ele explica por que a cesta alheia passa em qualquer nível e onde se conserta (5.1), e o `conferir` passa. Sem Docker à mão, a tabela do marco `waf-e-camada` serve: ele explica as quatro linhas e escreve a exceção para o acento.
 
 ## Para fixar
 

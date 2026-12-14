@@ -276,18 +276,47 @@ Conte depois de `alertas` e feche assim: o log existia. Faltava saber que evento
 
 ## Laboratório
 
-Na oficina, contra o Balcão. Uma hora a uma hora e meia. Você dá a funcionalidade, nunca a rota.
+Na oficina, com a **lojinha**, um sistema pequeno do kit: app em Node, Postgres e um proxy na frente, com dados inventados. Uma hora a uma hora e meia. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Os comandos rodam na caixa, em `~/oficina/kit`; o código que ele edita fica em `~/oficina/lojinha/`.
 
-1. **Veja o estrago antes.** Entre no painel, busque um cliente pelo CPF e rode `./balcao logs` (o app) e `./balcao logs borda` (o proxy na frente dele). Procure o valor de um cookie, um `authorization` e o CPF. *Esperado:* cookie e `authorization` no log do app, e o CPF na URL, inclusive no da borda. Se não aparecer nada, a busca não passou pelo Balcão; confira o endereço.
-2. **A trilha.** Crie a `audit_log` como no marco e grave login, falha de login, tentativa barrada pelo limite, troca de papel, acesso negado, exportação, chamada de ferramenta do assistente e leitura da isca (a conferência do marco `iscas`, que só dispara depois do passo 4). *Esperado:* cada ação feita na tela vira uma linha. Se o insert der "permission denied", faltou o `grant insert` da role que aquele código usa; se o grant está lá, tire o `.select()` ou o `returning` do insert, porque devolver a linha exige ler, e não dê SELECT à role; se der erro de "row-level security", faltou a policy da `app_rw`.
-3. **O logger.** Troque por um com lista do que entra e ID de requisição. A busca de clientes passa a receber o CPF no corpo. *Esperado:* repetindo o passo 1, nem o app nem a borda mostram os três valores.
-4. **Os alertas.** Escreva `alertas.sql` com quatro views de nome `alerta_*`, todas com `security_invoker`: 5 ou mais falhas e depois um sucesso na mesma conta; o mesmo IP falhando em 10 ou mais contas em 5 minutos; 10 ou mais acessos negados do mesmo usuário em 5 minutos; leitura da isca, que filtra `acao = 'leu_isca'`. Plante a isca na loja A, como cliente arquivado, e ponha o ID dela em `ISCA_ID`. A segunda view existe porque a primeira não vê quem testa uma senha por conta.
-5. **Ataque de novo.** Repita o teste de senhas da 4.1, o IDOR da 5.1 e uma exportação de clientes (quem pulou usa `./balcao repetir 4.1`, `5.1` ou `exportacao`). Rode `./balcao alertas`. *Esperado:* cada ataque numa view. Se o IDOR não aparecer, veja se ele ainda funciona: enquanto a falha da 5.1 não está corrigida, a resposta é 200 e não há negação para contar. Se a exportação não aparecer, a rota dela não passa pela função que confere a isca.
-6. **Tente apagar.** Com a chave secreta e com a `app_rw`, tente alterar e apagar uma linha da auditoria. *Esperado:* recusa nos dois casos.
+1. **Veja o estrago antes.** Suba, entre e busque uma cliente pelo CPF:
 
-Passa se (o `./balcao conferir 13.1` confere de fora): cada ataque aparece num alerta com quem ou de onde, quando e o quê; a exportação dispara a isca; `grep` nos logs não acha token, cookie, senha nem CPF; e com a chave secreta e com a `app_rw` nenhuma linha de auditoria é alterada ou apagada. Ele mostra `alertas.sql`, a saída dos alertas e a tentativa de apagar recusada. Extra: pgaudit numa tabela-isca separada.
+   ```bash
+   lojinha/lojinha.sh subir
+   curl -s -c /tmp/c -H 'content-type: application/json' -d '{"email":"ana@flordesal.test","senha":"senha-do-lab"}' http://localhost:3003/entrar
+   curl -s -b /tmp/c 'http://localhost:3003/clientes?cpf=000.000.002-99'
+   lojinha/lojinha.sh logs | tail -n 2          # o app
+   lojinha/lojinha.sh logs borda | tail -n 2    # o proxy na frente dele
+   ```
 
-Sem o Balcão à mão, os passos 2, 4 e 6 valem no Supabase local de um app dele, com dados inventados. Se o app dele não tem a `app_rw`, tire-a do `revoke` e do `grant` e apague a linha da policy; a `service_role` passa por cima do RLS.
+   *Esperado:* no log do app, a senha no corpo do login, o cookie `sessao=` e o CPF na URL. No do proxy, o cookie sai como `REDACTED`, mas o CPF continua na URL. *Se a busca responder `entre primeiro`:* repita o login.
+2. **A trilha.** Crie `~/oficina/lojinha/auditoria.sql` com o SQL do marco `trilha-imutavel`. Este banco não é um Supabase: no `revoke` e no `grant`, deixe só `app_rw`. Rode com `lojinha/lojinha.sh sql ~/oficina/lojinha/auditoria.sql`. Depois escreva o `insert` em `app/auditoria.mjs` (o servidor já chama a função nos momentos certos) e rode `lojinha/lojinha.sh refazer`. *Esperado:* depois de um login, `echo 'select quem, acao, resultado from audit_log' | lojinha/lojinha.sh sql` mostra a linha. Se o app responder `não deu certo`, o motivo está em `lojinha/lojinha.sh logs`: `permission denied` quer dizer que faltou o `grant insert` ou que há um `returning` no insert, porque devolver a linha exige ler; não dê SELECT à role. Erro de "row-level security" é a policy da `app_rw` que faltou.
+3. **O logger.** Em `app/logger.mjs`, troque por um com lista do que entra, como o do marco `o-que-nao-logar`, com o ID de requisição. Aqui o `req.url` vem sem o endereço do site: a rota sai de `new URL(req.url, 'http://x').pathname`. Em `app/servidor.mjs`, a busca vira `POST /clientes/buscar`, com o CPF no corpo (`ctx.corpo.cpf`), e a rota antiga sai. *Esperado:* depois do `refazer`, uma busca nova não deixa senha, cookie nem CPF em nenhum dos dois logs.
+4. **Os alertas e a isca.** Escreva `~/oficina/lojinha/alertas.sql` com quatro views, todas com `security_invoker`, e rode com o `sql`:
+   - `alerta_conta`: 5 ou mais falhas de login e depois um sucesso na mesma conta, em 5 minutos;
+   - `alerta_varredura`: o mesmo IP falhando em 10 ou mais contas em 5 minutos. Ela existe porque a primeira não vê quem testa uma senha por conta;
+   - `alerta_negados`: 10 ou mais acessos negados do mesmo usuário em 5 minutos (é a view do marco `alertas`, com este nome);
+   - `alerta_isca`: as linhas com `acao = 'leu_isca'`.
+
+   Plante a isca na loja 1, como cliente arquivada, guarde o ID dela e confira esse ID na função `exportarClientes`, no lugar marcado do `servidor.mjs`:
+
+   ```bash
+   cat > ~/oficina/lojinha/isca.sql <<'FIM'
+   insert into clientes (loja_id, nome, email, cpf, arquivado)
+   values (1, 'Marina Teste Duarte', 'marina.teste@exemplo.test', '000.000.999-99', true)
+   returning 'ISCA_ID=' || id;
+   FIM
+   lojinha/lojinha.sh sql ~/oficina/lojinha/isca.sql | grep -o 'ISCA_ID=.*' > ~/oficina/lojinha/.env
+   cat ~/oficina/lojinha/.env
+   lojinha/lojinha.sh refazer
+   ```
+
+5. **Ataque de novo.** `lojinha/lojinha.sh atacar senhas`, depois `varredura`, `negados` e `exportar`. Depois de cada um, consulte a view: `echo 'select * from alerta_conta' | lojinha/lojinha.sh sql`. *Esperado:* cada ataque na sua view, com quem ou de onde, e quando. Se a `alerta_isca` ficar vazia, o `.env` está sem o ID ou faltou o `refazer`.
+6. **Tente apagar.** `echo 'delete from audit_log' | lojinha/lojinha.sh sql-app` usa a conta do app, que faz aqui o papel da chave secreta; sem o `-app`, é o dono. *Esperado:* `permission denied for table audit_log` na primeira e `audit_log só aceita inserção` na segunda.
+7. **Confira.** `./oficina conferir 13.1` repete tudo de fora. *Esperado:* `13.1: passa`. No fim, `lojinha/lojinha.sh parar`.
+
+Passa se cada ataque aparece num alerta; a exportação dispara a isca; os logs não têm cookie, senha nem CPF; e nenhuma linha de auditoria é alterada ou apagada, nem pela conta do app nem pelo dono por engano. Ele mostra `alertas.sql`, a saída dos alertas e a tentativa de apagar recusada, e diz quem recebe cada alerta e o que faz em seguida.
+
+Sem a caixa à mão, os passos 2, 4 e 6 valem no Supabase local de um app dele, com dados inventados e o SQL dos marcos como está. Se o app dele não tem a `app_rw`, tire-a do `revoke` e do `grant` e apague a linha da policy; a `service_role` passa por cima do RLS.
 
 ## Para fixar
 

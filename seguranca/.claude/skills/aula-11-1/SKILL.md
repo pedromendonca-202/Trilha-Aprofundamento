@@ -243,20 +243,33 @@ Na mesma conta havia mais 38 TB, entre eles o backup das estações de trabalho 
 
 ## Laboratório
 
-Na oficina, outra janela. Opcional, de 1 h 30 min a 3 h; dá para parar em qualquer nível. O alvo é o **flAWS**, do Scott Piper, um desafio feito para ser atacado, que autoriza por escrito: tudo roda numa conta dele, nos subdomínios de `flaws.cloud`. Nenhum outro bucket entra, nem "só para ver".
+Sem kit: na conta de provedor que ele já usa, ou só com a documentação. Opcional, de 45 minutos a 1 h 15. Ele só olha e anota no painel; cada mudança é decisão dele, uma por vez. Nenhuma chave, email de cliente ou nome de projeto vai para o chat.
 
-1. Use a AWS CLI pelo kit (`./oficina aws ...`). Ela roda em contêiner e guarda perfil e arquivos em `~/oficina/labs/flaws/`, porque a caixa da oficina não tem credencial (0.2). *Esperado:* `./oficina aws --version` responde.
-2. Comece por descobrir o que serve o site de `flaws.cloud` e siga até onde conseguir, do nível 1 ao 6. Dicas só quando travar. *Esperado:* cada nível termina no endereço do seguinte, e a página nova explica o erro do anterior.
-3. Os níveis 2 e 4 pedem uma conta AWS do aluno. Essa credencial não entra na oficina: quem tem conta usa o CloudShell, o terminal dentro do console da AWS; quem não tem lê a dica oficial do nível e segue. Se abrir algum recurso no nível 4, apague no fim.
-4. Para cada nível, uma linha na tabela: a configuração errada e a correção.
-5. Opcional: Prowler numa conta AWS dele, pelo CloudShell, e as cinco piores linhas com a correção.
-6. Ao fim, apague `~/oficina/labs/flaws/.aws`, pelo hábito.
+1. **Quem entra.** No provedor que mais importa para ele (Vercel, Supabase, Railway, Cloudflare ou AWS), abra a tela de membros e a de tokens. Escreva uma linha por pessoa e por token: de quem é, o que alcança, quando vence, último uso. *Esperado:* ao menos um "não lembro" ou um "não vence". Sem conta em provedor nenhum, faça com a do GitHub: em Settings, Applications e Developer settings mostram o mesmo. *Se a tela não mostrar o último uso:* anote "não sei"; isso também é achado.
+2. **As quatro coisas que são dele.** Na tabela do marco `responsabilidade`, preencha para esse provedor: quem entra, configuração, dados e código. Ao lado de cada uma, onde se confere. *Esperado:* quatro linhas com um nome de tela ou de arquivo. Se uma ficar vazia, procure "shared responsibility" na documentação do provedor.
+3. **Três políticas para consertar.** Ele reescreve cada uma, no papel ou num arquivo:
 
-Mapa para você, sem contar ao aluno: 1, listagem aberta a todos; 2, listagem aberta a "qualquer usuário autenticado"; 3, chave deixada no histórico do git (se travar, a dica é `git log` e `git show`); 4, snapshot público de um disco; 5, proxy que alcança os metadados; 6, permissão de "só leitura" que revela o resto da conta.
+   ```json
+   { "Effect": "Allow", "Action": "s3:*", "Resource": "*" }
+   ```
 
-Sem o kit, o desafio ainda funciona como leitura: as dicas do próprio site mostram cada comando e o que ele devolve, e a tabela se preenche igual.
+   para um job que só grava em `loja-builds/releases/`;
 
-Ele traz a tabela. Passa se chegou pelo menos ao nível 4 (as dicas oficiais contam nos níveis 2 e 4) e a tabela erro → correção cobre todos os níveis feitos. Se fez o 5 e o 6, peça que ligue cada um a um marco de hoje: `imds` e `iam-minimo`.
+   ```json
+   { "Effect": "Allow", "Principal": "*", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::loja-backup-banco/*" }
+   ```
+
+   para o bucket das cópias do banco;
+
+   ```json
+   { "Effect": "Allow", "Action": ["s3:GetObject", "iam:PassRole"], "Resource": "*" }
+   ```
+
+   para um programa que só lê fotos em `loja-fotos`. *Esperado:* a primeira vira `s3:PutObject` na pasta; a segunda perde o `*` de quem pode, e o acesso público do bucket é bloqueado na conta; a terceira perde o `iam:PassRole` e ganha `arn:aws:s3:::loja-fotos/*`. *Se ele só trocar o `Resource`:* leia em voz alta o que a ação ainda permite.
+4. **O que um auditor veria.** Quem tem conta na AWS roda o Prowler no CloudShell, o terminal dentro do console, e traz as cinco piores linhas com a correção. Quem não tem lê as dicas oficiais do flAWS (`flaws.cloud`, o desafio público do Scott Piper, link no `referencias.md`): o próprio site mostra cada comando e o que ele devolve. Para cada um dos seis níveis, uma linha: a configuração errada e a correção. *Esperado:* os níveis 1, 2 e 4 são `storage-publico`; o 3 é segredo no git (8.1); o 5 é `imds`; o 6 é `iam-minimo`.
+5. **Um conserto de verdade.** Da lista do passo 1, ele escolhe um: apagar um token sem dono, dar prazo a um que não vence, tirar quem saiu do time ou ligar o segundo fator. Antes de apagar um token, confira quem o usa. *Esperado:* a tela depois da mudança, e o deploy seguinte funcionando.
+
+Ele traz: a lista do passo 1 sem nenhum valor de chave, as três políticas reescritas, a tabela do passo 4 e o conserto feito. Passa se todo acesso da lista tem dono e motivo, ou data para sair, e se ele explica, em cada política, o que o atacante deixaria de conseguir. A conferência é com o tutor.
 
 ## Para fixar
 
