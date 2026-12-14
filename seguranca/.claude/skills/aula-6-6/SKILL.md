@@ -255,6 +255,14 @@ A lição serve ao site da confeitaria: o que vai a público é o que o seu buil
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 a 3 valem como estão: o vulnerable-node já está no kit (na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`). Os passos 4 a 6 usam o Balcão, que ainda não foi publicado. No lugar deles, ele revisa um projeto dele, em `localhost`, com o build de produção.
+
+- **Conferir:** gere o build e olhe a pasta de saída e a pasta pública. Há arquivo `.map`, `.env`, cópia de segurança, rota de teste ou texto com formato de chave? Com o app no ar, o que respondem `/.env` e `/.git/HEAD`?
+- **Corrigir:** tire do build o que não é do app, desligue a rota de teste e, se achou chave de verdade, troque a chave, não só o arquivo.
+- **Como saber que ficou certo:** a mesma busca no build novo volta vazia, os dois endereços não entregam o arquivo, e o app funciona. Com o projeto rodando dentro da caixa, na porta 3000, os comandos do ZAP e do nuclei dos passos 4 e 5 também valem.
+
+Ele traz para a sala: as telas de erro dos passos 1 a 3 e a lista do que achou no build, sem colar chave. Para treinar o olhar, há o lab gratuito [Source code disclosure via backup files](https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-via-backup-files), da PortSwigger, nível Apprentice (o mais fácil). O laboratório é opcional e não segura a aula.
+
 Na oficina, só contra os alvos dela. Uns 60 minutos, fora da sala.
 
 1. **Debug, no vulnerable-node.** Se ele corrigiu a busca e a ordenação na 6.1, as duas não dão mais erro, e está certo. Para ver os três erros, guarde a correção com `git stash push model/db.js`, que volta o arquivo ao original, e reconstrua com `docker compose build web && docker compose up -d web`. Depois do passo 3, `git stash pop` traz a correção de volta; reconstrua outra vez. Se a correção já está num commit, o `stash` não tem o que guardar: siga só com o produto, que basta para ver o debug ligar e desligar.

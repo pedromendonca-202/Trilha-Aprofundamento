@@ -286,6 +286,14 @@ As correções saíram em 17 e 18/03, nas versões 14.2.25 e 15.2.3. A Vercel ex
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O laboratório inteiro usa o Balcão, que ainda não foi publicado, e o kit não tem outro alvo para esta aula. Hoje a prática é num projeto dele, em `localhost`, com banco local.
+
+- **Conferir:** procure cada `catch` e cada `error` ignorado perto de uma checagem (login, plano, permissão). Depois pare o banco local e abra uma página que deveria negar. Ela nega ou libera?
+- **Corrigir:** na dúvida, a checagem nega e registra, com um código que aparece na tela e no log; operação de duas etapas vira uma função só no banco.
+- **Como saber que ficou certo:** com o banco parado, a página recusa e o log ganha uma linha com o mesmo código; com o banco de volta, quem pode entrar entra.
+
+Ele traz para a sala: a resposta da página com o banco parado, antes e depois, e a linha do log. Sem projeto, o lab gratuito [Authentication bypass via flawed state machine](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-authentication-bypass-via-flawed-state-machine), da PortSwigger, nível Practitioner (o médio), mostra um login que falha aberto. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, contra o Balcão local, cerca de uma hora; combine que ele faça fora do relógio. O recurso pago aqui é o assistente de IA da loja, que exige plano pago e créditos. `./balcao contas` mostra as contas e o plano de cada loja.
 
 1. **Linha de base.** Entre com a loja do plano grátis, sem créditos, e pergunte algo ao assistente. *Esperado:* recusa por falta de plano. Se ele responder, a conta é a da loja paga.

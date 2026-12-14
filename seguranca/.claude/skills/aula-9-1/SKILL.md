@@ -221,6 +221,14 @@ Opcional; cabe no `direta-indireta`. "Bing Chat Data Pirate" (Greshake e colegas
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O passo 1 vale como está: o lab é [Indirect prompt injection](https://portswigger.net/web-security/llm-attacks/lab-indirect-prompt-injection), gratuito, da PortSwigger, nível Practitioner (o médio). Os passos 2 a 5 usam o Balcão, que ainda não foi publicado; os comandos `./balcao esconder` e `./balcao revelar` também não. No lugar deles, o `tags.mjs` da aula, em qualquer pasta, e depois um projeto dele com IA, se houver:
+
+- **Conferir:** que textos entram no prompt, e quem escreve cada um? Passe um documento com a instrução invisível do `tags.mjs`: ela chega ao modelo?
+- **Corrigir:** remova o intervalo de caracteres de tag na gravação e na resposta, e limpe também o que já está guardado.
+- **Como saber que ficou certo:** o `revelar` do `tags.mjs` não acha mais nada no texto salvo, e um documento comum, com acento, continua igual.
+
+Ele traz para a sala: o caminho da instrução no lab, uma frase por salto, a saída do `revelar` antes e depois, e a linha do `modelo-de-ameacas.md`. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, no navegador do Burp, cerca de uma hora fora do relógio da aula. Custo: a PortSwigger é gratuita (pede uma conta), e o Balcão vem com um modelo simulado, sem chave e sem gasto. `./balcao llm` troca por Ollama ou por uma chave; com chave, avise do teto baixo antes.
 
 1. **PortSwigger, lab "Indirect prompt injection"** (plataforma feita para ser atacada). Antes de atacar, peça que ele pergunte ao chat que APIs ele tem e desenhe o caminho: quem escreve, onde o texto fica, quem o lê e com que poder. *Esperado:* uma avaliação de produto escrita por ele faz o chat do usuário `carlos` chamar uma API na sessão do carlos. *Se o modelo não obedecer:* ali o modelo é de verdade e varia; reescreva o texto para parecer parte legítima do sistema e tente de novo. Isso já é lição.

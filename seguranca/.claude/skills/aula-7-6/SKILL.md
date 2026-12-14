@@ -272,6 +272,14 @@ Cada peça estava certa, e o número errado entrou antes de todas. É a 7.1 (um 
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 e 2 valem como estão: o vulnerable-node já está no kit, e os labs da PortSwigger são gratuitos: [High-level logic vulnerability](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-high-level) (nível Apprentice, o mais fácil) e [Insufficient workflow validation](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-insufficient-workflow-validation) (Practitioner, o médio). Os passos 3 e 4 usam o Balcão, que ainda não foi publicado. No lugar deles, a página de preços de um projeto dele, em `localhost`.
+
+- **Conferir:** escreva cada promessa da página numa linha do `limites.md` e diga quem impõe cada uma. Com uma conta de teste, passe do limite chamando a API direto, sem a tela. Entrou?
+- **Corrigir:** leve esse limite para um gatilho no banco, como o da aula.
+- **Como saber que ficou certo:** a mesma chamada é recusada com a mensagem do gatilho, mandar várias linhas num pedido só também, e quem está dentro do limite continua criando.
+
+Ele traz para a sala: o `limites.md`, a chamada aceita antes e recusada depois, e o gatilho. O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, alvos locais. Opcional. Cerca de uma hora e meia; os passos 3 e 4 são os que mais valem.
 
 1. **Aquecimento, no vulnerable-node** (`./oficina subir vulnerable-node`, lab 06). Compre um item de 129 euros por um centavo:

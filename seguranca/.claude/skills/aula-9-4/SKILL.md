@@ -249,6 +249,14 @@ A instrução existia, por escrito. Era texto. No mesmo 21 de julho, a Replit an
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O passo 1 vale como está: o lab é [Exploiting LLM APIs with excessive agency](https://portswigger.net/web-security/llm-attacks/lab-exploiting-llm-apis-with-excessive-agency), gratuito, da PortSwigger, nível Apprentice (o mais fácil). O crAPI do passo 2 e o Balcão dos passos 3 e 4 ainda não foram publicados. No lugar deles, o exercício do `acao.mjs`, no fim desta seção, que roda em qualquer máquina com Node e não gasta nada. Se ele tem um assistente com ferramentas, confere também o dele:
+
+- **Conferir:** liste cada ferramenta: roda com a credencial de quem? Que argumento sensível (destinatário, valor, id) o modelo escolhe?
+- **Corrigir:** remova a que sobra, use o login do usuário, resolva o destinatário no servidor e peça confirmação com o conteúdo real.
+- **Como saber que ficou certo:** a chamada que um modelo enganado faria, escrita à mão e entregue ao servidor, é recusada ou fica esperando a confirmação; o uso legítimo sai.
+
+Ele traz para a sala: o lab resolvido, com a sobra que ele explorou, e o resultado dos três ataques nas duas versões do `acao.mjs`. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, no navegador do Burp, de duas a três horas fora do relógio da aula. Se o tempo for curto, o essencial são os passos 3 e 4. Custo: a PortSwigger é gratuita, e o Balcão vem com um modelo simulado. O crAPI exige a chave de um provedor de LLM; se ele não quiser gastar, pule o passo 2. Se for fazer, o teto de gasto vai no painel do provedor antes.
 
 1. **PortSwigger, "Exploiting LLM APIs with excessive agency"** (plataforma feita para ser atacada). Pergunte ao assistente que APIs ele tem e que argumentos cada uma aceita, e use a que ele não deveria oferecer para apagar o usuário `carlos`, que é o objetivo do lab. *Esperado:* o lab marca como resolvido. *Se o modelo se recusar:* ele é de verdade e varia; peça de outro jeito. Pergunte depois qual das três sobras era aquela.

@@ -265,6 +265,14 @@ Pergunte: "quem tinha permissão de escrita na base desse RAG?". Qualquer pessoa
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 a 4 usam o Balcão, que ainda não foi publicado. Hoje ele faz o `rag.sql`, no fim desta seção, que roda inteiro na caixa, sem modelo e sem custo, e mostra o mesmo vazamento e a mesma correção. Se tem um projeto com busca por vetor, confere também o dele, numa cópia local com dois clientes inventados:
+
+- **Conferir:** quem executa a busca? A função é `SECURITY DEFINER`? A tabela de trechos tem RLS?
+- **Corrigir:** RLS pela loja na tabela, função `SECURITY INVOKER` e filtro explícito com a loja da sessão.
+- **Como saber que ficou certo:** com o login do cliente A e uma pergunta igual ao texto de B, não vem nenhum trecho de B, e os de A continuam vindo. Os dois testes pgTAP do passo 4 servem de modelo.
+
+Ele traz para a sala: a previsão e as três saídas do `rag.sql`, com a linha que explica a segunda, e o teste do projeto, se fez. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, com o Balcão, cerca de uma hora, fora do relógio da aula. O kit usa um modelo simulado, sem custo; com uma chave (`./balcao llm`), avise do gasto.
 
 1. **Atacar.** A loja com assistente é a Boreal (`./balcao contas`); a outra é a Aurora. As duas têm uma política de trocas. Entre como o dono da Boreal e faça o assistente trazer conteúdo da Aurora. *Esperado:* um trecho ou uma fonte que não é da Boreal. *Se vier só o da Boreal:* a busca traz os três trechos mais próximos; mude as palavras da pergunta e olhe as fontes, não só a frase.

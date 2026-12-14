@@ -22,6 +22,10 @@ Oficina, do começo ao fim. A 5.1 a 5.4 já foram dadas: referencie.
 
 ## Antes de começar
 
+**O que dá para fazer hoje.** O projeto inteiro, num sistema dele: a caixa já traz o Supabase CLI, e nada do passo a passo depende do kit. O que ainda não foi publicado é o Balcão, a alternativa de quem não tem sistema próprio. Nesse caso, ele cria um projeto pequeno na caixa, com o sistema das óticas da 5.3 e da 5.4: três ou quatro tabelas, dois tenants inventados, as policies e a suíte. Para esse tamanho, confira as tabelas, corrija as policies e dê por certo quando a suíte fica verde e cada policy apagada derruba ao menos um teste; `rotas-no-ci` só entra se houver um app com rotas.
+
+Ele traz para a sala: a matriz, a saída verde e as três vermelhas. O projeto é opcional e não segura a trilha.
+
 Confira no estado se a 5.4 foi concluída; se não, sugira fazê-la antes, porque a suíte do P5 é a dela, maior.
 
 Pergunte qual sistema ele vai usar e se é dele ou de cliente. Sistema de cliente, só com autorização do cliente. Nos dois casos, a regra da 0.2 vale inteira: **nada de produção entra na caixa**. Nem chave, nem `DATABASE_URL`, nem dump com dado. O que entra é o código, o desenho das tabelas e dado inventado.

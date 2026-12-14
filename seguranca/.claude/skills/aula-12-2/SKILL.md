@@ -240,6 +240,10 @@ A lição não é "IA não presta". O erro mudou de lugar: antes a falha era inv
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O laboratório vale hoje com o Juice Shop, que já está no kit: na caixa, `cd ~/oficina/kit && ./oficina subir juice-shop`. O que ainda não foi publicado é o comando `./oficina pentest`, a pasta pronta `pentest-12-2`, o `./oficina conferir 12.2` e o crAPI. No lugar deles, siga o fim desta seção: ele cria os três arquivos à mão e roda o ZAP com os dois comandos de lá. Se duas horas forem muito, o essencial são os passos 1, 2 e 5: escopo escrito, teste manual de autorização com duas contas e registro.
+
+Ele traz para a sala: o escopo, o `achados.md` com cada achado reproduzido à mão e a tabela de quem achou o quê. Você confere pedindo que ele reproduza dois. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, outra janela, só contra alvo local. Duas horas de relógio, marcadas antes, mais uns 20 minutos de preparo. O alvo é o Juice Shop, ou o crAPI se ele quer treinar API.
 
 1. **Escopo.** `./oficina pentest subir` põe de pé o alvo e uma cópia só para o ZAP. Complete `~/oficina/pentest-12-2/CLAUDE.md`: alvos, contas, janela, proibições e o formato do achado. *Esperado:* quem lê sabe o que é proibido sem perguntar. É o arquivo que o agente vai ler.

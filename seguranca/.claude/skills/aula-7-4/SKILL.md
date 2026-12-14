@@ -299,6 +299,14 @@ A terceira linha é a resposta do marco: o texto da URL não tem nada de errado.
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O laboratório usa o Balcão e o provedor de pagamento falso dele, que ainda não foram publicados, e o kit não tem outro alvo para esta aula. Hoje a prática é numa rota de webhook de um projeto dele, em `localhost`, com segredo inventado. Sem projeto, o `bytes.mjs` da aula mostra o principal em qualquer máquina.
+
+- **Conferir:** mande à rota um aviso inventado, sem assinatura. Se ela responder 2xx e mudar algo no banco, está aberta.
+- **Corrigir:** use a `assinaturaVale` da aula (corpo cru, HMAC, tempo constante, cinco minutos) e guarde o ID do evento na mesma transação do efeito. Um script pequeno, com o mesmo segredo, assina os avisos de teste.
+- **Como saber que ficou certo:** sem assinatura, com horário de dez minutos atrás ou com o corpo mudado, 401; o legítimo vale uma vez; repetido, responde 2xx e nada muda no banco.
+
+Ele traz para a sala: a resposta e o estado do banco em cada um desses cinco envios, e a explicação de uma linha da verificação. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina (`../oficina-seguranca`), em outra janela, com o Balcão. Cerca de uma hora.
 
 1. **Forjar.** Com a conta de dono de uma loja (`./balcao contas`), comece a comprar um pacote de créditos e não pague; anote o código da cobrança. Sem ler o código do app, ache a rota que recebe a confirmação de pagamento e o que ela aceita, e mande com `curl` um aviso falso. *Esperado:* resposta 2xx e o crédito na loja, sem pagamento. *Se não achar a rota ou o formato:* todo provedor publica isso na documentação dele. Aqui, a documentação é o programa do provedor falso, `scripts/apoio/pagamentos.mjs`; ler o provedor não é ler o app.

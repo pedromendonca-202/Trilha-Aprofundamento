@@ -266,6 +266,14 @@ Duas lições. Não é falha de iniciante: foi num produto de segurança, feito 
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 e 2 valem como estão, com o vulnerable-node do kit. Os passos 3 e 4 usam o Balcão, que ainda não foi publicado. No lugar deles, uma rota de um projeto dele que custa dinheiro (LLM, email, SMS), em `localhost`, com chave de teste e teto baixo no provedor. Para não gastar, ele troca a chamada paga por uma função que só conta quantas vezes foi chamada.
+
+- **Conferir:** quem limita essa rota, por quem, e onde mora o contador? Se a resposta é "uma variável" ou "ninguém", achou.
+- **Corrigir:** limite por usuário e por IP, contador fora da memória da função, teto de tamanho na entrada e 429 com `Retry-After`, tudo antes da chamada paga.
+- **Como saber que ficou certo:** repetindo o pedido além do limite, vem 429 e a conta de chamadas para de subir; a entrada gigante é recusada sem chamada; um pedido normal passa.
+
+Ele traz para a sala: a tabela de tempos do passo 2, a resposta 429 com os cabeçalhos e a conta de chamadas antes e depois. O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, cerca de uma hora e meia fora do relógio da aula. Os comandos supõem `OFICINA_IP` definido, como na 0.2.
 
 1. **ReDoS, no vulnerable-node** (`./oficina subir vulnerable-node`, lab 14). Há uma ferramenta que testa qualquer regex que você mandar.

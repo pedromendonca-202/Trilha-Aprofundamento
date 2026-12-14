@@ -269,6 +269,14 @@ A lição mais útil está nas datas. A versão corrigida, 1.121.0, saiu em 18 d
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O alvo `automacao` (n8n, Mailpit e CRM falso) ainda não foi publicado no kit, então os passos 1 a 6 ficam para depois. Hoje ele revisa uma automação dele, em n8n, Make ou Zapier, com dado inventado; a de cliente, só com autorização. Sem nenhuma, o último parágrafo desta seção faz o principal num n8n local, no Docker do computador dele.
+
+- **Conferir:** quem consegue acionar o webhook? O que a credencial usada alcança? Se há LLM, ele escolhe o destinatário ou só escreve o texto?
+- **Corrigir:** exija autenticação no webhook (no n8n, Header Auth com segredo aleatório), troque a credencial por uma que só faz o necessário e fixe o destinatário.
+- **Como saber que ficou certo:** sem o cabeçalho, o pedido é recusado e não cria execução; com ele, o fluxo funciona como antes.
+
+Ele traz para a sala: o pedido recusado e o aceito, uma linha para cada pergunta do "conferir" e o `processo-de-patch.md` do passo 6, que vale para qualquer n8n instalado por ele. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, outra janela, alvos locais, cerca de uma hora e meia. Usa LLM: Ollama local ou uma chave com teto de gasto.
 
 1. **Ler.** `./oficina subir automacao` sobe três coisas em `127.0.0.1`: um n8n corrigido e com versão fixada, o Mailpit (uma caixa de email de mentira, que recebe tudo e não envia nada) e um CRM falso. Abra o fluxo `lead-para-vendedor` e responda antes de tocar em algo: quem pode acionar? Com que poder ele lê o CRM? Quem escolhe o destinatário?

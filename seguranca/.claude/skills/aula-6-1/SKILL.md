@@ -242,6 +242,10 @@ MOVEit Transfer (2023). A partir de 27/05/2023, o grupo CL0P explorou uma injeç
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Quase tudo. O vulnerable-node já está no kit: na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`, e os passos 1 a 3 valem como estão (os roteiros são `03-sqli.md` e `03b-nosql.md`, em `~/alvos/vulnerable-node/docs/labs/`). Só o passo 4 usa o Balcão, que ainda não foi publicado. No lugar dele, o lab gratuito [Blind SQL injection with time delays](https://portswigger.net/web-security/sql-injection/blind/lab-time-delays), da PortSwigger (nível Practitioner, o médio), mostra a mesma injeção cega por tempo. Para o passo 2, os labs são [SQL injection UNION attack, determining the number of columns returned by the query](https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns) e [Blind SQL injection with conditional responses](https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses), também Practitioner.
+
+Ele traz para a sala: o diff da correção e o payload funcionando antes e falhando depois. O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, alvos locais. Opcional, recomendado (★).
 
 1. Suba o vulnerable-node pelo kit da oficina (rede `lab`, porta só no IP da oficina, como na 0.2). Lab 03: entre como admin sem senha, liste usuários e senhas pela busca com UNION e confirme a injeção na ordenação de pedidos. Lab 03b: todos os documentos com `{"$ne": null}` e um valor extraído com `$regex`.

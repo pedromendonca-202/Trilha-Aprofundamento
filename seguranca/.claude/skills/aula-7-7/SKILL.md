@@ -221,6 +221,14 @@ O outro lado da história: era um sistema de terceiro, em produção, e um funci
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 a 5 usam o Balcão, que ainda não foi publicado. Hoje ele faz o `corrida.mjs`, no fim desta seção, que roda inteiro na caixa, e o passo 6: [Limit overrun race conditions](https://portswigger.net/web-security/race-conditions/lab-race-conditions-limit-overrun) (nível Apprentice, o mais fácil) e, se quiser, [Multi-endpoint race conditions](https://portswigger.net/web-security/race-conditions/lab-race-conditions-multi-endpoint) (Practitioner, o médio), gratuitos, da PortSwigger. Depois, leva a correção para um projeto dele, em `localhost`:
+
+- **Conferir:** que operação gasta algo limitado (cupom, crédito, vaga, convite)? O código lê, decide e grava em passos separados?
+- **Corrigir:** `UNIQUE` para o que só pode acontecer uma vez, ou um UPDATE com a condição dentro para saldo.
+- **Como saber que ficou certo:** vinte pedidos juntos, repetidos cinco vezes, dão sempre um sucesso só, contado no banco e não na tela.
+
+Ele traz para a sala: a saída do `corrida.mjs` com a explicação da primeira rodada, o lab resolvido e, se fez no projeto, a contagem antes e depois. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, outra janela, só contra alvo local. Uns 45 minutos, fora do relógio da aula.
 
 1. **Ache.** No Balcão, procure as operações que gastam algo limitado: o resgate de cupom e o crédito do assistente de IA, pelo menos. Faça cada uma uma vez e olhe a requisição no Burp. *Esperado:* rota, corpo e cookie de cada operação.

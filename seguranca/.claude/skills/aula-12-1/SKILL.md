@@ -296,6 +296,14 @@ O caso foi resolvido e classificado como severidade **baixa**, e o próprio rela
 
 ## Laboratório
 
+**O que dá para fazer hoje.** As duas cópias do Balcão (passo 3) e as ferramentas novas (katana, ffuf, httpx, subfinder e o SecLists) ainda não foram publicadas no kit. Valem hoje o passo 1 e o passo 2 pelo [crt.sh](https://crt.sh/), no navegador. No lugar dos passos 3 a 6, o mapa de um projeto dele, com o build de produção, rodando dentro da caixa na porta 3000:
+
+- **Conferir:** liste as rotas que o build mostra, as que aparecem no JavaScript servido e as que respondem sem estar em tela nenhuma. Cada uma deveria existir?
+- **Corrigir:** remova ou feche a que sobra e escreva um template do nuclei para ela (o comando com Docker está no passo 5 do laboratório da 6.6).
+- **Como saber que ficou certo:** o template dispara antes da correção e se cala depois.
+
+Ele traz para a sala: o escopo, o `mapa-superficie.md` e as duas saídas do nuclei. Sem projeto, ele faz o mapa do Juice Shop (`./oficina subir juice-shop`, na pasta do kit), só com o navegador e o Burp, e o lab gratuito [Source code disclosure via backup files](https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-via-backup-files), da PortSwigger, nível Apprentice (o mais fácil). O laboratório é opcional e não segura a aula.
+
 Na oficina, em outra janela, só contra alvo local. Uns 90 minutos, fora do relógio da aula. Ferramentas novas: katana, ffuf, httpx, nuclei e subfinder, nas versões que o kit fixa, e o SecLists em `~/alvos/SecLists`.
 
 1. **Escopo.** Escreva `~/oficina/evidencias/escopo-12-1.md`: os alvos (as duas cópias do Balcão e o Juice Shop; o domínio dele só para o passivo), a janela e o que é proibido. *Esperado:* cinco linhas. Se algum alvo não é dele nem da oficina, pare aqui.

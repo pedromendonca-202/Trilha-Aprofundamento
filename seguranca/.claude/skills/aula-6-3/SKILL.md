@@ -271,6 +271,14 @@ Capital One (2019). Em 19/07/2019 o banco determinou que uma pessoa de fora tinh
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O passo 1 vale como está: o vulnerable-node já está no kit (na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`; roteiro em `~/alvos/vulnerable-node/docs/labs/02-ssrf-imds.md`). O Balcão e os serviços de teste dos passos 2 a 4 ainda não foram publicados. No lugar deles, ele protege um projeto dele, em `localhost`; sem nenhum que busque URL, usa a função `buscarDeFora` da aula num arquivo à parte.
+
+- **Conferir:** onde o servidor busca um endereço que veio de fora (preview de link, importar imagem, webhook de saída)?
+- **Corrigir:** aplique a ordem da aula: só `https`, todos os IPs conferidos, conexão no IP conferido, sem redirecionamento, com prazo.
+- **Como saber que ficou certo:** `https://127.0.0.1`, `https://2130706433` e `https://[::ffff:127.0.0.1]` são recusados antes de qualquer conexão, um endereço que só redireciona não é seguido, e uma página pública comum continua abrindo.
+
+Ele traz para a sala: a evidência do passo 1, a lista de endereços com o resultado de cada um e as duas linhas do código (onde confere o IP, onde conecta nele). Para ver um filtro de texto falhar, há o lab gratuito [SSRF with blacklist-based input filter](https://portswigger.net/web-security/ssrf/lab-ssrf-with-blacklist-filter), da PortSwigger, nível Practitioner (o médio). O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, alvos locais. Opcional, recomendado (★).
 
 1. vulnerable-node, lab 02: pela ferramenta de buscar URL, leia o IMDS simulado, pegue o token e troque no cofre pelo segredo. Tudo na rede interna do compose.

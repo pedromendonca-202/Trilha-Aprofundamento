@@ -297,6 +297,14 @@ Em fevereiro de 2024, o tribunal de pequenas causas da Colúmbia Britânica (*Ci
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O passo 1 vale como está: o lab é [Exploiting insecure output handling in LLMs](https://portswigger.net/web-security/llm-attacks/lab-exploiting-insecure-output-handling-in-llms), gratuito, da PortSwigger, nível Expert (difícil: vale ler a solução depois de tentar). Os passos 2 a 6 usam o Balcão, que ainda não foi publicado. No lugar deles, o `rel.sql`, no fim desta seção, que roda inteiro na caixa e mostra o vazamento e o corte no banco. Se ele tem um projeto com IA, confere também o dele:
+
+- **Conferir:** para onde vai a saída do modelo: tela, SQL, comando, URL, argumento de ferramenta? Com que login a consulta roda?
+- **Corrigir:** na tela, texto ou HTML limpo; no banco, consulta pronta com parâmetros e o login do usuário, e prazo na conexão.
+- **Como saber que ficou certo:** uma saída hostil escrita à mão, no lugar da resposta do modelo, aparece como texto e não traz linha de outro cliente; a pergunta honesta continua respondendo.
+
+Ele traz para a sala: a previsão e as quatro saídas do `rel.sql`, com a explicação da terceira, e o lab, resolvido ou até onde chegou. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, no navegador do Burp, cerca de uma hora e meia fora do relógio da aula. A PortSwigger é gratuita; o Balcão usa um modelo simulado, sem custo (com chave, por `./balcao llm`, avise do gasto).
 
 1. **PortSwigger, lab "Exploiting insecure output handling in LLMs"** (plataforma feita para ser atacada). *Esperado:* o XSS não funciona na página da avaliação e funciona na resposta do chat. *Se o modelo se recusar a repetir o texto:* ele reconheceu o ataque; disfarce-o de citação legítima de um cliente. A recusa é do modelo, não do site.

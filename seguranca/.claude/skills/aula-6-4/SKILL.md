@@ -258,6 +258,14 @@ Quando esse armazenamento desprotegido foi encontrado, saíram cerca de 72 mil i
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 a 4 usam o Balcão e o script `upload-cru.mjs`, que ainda não foram publicados. Hoje a prática é no upload de um projeto dele, em `localhost`. Sem projeto com upload, o último parágrafo desta seção mostra o SVG com dois arquivos.
+
+- **Conferir:** envie o SVG do segundo marco e abra o endereço do arquivo direto no navegador. O `alert` aparece? O servidor olhou os bytes ou só o tipo declarado?
+- **Corrigir:** tipo pelos magic bytes com lista fixa, imagem reescrita com o `prepararLogo` da aula, bucket privado e URL assinada curta.
+- **Como saber que ficou certo:** o SVG é recusado, um PNG de verdade continua passando, e a URL assinada para de abrir depois do prazo.
+
+Ele traz para a sala: o resultado do SVG antes e depois, o diff e as duas respostas da URL assinada. A ideia do passo 2 (o servidor acredita no tipo declarado) está no lab gratuito [Web shell upload via Content-Type restriction bypass](https://portswigger.net/web-security/file-upload/lab-file-upload-web-shell-upload-via-content-type-restriction-bypass), da PortSwigger, nível Apprentice (o mais fácil). O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, Balcão com o Supabase Storage local. Uns 45 minutos. É a funcionalidade de enviar o logo da loja.
 
 1. Como dono de uma loja de teste, envie como logo o SVG do segundo marco. Antes de abrir qualquer coisa, preveja: em qual tela o `alert` aparece? *Esperado:* na vitrine, com `<img>`, nada. Abrindo o endereço do arquivo direto, o `alert` mostra o domínio do app. *Se não aparecer:* veja no DevTools se a resposta veio com `Content-Type: image/svg+xml` e se o endereço é o do app, não o do Storage. Se o console acusar a CSP, a política da 2.5 alcançou esse endereço e barrou o script: é uma camada a mais, e a correção continua sendo o passo 3. No Balcão ela não alcança, porque o `matcher` do `proxy.ts` deixa os endereços `.svg` de fora.

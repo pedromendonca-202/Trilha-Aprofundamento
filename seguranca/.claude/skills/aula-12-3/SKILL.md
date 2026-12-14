@@ -229,6 +229,14 @@ Onde o teste não chegou
 
 ## Laboratório
 
+**O que dá para fazer hoje.** A parte (b) vale como está, no [Mystery lab challenge](https://portswigger.net/web-security/mystery-lab-challenge), gratuito, da PortSwigger, no nível Practitioner (o médio). O Balcão cego da parte (a) ainda não foi publicado. O método dela ele aplica hoje numa cópia local de um projeto dele, com dado inventado e duas contas:
+
+- **Conferir:** sem abrir o código, faça o mapa e escreva dez hipóteses com papel, ação e resultado esperado. Teste cada uma e marque confirmada, negada ou aberta.
+- **Corrigir:** cada hipótese confirmada, na causa, procurando o mesmo erro em outras rotas.
+- **Como saber que ficou certo:** o mesmo pedido agora é recusado, e quem pode fazer aquilo continua podendo.
+
+Ele traz para a sala: o `mapa.md`, o `hipoteses.md` com os resultados, a seção "Onde o teste não chegou" e os mystery labs que resolveu. Sem projeto, a parte (b) basta. O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela. É ★, e é o treino mais parecido com a vida real da trilha. Reserve três horas seguidas para a parte (a); a (b) cabe em outro dia.
 
 **(a) O Balcão cego.**

@@ -26,6 +26,10 @@ Oficina, do começo ao fim. Todas as aulas já foram dadas: referencie pelo núm
 
 ## Antes de começar
 
+**O que dá para fazer hoje.** O projeto inteiro, num sistema dele. Os dois "clientes fictícios" de quem não tem sistema, o Balcão cego e o crAPI, ainda não foram publicados no kit. Até lá, o cliente fictício é o vulnerable-node, que já está nele (na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`): as contas `alice` e `bob` fazem o papel dos dois clientes, o código fica em `~/alvos/vulnerable-node` para corrigir, e `./oficina refazer vulnerable-node` sobe a versão corrigida. Ele não abre a pasta `docs/labs`, que é o gabarito, e só conta o achado que não foi laboratório de aula. Os passos de Supabase e de IA não se aplicam a ele: uma linha no relatório dizendo isso basta.
+
+Ele traz para a sala: os mesmos quatro documentos, com cada ataque funcionando antes e falhando depois. O projeto é opcional e não segura a trilha.
+
 Confira no estado a 15.1 e a 15.2, e se ele fez a 12.3; sem ela, sugira fazê-la antes. Pergunte qual é o sistema e de quem é. Se é de cliente, precisa de autorização por escrito do cliente, com escopo (1.4), mesmo para uma cópia, porque o código é dele. As regras da 0.2 e da 1.4 valem inteiras:
 
 - O ataque é **só contra a cópia local**. Produção, staging hospedado, provedores (Supabase, Vercel, gateway de pagamento, LLM) e sistemas de terceiros ficam fora; integração externa entra simulada ou em modo de teste.

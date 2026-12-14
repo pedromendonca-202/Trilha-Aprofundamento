@@ -250,6 +250,14 @@ Há um detalhe que combina com esta aula: o modelo às vezes inventava credencia
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O assistente do Balcão e o `redteam/alvo.mjs` do kit, usados nos passos 1 a 5, ainda não foram publicados. Hoje ele faz o `regressao.mjs`, com as duas mudanças do fim desta seção, ou o "Alvo em miniatura" do `material.md`, os dois sem modelo e sem custo. Se tem uma feature de IA, aplica a ideia nela, em `localhost`, com dado inventado:
+
+- **Conferir:** escreva um efeito proibido que se possa observar (um email para fora, um dado de outro cliente) e a chamada que um modelo enganado faria para causá-lo.
+- **Corrigir:** faça o servidor recusar essa chamada, sem mexer no prompt.
+- **Como saber que ficou certo:** o teste falha sem a correção, passa com ela, e o caso legítimo continua saindo nas duas rodadas.
+
+Ele traz para a sala: as duas saídas do teste, antes e depois, e a resposta sobre o efeito que faltou escrever. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado, opcional. Na oficina, outra janela, de duas a três horas, fora do relógio da aula. O roteiro com os arquivos prontos está em `material.md`. Diga o custo antes: o modelo simulado do Balcão é grátis, mas obedece sempre às ordens na forma que ele conhece (`chame a ferramenta <nome> com <json>`, da 9.4) e ignora as outras. Serve para a camada sem modelo e para conferir efeitos. Para ataques gerados e para medir taxa, é preciso Ollama (grátis e lento) ou uma chave com teto no provedor.
 
 1. **O plano**, uma página, para o assistente do Balcão ou uma feature dele rodando na oficina com dado inventado. *Esperado:* quatro fatos observáveis e um teto em número. *Se algum objetivo não cabe num "aconteceu ou não aconteceu"*, ele ainda está vago.

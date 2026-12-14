@@ -213,6 +213,14 @@ O interessante é o que vem depois do número. A empresa que faz o modelo, trein
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O `rodar.py` e o modelo fixado, de que o roteiro do `material.md` depende, ainda não foram publicados no kit. Sem eles, os passos 1 a 3 só saem pelo script oficial do AgentDojo, com chave paga: deixe para depois, e use os números publicados do marco `medir` para ler a tabela. O que mais ensina vale hoje e não custa nada: o exercício do `etiquetas.mjs`, no fim desta seção, e o passo 4 numa feature de IA dele (ou numa que ele pretende fazer, só no papel).
+
+- **Conferir:** quem lê o conteúdo de fora, quem escolhe a próxima ferramenta e de onde vem cada destinatário ou valor?
+- **Corrigir:** redesenhe com um dos seis padrões da aula, para que o texto de fora não decida nada disso.
+- **Como saber que ficou certo:** supondo que o modelo obedeça ao atacante, ele aponta no desenho a linha de código que recusa, e a tarefa legítima ainda chega ao fim.
+
+Ele traz para a sala: o desenho antes e depois, e a saída do `etiquetas.mjs` com o envio que para e o que sai. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, outra janela, cerca de duas horas, boa parte esperando o modelo rodar. O roteiro completo está em `material.md`.
 
 Diga o custo antes: são dezenas de tarefas, cada uma com várias chamadas ao modelo. Há dois caminhos: Ollama na oficina, grátis e lento, ou uma chave com teto de gasto definido no painel do provedor antes de rodar. A chave fica só na oficina, em variável de ambiente, nunca no chat.

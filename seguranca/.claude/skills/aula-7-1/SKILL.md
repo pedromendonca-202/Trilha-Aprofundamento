@@ -263,6 +263,14 @@ A lição não depende de quem tinha razão na discussão. "O framework cuida" n
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 e 2 valem como estão: o VAmPI não vem no kit, mas os comandos abaixo o baixam direto, dentro da caixa (a rede `lab` é a da 0.2). Os passos 3 e 4 usam o Balcão, que ainda não foi publicado, e o crAPI também não está no kit. No lugar deles, ele usa a tela de perfil de um projeto dele, em `localhost`.
+
+- **Conferir:** a resposta do perfil traz campo que a tela não mostra? Mandando um campo a mais na gravação, como `plano`, o valor muda no banco?
+- **Corrigir:** entrada com `z.strictObject`, só com os campos editáveis, e saída com a lista escrita dos campos.
+- **Como saber que ficou certo:** o campo a mais recebe 400 e o banco não muda, o nome continua editável, e a resposta não traz coluna interna.
+
+Ele traz para a sala: as duas respostas do `/me`, o pedido com o campo a mais antes e depois, e o schema. Sem projeto, o lab gratuito [Exploiting a mass assignment vulnerability](https://portswigger.net/web-security/api-testing/lab-exploiting-mass-assignment-vulnerability), da PortSwigger, nível Practitioner (o médio), trata da mesma falha. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, outra janela, cerca de uma hora e meia fora do relógio da aula. Ninguém ataca nada fora da caixa.
 
 1. **A mesma API, com e sem a falha.** O VAmPI é uma API pequena feita para ser atacada, com um interruptor. Suba as duas versões na rede interna da oficina:

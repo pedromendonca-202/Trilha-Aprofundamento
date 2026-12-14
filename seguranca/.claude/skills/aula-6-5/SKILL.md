@@ -236,6 +236,10 @@ O primeiro patch fechou mesmo a execução de código. Mas quem atualizou no dia
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Tudo, menos o opcional do fim: este laboratório não usa o Balcão, e o vulnerable-node já está no kit. Se ele não estiver de pé, na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`. Os comandos `docker compose` dos passos 3 e 4 rodam na pasta `~/alvos/vulnerable-node`. Só o WebGoat não vem no kit; pode pular. Quem não montou a caixa testa o `merge` num arquivo, como diz o último parágrafo desta seção, ou faz o lab gratuito [Privilege escalation via server-side prototype pollution](https://portswigger.net/web-security/prototype-pollution/server-side/lab-privilege-escalation-via-server-side-prototype-pollution), da PortSwigger, nível Practitioner (o médio).
+
+Ele traz para a sala: os status antes e depois da correção e o diff do `merge.js`. O laboratório é opcional e não segura a aula.
+
 Na oficina, contra o vulnerable-node que subiu na 6.1 (mesmo commit, rede interna). Uns 40 minutos. Nada daqui roda fora da caixa. Os comandos supõem `OFICINA_IP` definido, como na 0.2.
 
 1. **Linha de base.** Peça um produto que não existe desse jeito e anote o status. *Esperado:* `500`, um erro do banco que não traz status próprio.

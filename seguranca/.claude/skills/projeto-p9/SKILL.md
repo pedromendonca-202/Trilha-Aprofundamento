@@ -22,6 +22,10 @@ Oficina, do começo ao fim. A 9.1 a 9.10 já foram dadas: referencie.
 
 ## Antes de começar
 
+**O que dá para fazer hoje.** O projeto inteiro, numa feature de IA dele, copiada para a caixa com dado inventado. O que ainda não foi publicado é o Balcão, a alternativa de quem não tem feature própria. Nesse caso, ele monta uma feature mínima: um chat que lê um documento e tem uma ferramenta só, um email falso que apenas anota o que enviaria. Para atacá-la sem gastar, o `regressao.mjs` da 9.10 e o "Alvo em miniatura" do `material.md` daquela aula servem de base. Nela, ele confere quem escreve o que o modelo lê, corrige no servidor (e não no prompt) e dá por certo quando a chamada proibida é recusada e o email legítimo sai.
+
+Ele traz para a sala: as três pernas escritas, a triagem e o teste que falha sem a correção e passa com ela. O projeto é opcional e não segura a trilha.
+
 Confira no estado se a 9.10 foi concluída; se não, sugira fazê-la antes, porque o alvo e o conjunto de regressão do P9 são os dela, maiores.
 
 Pergunte qual feature ele vai usar e se é dele ou de cliente. Sistema de cliente, só com autorização por escrito do cliente (1.4). Nos dois casos, a regra da 0.2 vale inteira: **nada de produção entra na caixa**. Combine quatro coisas antes de qualquer ataque:

@@ -250,6 +250,10 @@ Log4Shell (CVE-2021-44228, dez. 2021). No Log4j 2, das versões 2.0-beta9 a 2.14
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Quase tudo. O vulnerable-node já está no kit (na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`), e os passos 1 a 3 valem como estão. O lab do passo 4 é [Exploiting XXE via image file upload](https://portswigger.net/web-security/xxe/lab-xxe-via-file-upload), gratuito, nível Practitioner (o médio). Do passo 5, o Balcão ainda não foi publicado e o WebGoat não vem no kit. Se quiser algo no lugar, ele confere o próprio projeto: procura onde o código chama `exec`, monta caminho com nome vindo do usuário ou abre XML e planilha; troca por `execFile` com lista, por ID ou por um leitor sem entidade externa; e está certo quando a entrada maldosa é recusada e o uso normal continua.
+
+Ele traz para a sala: os payloads de antes e depois, o diff e o lab de XXE resolvido. O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, alvos locais.
 
 1. vulnerable-node pelo kit da oficina, na rede `lab` (este lab dá execução de comando no contêiner, e ele não pode ter saída). Lab 16: injete um segundo comando na ferramenta de ping. Lab 15: leia um arquivo fora da pasta de imagens.

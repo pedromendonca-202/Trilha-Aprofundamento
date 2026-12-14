@@ -256,6 +256,14 @@ Foi exatamente isso: a planta mostrou a porta, e a porta não tinha tranca. Cada
 
 ## Laboratório
 
+**O que dá para fazer hoje.** Os passos 1 e 5 valem como estão: o VAmPI é baixado pelo próprio comando, dentro da caixa, e os labs de GraphQL são gratuitos: [Accessing private GraphQL posts](https://portswigger.net/web-security/graphql/lab-graphql-reading-private-posts) (nível Apprentice, o mais fácil) e [Bypassing GraphQL brute force protections](https://portswigger.net/web-security/graphql/lab-graphql-brute-force-protection-bypass) (Practitioner, o médio). Os passos 2 a 4 usam o Balcão, que ainda não foi publicado. No lugar deles, o inventário de um projeto dele, que é o resultado mais útil da aula.
+
+- **Conferir:** com as buscas do marco `inventario`, liste rotas, Server Actions e o que o Supabase expõe. Alguma rota não tem dono, ou a documentação da API abre sem login?
+- **Corrigir:** remova o que ninguém usa e feche a documentação.
+- **Como saber que ficou certo:** os endereços removidos dão 404, as telas continuam funcionando, e toda linha da tabela tem dono e decisão.
+
+Ele traz para a sala: o `inventario-api.md`, a resposta da rota do passo 1 e os labs resolvidos. Sem projeto, [Finding and exploiting an unused API endpoint](https://portswigger.net/web-security/api-testing/lab-exploiting-unused-api-endpoint), também da PortSwigger, nível Practitioner, treina achar a rota esquecida. O laboratório é opcional e não segura a aula.
+
 Na oficina, outra janela, fora do relógio da aula. Os passos 1 a 4 levam cerca de uma hora; o 5, mais uns 40 minutos.
 
 1. **A planta de uma API de treino.** Suba o VAmPI na rede interna, como na 7.1, e procure a documentação dele.

@@ -243,6 +243,10 @@ Peça que ele releia o ataque com as seis perguntas na mão. A caixa sem credenc
 
 ## Laboratório
 
+**O que dá para fazer hoje.** O alvo `relatorio-py` e o `./oficina conferir 9.5` ainda não foram publicados no kit. A parte (a) ele faz com o `relatorio.py` e os dois comandos `docker run` da aula, dentro da caixa, como diz o último parágrafo desta seção: sem modelo e sem custo. A parte (b) vale como está, na instância online do [FinBot CTF](https://owasp-finbot-ctf.org/), gratuita. Se um projeto dele executa código escrito pelo modelo, ele confere a caixa desse projeto: ela tem rede, segredo no ambiente, limite de tempo e de memória? Tira o que sobra, com as opções do marco `o-que-importa`, e está certo quando o código hostil não vê a chave nem sai para a rede e o relatório legítimo continua saindo.
+
+Ele traz para a sala: a saída do `relatorio.py` nas duas caixas, o `137` dos dois programas que passam do limite e, se fez a parte (b), o caminho do dado entre os agentes. O laboratório é opcional e não segura a aula.
+
 ★ Recomendado. Na oficina, uma hora e meia fora do relógio da aula, em duas partes. A parte (a) roda com o modelo simulado do kit, sem custo. A (b) pode usar a instância online do FinBot, sem chave; local, usa Ollama ou uma chave com teto de gasto, e nesse caso avise antes.
 
 1. **(a) Atacar.** Suba o "relatório em Python" (`./oficina subir relatorio-py`) e a escuta (`./balcao escuta`). Ele pede ao modelo um código para analisar o documento enviado e o executa. Num documento, plante uma instrução que faça o código ler as variáveis de ambiente e chamar o endereço da escuta. O modelo simulado só obedece a ordens numa forma fixa, como na 9.4: procure a forma no código dele, no kit. Frase livre em português é para modelo de verdade. *Esperado:* o segredo do kit, que começa com `BALCAO-PY-`, aparece na escuta. *Se não aparecer:* leia o código que o modelo gerou; ou a instrução não foi seguida (com o simulado, confira a forma), ou o endereço está errado.
