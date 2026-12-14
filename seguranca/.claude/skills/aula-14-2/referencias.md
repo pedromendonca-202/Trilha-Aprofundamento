@@ -29,7 +29,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 **marco `llm-suboperador`**
 
 - **ANPD, *Transferência Internacional de Dados*** — gov.br/anpd, sem data · ~6 min de leitura, até "Perguntas frequentes"
-  https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados/international-affairs
+  https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados
   Os mecanismos explicados pela ANPD, com o estado atual de cada um: a União Europeia é o único destino reconhecido como adequado (Resolução 32/2026), e as cláusulas-padrão entram sem modificação.
 
 - **Resolução CD/ANPD nº 19, de 23/08/2024, com as cláusulas-padrão no Anexo II** — gov.br/anpd · ~5 min nos arts. 5, 6 e 16 do regulamento
@@ -54,7 +54,7 @@ Retenção, treino e ZDR são matéria da 9.9; aqui só interessa o que vai para
 
 - **Lei 13.709/2018 (LGPD), arts. 20 e 33** — Planalto, texto compilado · ~3 min de leitura
   https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
-  As duas redações do art. 20 aparecem na página: leia a que traz "Redação dada pela Lei nº 13.853, de 2019" e o § 1º, dos critérios e procedimentos. O art. 33 lista os caminhos da transferência.
+  Mais de uma redação do art. 20 aparece na página: leia a que traz "Redação dada pela Lei nº 13.853, de 2019", o § 1º, dos critérios e procedimentos, e o § 2º, da auditoria quando a explicação é negada. O art. 33 lista os caminhos da transferência.
 
 - **ANPD, *Agenda Regulatória*, item sobre inteligência artificial** — gov.br/anpd, 2025-2026 · ~2 min para achar o item
   https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1
@@ -69,6 +69,10 @@ Retenção, treino e ZDR são matéria da 9.9; aqui só interessa o que vai para
 - **Google, *Next steps for Privacy Sandbox and tracking protections in Chrome*** — Privacy Sandbox, 22/04/2025 · ~2 min de leitura
   https://privacysandbox.google.com/blog/privacy-sandbox-next-steps
   O anúncio de que o Chrome mantém a escolha sobre cookies de terceiros e não vai lançar um aviso novo para eles.
+
+- **EFF, *Cover Your Tracks*, página "Learn"** — Electronic Frontier Foundation, em inglês, sem data · ~5 min de leitura
+  https://coveryourtracks.eff.org/learn
+  A explicação mais simples da diferença entre cookie e fingerprint, escrita para quem não é da área. A página inicial tem um teste que mostra, no navegador dele, o que o torna reconhecível.
 
 **marco `linddun`**
 

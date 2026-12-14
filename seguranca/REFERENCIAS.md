@@ -5060,6 +5060,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **NahamSec, *What is Fuzzing (using ffuf)*** — YouTube · 13 min
+  https://www.youtube.com/watch?v=0v1CTSyRpMU&hl=en&persist_hl=1
+  Fuzzing apresentado do começo, com a mesma ferramenta do laboratório. O mais acessível dos três, para quem nunca rodou um fuzzer.
+
 - **Jason Haddix, *The Bug Hunter's Methodology - Application Analysis*** — HackerOne, YouTube · 47 min
   https://www.youtube.com/watch?v=FqnSAa2KmBI&hl=en&persist_hl=1
   Como um caçador experiente estuda o app antes de atacar: as perguntas sobre o sistema que viram o mapa. Serve também para a 12.3.
@@ -5076,7 +5080,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP, *Web Security Testing Guide* (página do projeto)** — owasp.org · ~3 min de leitura
   https://owasp.org/projects/web-security-testing-guide
-  Situação das versões: 4.2 estável, 5.0 em desenvolvimento, e os checklists.
+  Situação das versões: 4.2 estável, 5.0 em desenvolvimento, com outra numeração de casos. Os IDs da trilha são os da 4.2.
 
 - **crt.sh, *Certificate Search*** — Sectigo · ferramenta
   https://crt.sh/
@@ -5096,11 +5100,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **projectdiscovery/katana** — GitHub, MIT · README ~8 min
   https://github.com/projectdiscovery/katana
-  Crawler com análise de JS (`-jc`) e arquivos conhecidos (`-kf`); a lista de opções do README é a referência do laboratório.
+  Crawler com análise de JS (`-jc`) e arquivos conhecidos (`-kf`, que pede profundidade 3 ou mais, o padrão). O `-duf` desliga o filtro que esconde rotas com resposta repetida; a lista de opções do README é a referência do laboratório.
 
 - **ffuf/ffuf** — GitHub, MIT · README ~8 min
   https://github.com/ffuf/ffuf
-  Fuzzing de rotas e parâmetros; filtros por status, tamanho e palavras, e a autocalibração (`-ac`) que tira o ruído do 200 universal.
+  Fuzzing de rotas e de parâmetros; filtros por status, tamanho e palavras, e a autocalibração (`-ac`) que tira o ruído do 200 universal.
 
 - **danielmiessler/SecLists** — GitHub, MIT · consulta
   https://github.com/danielmiessler/SecLists
@@ -5134,6 +5138,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **InsiderPhD, *Still not found your first bug? Try IDORs*** — YouTube, com a Bugcrowd · 23 min
+  https://www.youtube.com/watch?v=8Uva1su3goc&hl=en&persist_hl=1
+  Feito para iniciante: por que o teste de autorização é tedioso, difícil de automatizar e, por isso mesmo, o melhor começo. É o argumento do `por-categoria`.
+
 - **LiveOverflow, *How To Learn Hacking With CTFs*** — YouTube · 8 min
   https://www.youtube.com/watch?v=Lus7aNf2xDg&hl=en&persist_hl=1
   Como aprender com desafio sem decorar solução: tentar antes, ler a resolução dos outros depois. Vale para o Juice Shop de hoje.
@@ -5148,9 +5156,9 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/
   As 12 categorias com os casos de teste. Ele abre as de autorização (4.5) e lógica (4.10) primeiro.
 
-- **OWASP, *WSTG, checklists*** — GitHub · consulta
-  https://github.com/OWASP/wstg/tree/master/checklists
-  O checklist pronto em planilha e Markdown, para marcar passou, falhou, não se aplica e não testado.
+- **OWASP, *WSTG v4.2, checklist*** — GitHub · consulta
+  https://github.com/OWASP/wstg/tree/v4.2/checklist
+  A lista de casos em Markdown (`Testing_Checklist.md`) e em planilha, com um espaço de situação em que você escreve passou, falhou, não se aplica ou não testado. Use esta, da v4.2: a do ramo principal é da 5.0, com outros números.
 
 - **Securitum, *Security report: eventory.cc*** — no repositório public-pentesting-reports, 2019, reteste em jan/2020 · 25 páginas; ~5 min nas pp. 7 a 13
   https://github.com/juliocesarfort/public-pentesting-reports/blob/master/Securitum/enventory-sample-pentest-report.pdf
@@ -5172,9 +5180,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/burp/documentation/desktop/tools/repeater/send-group
   O envio em paralelo no Repeater, que cobre o teste de corrida sem extensão.
 
+- **ZAP, *Access Control Testing*** — zaproxy.org, docs · ~3 min de leitura
+  https://www.zaproxy.org/docs/desktop/addons/access-control-testing/
+  O complemento que compara o acesso de cada usuário. Mostra bem o ponto do marco: a ferramenta confere, mas a regra quem escreve é ele.
+
+- **sqlmap, *Usage*** — GitHub, wiki do projeto · trecho *Risk*, ~1 min
+  https://github.com/sqlmapproject/sqlmap/wiki/Usage
+  O aviso da própria ferramenta: no risco 3, um teste com `OR` dentro de um `UPDATE` pode alterar a tabela inteira.
+
+- **PortSwigger, *Turbo Intruder*** — GitHub · README ~3 min
+  https://github.com/PortSwigger/turbo-intruder
+  A extensão para quando a corrida precisa de script ou de muitas tentativas. Não é necessária hoje.
+
 - **Romain Gaucher, Vasilii Ermilov e Clint Gibler, *Finding vulnerabilities in modern web apps using Claude Code and OpenAI Codex*** — Semgrep, 02/09/2025 · ~4 min no TL;DR
   https://semgrep.dev/blog/2025/finding-vulnerabilities-in-modern-web-apps-using-claude-code-and-openai-codex/
-  Os números da aula (46 reais, 14% de acerto, 22% em IDOR, 3/6/11 achados com o mesmo prompt), com Sonnet 4 e o4-mini, e o aviso de que os modelos já viram o Juice Shop.
+  Os números da aula (46 reais, 14% de acerto, 22% em IDOR, 3/6/11 achados com o mesmo prompt), com Sonnet 4 e o4-mini, em aplicações Python, e o aviso de que os modelos já viram o Juice Shop.
 
 - **Daniel Stenberg, *Death by a thousand slops*** — daniel.haxx.se, 14/07/2025 · ~6 min de leitura
   https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
@@ -5350,7 +5370,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP, *A09:2025 Security Logging and Alerting Failures*** — OWASP Top 10:2025 · ~6 min de leitura
   https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/
-  A lista do que conta como falha, do login que falhou e ninguém gravou ao teste de invasão que não disparou alerta; a seção "How to prevent" é de onde saem a tabela só de inserção e as iscas desta aula.
+  A lista do que conta como falha, do login que falhou e ninguém gravou ao teste de invasão que não disparou alerta; a seção "How to prevent" é de onde saem a tabela só de inserção e as iscas desta aula. É a melhor leitura para começar: curta e quase sem jargão.
 
 - **OWASP, *Logging Cheat Sheet* — seções "Which events to log" e "Event attributes"** — OWASP Cheat Sheet Series · ~8 min (as duas seções)
   https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
@@ -5366,11 +5386,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Vercel, *Runtime Logs* — seção "Limits"** — Vercel Docs · ~2 min (a seção)
   https://vercel.com/docs/logs/runtime
-  A retenção por plano: 1 hora no Hobby, 1 dia no Pro. É o argumento mais curto para mandar os logs para fora.
+  A retenção por plano: 1 hora no Hobby, 1 dia no Pro (30 com o Observability Plus, pago à parte). A tabela de campos mostra também o *Search Params*, a prova de que a plataforma guarda a query da URL. É o argumento mais curto para mandar os logs para fora.
 
 - **GitHub, *Reviewing your security log*** — GitHub Docs · ~6 min de leitura
   https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log
   O log da conta do próprio aluno, com 90 dias: ele pode abrir agora e ver o que já está registrado sobre ele.
+
+- **GitHub, *Reviewing the audit log for your organization*** — GitHub Docs · ~3 min no começo da página
+  https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+  O mesmo para uma organização: 180 dias, visível só para os donos dela, com exportação em JSON ou CSV.
 
 - **OWASP, *Logging Cheat Sheet* — seção "Data to exclude"** — OWASP Cheat Sheet Series · ~3 min (a seção)
   https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
@@ -5378,7 +5402,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **MDN, *Referrer-Policy*** — MDN Web Docs · ~5 min de leitura
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
-  O que o navegador manda no `Referer` em cada política e qual é o padrão hoje: só a origem para outro site, a URL inteira para o mesmo.
+  O que o navegador manda no `Referer` em cada política e qual é o padrão hoje: a URL inteira, com a query, para a mesma origem; só a origem para qualquer outra.
 
 - **Brasil, *Lei 12.965/2014 (Marco Civil da Internet)*, art. 15** — Planalto · ~2 min (o artigo)
   https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
@@ -5390,7 +5414,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **MITRE, *CWE-117: Improper Output Neutralization for Logs*** — CWE · ~4 min de leitura
   https://cwe.mitre.org/data/definitions/117.html
-  O exemplo do log forjado por uma quebra de linha no nome do usuário, e o que a codificação resolve.
+  O exemplo do log forjado por uma quebra de linha no nome do usuário, e o que a codificação resolve. Só para quem quiser o detalhe avançado do marco.
 
 - **Supabase, *PGAudit: Postgres Auditing*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/database/extensions/pgaudit
@@ -5417,11 +5441,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   O email que vai no cadastro do cliente-isca: se alguém escreve para ele, a base saiu de casa.
 
 - **David Bradbury (Okta), *Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation*** — Okta Security, 03/11/2023 · ~8 min de leitura
-  https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause
+  https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/
   A credencial salva na conta pessoal, os 14 dias sem ver os downloads porque o evento era outro, e a linha do tempo dia a dia.
 
 - **David Bradbury (Okta), *October Customer Support Security Incident: Update and Recommended Actions*** — Okta Security, 29/11/2023 · ~6 min de leitura
-  https://sec.okta.com/october-security-incident-recommended-actions
+  https://sec.okta.com/articles/october-security-incident-recommended-actions/
   A correção do alcance, de 134 clientes para todos os usuários do sistema de suporte, e como o tamanho do arquivo no log denunciou o relatório sem filtro.
 
 ### 13.2 Resposta a incidente e comunicação
@@ -5483,19 +5507,23 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   A obrigação na lei. O § 3º interessa a quem constrói: dado que vazou cifrado e ilegível pesa na avaliação da gravidade.
 
 - **David Bradbury (Okta), *October Customer Support Security Incident: Update and Recommended Actions*** — Okta Security, 29/11/2023 · ~6 min de leitura
-  https://sec.okta.com/october-security-incident-recommended-actions
+  https://sec.okta.com/articles/october-security-incident-recommended-actions/
   Como se corrige em público um alcance subestimado: o que mudou, como descobriram, o que o cliente deve fazer.
+
+- **CERT.br, *Vazamento de Dados* (fascículo da Cartilha de Segurança para Internet)** — CERT.br/NIC.br · ~5 min de leitura, em português
+  https://cartilha.cert.br/fasciculos/vazamento-de-dados/fasciculo-vazamento-de-dados.pdf
+  O outro lado do aviso: o que a pessoa cujos dados vazaram precisa saber e fazer. Escrito para leigo, ajuda a redigir o comunicado ao titular.
 
 - **Bruno Andrade (Tecnoblog), *Suspeito de ataque hacker ao Pix é preso pela Polícia Civil*** — Tecnoblog, 04/07/2025 · ~3 min de leitura
   https://tecnoblog.net/noticias/suspeito-de-ataque-hacker-ao-pix-e-preso-pela-policia-civil/
-  O caso brasileiro: a credencial cedida por alguém da C&M Software, segundo a polícia. Trate como suspeita, que é o que a matéria descreve, e não cite o nome da pessoa.
+  O caso brasileiro: a credencial cedida por alguém da C&M Software, segundo a polícia. O valor é R$ 5 mil para liberar o acesso e mais R$ 10 mil depois, para ajudar nos desvios. Trate como suspeita, que é o que a matéria descreve, e não cite o nome da pessoa.
 
 - **Connor Jones (The Register), *Coinbase confirms insiders handed over data of 70K users*** — The Register, 21/05/2025 · ~4 min de leitura
-  https://www.theregister.com/2025/05/21/coinbase_confirms_insider_breach_affects/
+  https://www.theregister.com/security/2025/05/21/coinbase-confirms-insider-breach-affects-70000-users/308970
   Os 69.461 clientes, as datas da violação e da descoberta, a lista do que saiu e o que não saiu, e o custo estimado.
 
 - **Connor Jones (The Register), *Coinbase extorted for $20M. Support staff bribed. Customers scammed. One hell of a SNAFU*** — The Register, 15/05/2025 · ~4 min de leitura
-  https://www.theregister.com/2025/05/15/coinbase_extorted_for_20m_support/
+  https://www.theregister.com/security/2025/05/15/hackers-scam-coinbase-users-and-ransom-data-for-20m/782105
   O lado da extorsão: o email de 11 de maio, a recusa em pagar, a recompensa e o trecho da SEC em que a empresa diz que já tinha detectado e demitido gente nos meses anteriores.
 
 ### 13.3 Backup, recuperação e ransomware
@@ -5532,6 +5560,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
   Modo governance contra modo compliance: no segundo, nem o usuário root da conta apaga antes do prazo.
 
+- **CERT.br, *Backup* (fascículo da Cartilha de Segurança para Internet)** — CERT.br/NIC.br · ~5 min de leitura, em português
+  https://cartilha.cert.br/fasciculos/backup/fasciculo-backup.pdf
+  O básico sem jargão, para quem nunca pensou no assunto: mais de uma cópia, em lugares diferentes, protegida contra acesso indevido. Bom ponto de partida antes do "outra autoridade" da aula.
+
 - **Supabase, *Database Backups*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/platform/backups
   Retenção por plano, o que o PITR garante, o que não vem junto (Storage, senha de role) e o aviso em destaque: apagar o projeto apaga os backups.
@@ -5546,10 +5578,18 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Supabase, *Backup and Restore using the CLI*** — Supabase Docs · ~10 min de leitura
   https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
-  Os três arquivos, a ordem da restauração num projeto novo e a nota sobre a chave raiz do Vault, que nunca está no backup e some com o projeto antigo.
+  Os três arquivos, com os dois `-x` que fazem o dump de dados restaurar, a ordem num projeto novo e a nota sobre a chave raiz do Vault, que nunca está no backup. A seção "Schema changes to auth and storage" diz por que os seus triggers e policies de lá não voltam sozinhos.
+
+- **Supabase, *supabase db dump*, nota "Privilege Migration"** — referência da CLI · ~3 min de leitura
+  https://supabase.com/docs/reference/cli/supabase-db-dump
+  O que o dump exclui (`auth`, `storage` e os schemas de extensões) e os três comandos que impedem o banco novo de conceder mais do que o dump. O material acrescenta a `service_role`, por causa da auditoria.
+
+- **Supabase, *Restore to a new project*** — Supabase Docs · ~4 min de leitura
+  https://supabase.com/docs/guides/platform/clone-project
+  Restaurar ao lado, e não por cima: o que vai junto (contas, chave raiz do Vault), o que fica de fora e o aviso de que as tarefas do `pg_cron` voltam a rodar assim que termina.
 
 - **GitLab, *Postmortem of database outage of January 31*** — GitLab Blog, 10/02/2017 · ~6 min na seção "Broken recovery procedures"
-  https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/
+  https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
   O bucket vazio, o `pg_dump` da versão errada e o email de erro rejeitado pelo DMARC. O caso inteiro é da trilha de Infraestrutura; aqui, só por que cópia não testada não conta.
 
 - **Danielle Aminov, Shahar Dorfman e Hila Ramati (Wiz), *Defending against database ransomware attacks*** — Wiz Blog, 06/10/2025 · ~8 min de leitura
@@ -5557,7 +5597,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   O sequestro de banco sem malware, do scanner ao bilhete numa tabela, com o Postgres entre os alvos mais atingidos e a lista de sinais para procurar.
 
 - **Lucian Constantin (CSO), *Hacker puts "full redundancy" code-hosting firm out of business*** — CSO, 19/06/2014 · ~5 min de leitura
-  https://www.csoonline.com/article/2366122/hacker-puts-full-redundancy-codehosting-firm-out-of-business.html
+  https://www.csoonline.com/article/547572/hacker-puts-full-redundancy-codehosting-firm-out-of-business-2.html
   As frases da própria empresa, do plano "que comprovadamente funciona" ao aviso de que encerrava as atividades.
 
 ## Módulo 14
@@ -5572,6 +5612,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Citadas na aula**
 
+- **Serpro, *O que são dados pessoais, segundo a LGPD*** — serpro.gov.br, sem data · ~1 min de leitura
+  https://www.serpro.gov.br/lgpd/menu/protecao-de-dados/dados-pessoais-lgpd
+  A porta de entrada para quem nunca leu a lei: a definição em linguagem comum e uma lista de exemplos que inclui IP, cookie e histórico de pagamentos.
+
+- **Serpro, *O que são dados anonimizados, segundo a LGPD*** — serpro.gov.br, sem data · ~1 min de leitura
+  https://www.serpro.gov.br/lgpd/menu/protecao-de-dados/dados-anonimizados-lgpd
+  A pergunta da previsão respondida em um parágrafo: se dá para reconstruir o caminho até a pessoa, o dado é só pseudonimizado e a lei vale.
+
 - **Lei 13.709/2018 (LGPD), arts. 5, 11, 12 e 14** — Planalto, texto compilado · ~6 min de leitura (os quatro artigos)
   https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
   A fonte da aula inteira. O art. 5 tem as definições em uma linha cada; o art. 12 diz quando o dado anonimizado volta a ser pessoal; o art. 11, § 1º, estende a proteção ao tratamento que revela dado sensível.
@@ -5583,6 +5631,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **ANPD, *Guia orientativo: Hipóteses legais de tratamento de dados pessoais, legítimo interesse*** — gov.br/anpd, versão 1.0, fev/2024 · a página leva ao PDF; ~5 min o exemplo 1 e o teste de balanceamento
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_hipoteses_legais_tratamento_de_dados_pessoais_legitimo_interesse
   Traz o modelo do teste de balanceamento em três fases (finalidade; necessidade; balanceamento e salvaguardas) e, no exemplo 1, uma clínica que não pode usar legítimo interesse para dado de saúde.
+
+- **ANPD, *Titular de Dados*** — gov.br/anpd, sem data · ~2 min de leitura
+  https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados
+  Titular, controlador, operador e encarregado em um parágrafo cada, escritos para quem não é da área. Serve também para o marco `direitos-como-feature`.
 
 - **ANPD, *Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado*** — gov.br/anpd, versão de abr/2022 · a página leva ao PDF de 26 páginas; a seção 5, "Suboperador", tem duas
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-para-definicoes-dos-agentes-de-tratamento-de-dados-pessoais-e-do-encarregado
@@ -5602,7 +5654,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Resolução CD/ANPD nº 2, de 27/01/2022 (agentes de pequeno porte)** — gov.br/anpd, texto com as alterações da Resolução 15/2024 · ~8 min de leitura
   https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022
-  Quem é pequeno porte (art. 2), o que faz perder o benefício (arts. 3 e 4, o alto risco), registro simplificado (art. 9), dispensa de encarregado com canal (art. 11) e prazo em dobro (art. 14).
+  Quem é pequeno porte (art. 2), o que faz perder o benefício (arts. 3 e 4, o alto risco), registro simplificado (art. 9), dispensa de encarregado com canal (art. 11) e prazo em dobro (art. 14), que leva a resposta completa ao titular de 15 para 30 dias.
 
 - **ANPD, *Guia orientativo sobre segurança da informação para agentes de tratamento de pequeno porte*** — gov.br/anpd, a página leva ao guia, ao checklist e ao modelo de registro em Excel e PDF · ~3 min na página
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte
@@ -5612,9 +5664,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www12.senado.leg.br/noticias/materias/2026/03/17/eca-digital-para-protecao-on-line-de-criancas-e-adolescentes-entra-em-vigor
   O resumo oficial do que a Lei 15.211/2025 cobra: verificação de idade sem autodeclaração, contas vinculadas a responsável e multa de até 10% do faturamento.
 
+- **Lei 15.211/2025 (ECA Digital), arts. 1º, 9º, 22, 24, 26 e 35** — Planalto · ~5 min de leitura (os seis artigos)
+  https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm
+  O texto por trás do resumo: o que é "acesso provável", a proibição da autodeclaração de idade, a de perfil para publicidade, a conta de até 16 anos vinculada ao responsável e as sanções.
+
 - **ANPD, *Guia orientativo: Fornecedores de produtos ou serviços de tecnologia da informação, escopo e obrigações gerais do ECA Digital*** — gov.br/anpd, versão 1.0, out/2026 · a página leva ao PDF; leia a parte sobre "acesso provável"
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-fornecedores-de-produtos-ou-servicos-de-tecnologia-da-informacao.pdf
-  Os três requisitos que caracterizam "acesso provável" por menores e a lista de serviços em que ele é presumido, com os sistemas que geram conteúdo a partir de instruções em linguagem natural entre eles.
+  Os três requisitos que caracterizam "acesso provável" por menores e a lista de serviços em que a lei e o decreto já o presumem, com os sistemas que geram conteúdo a partir de instruções em linguagem natural entre eles. A presunção pode ser afastada, com justificativa.
+
+- **Decreto 12.880/2026 (regulamenta o ECA Digital), art. 11** — Planalto · ~1 min de leitura (o artigo)
+  https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12880.htm
+  Os deveres de quem oferece a menores um sistema que conversa em linguagem natural: mostrar que é uma máquina, não manipular, avaliar o risco e pôr salvaguardas.
 
 ### 14.2 Privacy by design, decisões automatizadas e provedores de IA
 
@@ -5651,7 +5711,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   De onde sai o prazo a escrever para o titular: cópias diárias de 7 dias no Pro, 14 no Team e até 30 no Enterprise; e o aviso de que o backup do banco não traz os objetos do Storage.
 
 - **ANPD, *Transferência Internacional de Dados*** — gov.br/anpd, sem data · ~6 min de leitura, até "Perguntas frequentes"
-  https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados/international-affairs
+  https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados
   Os mecanismos explicados pela ANPD, com o estado atual de cada um: a União Europeia é o único destino reconhecido como adequado (Resolução 32/2026), e as cláusulas-padrão entram sem modificação.
 
 - **Resolução CD/ANPD nº 19, de 23/08/2024, com as cláusulas-padrão no Anexo II** — gov.br/anpd · ~5 min nos arts. 5, 6 e 16 do regulamento
@@ -5672,7 +5732,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Lei 13.709/2018 (LGPD), arts. 20 e 33** — Planalto, texto compilado · ~3 min de leitura
   https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
-  As duas redações do art. 20 aparecem na página: leia a que traz "Redação dada pela Lei nº 13.853, de 2019" e o § 1º, dos critérios e procedimentos. O art. 33 lista os caminhos da transferência.
+  Mais de uma redação do art. 20 aparece na página: leia a que traz "Redação dada pela Lei nº 13.853, de 2019", o § 1º, dos critérios e procedimentos, e o § 2º, da auditoria quando a explicação é negada. O art. 33 lista os caminhos da transferência.
 
 - **ANPD, *Agenda Regulatória*, item sobre inteligência artificial** — gov.br/anpd, 2025-2026 · ~2 min para achar o item
   https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1
@@ -5685,6 +5745,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Google, *Next steps for Privacy Sandbox and tracking protections in Chrome*** — Privacy Sandbox, 22/04/2025 · ~2 min de leitura
   https://privacysandbox.google.com/blog/privacy-sandbox-next-steps
   O anúncio de que o Chrome mantém a escolha sobre cookies de terceiros e não vai lançar um aviso novo para eles.
+
+- **EFF, *Cover Your Tracks*, página "Learn"** — Electronic Frontier Foundation, em inglês, sem data · ~5 min de leitura
+  https://coveryourtracks.eff.org/learn
+  A explicação mais simples da diferença entre cookie e fingerprint, escrita para quem não é da área. A página inicial tem um teste que mostra, no navegador dele, o que o torna reconhecível.
 
 - **LINDDUN, *Privacy threat types*** — linddun.org, KU Leuven, sem data · ~8 min de leitura
   https://linddun.org/threat-types/

@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Retenção de log, plano que dá direito a log drain e o que o Auth grava mudam com frequência: antes de citar um número, abra a página. As do Supabase têm uma versão em Markdown no mesmo endereço com `.md` no fim. Todas as URLs foram conferidas em 13/12/2026.
+Retenção de log, plano que dá direito a log drain e o que o Auth grava mudam com frequência: antes de citar um número, abra a página. As do Supabase têm uma versão em Markdown no mesmo endereço com `.md` no fim. Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -12,7 +12,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **OWASP, *A09:2025 Security Logging and Alerting Failures*** — OWASP Top 10:2025 · ~6 min de leitura
   https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/
-  A lista do que conta como falha, do login que falhou e ninguém gravou ao teste de invasão que não disparou alerta; a seção "How to prevent" é de onde saem a tabela só de inserção e as iscas desta aula.
+  A lista do que conta como falha, do login que falhou e ninguém gravou ao teste de invasão que não disparou alerta; a seção "How to prevent" é de onde saem a tabela só de inserção e as iscas desta aula. É a melhor leitura para começar: curta e quase sem jargão.
 
 - **OWASP, *Logging Cheat Sheet* — seções "Which events to log" e "Event attributes"** — OWASP Cheat Sheet Series · ~8 min (as duas seções)
   https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
@@ -28,11 +28,15 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Vercel, *Runtime Logs* — seção "Limits"** — Vercel Docs · ~2 min (a seção)
   https://vercel.com/docs/logs/runtime
-  A retenção por plano: 1 hora no Hobby, 1 dia no Pro. É o argumento mais curto para mandar os logs para fora.
+  A retenção por plano: 1 hora no Hobby, 1 dia no Pro (30 com o Observability Plus, pago à parte). A tabela de campos mostra também o *Search Params*, a prova de que a plataforma guarda a query da URL. É o argumento mais curto para mandar os logs para fora.
 
 - **GitHub, *Reviewing your security log*** — GitHub Docs · ~6 min de leitura
   https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log
   O log da conta do próprio aluno, com 90 dias: ele pode abrir agora e ver o que já está registrado sobre ele.
+
+- **GitHub, *Reviewing the audit log for your organization*** — GitHub Docs · ~3 min no começo da página
+  https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+  O mesmo para uma organização: 180 dias, visível só para os donos dela, com exportação em JSON ou CSV.
 
 **marco `o-que-nao-logar`**
 
@@ -42,7 +46,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **MDN, *Referrer-Policy*** — MDN Web Docs · ~5 min de leitura
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
-  O que o navegador manda no `Referer` em cada política e qual é o padrão hoje: só a origem para outro site, a URL inteira para o mesmo.
+  O que o navegador manda no `Referer` em cada política e qual é o padrão hoje: a URL inteira, com a query, para a mesma origem; só a origem para qualquer outra.
 
 - **Brasil, *Lei 12.965/2014 (Marco Civil da Internet)*, art. 15** — Planalto · ~2 min (o artigo)
   https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
@@ -56,7 +60,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **MITRE, *CWE-117: Improper Output Neutralization for Logs*** — CWE · ~4 min de leitura
   https://cwe.mitre.org/data/definitions/117.html
-  O exemplo do log forjado por uma quebra de linha no nome do usuário, e o que a codificação resolve.
+  O exemplo do log forjado por uma quebra de linha no nome do usuário, e o que a codificação resolve. Só para quem quiser o detalhe avançado do marco.
 
 - **Supabase, *PGAudit: Postgres Auditing*** — Supabase Docs · ~8 min de leitura
   https://supabase.com/docs/guides/database/extensions/pgaudit
@@ -89,11 +93,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 **Caso real**
 
 - **David Bradbury (Okta), *Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation*** — Okta Security, 03/11/2023 · ~8 min de leitura
-  https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause
+  https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/
   A credencial salva na conta pessoal, os 14 dias sem ver os downloads porque o evento era outro, e a linha do tempo dia a dia.
 
 - **David Bradbury (Okta), *October Customer Support Security Incident: Update and Recommended Actions*** — Okta Security, 29/11/2023 · ~6 min de leitura
-  https://sec.okta.com/october-security-incident-recommended-actions
+  https://sec.okta.com/articles/october-security-incident-recommended-actions/
   A correção do alcance, de 134 clientes para todos os usuários do sistema de suporte, e como o tamanho do arquivo no log denunciou o relatório sem filtro.
 
 ## Sugeridas

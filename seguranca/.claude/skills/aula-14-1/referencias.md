@@ -10,6 +10,14 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 **marco `conceitos`**
 
+- **Serpro, *O que são dados pessoais, segundo a LGPD*** — serpro.gov.br, sem data · ~1 min de leitura
+  https://www.serpro.gov.br/lgpd/menu/protecao-de-dados/dados-pessoais-lgpd
+  A porta de entrada para quem nunca leu a lei: a definição em linguagem comum e uma lista de exemplos que inclui IP, cookie e histórico de pagamentos.
+
+- **Serpro, *O que são dados anonimizados, segundo a LGPD*** — serpro.gov.br, sem data · ~1 min de leitura
+  https://www.serpro.gov.br/lgpd/menu/protecao-de-dados/dados-anonimizados-lgpd
+  A pergunta da previsão respondida em um parágrafo: se dá para reconstruir o caminho até a pessoa, o dado é só pseudonimizado e a lei vale.
+
 - **Lei 13.709/2018 (LGPD), arts. 5, 11, 12 e 14** — Planalto, texto compilado · ~6 min de leitura (os quatro artigos)
   https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
   A fonte da aula inteira. O art. 5 tem as definições em uma linha cada; o art. 12 diz quando o dado anonimizado volta a ser pessoal; o art. 11, § 1º, estende a proteção ao tratamento que revela dado sensível.
@@ -29,6 +37,10 @@ A lei é uma página enorme e não tem índice: dê o número do artigo e mande 
 O modelo do teste é o que ele copia quando a linha do inventário diz "legítimo interesse". Se o resultado do teste ficar inconclusivo, o guia manda não usar essa base.
 
 **marco `papeis-e-provedores`**
+
+- **ANPD, *Titular de Dados*** — gov.br/anpd, sem data · ~2 min de leitura
+  https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados
+  Titular, controlador, operador e encarregado em um parágrafo cada, escritos para quem não é da área. Serve também para o marco `direitos-como-feature`.
 
 - **ANPD, *Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado*** — gov.br/anpd, versão de abr/2022 · a página leva ao PDF de 26 páginas; a seção 5, "Suboperador", tem duas
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-para-definicoes-dos-agentes-de-tratamento-de-dados-pessoais-e-do-encarregado
@@ -54,7 +66,7 @@ DPA muda. Não cite cláusula de memória: ele abre e lê o trecho.
 
 - **Resolução CD/ANPD nº 2, de 27/01/2022 (agentes de pequeno porte)** — gov.br/anpd, texto com as alterações da Resolução 15/2024 · ~8 min de leitura
   https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022
-  Quem é pequeno porte (art. 2), o que faz perder o benefício (arts. 3 e 4, o alto risco), registro simplificado (art. 9), dispensa de encarregado com canal (art. 11) e prazo em dobro (art. 14).
+  Quem é pequeno porte (art. 2), o que faz perder o benefício (arts. 3 e 4, o alto risco), registro simplificado (art. 9), dispensa de encarregado com canal (art. 11) e prazo em dobro (art. 14), que leva a resposta completa ao titular de 15 para 30 dias.
 
 - **ANPD, *Guia orientativo sobre segurança da informação para agentes de tratamento de pequeno porte*** — gov.br/anpd, a página leva ao guia, ao checklist e ao modelo de registro em Excel e PDF · ~3 min na página
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte
@@ -64,9 +76,17 @@ DPA muda. Não cite cláusula de memória: ele abre e lê o trecho.
   https://www12.senado.leg.br/noticias/materias/2026/03/17/eca-digital-para-protecao-on-line-de-criancas-e-adolescentes-entra-em-vigor
   O resumo oficial do que a Lei 15.211/2025 cobra: verificação de idade sem autodeclaração, contas vinculadas a responsável e multa de até 10% do faturamento.
 
+- **Lei 15.211/2025 (ECA Digital), arts. 1º, 9º, 22, 24, 26 e 35** — Planalto · ~5 min de leitura (os seis artigos)
+  https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm
+  O texto por trás do resumo: o que é "acesso provável", a proibição da autodeclaração de idade, a de perfil para publicidade, a conta de até 16 anos vinculada ao responsável e as sanções.
+
 - **ANPD, *Guia orientativo: Fornecedores de produtos ou serviços de tecnologia da informação, escopo e obrigações gerais do ECA Digital*** — gov.br/anpd, versão 1.0, out/2026 · a página leva ao PDF; leia a parte sobre "acesso provável"
   https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-fornecedores-de-produtos-ou-servicos-de-tecnologia-da-informacao.pdf
-  Os três requisitos que caracterizam "acesso provável" por menores e a lista de serviços em que ele é presumido, com os sistemas que geram conteúdo a partir de instruções em linguagem natural entre eles.
+  Os três requisitos que caracterizam "acesso provável" por menores e a lista de serviços em que a lei e o decreto já o presumem, com os sistemas que geram conteúdo a partir de instruções em linguagem natural entre eles. A presunção pode ser afastada, com justificativa.
+
+- **Decreto 12.880/2026 (regulamenta o ECA Digital), art. 11** — Planalto · ~1 min de leitura (o artigo)
+  https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12880.htm
+  Os deveres de quem oferece a menores um sistema que conversa em linguagem natural: mostrar que é uma máquina, não manipular, avaliar o risco e pôr salvaguardas.
 
 No ECA Digital, pare no "isto pode te alcançar, leve ao jurídico". Enquadrar um produto é parecer, e boa parte das regras ainda está sendo detalhada pela ANPD.
 

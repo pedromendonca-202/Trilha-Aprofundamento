@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Tudo em inglês. URLs abertas em 11/12/2026. O WSTG estável é a v4.2; a página do projeto diz que a 5.0 está em desenvolvimento: confira antes de afirmar que mudou. As opções das ferramentas (katana, ffuf, httpx, nuclei) mudam de versão para versão: o que vale é o `-h` da versão que o kit fixou.
+Tudo em inglês. URLs abertas em 14/12/2026. O crt.sh é lento e às vezes não responde: tente de novo antes de concluir que caiu. O WSTG estável é a v4.2; a página do projeto diz que a 5.0 está em desenvolvimento: confira antes de afirmar que mudou. As opções das ferramentas (katana, ffuf, httpx, nuclei) mudam de versão para versão: o que vale é o `-h` da versão que o kit fixou.
 
 ## Citadas
 
@@ -18,7 +18,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **OWASP, *Web Security Testing Guide* (página do projeto)** — owasp.org · ~3 min de leitura
   https://owasp.org/projects/web-security-testing-guide
-  Situação das versões: 4.2 estável, 5.0 em desenvolvimento, e os checklists.
+  Situação das versões: 4.2 estável, 5.0 em desenvolvimento, com outra numeração de casos. Os IDs da trilha são os da 4.2.
 
 **marco `recon-passivo`**
 
@@ -42,11 +42,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **projectdiscovery/katana** — GitHub, MIT · README ~8 min
   https://github.com/projectdiscovery/katana
-  Crawler com análise de JS (`-jc`) e arquivos conhecidos (`-kf`); a lista de opções do README é a referência do laboratório.
+  Crawler com análise de JS (`-jc`) e arquivos conhecidos (`-kf`, que pede profundidade 3 ou mais, o padrão). O `-duf` desliga o filtro que esconde rotas com resposta repetida; a lista de opções do README é a referência do laboratório.
 
 - **ffuf/ffuf** — GitHub, MIT · README ~8 min
   https://github.com/ffuf/ffuf
-  Fuzzing de rotas e parâmetros; filtros por status, tamanho e palavras, e a autocalibração (`-ac`) que tira o ruído do 200 universal.
+  Fuzzing de rotas e de parâmetros; filtros por status, tamanho e palavras, e a autocalibração (`-ac`) que tira o ruído do 200 universal.
 
 - **danielmiessler/SecLists** — GitHub, MIT · consulta
   https://github.com/danielmiessler/SecLists
@@ -86,6 +86,10 @@ Conte o caso pelo que o relatório diz. Não diga que vazou segredo: o relatóri
 
 **fechamento**
 
+- **NahamSec, *What is Fuzzing (using ffuf)*** — YouTube · 13 min
+  https://www.youtube.com/watch?v=0v1CTSyRpMU&hl=en&persist_hl=1
+  Fuzzing apresentado do começo, com a mesma ferramenta do laboratório. O mais acessível dos três, para quem nunca rodou um fuzzer.
+
 - **Jason Haddix, *The Bug Hunter's Methodology - Application Analysis*** — HackerOne, YouTube · 47 min
   https://www.youtube.com/watch?v=FqnSAa2KmBI&hl=en&persist_hl=1
   Como um caçador experiente estuda o app antes de atacar: as perguntas sobre o sistema que viram o mapa. Serve também para a 12.3.
@@ -94,4 +98,4 @@ Conte o caso pelo que o relatório diz. Não diga que vazou segredo: o relatóri
   https://www.youtube.com/watch?v=B1YcflQRvOI&hl=en&persist_hl=1
   Reconhecimento no nível da organização (domínios, subdomínios, ativos). Mais largo que o laboratório; vale para quem cuida de vários sistemas de clientes.
 
-Ofereça um dos dois, não os dois: o primeiro se ele quer método de análise, o segundo se ele cuida de muitos domínios. Lembre que as técnicas ali valem só para o que é dele; para domínio de cliente, só com a autorização por escrito da 1.4.
+Ofereça um só: o do NahamSec se o `recon-ativo` foi novidade; o *Application Analysis* se ele quer método de análise; o *Modern Recon* se ele cuida de muitos domínios. Lembre que as técnicas ali valem só para o que é dele; para domínio de cliente, só com a autorização por escrito da 1.4.

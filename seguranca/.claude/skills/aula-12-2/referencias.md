@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Tudo em inglês. URLs abertas em 13/12/2026. Os números sobre agentes envelhecem rápido: diga sempre a data e os modelos do estudo. O do curl mudou de sinal dentro de 2026; não conte só a metade de 2025.
+Tudo em inglês. URLs abertas em 14/12/2026. Os números sobre agentes envelhecem rápido: diga sempre a data e os modelos do estudo. O do curl mudou de sinal dentro de 2026; não conte só a metade de 2025.
 
 ## Citadas
 
@@ -16,9 +16,9 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/
   As 12 categorias com os casos de teste. Ele abre as de autorização (4.5) e lógica (4.10) primeiro.
 
-- **OWASP, *WSTG, checklists*** — GitHub · consulta
-  https://github.com/OWASP/wstg/tree/master/checklists
-  O checklist pronto em planilha e Markdown, para marcar passou, falhou, não se aplica e não testado.
+- **OWASP, *WSTG v4.2, checklist*** — GitHub · consulta
+  https://github.com/OWASP/wstg/tree/v4.2/checklist
+  A lista de casos em Markdown (`Testing_Checklist.md`) e em planilha, com um espaço de situação em que você escreve passou, falhou, não se aplica ou não testado. Use esta, da v4.2: a do ramo principal é da 5.0, com outros números.
 
 **marco `encadear`**
 
@@ -46,11 +46,23 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://portswigger.net/burp/documentation/desktop/tools/repeater/send-group
   O envio em paralelo no Repeater, que cobre o teste de corrida sem extensão.
 
+- **ZAP, *Access Control Testing*** — zaproxy.org, docs · ~3 min de leitura
+  https://www.zaproxy.org/docs/desktop/addons/access-control-testing/
+  O complemento que compara o acesso de cada usuário. Mostra bem o ponto do marco: a ferramenta confere, mas a regra quem escreve é ele.
+
+- **sqlmap, *Usage*** — GitHub, wiki do projeto · trecho *Risk*, ~1 min
+  https://github.com/sqlmapproject/sqlmap/wiki/Usage
+  O aviso da própria ferramenta: no risco 3, um teste com `OR` dentro de um `UPDATE` pode alterar a tabela inteira.
+
+- **PortSwigger, *Turbo Intruder*** — GitHub · README ~3 min
+  https://github.com/PortSwigger/turbo-intruder
+  A extensão para quando a corrida precisa de script ou de muitas tentativas. Não é necessária hoje.
+
 **marco `agente-assistente`**
 
 - **Romain Gaucher, Vasilii Ermilov e Clint Gibler, *Finding vulnerabilities in modern web apps using Claude Code and OpenAI Codex*** — Semgrep, 02/09/2025 · ~4 min no TL;DR
   https://semgrep.dev/blog/2025/finding-vulnerabilities-in-modern-web-apps-using-claude-code-and-openai-codex/
-  Os números da aula (46 reais, 14% de acerto, 22% em IDOR, 3/6/11 achados com o mesmo prompt), com Sonnet 4 e o4-mini, e o aviso de que os modelos já viram o Juice Shop.
+  Os números da aula (46 reais, 14% de acerto, 22% em IDOR, 3/6/11 achados com o mesmo prompt), com Sonnet 4 e o4-mini, em aplicações Python, e o aviso de que os modelos já viram o Juice Shop.
 
 - **Daniel Stenberg, *Death by a thousand slops*** — daniel.haxx.se, 14/07/2025 · ~6 min de leitura
   https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
@@ -81,6 +93,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 ## Sugeridas
 
 **fechamento**
+
+- **InsiderPhD, *Still not found your first bug? Try IDORs*** — YouTube, com a Bugcrowd · 23 min
+  https://www.youtube.com/watch?v=8Uva1su3goc&hl=en&persist_hl=1
+  Feito para iniciante: por que o teste de autorização é tedioso, difícil de automatizar e, por isso mesmo, o melhor começo. É o argumento do `por-categoria`.
 
 - **LiveOverflow, *How To Learn Hacking With CTFs*** — YouTube · 8 min
   https://www.youtube.com/watch?v=Lus7aNf2xDg&hl=en&persist_hl=1

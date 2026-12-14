@@ -23,17 +23,19 @@ O botão "excluir minha conta" já existe na tela do cliente, e o servidor respo
 
 A ordem, e por que cada passo está onde está:
 
-1. Reautenticação, e um registro do pedido com estado (`pedido`, `em andamento`, `concluído`) e o último passo feito.
+1. Reautenticação, e um registro do pedido com estado (`pedido`, `em andamento`, `concluído`), o último passo feito e os códigos da pessoa em cada provedor. Esse registro não pode ter chave estrangeira para o usuário: no passo 6, ela apagaria o registro junto ou impediria a exclusão.
 2. Conta inativa e sessões derrubadas. Se fosse no fim, a pessoa, ou quem roubou a sessão, criaria dado novo durante a exclusão.
 3. Objetos do Storage, pela API. Um DELETE na tabela de objetos deixa o arquivo no disco sem registro que o ache.
-4. Numa transação: mensagens, trechos e embeddings, memória e cache do assistente, dados pessoais; pedidos desligados da pessoa.
-5. O vínculo do pseudônimo da auditoria (etapa 3).
-6. O usuário do Auth, por último, com a API de administração, no servidor. Se fosse antes do passo 3, o Supabase recusaria: ele ainda é dono de objeto.
-7. O ID na lista de exclusões, guardada fora do banco (no laboratório, um arquivo em outro volume), com a data em que o último backup que contém a pessoa vence.
+4. Numa transação, o que está no Postgres: mensagens, trechos e embeddings, memória do assistente, dados pessoais, o vínculo do pseudônimo da auditoria (etapa 3); pedidos desligados da pessoa. O cache entra aqui se for tabela; se morar fora do banco, sai logo depois.
+5. O pedido de exclusão aos provedores que guardam dado dela (email, pagamento, analytics), com os códigos do passo 1, porque as linhas já saíram. Pode falhar e repetir; quando todos responderem, apague os códigos do registro. No laboratório não há provedor real: ele só registra quais seriam.
+6. O usuário do Auth, com a API de administração, no servidor. Se fosse antes do passo 3, o Supabase recusaria: ele ainda é dono de objeto.
+7. O ID na lista de excluídos, guardada fora do banco (no laboratório, um arquivo em outro volume), com a data em que o último backup que contém a pessoa vence.
+
+Agora rode de novo a prova da etapa 1. Ela volta só com uma linha, a do registro da exclusão, que guarda o ID e mais nada da pessoa. É o certo: sem essa linha, uma exclusão interrompida não teria como continuar. Nome, email ou CPF em qualquer lugar é falha, inclusive dentro do registro. A linha também tem prazo: sai junto com a da lista, quando vence o último backup que contém a pessoa. Se a empresa precisa provar por mais tempo que atendeu ao pedido é pergunta para o jurídico.
 
 Depois ele prova a retomada: `./balcao caos storage fora` faz a API do Storage falhar; ele pede a exclusão, vê onde parou, confere que a conta já está inativa, roda `./balcao caos storage normal` e retoma. Tem de terminar sem erro e sem repetir efeito.
 
-Pergunta boa para o meio: por que não um `ON DELETE CASCADE` a partir do usuário e pronto? O cascade resolve as linhas e é bem-vindo, mas não alcança Storage, cache nem provedor, e leva junto os pedidos da loja.
+Pergunta boa para o meio: por que não um `ON DELETE CASCADE` a partir do usuário e pronto? O cascade resolve as linhas e é bem-vindo, mas não alcança Storage, provedor nem cache fora do banco, e leva junto os pedidos da loja.
 
 ## 3. A auditoria
 
@@ -65,7 +67,7 @@ Pergunte: quem revisa consegue discordar com o que está na tela, ou só repete 
 
 ## 6. O que ele entrega
 
-- A prova, antes e depois.
+- A prova, antes e depois: no fim, só o registro da exclusão.
 - A tabela de lugares, com o que ficou e o motivo.
 - Um parágrafo para o titular, sem juridiquês: o que foi apagado, o que fica nos backups, até quando, e o que a loja guarda por obrigação.
 - `./balcao verificar 14.2` passando.

@@ -22,7 +22,11 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 ( cd ~/oficina/balcao
   supabase db dump -f "$D/roles.sql" --role-only
   supabase db dump -f "$D/schema.sql"
-  supabase db dump -f "$D/data.sql" --use-copy --data-only )
+  # sem os dois -x, a restauração para: ninguém além do Supabase escreve nessas tabelas
+  supabase db dump -f "$D/data.sql" --use-copy --data-only \
+    -x "storage.buckets_vectors" -x "storage.vector_indexes"
+  # o schema.sql não leva auth nem storage; este é só para comparar, não para restaurar
+  supabase db dump -f "$D/gerenciados.sql" --schema auth,storage )
 test -s "$D/schema.sql" && test -s "$D/data.sql"
 tar -C "$D" -cf - . | restic backup --stdin --stdin-filename balcao.tar --tag balcao
 ```
@@ -49,17 +53,29 @@ tar -C "$D" -cf - . | restic backup --stdin --stdin-filename balcao.tar --tag ba
 Cronômetro ligado. `./balcao desastre apagar` (kit) derruba uma tabela e deixa um bilhete numa tabela nova. O app quebra.
 
 1. **Prova antes de tudo:** um dump do banco como está, com outra etiqueta (`--tag prova`), e `./balcao logs` salvo em arquivo.
-2. **Quando começou?** Duas fontes: a `audit_log`, e a comparação das cópias. Extraia `schema.sql` das duas e compare:
+2. **Quando começou?** Duas fontes: a `audit_log`, e a comparação das cópias. Extraia as duas e compare:
 
 ```bash
 for id in <copia1> <copia2>; do mkdir -p $id && restic dump $id balcao.tar | tar -x -C $id; done
 diff <copia1>/schema.sql <copia2>/schema.sql
 diff <copia1>/roles.sql <copia2>/roles.sql
+diff <copia1>/gerenciados.sql <copia2>/gerenciados.sql
 ```
 
-   O esquema entrega função, trigger e policy. Conta e papel estão nos dados: compare as tabelas de contas e de membros. Se a invasão escreveu direto no banco, a `audit_log` do app pode não ter nada: é um achado, não um erro dele.
+   O `schema.sql` entrega função, trigger e policy dos schemas do app. O `gerenciados.sql` entrega o que alguém pendurou em `auth` e `storage`; se os dois saírem iguais, ali está limpo. Conta e papel estão nos dados: compare as tabelas de contas e de membros. Se a invasão escreveu direto no banco, a `audit_log` do app pode não ter nada: é um achado, não um erro dele.
 3. **Escolha** a cópia e diga por quê, antes de restaurar.
-4. **Banco novo:** `./balcao banco-novo` (kit) sobe um Postgres do Supabase vazio e imprime `NOVO_DB_URL`. Restaure na ordem da documentação do Supabase:
+4. **Banco novo:** `./balcao banco-novo` (kit) sobe um Postgres do Supabase vazio e imprime `NOVO_DB_URL`. Antes de restaurar, tire dele as permissões automáticas:
+
+```bash
+psql "$NOVO_DB_URL" --variable ON_ERROR_STOP=1 <<'SQL'
+alter default privileges in schema public revoke all on tables    from anon, authenticated, service_role;
+alter default privileges in schema public revoke all on functions from anon, authenticated, service_role;
+alter default privileges in schema public revoke all on sequences from anon, authenticated, service_role;
+SQL
+```
+
+   O motivo: cada tabela criada ali nasce com as permissões padrão **do banco novo**, e o dump só diz o que conceder, não o que tirar. Sem esse passo, a `audit_log` pode voltar com UPDATE e DELETE para a `service_role`, e uma função, executável por `anon`. As permissões certas vêm do dump, logo depois.
+5. **Restaure**, na ordem da documentação do Supabase:
 
 ```bash
 psql --single-transaction --variable ON_ERROR_STOP=1 \
@@ -69,15 +85,18 @@ psql --single-transaction --variable ON_ERROR_STOP=1 \
 ```
 
    Pergunte o que faz a linha do meio: desliga triggers durante a carga, para que a restauração não dispare os efeitos de cada linha de novo (emails, auditoria).
+6. **Reaplique o que é seu em `auth` e `storage`.** Copie das migrations do projeto para um `reaplicar.sql` e rode com `psql "$NOVO_DB_URL" --file reaplicar.sql`. No Balcão são o trigger `ao_criar_usuario`, em `auth.users`, e as quatro policies `logos_*`, em `storage.objects`, todos na migration que termina em `_base.sql`. Não copie do `gerenciados.sql`: se o atacante passou por lá, o que ele plantou viria junto. Sem este passo, cadastro novo fica sem perfil e o envio de logo é recusado.
 
 ## 5. Conferência e fim do cronômetro
 
 1. `./balcao contagens --url "$NOVO_DB_URL"` bate com a anotação da cópia 1.
 2. Traga da cópia 2 os pedidos legítimos do intervalo, e só eles, por lista de colunas, nunca a tabela inteira. Pedido criado pela conta plantada não volta.
-3. Nada plantado no banco novo: conta, papel, função, trigger, policy. Escreva a consulta de cada um.
-4. Troque as credenciais que estavam ao alcance do atacante (senha do banco, chave secreta, segredos que estavam em tabela).
-5. `./balcao usar-banco "$NOVO_DB_URL"` (kit) aponta o app para o banco novo. Pare o cronômetro: esse é o RTO deste método. O RPO é o que ficou para trás entre a cópia 1 e o desastre, menos o que ele recuperou à mão.
-6. `./balcao verificar 13.3`.
+3. Nada plantado no banco novo: conta, papel, função, trigger, policy, inclusive em `auth` e `storage`. Escreva a consulta de cada um.
+4. Troque as credenciais que estavam ao alcance do atacante (senha do banco, chave secreta, segredos que estavam em tabela). O dump não leva senha de role: a `app_rw` volta sem nenhuma e precisa de uma nova.
+5. `./balcao usar-banco "$NOVO_DB_URL"` (kit) aponta o app para o banco novo.
+6. Confira com o app vivo: crie uma conta e veja se ela ganhou perfil; suba um logo; com a chave secreta, tente apagar uma linha da `audit_log`, como na 13.1. *Esperado:* os dois primeiros funcionam, e o terceiro responde "permission denied". Se a resposta for "audit_log só aceita inserção", só o trigger segurou, e a permissão voltou: faltou o preparo da seção 4, passo 4. Apague a conta e o logo de teste, para as contagens continuarem batendo.
+7. Pare o cronômetro: esse é o RTO deste método. O RPO é o que ficou para trás entre a cópia 1 e o desastre, menos o que ele recuperou à mão.
+8. `./balcao conferir 13.3`.
 
 ## O que perguntar no fim
 

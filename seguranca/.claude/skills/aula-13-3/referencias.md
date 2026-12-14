@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-O que o Supabase guarda, por quantos dias e a que preço muda: abra a página antes de citar. Todas as URLs foram conferidas em 13/12/2026.
+O que o Supabase guarda, por quantos dias e a que preço muda: abra a página antes de citar. Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -26,6 +26,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
   Modo governance contra modo compliance: no segundo, nem o usuário root da conta apaga antes do prazo.
 
+- **CERT.br, *Backup* (fascículo da Cartilha de Segurança para Internet)** — CERT.br/NIC.br · ~5 min de leitura, em português
+  https://cartilha.cert.br/fasciculos/backup/fasciculo-backup.pdf
+  O básico sem jargão, para quem nunca pensou no assunto: mais de uma cópia, em lugares diferentes, protegida contra acesso indevido. Bom ponto de partida antes do "outra autoridade" da aula.
+
 **marco `rpo-rto`**
 
 - **Supabase, *Database Backups*** — Supabase Docs · ~8 min de leitura
@@ -46,10 +50,18 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Supabase, *Backup and Restore using the CLI*** — Supabase Docs · ~10 min de leitura
   https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
-  Os três arquivos, a ordem da restauração num projeto novo e a nota sobre a chave raiz do Vault, que nunca está no backup e some com o projeto antigo.
+  Os três arquivos, com os dois `-x` que fazem o dump de dados restaurar, a ordem num projeto novo e a nota sobre a chave raiz do Vault, que nunca está no backup. A seção "Schema changes to auth and storage" diz por que os seus triggers e policies de lá não voltam sozinhos.
+
+- **Supabase, *supabase db dump*, nota "Privilege Migration"** — referência da CLI · ~3 min de leitura
+  https://supabase.com/docs/reference/cli/supabase-db-dump
+  O que o dump exclui (`auth`, `storage` e os schemas de extensões) e os três comandos que impedem o banco novo de conceder mais do que o dump. O material acrescenta a `service_role`, por causa da auditoria.
+
+- **Supabase, *Restore to a new project*** — Supabase Docs · ~4 min de leitura
+  https://supabase.com/docs/guides/platform/clone-project
+  Restaurar ao lado, e não por cima: o que vai junto (contas, chave raiz do Vault), o que fica de fora e o aviso de que as tarefas do `pg_cron` voltam a rodar assim que termina.
 
 - **GitLab, *Postmortem of database outage of January 31*** — GitLab Blog, 10/02/2017 · ~6 min na seção "Broken recovery procedures"
-  https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/
+  https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
   O bucket vazio, o `pg_dump` da versão errada e o email de erro rejeitado pelo DMARC. O caso inteiro é da trilha de Infraestrutura; aqui, só por que cópia não testada não conta.
 
 **marco `extorsao`**
@@ -61,7 +73,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 **Caso real**
 
 - **Lucian Constantin (CSO), *Hacker puts "full redundancy" code-hosting firm out of business*** — CSO, 19/06/2014 · ~5 min de leitura
-  https://www.csoonline.com/article/2366122/hacker-puts-full-redundancy-codehosting-firm-out-of-business.html
+  https://www.csoonline.com/article/547572/hacker-puts-full-redundancy-codehosting-firm-out-of-business-2.html
   As frases da própria empresa, do plano "que comprovadamente funciona" ao aviso de que encerrava as atividades.
 
 ## Sugeridas

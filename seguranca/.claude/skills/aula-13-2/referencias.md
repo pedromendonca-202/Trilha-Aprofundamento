@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Prazo e critério de comunicação são norma e podem mudar: antes de afirmar, abra a página da ANPD. Você explica o que a regra pede do sistema e do relógio; enquadrar um caso concreto é do jurídico. Todas as URLs foram conferidas em 13/12/2026.
+Prazo e critério de comunicação são norma e podem mudar: antes de afirmar, abra a página da ANPD. Você explica o que a regra pede do sistema e do relógio; enquadrar um caso concreto é do jurídico. Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -63,23 +63,27 @@ O modelo da Counteractive foi feito para empresa com time de segurança. Se ele 
   A obrigação na lei. O § 3º interessa a quem constrói: dado que vazou cifrado e ilegível pesa na avaliação da gravidade.
 
 - **David Bradbury (Okta), *October Customer Support Security Incident: Update and Recommended Actions*** — Okta Security, 29/11/2023 · ~6 min de leitura
-  https://sec.okta.com/october-security-incident-recommended-actions
+  https://sec.okta.com/articles/october-security-incident-recommended-actions/
   Como se corrige em público um alcance subestimado: o que mudou, como descobriram, o que o cliente deve fazer.
+
+- **CERT.br, *Vazamento de Dados* (fascículo da Cartilha de Segurança para Internet)** — CERT.br/NIC.br · ~5 min de leitura, em português
+  https://cartilha.cert.br/fasciculos/vazamento-de-dados/fasciculo-vazamento-de-dados.pdf
+  O outro lado do aviso: o que a pessoa cujos dados vazaram precisa saber e fazer. Escrito para leigo, ajuda a redigir o comunicado ao titular.
 
 **marco `de-dentro`**
 
 - **Bruno Andrade (Tecnoblog), *Suspeito de ataque hacker ao Pix é preso pela Polícia Civil*** — Tecnoblog, 04/07/2025 · ~3 min de leitura
   https://tecnoblog.net/noticias/suspeito-de-ataque-hacker-ao-pix-e-preso-pela-policia-civil/
-  O caso brasileiro: a credencial cedida por alguém da C&M Software, segundo a polícia. Trate como suspeita, que é o que a matéria descreve, e não cite o nome da pessoa.
+  O caso brasileiro: a credencial cedida por alguém da C&M Software, segundo a polícia. O valor é R$ 5 mil para liberar o acesso e mais R$ 10 mil depois, para ajudar nos desvios. Trate como suspeita, que é o que a matéria descreve, e não cite o nome da pessoa.
 
 **Caso real**
 
 - **Connor Jones (The Register), *Coinbase confirms insiders handed over data of 70K users*** — The Register, 21/05/2025 · ~4 min de leitura
-  https://www.theregister.com/2025/05/21/coinbase_confirms_insider_breach_affects/
+  https://www.theregister.com/security/2025/05/21/coinbase-confirms-insider-breach-affects-70000-users/308970
   Os 69.461 clientes, as datas da violação e da descoberta, a lista do que saiu e o que não saiu, e o custo estimado.
 
 - **Connor Jones (The Register), *Coinbase extorted for $20M. Support staff bribed. Customers scammed. One hell of a SNAFU*** — The Register, 15/05/2025 · ~4 min de leitura
-  https://www.theregister.com/2025/05/15/coinbase_extorted_for_20m_support/
+  https://www.theregister.com/security/2025/05/15/hackers-scam-coinbase-users-and-ransom-data-for-20m/782105
   O lado da extorsão: o email de 11 de maio, a recusa em pagar, a recompensa e o trecho da SEC em que a empresa diz que já tinha detectado e demitido gente nos meses anteriores.
 
 ## Sugeridas
