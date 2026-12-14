@@ -5764,9 +5764,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Código Fonte TV, *Pipeline (CD/CI) // Dicionário do Programador*** — YouTube, em português, nov. 2019 · 7 min 22 s no total, trecho de 2 min 30 s, de 0:58 a 3:23
+  https://www.youtube.com/watch?v=AZtTd3pFVTY&t=58&hl=en&persist_hl=1
+  O capítulo "O que é Pipeline?", para quem nunca montou um. Ofereça só se a palavra for nova para ele; quem fez a 8.6 pode pular.
+
 - **Tanya Janca, *Threat Modeling Developer Behaviour: The Psychology of Bad Code*** — YouTube, canal OWASP Foundation, dez. 2025 · 46 min 19 s no total, trecho de 3 min, de 10:00 a 13:00
-  https://www.youtube.com/watch?v=7wuakh21VVk&hl=en&persist_hl=1&t=600
+  https://www.youtube.com/watch?v=7wuakh21VVk&t=600&hl=en&persist_hl=1
   Padrão seguro contra intenção segura: por que "vou lembrar de usar consulta parametrizada" falha e "a biblioteca não deixa fazer de outro jeito" funciona.
+
+- **Código Fonte TV, *DevSecOps (Segurança no Ciclo de Desenvolvimento de Software) // Dicionário do Programador*** — YouTube, em português, set. 2022 · 13 min 25 s
+  https://www.youtube.com/watch?v=CCp30BD9uRo&hl=en&persist_hl=1
+  A ideia da aula, trazer a segurança para mais cedo no ciclo, explicada para quem está começando. Tem patrocínio de fornecedor; a explicação do conceito não depende dele.
 
 - **Semgrep, *Common Vulnerabilities in GitHub Actions - And How to Protect Against Them*** — YouTube, canal Semgrep, jun. 2025 · 42 min 26 s
   https://www.youtube.com/watch?v=MpTqyYyvHk0&hl=en&persist_hl=1
@@ -5784,7 +5792,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **NIST, *SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models*** — NIST, jul. 2024 · ~5 min de leitura (a página e o resumo)
   https://csrc.nist.gov/pubs/sp/800/218/a/final
-  O complemento para quem produz modelo. Bom para mostrar a divisão: quem só chama a API quase não aparece nele.
+  O complemento de IA. A seção "Audience" separa quem produz o modelo, quem produz um sistema que o usa (o aluno) e quem compra. Muito é de treino; para ele, veja a PW.5.1 (cuidar do que entra e do que sai do modelo) e a RV.1 (vigiar as entradas e saídas).
 
 - **OWASP, *SAMM: The Model*** — OWASP Software Assurance Maturity Model · ~8 min de leitura
   https://owaspsamm.org/model/
@@ -5808,7 +5816,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Claude Code Docs, *How Claude remembers your project*** — code.claude.com · ~8 min de leitura
   https://code.claude.com/docs/en/memory
-  Como o `CLAUDE.md` é carregado e como escrever instrução que o agente segue; confirma que ele é contexto, e não regra imposta.
+  Como o `CLAUDE.md` é carregado e como escrever instrução "concreta o bastante para ser verificada"; confirma que ele é contexto, e não regra imposta.
+
+- **Claude Code Docs, *Commands*, linha do `/security-review`** — code.claude.com · consulta de 1 min
+  https://code.claude.com/docs/en/commands
+  O que o comando compara: o branch atual contra o ramo padrão do `origin`. Sem `origin`, ele não roda.
 
 - **CISA, *BOD 26-04: Prioritizing Security Updates Based on Risk*** — CISA, 10/06/2026 · ~10 min de leitura (a seção "Background" e a tabela 1, no fim)
   https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
@@ -5821,6 +5833,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **GitHub Docs, *Dependabot options reference*, seção "cooldown"** — GitHub · ~4 min de leitura (a seção)
   https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
   O padrão de três dias de espera, como mudar, e a frase que importa: vale só para atualização de versão, não para a de segurança.
+
+- **GitHub Docs, *Adding a security policy to your repository*** — GitHub · ~3 min de leitura
+  https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy
+  Onde pôr o `SECURITY.md` para o GitHub mostrá-lo a quem vai relatar uma falha. É o canal, em um arquivo.
 
 - **The React Team, *Critical Security Vulnerability in React Server Components*** — react.dev, 03/12/2025, atualizado em 26/01/2026 · ~6 min de leitura
   https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
@@ -5836,19 +5852,31 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Next.js, *Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used* (GHSA-2464-fhr4-w9xw)** — GitHub Security Advisories, 14/10/2026 · ~2 min de leitura
   https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw
-  Prova de que o dia volta, e desta vez a falha está numa dependência da dependência: quem só olha o próprio `package.json` não a vê.
+  Prova de que o dia volta. Neste aviso a falha está no `sharp`, uma dependência da dependência: quem só olha o próprio `package.json` não a vê, e `npm ls sharp` mostra.
+
+- **Next.js, *Security Advisories*** — GitHub · consulta de 2 min
+  https://github.com/vercel/next.js/security/advisories
+  A lista toda, com severidade e data. Filtre pelas críticas: são cinco de execução remota entre 25/08 e 14/10/2026. É a fonte: notícia e post chegam depois dela.
+
+- **Next.js, *Upcoming Next.js December Security Release*** — nextjs.org, 01/12/2026 · ~1 min de leitura
+  https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026
+  O aviso com data marcada: a versão de 15/12/2026, com oito falhas altas. Se a data já passou, abra com ele a nota da versão que saiu.
 
 ### 15.2 ASVS 5.0 como padrão de verificação e o "Meu padrão"
 
 **Sugerida**
 
+- **Codific, *OWASP ASVS: A Comprehensive Overview*** — YouTube, em inglês, mar. 2026 · 6 min 38 s
+  https://www.youtube.com/watch?v=QXcsfcV78yQ&hl=en&persist_hl=1
+  A porta de entrada mais curta: o que é o ASVS 5.0, os capítulos, os três níveis e a diferença para o Top 10 e o SAMM. O canal é de uma empresa que vende ferramenta da área.
+
 - **Elar Lang, *OWASP ASVS: What Is It and What Is New in the V5.0 Release*** — YouTube, canal OWASP Netherlands, publicado em 06/12/2026 · 44 min 44 s no total, trecho de 4 min 30 s, de 13:00 a 17:30
-  https://www.youtube.com/watch?v=Qr6mv4EFNqQ&hl=en&persist_hl=1&t=780
+  https://www.youtube.com/watch?v=Qr6mv4EFNqQ&t=780&hl=en&persist_hl=1
   Um dos líderes do projeto explica a decisão documentada como entrada da verificação e o que um número de nível quer dizer.
 
 - **Aram Hovsepyan, *Maturing Your Application Security Program with ASVS-Driven Development*** — YouTube, canal OWASP Foundation, mar. 2025 · 45 min
   https://www.youtube.com/watch?v=QvJaam-N-Po&hl=en&persist_hl=1
-  O passo seguinte: requisitos do ASVS viram testes no CI. Ele estima que 58% dos requisitos dá para verificar com teste automatizado e conta 90 implementados em 10 dias de trabalho.
+  O passo seguinte: requisitos do ASVS viram testes no CI. Ele estima que 58% dos requisitos dá para verificar com teste automatizado e conta 90 implementados em 10 dias de trabalho de uma pessoa.
 
 **Citadas na aula**
 
@@ -5868,9 +5896,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/mappings
   O arquivo `mapping_v4.0.3_to_v5.0.0.yml` traduz o número antigo que aparece em relatório, curso e resposta de modelo.
 
-- **OWASP, *OpenCRE*** — opencre.org · consulta de 3 min
-  https://opencre.org/
-  Digite um requisito do ASVS e veja o que corresponde em CWE, NIST, Top 10 e WSTG.
+- **OWASP, *OpenCRE*, item 304-667 (IDOR)** — opencre.org · consulta de 3 min
+  https://opencre.org/cre/304-667
+  Um assunto visto por vários documentos: CWE, WSTG, Cheat Sheets e ASVS na mesma página. Atenção: em dezembro de 2026 os números de ASVS ali ainda são os da 4.0.3 (o IDOR aparece como 4.2.1). Busque pelo tema ou pelo CWE, não pelo número da 5.0.0.
+
+- **OWASP, *Insecure Direct Object Reference Prevention Cheat Sheet*** — OWASP Cheat Sheet Series · ~5 min de leitura
+  https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
+  O "como eu faço" do exemplo da aula. Ao lado do 8.2.2, mostra a diferença entre dizer o que precisa ser verdade e ensinar a fazer.
+
+- **OWASP WSTG v4.2, *Testing for Insecure Direct Object References* (WSTG-ATHZ-04)** — owasp.org · ~5 min de leitura
+  https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References
+  O "como eu testo" do mesmo exemplo: mais de um usuário, trocar o valor, comparar as respostas.
 
 - **OWASP, *AISVS: AI Security Verification Standard*** — repositório, versão 1.01 · ~8 min de leitura (o README e um capítulo)
   https://github.com/OWASP/AISVS
@@ -5879,6 +5915,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *What is the ASVS?*, seção "Application Security Verification Levels"** — repositório, tag v5.0.0 · ~5 min de leitura (a seção)
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x03-What-is-the-ASVS.md#application-security-verification-levels
   A descrição dos três níveis, a frase "Most applications should be striving to achieve this level" sobre o L2 e o exemplo da startup e do banco.
+
+- **OWASP, *What is the ASVS?*, seção "Application"** — repositório, tag v5.0.0 · ~2 min de leitura (a seção)
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x03-What-is-the-ASVS.md#application
+  Por que o terceiro monte existe: o texto deixa DNS e backup fora do escopo e diz que o padrão não trata de como o software é construído pelo CI.
 
 - **OWASP, *Assessment and Certification*** — repositório, tag v5.0.0 · ~6 min de leitura
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x04-Assessment_and_Certification.md

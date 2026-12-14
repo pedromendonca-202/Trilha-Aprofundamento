@@ -10,14 +10,14 @@ O cenário: `template-seguro` é um projeto novo, pequeno, que já traz as corre
 ./oficina subir template-seguro
 cd ~/oficina/template-seguro
 git log --oneline
-ls supabase/migrations supabase/tests src ci .github/workflows
+ls supabase/migrations supabase/tests testes/rotas src ci .github/workflows
 ```
 
 Confere: o projeto sobe, os testes de banco passam com `supabase test db` e o ramo é `main`. Peça que ele ache no código cada peça e diga de que aula ela vem:
 
 | Peça | Onde mora no template | Aula |
 |---|---|---|
-| Matriz de autorização e DAL | `docs/matriz.md`, `src/dal/` | 5.1 |
+| Matriz de autorização, DAL e teste por rota | `docs/matriz.md`, `src/dal/`, `testes/rotas/` | 5.1 |
 | RLS por comando e teste que lê o catálogo | `supabase/migrations/`, `supabase/tests/` | 5.2 a 5.4 |
 | Role do app sem posse e sem `BYPASSRLS`, `verify-full` | migração e `src/db.ts` | 5.2, 3.2 |
 | Decisão de sessão registrada | `docs/decisoes/sessao.md` | 2.2, 4.2 |
@@ -35,20 +35,32 @@ O kit traz `ci/rodar.sh` com as etapas declaradas e vazias, e a função que med
 |---|---|---|---|
 | segredos | `gitleaks git --redact .` | bloqueia | 1 se achou |
 | regras do projeto | `semgrep scan --config ci/semgrep/ --error` | bloqueia | 1 só com `--error`; sem ele, sai 0 mesmo com achado |
-| dependências | `osv-scanner scan -r .` | bloqueia | 1 se há vulnerabilidade; 127 é erro, 128 é "não achei pacote" |
+| dependências | `osv-scanner scan -r .` | bloqueia | 1 se há qualquer vulnerabilidade não triada, de qualquer gravidade; 127 é erro, 128 é "não achei pacote" |
 | workflows | `zizmor --offline --min-severity high .github/workflows` | bloqueia | 11 a 14 conforme a severidade mais alta |
 | imagem | `trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 <imagem>` | bloqueia | o que `--exit-code` mandar; o padrão é 0 |
 | banco | `supabase test db` | bloqueia | diferente de 0 se um teste falha |
 | cabeçalhos | `zap-baseline.py -t <url> -c zap.conf -I` | bloqueia só o que está em `FAIL` | 1 com `FAIL`, 2 só com avisos (o `-I` ignora os avisos) |
 | regressão de IA | as duas camadas da 9.10; aqui só a sem modelo | bloqueia | do próprio teste |
+| rotas da matriz | o teste de `testes/rotas/` | bloqueia | diferente de 0 se uma célula falha |
 
-Três armadilhas que valem a aula, e que ele precisa achar rodando:
+Na etapa de segredos, leve para a raiz do projeto o `.gitleaks.toml` da 8.1: o conjunto padrão de regras não reconhece a chave `sb_secret_` do Supabase.
 
-- **Ferramenta que acha e sai com 0.** Semgrep sem `--error` e Trivy sem `--exit-code 1` mostram o achado e deixam o PR passar. Verde não quer dizer limpo; quer dizer "saiu com zero".
-- **Ferramenta que não rodou.** O osv-scanner devolve 128 quando não encontra lockfile. Se o script trata qualquer coisa diferente de 1 como sucesso, o pipeline está desligado e ninguém sabe. É a 6.7 dentro do CI: erro de ferramenta é falha.
+Três armadilhas, que ele precisa achar rodando. As duas primeiras a aula já explicou; aqui ele as vê:
+
+- **Ferramenta que acha e sai com 0.** Semgrep sem `--error` e Trivy sem `--exit-code 1`.
+- **Ferramenta que não rodou.** O 128 do osv-scanner, num script que só trata o 1 como falha.
 - **Aviso que ninguém lê.** O baseline do ZAP põe tudo como aviso. Para o cabeçalho ausente barrar, a regra 10038 (CSP ausente) vai para `FAIL` no `zap.conf`.
 
-Suprimir é permitido, com três coisas escritas: o quê, por quê e até quando. No osv-scanner, um bloco `[[IgnoredVulns]]` no `osv-scanner.toml` com `id`, `ignoreUntil` e `reason`; no gitleaks, o comentário `gitleaks:allow` na linha do valor falso. Apagar a regra ou excluir a pasta inteira não conta.
+Suprimir é permitido, com três coisas escritas: o quê, por quê e até quando. No gitleaks, é o comentário `gitleaks:allow` na linha do valor falso. No osv-scanner, que barra qualquer gravidade, é um bloco por falha aceita no `osv-scanner.toml`, ao lado do lockfile:
+
+```toml
+[[IgnoredVulns]]
+id = "GHSA-xxxx-xxxx-xxxx"
+effectiveUntil = 2027-01-15     # o prazo da tabela do bloco 4; passou, volta a barrar
+reason = "só na máquina do dev; sai na próxima atualização"
+```
+
+Tutorial antigo usa `ignoreUntil`: é o nome aposentado do mesmo campo, e a ferramenta avisa. Apagar a regra ou excluir a pasta inteira não conta.
 
 Confere: `./ci/rodar.sh` no `main` sai com 0, todas as etapas rodaram e a soma dos segundos está anotada. A primeira execução baixa imagens e bases; o tempo que vale é o da segunda.
 
@@ -88,13 +100,13 @@ Para isolar, um commit por vez sobre o `main`: `git switch -c teste main && git 
 
 O gabarito é seu, não mostre antes da tentativa: segredo literal no código, gitleaks; chave secreta usada em arquivo `"use client"`, a regra Semgrep da 8.4 (o gitleaks não vê, porque ali há um nome de variável, não um valor); dependência com CVE crítico corrigido, osv-scanner; expressão de evento dentro de `run:`, zizmor; tabela nova sem RLS e sem policy, o teste pgTAP que lê o catálogo; CSP removida, ZAP. Se uma falha passa, a pergunta é "a ferramenta não viu, viu e saiu com 0, ou não rodou?".
 
-Feche com a sétima, que não está no branch: ele apaga a checagem de loja de uma rota do DAL e roda tudo. Só o teste derivado da matriz reclama; se ele não existir para aquela rota, fica tudo verde. É o limite do pipeline, e o motivo de a 8.5 existir.
+Feche com a sétima, que não está no branch: ele apaga a checagem de loja de uma rota do DAL e roda tudo. Só a etapa `rotas da matriz` reclama; se a rota não estiver na matriz, fica tudo verde. É o limite do pipeline, e o motivo de a 8.5 existir.
 
 Confere: `./oficina conferir 15.1` passa.
 
 ## Bloco 4. O papel que fica: SLA e o dia do CVE
 
-Em `~/oficina/evidencias/politica-vulnerabilidades.md`, uma página que ele leva para os projetos reais. Duas partes.
+Em `~/oficina/evidencias/politica-vulnerabilidades.md`, uma página que ele leva para os projetos reais. Três partes.
 
 **Prazos.** Uma tabela com quem responde, e a regra de quando o relógio começa (na publicação do aviso, não quando alguém leu). Este é o ponto de partida, para ele ajustar e justificar:
 
@@ -105,15 +117,17 @@ Em `~/oficina/evidencias/politica-vulnerabilidades.md`, uma página que ele leva
 | Exposta, alta | 14 dias | |
 | O resto, e dependência só de desenvolvimento | 60 dias ou a próxima atualização | |
 
+**O canal.** Duas linhas: onde um pesquisador de fora avisa (o `SECURITY.md` ou o `security.txt` da 12.4) e em quantos dias alguém responde. Confere assim: se a pessoa que lê aquele endereço estiver de férias, quem lê?
+
 **O dia do CVE crítico.** Ele escreve com os nomes dos sistemas dele e os comandos que usaria:
 
 1. Estou exposto? Que sistemas usam o pacote, em que versão, inclusive de clientes e projetos parados (o SBOM da 8.3 responde em minutos; a memória, não).
 2. Conter enquanto corrijo: regra de WAF, desligar a feature, tirar do ar o que ninguém usa.
 3. Corrigir e publicar a versão exata que o aviso cita.
-4. Provar a versão que está **no ar**, e não a do `package.json`: produção, previews, deploys antigos com URL viva, contêineres.
+4. Provar a versão que está **no ar**, e não a do `package.json`: produção, previews, deploys antigos com URL viva, contêineres. Num app Next.js, `next.version` no console do navegador responde.
 5. Procurar sinais no período entre a publicação do exploit e a correção: processos e conexões estranhas, erros fora do padrão, uso de chaves (13.1 e 13.2).
-6. Se esteve exposto nesse período com execução remota possível, trocar os segredos, depois do deploy corrigido, começando pelos piores (8.2). Antes do deploy, o segredo novo vaza igual.
+6. Se esteve exposto nesse período com execução remota possível, trocar os segredos, depois do deploy corrigido e dos previews fechados, começando pelos piores (8.2). Antes disso, o segredo novo vaza igual.
 7. Avisar o cliente com o que foi feito, quando e o que se sabe. Registrar a data de cada passo.
-8. Voltar em uma semana: falha grande atrai pesquisa no mesmo código, e o primeiro conserto pode estar incompleto. No React2Shell, foi o que aconteceu.
+8. Voltar em uma semana: falha grande atrai pesquisa no mesmo código. No React2Shell, a correção da execução de código se manteve, mas em semanas apareceram mais quatro CVEs ali do lado, e a primeira correção de um deles, de negação de serviço, saiu incompleta e teve de ser refeita.
 
-Confere: o roteiro tem os nomes dos sistemas dele, o passo 4 diz como se prova a versão no ar e o passo 6 vem depois do 3.
+Confere: o roteiro tem os nomes dos sistemas dele, inclusive os parados; o passo 4 diz como se prova a versão no ar; o passo 6 vem depois do 3 e do 4; e o canal tem um nome e um prazo.

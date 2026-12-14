@@ -1,6 +1,6 @@
 # Material da aula 15.2: o checklist do ASVS 5.0.0
 
-Apoio para a auditoria. Você mostra o esqueleto e uma linha preenchida; as outras são do aluno. O arquivo `meu-padrao-asvs.md` mora no repositório do sistema auditado, em `docs/`, e não na sala. Os resumos são nossos, em português, para achar o requisito depressa; na dúvida sobre o que ele pede, vale o texto oficial (CC BY-SA 4.0, com tradução para o português), e é ele que o aluno cita para terceiros.
+Apoio para a auditoria. Você mostra o esqueleto e uma linha preenchida; as outras são do aluno. O arquivo `meu-padrao-asvs.md` mora no repositório do sistema auditado, em `docs/`, e não na sala. Os resumos são nossos, em português, para achar o requisito depressa, e alguns deixam detalhe de fora; na dúvida sobre o que ele pede, vale o texto oficial (CC BY-SA 4.0, com tradução para o português), e é ele que o aluno cita para terceiros.
 
 ## O esqueleto
 
@@ -15,7 +15,7 @@ Commit: <hash> · Data: <dia> · Quem verificou: <nome> · Quem reconferiu a amo
 
 | ID | estado | evidência (ou motivo do n.a.) | onde | data |
 |---|---|---|---|---|
-| 8.2.2 | atende | `supabase test db`: usuário de B lê 0 pedidos de A, usuário de A lê 3 | supabase/tests/010-pedidos.sql, CI | 13/12 |
+| 8.2.2 | atende | `testes/rotas`: B pede o pedido de A, 404; A pede o dela, 200. `supabase test db`: B lê 0, A lê 3 | testes/rotas/, supabase/tests/010-pedidos.sql, CI | 13/12 |
 | 14.2.1 | não atende | busca de cliente manda CPF em `?cpf=` | src/app/api/clientes/busca | 13/12 |
 | 4.4.1 | n.a. | o sistema não abre WebSocket (grep por `WebSocket` e `channel(` sem resultado) | - | 13/12 |
 
@@ -44,7 +44,23 @@ Verificado internamente contra o OWASP ASVS v5.0.0, nível _, no commit _, em _,
 
 Da mais fraca à mais forte: "a gente usa X" → print de configuração → trecho de código com caminho e commit → comando com saída → tentativa de violar, com a recusa e o controle positivo → a mesma tentativa rodando no CI. Para requisito de documento, a evidência é o documento, mais um exemplo de código que o segue. Para o que é do provedor, a configuração conferida no painel ou pela API, com a data.
 
+A pergunta que decide, em qualquer linha: *esta evidência sairia diferente se o requisito estivesse violado?*
+
+## Como preencher uma linha, do começo ao fim
+
+Faça esta junto com ele, em voz alta, e deixe as outras com ele. O requisito é o 3.3.1.
+
+1. **Ler e traduzir.** "Todo cookie tem `Secure` e um nome que começa com `__Host-` ou `__Secure-`."
+2. **O que eu veria se estivesse violado?** Um `Set-Cookie` sem `Secure`, ou um nome comum.
+3. **Olhar no lugar certo.** O site publicado, não o `localhost`: `curl -s -D - -o /dev/null https://app.exemplo.com.br` nas páginas que gravam cookie (o `-I` manda `HEAD`, e há rota que só grava no `GET`), e a aba de cookies do navegador depois do login, porque o de sessão só aparece ali.
+4. **Decidir.** O cookie de sessão é `__Host-sessao`, com `Secure`. O de preferência de idioma se chama `idioma`, sem nada. O requisito fala de todos os cookies: **não atende**.
+5. **Escrever.** `3.3.1 | não atende | idioma sem Secure e sem prefixo; __Host-sessao certo | src/lib/idioma.ts | 14/12`, e a lacuna, com dono e prazo.
+
+Repare no passo 4: quem só olhou o cookie importante teria escrito "atende".
+
 ## Os 70 do nível 1
+
+Os cinco 10.4.x valem para o servidor de autorização, quem emite os tokens no OAuth. Se ele é de outro (o provedor do login social, o Supabase Auth), o item não é n.a.: a evidência é a configuração conferida e a documentação do provedor. Só é n.a. se o sistema não usa OAuth de jeito nenhum.
 
 | ID | O que pede (resumo) | Aula | Evidência que serve |
 |---|---|---|---|
@@ -68,7 +84,7 @@ Da mais fraca à mais forte: "a gente usa X" → print de configuração → tre
 | 3.5.1 | Requisição sensível conferida como da própria origem | 2.3 | POST com `Origin` de fora é recusado |
 | 3.5.2 | Se conta com preflight, nada sensível escapa dele | 2.3 | POST com `text/plain` é recusado |
 | 3.5.3 | Função sensível nunca por GET | 2.3 | lista das rotas GET, nenhuma muda estado |
-| 4.1.1 | `Content-Type` certo, com charset | 2.5 | `curl -I` em página, API e arquivo |
+| 4.1.1 | `Content-Type` certo, com charset em texto e XML | 2.5 | `curl -I` em página, API e arquivo; `application/json` sem charset está certo |
 | 4.4.1 | WebSocket só por WSS | 2.3 | aba de rede; nenhum `ws://` no código |
 | 5.2.1 | Tamanho máximo de arquivo | 6.4 | arquivo acima do limite é recusado no servidor |
 | 5.2.2 | Extensão e conteúdo conferidos | 6.4 | HTML renomeado para `.png` é recusado |
@@ -91,8 +107,8 @@ Da mais fraca à mais forte: "a gente usa X" → print de configuração → tre
 | 7.2.2 | Token de sessão gerado, não chave fixa | 4.2 | dois logins, dois tokens |
 | 7.2.3 | Token de referência com 128 bits aleatórios | 4.2 | trecho que gera, ou o provedor |
 | 7.2.4 | Token novo a cada login | 4.2 | token antes e depois |
-| 7.4.1 | Sessão encerrada não serve mais | 4.2 | repetir a requisição depois do logout; com JWT, por quanto tempo ainda vale |
-| 7.4.2 | Conta desativada derruba as sessões | 4.2 | desativar e repetir a requisição |
+| 7.4.1 | Sessão encerrada não serve mais | 4.2 | repetir a requisição depois do logout: 401. Se o JWT ainda passa até vencer, é **não atende**; a lacuna diz o que reduz o risco (JWT curto, `getUser` ou conferência da sessão nas rotas que importam, 4.2) |
+| 7.4.2 | Conta desativada derruba as sessões | 4.2 | desativar e repetir: recusado na hora; aceito até o `exp` é **não atende** |
 | 8.1.1 | Documento: quem pode o quê | 5.1 | `matriz.md` |
 | 8.2.1 | Função só com permissão explícita | 5.1 | atendente chamando ação de dono é recusado |
 | 8.2.2 | Dado só com permissão explícita | 5.1 | dois tenants, por rota e por tabela, nas duas portas |
@@ -121,7 +137,7 @@ Da mais fraca à mais forte: "a gente usa X" → print de configuração → tre
 
 ## Por onde começar o nível 2
 
-São 183. Quando o L1 estiver fechado, esta é a ordem que mais rende num SaaS com vários clientes:
+São 183, além dos 70 do L1. Quando o L1 estiver fechado, esta é a ordem que mais rende num SaaS com vários clientes:
 
 1. Isolamento e privilégio: 8.4.1 (5.4), 8.1.2 e 8.2.3 (5.1 e 7.1), 13.2.2 (5.2).
 2. Conta: 6.3.3, MFA (4.5); 7.1.1 e 7.3.x, prazos de sessão (4.2); 7.5.1, reautenticar antes de mudar email (4.2 e 4.6).

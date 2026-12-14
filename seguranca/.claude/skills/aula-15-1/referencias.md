@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Esta aula costura as outras, então quase toda ferramenta já teve a sua referência na aula dela (gitleaks na 8.1, osv-scanner na 8.3, Semgrep na 8.4, zizmor na 8.6, ZAP na 6.6). Aqui entram o processo e o caso. Tudo em inglês. Todas as URLs foram conferidas em 13/12/2026. Antes de citar número de versão corrigida do React ou do Next.js, abra a página: elas são atualizadas.
+Esta aula costura as outras, então quase toda ferramenta já teve a sua referência na aula dela (gitleaks na 8.1, osv-scanner na 8.3, Semgrep na 8.4, zizmor na 8.6, ZAP na 6.6). Aqui entram o processo e o caso. Tudo em inglês, menos os dois vídeos do Código Fonte TV. Todas as URLs foram conferidas em 14/12/2026. Antes de citar número de versão corrigida do React ou do Next.js, abra a página: elas são atualizadas.
 
 ## Citadas
 
@@ -22,7 +22,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **NIST, *SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models*** — NIST, jul. 2024 · ~5 min de leitura (a página e o resumo)
   https://csrc.nist.gov/pubs/sp/800/218/a/final
-  O complemento para quem produz modelo. Bom para mostrar a divisão: quem só chama a API quase não aparece nele.
+  O complemento de IA. A seção "Audience" separa quem produz o modelo, quem produz um sistema que o usa (o aluno) e quem compra. Muito é de treino; para ele, veja a PW.5.1 (cuidar do que entra e do que sai do modelo) e a RV.1 (vigiar as entradas e saídas).
 
 - **OWASP, *SAMM: The Model*** — OWASP Software Assurance Maturity Model · ~8 min de leitura
   https://owaspsamm.org/model/
@@ -50,7 +50,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Claude Code Docs, *How Claude remembers your project*** — code.claude.com · ~8 min de leitura
   https://code.claude.com/docs/en/memory
-  Como o `CLAUDE.md` é carregado e como escrever instrução que o agente segue; confirma que ele é contexto, e não regra imposta.
+  Como o `CLAUDE.md` é carregado e como escrever instrução "concreta o bastante para ser verificada"; confirma que ele é contexto, e não regra imposta.
+
+- **Claude Code Docs, *Commands*, linha do `/security-review`** — code.claude.com · consulta de 1 min
+  https://code.claude.com/docs/en/commands
+  O que o comando compara: o branch atual contra o ramo padrão do `origin`. Sem `origin`, ele não roda.
 
 **marco `vulnerabilidades`**
 
@@ -65,6 +69,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **GitHub Docs, *Dependabot options reference*, seção "cooldown"** — GitHub · ~4 min de leitura (a seção)
   https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
   O padrão de três dias de espera, como mudar, e a frase que importa: vale só para atualização de versão, não para a de segurança.
+
+- **GitHub Docs, *Adding a security policy to your repository*** — GitHub · ~3 min de leitura
+  https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy
+  Onde pôr o `SECURITY.md` para o GitHub mostrá-lo a quem vai relatar uma falha. É o canal, em um arquivo.
 
 **Caso real**
 
@@ -82,21 +90,41 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Next.js, *Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used* (GHSA-2464-fhr4-w9xw)** — GitHub Security Advisories, 14/10/2026 · ~2 min de leitura
   https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw
-  Prova de que o dia volta, e desta vez a falha está numa dependência da dependência: quem só olha o próprio `package.json` não a vê.
+  Prova de que o dia volta. Neste aviso a falha está no `sharp`, uma dependência da dependência: quem só olha o próprio `package.json` não a vê, e `npm ls sharp` mostra.
+
+- **Next.js, *Security Advisories*** — GitHub · consulta de 2 min
+  https://github.com/vercel/next.js/security/advisories
+  A lista toda, com severidade e data. Filtre pelas críticas: são cinco de execução remota entre 25/08 e 14/10/2026. É a fonte: notícia e post chegam depois dela.
+
+- **Next.js, *Upcoming Next.js December Security Release*** — nextjs.org, 01/12/2026 · ~1 min de leitura
+  https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026
+  O aviso com data marcada: a versão de 15/12/2026, com oito falhas altas. Se a data já passou, abra com ele a nota da versão que saiu.
 
 ## Sugeridas
 
 Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao marco; longo, um só, no fechamento.
 
+**marco `pipeline`**
+
+- **Código Fonte TV, *Pipeline (CD/CI) // Dicionário do Programador*** — YouTube, em português, nov. 2019 · 7 min 22 s no total, trecho de 2 min 30 s, de 0:58 a 3:23
+  https://www.youtube.com/watch?v=AZtTd3pFVTY&t=58&hl=en&persist_hl=1
+  O capítulo "O que é Pipeline?", para quem nunca montou um. Ofereça só se a palavra for nova para ele; quem fez a 8.6 pode pular.
+
 **marco `template-seguro`**
 
 - **Tanya Janca, *Threat Modeling Developer Behaviour: The Psychology of Bad Code*** — YouTube, canal OWASP Foundation, dez. 2025 · 46 min 19 s no total, trecho de 3 min, de 10:00 a 13:00
-  https://www.youtube.com/watch?v=7wuakh21VVk&hl=en&persist_hl=1&t=600
+  https://www.youtube.com/watch?v=7wuakh21VVk&t=600&hl=en&persist_hl=1
   Padrão seguro contra intenção segura: por que "vou lembrar de usar consulta parametrizada" falha e "a biblioteca não deixa fazer de outro jeito" funciona.
 
 Ofereça depois da previsão do marco. Se ele gostar, o trecho de 19:30 a 22:00 fala do código feito com IA e do viés de automação.
 
 **fechamento**
+
+Um dos dois, conforme o aluno.
+
+- **Código Fonte TV, *DevSecOps (Segurança no Ciclo de Desenvolvimento de Software) // Dicionário do Programador*** — YouTube, em português, set. 2022 · 13 min 25 s
+  https://www.youtube.com/watch?v=CCp30BD9uRo&hl=en&persist_hl=1
+  A ideia da aula, trazer a segurança para mais cedo no ciclo, explicada para quem está começando. Tem patrocínio de fornecedor; a explicação do conceito não depende dele.
 
 - **Semgrep, *Common Vulnerabilities in GitHub Actions - And How to Protect Against Them*** — YouTube, canal Semgrep, jun. 2025 · 42 min 26 s
   https://www.youtube.com/watch?v=MpTqyYyvHk0&hl=en&persist_hl=1
