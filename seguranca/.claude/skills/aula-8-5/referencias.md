@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Tudo aqui é em inglês. O guia de revisão de código da OWASP é de 2017 e conceitual: use-o pelo método (o que a revisão de segurança pergunta), não pelos exemplos de Java e .NET. A fonte prática do stack do aluno é a seção de auditoria da doc do Next.js. E a doc do Next.js 16 renomeou `middleware` para `proxy`: se ele tem um projeto antigo, o arquivo ainda se chama `middleware.ts`, e é o mesmo lugar.
+Tudo aqui é em inglês. O guia de revisão de código da OWASP é de 2017 e conceitual: use-o pelo método (o que a revisão de segurança pergunta), não pelos exemplos de Java e .NET. A fonte prática do stack do aluno é a seção de auditoria da doc do Next.js. E a doc do Next.js 16 renomeou `middleware` para `proxy`: se ele tem um projeto antigo, o arquivo ainda se chama `middleware.ts`, e é o mesmo lugar. Os comandos da aula (`grep`, `git diff`, `git log -S`, o Semgrep com `-e`) foram executados em dezembro de 2026.
 
 ## Citadas
 
@@ -24,7 +24,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Next.js Docs, *How to think about data security*, seção "Auditing"** — nextjs.org · ~3 min (a seção)
   https://nextjs.org/docs/app/guides/data-security
-  A lista de auditoria do próprio framework: camada de acesso a dados, arquivos `"use client"` e `"use server"`, parâmetros entre colchetes, `proxy.ts` e `route.ts`.
+  A lista de auditoria do próprio framework: camada de acesso a dados, arquivos `"use client"` e `"use server"`, pastas com colchetes ("são entrada do usuário"), `proxy.ts` e `route.ts`.
 
 - **Next.js Docs, *proxy.js*** — nextjs.org · ~2 min na nota do topo
   https://nextjs.org/docs/app/api-reference/file-conventions/proxy
@@ -44,7 +44,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Trail of Bits, *Testing Handbook*** — trailofbits.com · ~5 min na página; os capítulos são longos
   https://trailofbits.com/guides/testing-handbook/
-  O guia de ferramentas que a Trail of Bits usa em auditorias reais (CC BY 4.0): a ferramenta como apoio da hipótese, configurada para o projeto.
+  O guia das ferramentas que a Trail of Bits usa em auditorias reais (CC BY 4.0): como configurar Semgrep, CodeQL e Burp para um projeto, e uma metodologia repetível para aplicação web. "Hipótese antes da ferramenta" é o método desta aula, não uma citação do guia.
 
 - **Trail of Bits, *Testing Handbook*, capítulo CodeQL** — appsec.guide · ~15 min no "Installation and first steps"
   https://appsec.guide/docs/static-analysis/codeql/
@@ -62,4 +62,12 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 ## Sugeridas
 
-Não há sugerida separada: a leitura longa do fim da semana é a pesquisa do zhero e do inzo_, no caso real. Ofereça-a inteira no fechamento, como exemplo do método da aula em texto corrido (hipótese, leitura do código do framework, prova mínima).
+**marco `fonte-ao-sink`**
+
+- **LiveOverflow, *Sources and Sinks - Code Review Basics*** — YouTube, LiveOverflow · 7:52
+  https://www.youtube.com/watch?v=ZaOtY4i5w_U&hl=en&persist_hl=1
+  O básico de fonte e destino na revisão de código, explicado para quem está começando. É de 2018 e vale pelo raciocínio. Um pouco longo para o meio da aula: ofereça depois do exemplo do comprovante, ou no fechamento.
+
+**fechamento**
+
+A leitura longa do fim da semana é a pesquisa do zhero e do inzo_, no caso real. Ofereça-a inteira no fechamento, como exemplo do método da aula em texto corrido (hipótese, leitura do código do framework, prova mínima).

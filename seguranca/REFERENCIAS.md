@@ -2772,6 +2772,12 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 ### 7.4 Webhooks
 
+**Sugerida**
+
+- **Jornada de Dados, Luciano Vasconcelos, *O que é um Webhook?*** — YouTube, em português · 3:25
+  https://www.youtube.com/watch?v=ku1EofYmRXU&hl=en&persist_hl=1
+  Para quem nunca viu um webhook: a diferença entre perguntar toda hora e ser avisado. É sobre o que é, não sobre como proteger.
+
 **Citadas na aula**
 
 - **Stripe, *Receive Stripe events in your webhook endpoint*** — docs.stripe.com · ~15 min de leitura
@@ -2782,9 +2788,13 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.stripe.com/events/manage-webhook-endpoints
   A frase da aula na voz do provedor: sem verificação, um atacante manda eventos falsos que liberam pedido e acesso. Tem também a rotação de segredo com sobreposição de até 7 dias e a seção de erros de verificação causados por corpo modificado.
 
+- **OWASP Cheat Sheet Series, *Webhook Security Cheat Sheet*** — cheatsheetseries.owasp.org · ~12 min de leitura
+  https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html
+  A aula inteira em forma de lista, dos dois lados (quem recebe e quem envia). A tabela "Threat Model Summary", no começo, liga cada ataque à defesa.
+
 - **Standard Webhooks, especificação** — standard-webhooks, GitHub
   https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md
-  A especificação neutra: `webhook-id`, `webhook-timestamp`, `webhook-signature`, conteúdo assinado `id.timestamp.corpo`, prefixo `whsec_`, simétrica `v1` e assimétrica `v2a` (Ed25519), rotação por várias assinaturas.
+  A especificação neutra: `webhook-id`, `webhook-timestamp`, `webhook-signature`, conteúdo assinado `id.timestamp.corpo`, prefixo `whsec_` (o que vem depois é base64), rotação por várias assinaturas. Na assimétrica, a `v2a`, o ID do endpoint entra na frente do conteúdo assinado.
 
 - **Standard Webhooks** — standardwebhooks.com
   https://www.standardwebhooks.com/
@@ -2792,11 +2802,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **GitHub Docs, *Validating webhook deliveries*** — docs.github.com · ~6 min de leitura
   https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
-  Outro formato real: HMAC do corpo em `X-Hub-Signature-256`, com `sha256=` na frente, e o aviso para nunca usar `==`.
+  Outro formato real: HMAC só do corpo em `X-Hub-Signature-256`, com `sha256=` na frente, e o aviso para nunca usar `==`. Traz um valor de teste pronto, para conferir se o seu código calcula certo.
 
 - **Mercado Pago, SDK Node.js, `src/utils/webhook/index.ts`** — mercadopago, GitHub
   https://github.com/mercadopago/sdk-nodejs/blob/master/src/utils/webhook/index.ts
-  O validador oficial mostra o que é assinado: um manifesto com `id`, `request-id` e `ts`, não o corpo. É a prova de que "verifiquei a assinatura" não quer dizer "posso confiar no corpo".
+  O validador oficial mostra o que é assinado: um manifesto com `id`, `request-id` e `ts`, não o corpo. É a prova de que "verifiquei a assinatura" não quer dizer "posso confiar no corpo". A checagem de horário só acontece se você passar `toleranceSeconds`.
 
 - **Mercado Pago Developers, *Webhooks*** — mercadopago.com.br, em português · ~10 min de leitura
   https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/resources/notifications/webhooks
@@ -2810,6 +2820,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://textbook.cs161.org/crypto/macs.html
   Revisão da 3.1: o que um MAC garante, o que não garante, e por que HMAC.
 
+- **Supabase, *Database functions*, seção "Function privileges"** — supabase.com, docs · ~2 min de leitura (a seção)
+  https://supabase.com/docs/guides/database/functions
+  Por que a função do exemplo termina com `revoke`: por padrão, qualquer papel pode executar uma função, inclusive o `anon`.
+
 - **Standard Webhooks, especificação, seções de entrega e SSRF** — standard-webhooks, GitHub
   https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md
   Para quem envia: 3xx é falha, timeout de 15 a 30 s, 410 desliga o endpoint, retry com backoff e jitter, e SSRF com proxy que filtra IP interno e workers numa sub-rede isolada.
@@ -2818,6 +2832,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
   Revisão da 6.3 aplicada à URL que o cliente cadastra.
 
+- **ipaddr.js** — whitequark, GitHub · consulta rápida
+  https://github.com/whitequark/ipaddr.js
+  A biblioteca do exemplo: `process()` desfaz o IPv4 escondido dentro de IPv6 e `range()` diz se o endereço é público (`unicast`), privado, loopback ou link-local.
+
+- **Stripe, *Smokescreen*** — stripe, GitHub · ~5 min de leitura
+  https://github.com/stripe/smokescreen
+  O proxy de saída que a Stripe usa para isto: recebe o pedido, confere o IP e só deixa passar o que é público.
+
 - **Next.js, *route.js*** — nextjs.org, docs
   https://nextjs.org/docs/app/api-reference/file-conventions/route
   O Route Handler e o objeto `Request`: `request.text()` dá o corpo cru antes de qualquer parse.
@@ -2825,6 +2847,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 7.5 Automações no-code: n8n, Make e Zapier como superfície
 
 **Sugerida**
+
+- **Roger Mattos, *Como Proteger Webhooks no n8n: Basic Auth, Header e JWT em 10 Min!*** — YouTube, em português · 10:07
+  https://www.youtube.com/watch?v=MkqoSo8UGYs&hl=en&persist_hl=1
+  As opções de autenticação do nó Webhook na tela, testadas com o Postman. Para quem nunca abriu o n8n.
+
+- **Low Level, *WTF dude..*** — YouTube · 12:46
+  https://www.youtube.com/watch?v=UlZjPsTWg-U&hl=en&persist_hl=1
+  As falhas do n8n daquele começo de ano, explicadas por quem lê código; o Ni8mare está no trecho "File upload vulnerability", a partir de 9:11. O título não ajuda, o conteúdo sim. Tem um bloco de patrocínio de 3:49 a 5:20.
 
 - **Cyera Research, *Ni8mare: Unauthenticated Remote Code Execution in n8n (CVE-2026-21858)*, texto inteiro** — Dor Attias, cyera.com, 07/01/2026 · ~15 min de leitura
   https://www.cyera.com/research/ni8mare-unauthenticated-remote-code-execution-in-n8n-cve-2026-21858
@@ -2848,6 +2878,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html
   A frase do marco: um endpoint de webhook é um handler de POST público e sem autenticação até você acrescentar a autenticação; a tabela liga cada ameaça ao controle, e boa parte já é da 7.4.
 
+- **n8n, código do nó Webhook, `description.ts`, versão 3.5.7** — n8n-io, GitHub · consulta rápida
+  https://github.com/n8n-io/n8n/blob/n8n%403.5.7/packages/nodes-base/nodes/Webhook/description.ts
+  O padrão `default: 'none'` e, logo acima, a instrução para a IA que monta fluxos: deixar "none" e só autenticar quando o usuário pedir.
+
+- **n8n Docs, *Security audit*** — docs.n8n.io · ~3 min de leitura
+  https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/run-security-audits
+  O comando `n8n audit`, que lista webhooks sem proteção, credenciais sem uso e nós de risco.
+
 - **GitHub Advisory Database, *GHSA-v4pr-fm98-w9pg / CVE-2026-21858: n8n Vulnerable to Unauthenticated File Access via Improper Webhook Request Handling*** — github.com, 07/01/2026 · ~2 min de leitura
   https://github.com/advisories/GHSA-v4pr-fm98-w9pg
   O aviso oficial: crítico, CVSS 10, versões ≥ 1.65.0 e < 1.121.0, sem contorno oficial; a mitigação temporária é restringir ou desligar webhooks e formulários públicos até atualizar.
@@ -2859,6 +2897,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **n8n, *Security advisories* do repositório `n8n-io/n8n`** — github.com · lista, consulta rápida
   https://github.com/n8n-io/n8n/security/advisories
   A fonte de aviso que o processo de patch do aluno assina.
+
+- **n8n Docs, *Update n8n*** — docs.n8n.io · ~5 min de leitura
+  https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/update-n8n
+  Atualizar pelo menos uma vez por mês, testar antes, fixar a tag, e por que voltar de versão não desfaz as migrações do banco.
+
+- **n8n Docs, *Configure webhook URLs with reverse proxy*** — docs.n8n.io · ~3 min de leitura
+  https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy
+  Por que o `compose.yaml` da aula define `N8N_WEBHOOK_URL` (o nome antigo, `WEBHOOK_URL`, está em desuso) e `N8N_PROXY_HOPS`.
 
 - **n8n Docs, *Export and import*, aviso "Sharing credentials"** — docs.n8n.io · ~1 min de leitura (o aviso)
   https://docs.n8n.io/build/manage-workflows/export-and-import
@@ -2876,6 +2922,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.n8n.io/build/integrate-ai/ai-examples/use-ai-for-parameters
   Como o modelo preenche os parâmetros de uma ferramenta do AI Agent: é o mecanismo exato pelo qual o texto do lead acaba escolhendo o destinatário do email.
 
+- **n8n Docs, *Human-in-the-loop for tools*** — docs.n8n.io · ~4 min de leitura
+  https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools
+  Como exigir aprovação de uma pessoa antes de o agente usar uma ferramenta: a saída para quando a ferramenta de envio precisa existir.
+
 - **n8n Docs, *Enable SSRF protection*** — docs.n8n.io · ~3 min de leitura
   https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection
   A proteção que valida as requisições de saída dos nós (inclusive redirecionamento e resolução de DNS), ligada por `N8N_SSRF_PROTECTION_ENABLED=true`.
@@ -2883,6 +2933,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 7.6 Lógica de negócio e pagamentos
 
 **Sugerida**
+
+- **Rana Khalil, *Business Logic Vulnerabilities | Complete Guide*** — YouTube, em inglês · 18:57, trecho de 2:10 a 13:05
+  https://www.youtube.com/watch?v=HLS2-kGHupU&t=130s&hl=en&persist_hl=1
+  O que é falha de lógica e os tipos mais comuns, do zero, por quem ensina os labs da PortSwigger um a um. São 11 minutos; diga o corte em voz alta.
 
 - **cr0hn/vulnerable-node, *Lab 06: Price tampering at checkout*** — GitHub, documento do lab · ~3 min de leitura
   https://github.com/cr0hn/vulnerable-node/blob/master/docs/labs/06-price-tamper-checkout.md
@@ -2898,6 +2952,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-insufficient-workflow-validation
   A etapa pulada em forma pura: a confirmação do pedido é alcançável sem passar pelo pagamento.
 
+- **PortSwigger Web Security Academy, *Examples of business logic vulnerabilities*** — portswigger.net · ~10 min de leitura
+  https://portswigger.net/web-security/logic-flaws/examples
+  As suposições erradas mais comuns, uma por uma. Daqui saem o segundo fator que se pula (marco `maquina-de-estados`) e o desconto que fica depois de tirar os itens (marco `numeros`).
+
 - **PortSwigger Web Security Academy, *Lab: High-level logic vulnerability*** — portswigger.net · lab, ~10 min
   https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-high-level
   Quantidade negativa no carrinho compensando o item caro: é a pergunta do marco, com o total positivo e um item negativo.
@@ -2906,9 +2964,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-low-level
   O estouro de inteiro que vira preço negativo; mais trabalhoso, vale para quem quer ver o limite do tipo virar falha de negócio.
 
+- **PostgreSQL, *Numeric Types*** — postgresql.org, documentação · ~5 min de leitura
+  https://www.postgresql.org/docs/current/datatype-numeric.html
+  Por que `numeric` é exato e ponto flutuante não é, com a recomendação de usar `numeric` para dinheiro.
+
 - **OWASP API Security Top 10 2023, *API6:2023 Unrestricted Access to Sensitive Business Flows*** — OWASP · ~5 min de leitura
   https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/
   O fluxo de negócio que a API expõe sem limite (compra, cadastro, reserva) e a pergunta "o que o negócio sofre se alguém usar isto em excesso?", que é como se escrevem os limites no total.
+
+- **PostgreSQL, *Visibility of Data Changes*** — postgresql.org, documentação · ~2 min de leitura
+  https://www.postgresql.org/docs/current/trigger-datachanges.html
+  Por que o gatilho por linha conta certo mesmo quando várias linhas chegam num comando só: ele enxerga as linhas já processadas do mesmo comando.
+
+- **PostgREST, *Tables and Views*, seção "Bulk Insert"** — docs.postgrest.org · ~2 min de leitura (a seção)
+  https://docs.postgrest.org/en/stable/references/api/tables_views.html
+  Uma lista JSON vira um único `INSERT`: é o pedido que fura a contagem feita dentro de uma policy.
 
 - **Stripe Docs, *Fulfill orders* (Checkout), seções "Webhooks are required for fulfillment" e a de evitar execuções repetidas** — docs.stripe.com · ~6 min de leitura (as duas seções)
   https://docs.stripe.com/checkout/fulfillment
@@ -2922,7 +2992,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.stripe.com/webhooks
   O webhook como fonte da verdade sobre o pagamento; a verificação em si foi da 7.4.
 
-- **OWASP Cheat Sheet Series, *Transaction Authorization Cheat Sheet*, princípio "What You See Is What You Sign" e as diretrizes 2.3, 2.5, 2.9 e 2.10** — cheatsheetseries.owasp.org · ~6 min de leitura (os trechos)
+- **Stripe Docs, *How disputes work*** — docs.stripe.com · ~6 min de leitura (a tabela do começo)
+  https://docs.stripe.com/disputes/how-disputes-work
+  O que é chargeback, o valor e a tarifa que saem do seu saldo, e os prazos: em geral até 120 dias para o cliente contestar.
+
+- **Eaton Works, *I'm Lovin' It: Exploiting McDonald's APIs to hijack deliveries and order food for a penny*** — eaton-works.com, 19/12/2024 · ~12 min de leitura
+  https://eaton-works.com/2024/12/19/mcdelivery-india-hack/
+  O caso real: os trechos "The big bite: Ordering anything for a penny" (o preço no carrinho e a assinatura que cobriu o preço falso) e "Timeline" (relato em 20/07/2024, correção conferida em 29/09/2024).
+
+- **OWASP Cheat Sheet Series, *Transaction Authorization Cheat Sheet*, princípio "What You See Is What You Sign" e as diretrizes 2.3, 2.4, 2.6, 2.9 e 2.10** — cheatsheetseries.owasp.org · ~6 min de leitura (os trechos)
   https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html
   O usuário confirma vendo os dados que importam (para onde e quanto); os dados de verificação nascem no servidor, as transições de estado são controladas, e a credencial de autorização vale uma operação e por tempo limitado.
 
@@ -2930,13 +3008,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Web Dev Cody, *This is why understanding database concurrency control is important*** — YouTube, 24/11/2023 · 9 min 5 s no total, trecho de 3 min 6 s, de 0:00 a 3:06
+  https://www.youtube.com/watch?v=wEsPL50Uiyo&hl=en&persist_hl=1
+  A linha do tempo com dois usuários e um banco, desenhada na tela, e a falha acontecendo num Route Handler do Next.js com cem requisições em paralelo. Em inglês, com muito desenho e código.
+
 - **James Kettle, *Smashing the State Machine: The True Potential of Web Race Conditions*** — Black Hat, YouTube, palestra da Black Hat USA 2023 · 38 min 11 s no total, trecho de 5 min 37 s, de 6:22 a 11:59 (capítulo "The single packet attack")
   https://www.youtube.com/watch?v=VzqG_-a8_Jo&t=382&hl=en&persist_hl=1
   O próprio autor mostrando o jitter, o last-byte sync e o pacote único, com os diagramas da pesquisa.
 
+- **Gabriel Henzel, *PENSEC: Vulnerabilidades Web, Race Condition*** — GRIS-UFRJ, YouTube, 13/07/2026 · 9 min 56 s
+  https://www.youtube.com/watch?v=EjBib9ENsYQ&hl=en&persist_hl=1
+  A aula em dez minutos e em português: a janela desenhada, os usos (saque, cupom, carrinho), um código vulnerável atacado com o grupo em paralelo do Burp, a correção com a condição dentro do UPDATE e o mesmo ataque falhando depois.
+
 - **James Kettle, *Smashing the State Machine: The True Potential of Web Race Conditions*, palestra inteira** — Black Hat, YouTube, Black Hat USA 2023 · 38 min 11 s
   https://www.youtube.com/watch?v=VzqG_-a8_Jo&hl=en&persist_hl=1
-  Sub-estados, pacote único, metodologia, os casos (GitLab, Devise) e a demonstração ao vivo: a aula inteira contada por quem fez a pesquisa.
+  Sub-estados, pacote único, metodologia, os casos (GitLab, Devise) e a demonstração ao vivo, por quem fez a pesquisa.
 
 **Citadas na aula**
 
@@ -2956,6 +3042,18 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/web-security/race-conditions#detecting-and-exploiting-limit-overrun-race-conditions-with-burp-repeater
   Como o Burp escolhe a técnica (last-byte sync no HTTP/1, pacote único no HTTP/2) e por que mandar 20 a 30 requisições em vez de duas.
 
+- **Burp Suite documentation, *Sending grouped HTTP requests*, seção "Sending requests in parallel"** — portswigger.net · ~2 min de leitura (a seção)
+  https://portswigger.net/burp/documentation/desktop/tools/repeater/send-group#sending-requests-in-parallel
+  O botão da aula e do laboratório, com os requisitos do grupo. Vale para a edição gratuita.
+
+- **RyotaK, *Beyond the Limit: Expanding single-packet race condition with a first sequence sync*** — Flatt Security, 02/08/2024 · ~10 min de leitura
+  https://flatt.tech/research/posts/beyond-the-limit-expanding-single-packet-race-condition-with-first-sequence-sync/
+  Só para quem pediu mais: o limite de cerca de 1.500 bytes do método original e a extensão que levou 10.000 requisições em cerca de 166 ms.
+
+- **Kiril Urbonas, *Race conditions in serverless apps: double bookings, oversold stock and lost updates*** — blog da Prisma, 30/11/2026 · ~17 min de leitura
+  https://www.prisma.io/blog/race-conditions-in-serverless-apps
+  O texto mais didático da lista, e no stack dele: a linha do tempo da falha, por que serverless piora, e cada conserto no Postgres com o SQL ao lado. Se ele for ler só uma parte, "Fix 1" e "Fix 4". Os exemplos usam o ORM da Prisma; o que interessa é o SQL.
+
 - **PostgreSQL Documentation, *13.2. Transaction Isolation*, seção "Read Committed Isolation Level"** — postgresql.org, versão atual · ~6 min de leitura (a seção)
   https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED
   O parágrafo que sustenta o UPDATE condicional: a segunda transação espera a primeira e reavalia o `WHERE` sobre a versão atualizada da linha. A seção de SERIALIZABLE, logo abaixo, traz o `40001` e a obrigação de repetir.
@@ -2972,13 +3070,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/research/smashing-the-state-machine#methodology
   Prever, sondar, provar: que objetos têm controle de segurança, que rotas escrevem neles, como o estado é guardado, se a rota edita ou acrescenta, e a recomendação de usar o método mesmo com o código aberto.
 
+- **PortSwigger Web Security Academy, *Race conditions*, seção "Multi-endpoint race conditions"** — portswigger.net · ~3 min de leitura (a seção)
+  https://portswigger.net/web-security/race-conditions#multi-endpoint-race-conditions
+  O exemplo do carrinho: um item entra entre a conferência do pagamento e a confirmação do pedido.
+
 - **PortSwigger Web Security Academy, *Race conditions*, seção "Partial construction race conditions"** — portswigger.net · ~3 min de leitura (a seção)
   https://portswigger.net/web-security/race-conditions#partial-construction-race-conditions
   O objeto criado em duas instruções e o instante em que ele existe sem o campo que o protege: é a pergunta de aplicação do marco.
 
+- **James Kettle, *Smashing the state machine*, seção "Single-endpoint collisions"** — PortSwigger Research, 09/08/2023 · ~6 min de leitura (a seção)
+  https://portswigger.net/research/smashing-the-state-machine#single-endpoint
+  O caso do GitLab e da biblioteca Devise (CVE-2022-4037): duas trocas de email simultâneas, e o link de confirmação de um endereço chegando ao outro.
+
 - **Egor Homakov, *Hacking Starbucks for unlimited coffee*** — sakurity.com, 21/05/2015 · ~4 min de leitura
   https://sakurity.com/blog/2015/05/21/starbucks.html
-  A corrida na transferência entre cartões-presente, com as duas sessões, o pseudocódigo do ataque e a sexta tentativa que deu certo.
+  A corrida na transferência entre cartões-presente, com as duas sessões, o pseudocódigo do ataque e a sexta tentativa que deu certo. Os números da aula são os dele: três cartões de 5 dólares, duas transferências de 5 saindo de um cartão que tinha 5, e 20 dólares no fim.
 
 ## Módulo 8
 
@@ -3160,6 +3266,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Tanya Janca, *What is 'SlopSquatting'?*** — YouTube, SheHacksPurple · 1:00
+  https://www.youtube.com/watch?v=dvsXgAm3q7s&hl=en&persist_hl=1
+  A definição em um minuto, na voz de uma educadora de AppSec: cabe no meio da aula, logo depois da explicação.
+
+- **Semgrep, *How to write a rule using Semgrep*** — YouTube, semgrep · 4:26
+  https://www.youtube.com/watch?v=swD6oJxMqpE&hl=en&persist_hl=1
+  Os criadores da ferramenta mostrando como se escreve uma regra. É de 2020: se a tela do aluno for diferente, vale a doc. Bom antes do passo 3 do laboratório.
+
 - **Tanya Janca, *OWASP Top 10, Vibe Coding, and What Developers Miss*** — YouTube, The Secure Disclosure · 38:14
   https://www.youtube.com/watch?v=LSYkD-MKdmk&hl=en&persist_hl=1
   Uma educadora de AppSec conhecida discutindo o que o código gerado por IA deixa passar à luz do Top 10; conversa, não aula, para o fim da semana.
@@ -3172,7 +3286,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **arXiv 2406.10279 (a versão aberta do mesmo artigo)** — arxiv.org, revisão de 02/03/2025 · leitura longa
   https://arxiv.org/abs/2406.10279
-  Onde estão os números de repetição: 43% das invenções voltam em 10 de 10 pedidos, 58% voltam mais de uma vez, 81% são de um modelo só; e as mitigações testadas.
+  Onde estão os números de repetição: 43% das invenções voltam em 10 de 10 pedidos, 39% não voltam nenhuma vez, 58% voltam mais de uma vez, 81% são de um modelo só; e as mitigações testadas.
+
+- **OSV, *MAL-2025-48781: Malicious code in unused-imports (npm)*** — osv.dev, publicado em 27/10/2025 · ~2 min
+  https://osv.dev/vulnerability/MAL-2025-48781
+  O registro do pacote do exemplo: a instalação trazia um programa que roubava tokens de npm, de git e de CI. O `npm view unused-imports` mostra hoje o nome trancado pelo npm.
+
+- **Aikido, *What is Slopsquatting? The AI Package Hallucination Attack Already Happening*** — aikido.dev, 20/02/2026 · ~8 min de leitura
+  https://www.aikido.dev/blog/slopsquatting-ai-package-hallucination-attacks
+  O `unused-imports`, com a ressalva de que a intenção de quem escolheu o nome não se prova, e o `react-codeshift`, um nome inventado que se espalhou por 237 repositórios.
 
 - **Next.js Docs, *How to think about data security*, seção "Mutating Data"** — nextjs.org · ~8 min (a seção)
   https://nextjs.org/docs/app/guides/data-security
@@ -3190,6 +3312,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://appsec.guide/docs/static-analysis/semgrep/
   Como uma empresa de auditoria usa o Semgrep de verdade: quando ele serve, quando não, e como ligar no CI sem afogar o time em ruído.
 
+- **Semgrep Docs, *Taint analysis*** — semgrep.dev · ~10 min de leitura
+  https://semgrep.dev/docs/writing-rules/data-flow/taint-mode/overview
+  Fonte, destino e o alcance da análise: a regra do exemplo do marco é deste modo.
+
 - **Semgrep Docs, *Rule syntax*** — semgrep.dev · ~15 min de leitura; ~5 min em `pattern-inside`, `pattern-either` e `pattern-regex`
   https://semgrep.dev/docs/writing-rules/rule-syntax
   Os operadores que a regra do laboratório usa e como eles se combinam.
@@ -3204,6 +3330,12 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 ### 8.5 Revisar código como auditor
 
+**Sugerida**
+
+- **LiveOverflow, *Sources and Sinks - Code Review Basics*** — YouTube, LiveOverflow · 7:52
+  https://www.youtube.com/watch?v=ZaOtY4i5w_U&hl=en&persist_hl=1
+  O básico de fonte e destino na revisão de código, explicado para quem está começando. É de 2018 e vale pelo raciocínio. Um pouco longo para o meio da aula: ofereça depois do exemplo do comprovante, ou no fechamento.
+
 **Citadas na aula**
 
 - **OWASP Code Review Guide** — owasp.org, página do projeto (v2, 2017; CC BY-SA 4.0) · ~5 min na página; o PDF é longo
@@ -3216,7 +3348,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Next.js Docs, *How to think about data security*, seção "Auditing"** — nextjs.org · ~3 min (a seção)
   https://nextjs.org/docs/app/guides/data-security
-  A lista de auditoria do próprio framework: camada de acesso a dados, arquivos `"use client"` e `"use server"`, parâmetros entre colchetes, `proxy.ts` e `route.ts`.
+  A lista de auditoria do próprio framework: camada de acesso a dados, arquivos `"use client"` e `"use server"`, pastas com colchetes ("são entrada do usuário"), `proxy.ts` e `route.ts`.
 
 - **Next.js Docs, *proxy.js*** — nextjs.org · ~2 min na nota do topo
   https://nextjs.org/docs/app/api-reference/file-conventions/proxy
@@ -3232,7 +3364,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Trail of Bits, *Testing Handbook*** — trailofbits.com · ~5 min na página; os capítulos são longos
   https://trailofbits.com/guides/testing-handbook/
-  O guia de ferramentas que a Trail of Bits usa em auditorias reais (CC BY 4.0): a ferramenta como apoio da hipótese, configurada para o projeto.
+  O guia das ferramentas que a Trail of Bits usa em auditorias reais (CC BY 4.0): como configurar Semgrep, CodeQL e Burp para um projeto, e uma metodologia repetível para aplicação web. "Hipótese antes da ferramenta" é o método desta aula, não uma citação do guia.
 
 - **Trail of Bits, *Testing Handbook*, capítulo CodeQL** — appsec.guide · ~15 min no "Installation and first steps"
   https://appsec.guide/docs/static-analysis/codeql/
@@ -3242,9 +3374,13 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **anthonywritescode, *avoiding shell injection in github actions (intermediate)*** — YouTube, anthonywritescode · 4:17
+  https://www.youtube.com/watch?v=7w0Ns8C1shQ&hl=en&persist_hl=1
+  A mesma falha do marco, a injeção de shell num workflow, e como evitá-la, em quatro minutos. É de 2022 e o mecanismo não mudou. Curto o bastante para o meio da aula.
+
 - **GitHub Security Lab, *Keeping your GitHub Actions and workflows secure Part 1: Preventing pwn requests*** — securitylab.github.com · ~12 min de leitura
   https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
-  O texto clássico que nomeou a "pwn request" e explica por que checkout do PR dentro do `pull_request_target` é o erro. É anterior às mudanças de 2025 e 2026: leia pelo mecanismo.
+  O texto clássico que nomeou a "pwn request" e explica por que checkout do PR dentro do `pull_request_target` é o erro. É anterior às mudanças de 2025 e 2026: leia pelo mecanismo, e a Wiz (acima) pelo que ainda vale.
 
 - **DEF CON 32, *Grand Theft Actions: Abusing Self-Hosted GitHub Runners* (Adnan Khan e John Stawinski)** — YouTube, DEFCONConference · 44:23
   https://www.youtube.com/watch?v=5P7KatZBr_I&hl=en&persist_hl=1
@@ -3268,13 +3404,25 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://blog.github.com/changelog/2025-11-07-actions-pull_request_target-and-environment-branch-protections-changes/
   O workflow e o checkout padrão sempre do branch padrão, e o `GITHUB_REF` apontando para ele.
 
+- **GitHub Changelog, *Safer pull_request_target defaults for GitHub Actions checkout*** — 18/06/2026, atualizado em 15/07/2026 · ~4 min
+  https://blog.github.com/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/
+  O `actions/checkout` que recusa código de PR de fork, o que a recusa não cobre, a opção `allow-unsafe-pr-checkout` e a chegada às versões anteriores em 20/07/2026 (quem fixou SHA antigo fica de fora).
+
+- **Wiz, *The Pwn Request Reckoning: What Still Works Against GitHub Actions*** — wiz.io, 26/10/2026 · ~15 min de leitura
+  https://www.wiz.io/blog/github-actions-security-pwn-request-reckoning
+  A lista do que continua aberto depois das mudanças de 2026, com um exemplo de cada: SHA antigo do checkout, `gh pr checkout`, `issue_comment`, artefato envenenado e a aprovação que não vale para o `pull_request_target`.
+
 - **GitHub Changelog, *pull_request_target blocked by default December 2*** — 02/11/2026 · ~3 min
   https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/
   O bloqueio por padrão em repositório público (Free, Team, Enterprise Cloud), a exceção por política de eventos, o modo de avaliação e o que não é afetado (privado, interno, Enterprise Server).
 
+- **GitHub Changelog, *pull_request_target enforcement begins December 2*** — 02/12/2026 · ~1 min
+  https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/
+  A confirmação, no dia em que o bloqueio começou: privado e interno ficam de fora, e a liberação pode valer só para arquivos específicos.
+
 - **GitHub Docs, *Control workflow execution*** — docs.github.com · ~8 min de leitura
   https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution
-  Onde fica a política de eventos (Settings, Actions, Policies), o modo Evaluate e o Policy insights: o passo 4 do laboratório.
+  Onde fica a política de eventos (Settings, Actions, Policies), o modo Evaluate e o Policy insights: o passo 4 do laboratório. Na mesma página está a política "Require lockfile".
 
 - **GitHub Docs, *Workflow dependency lockfiles*** — docs.github.com · ~8 min de leitura
   https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles
@@ -3290,11 +3438,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **npm Docs, *Trusted publishing for npm packages*** — docs.npmjs.com · ~10 min de leitura
   https://docs.npmjs.com/trusted-publishers
-  OIDC no lugar do token, os provedores aceitos, as versões mínimas (npm 11.5.1, Node 22.14.0), a proveniência automática no GitHub e no GitLab e a opção de proibir tokens depois.
+  OIDC no lugar do token, os provedores aceitos, as versões mínimas (npm 11.5.1, Node 22.14.0), o prazo de 2 dias para a primeira publicação, a proveniência automática no GitHub e no GitLab (não de repositório privado), o `npm stage publish` como padrão das configurações novas e a opção de proibir tokens depois.
+
+- **npm Docs, *Staged publishing for npm packages*** — docs.npmjs.com · ~5 min
+  https://docs.npmjs.com/staged-publishing
+  A área de espera: o CI envia a versão e uma pessoa aprova com 2FA antes de ela ficar pública. Pede npm 11.15.0.
 
 - **npm Docs, *Generating provenance statements*** — docs.npmjs.com · ~6 min
   https://docs.npmjs.com/generating-provenance-statements
-  O que a proveniência declara (repositório, commit, workflow) e como aparece para quem instala.
+  O que a proveniência declara (repositório, commit, workflow), como aparece para quem instala e o papel do Sigstore na assinatura.
 
 - **SLSA, *SLSA specification* v1.2** — slsa.dev · ~10 min no nível Build
   https://slsa.dev/spec/v1.2/
