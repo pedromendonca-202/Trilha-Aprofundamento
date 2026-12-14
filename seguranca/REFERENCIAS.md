@@ -4520,6 +4520,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Descomplicando Cloud, *AWS IAM, o que é, parte 1*** — YouTube, 03/05/2025, em português · trecho de 3 min, do início a 3:02 (7 min 9 s no total)
+  https://www.youtube.com/watch?v=_9bxJdj10lc&hl=en&persist_hl=1
+  Para quem nunca abriu a AWS: usuário, grupo, papel e política com a analogia do acesso a um prédio. Corte em 3:02; o resto explica como a AWS avalia políticas que se contradizem, e serve para quem quiser mais.
+
+- **Digital Cloud Training, *Overview of Users, Groups, Roles and Policies*** — YouTube, 09/11/2020 · trecho de 2 min 47 s, de 4:52 ao fim (7 min 39 s no total)
+  https://www.youtube.com/watch?v=PjKvwxTTSUk&t=292s&hl=en&persist_hl=1
+  Em inglês, só o pedaço de papéis e do documento de política, para quem travou na diferença entre usuário e papel.
+
 - **Scott Piper em entrevista, *The Complexities, Configurations, and Challenges in Cloud Security*, ASW #304** — YouTube, canal Security Weekly, 22/10/2024 · 38 min 52 s
   https://www.youtube.com/watch?v=ehK7A0c629g&hl=en&persist_hl=1
   O autor do flAWS sobre separar contas, sobre por que credencial de longa duração continua sendo o problema, e sobre apertar a configuração aos poucos em vez de tudo de uma vez.
@@ -4542,6 +4550,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.railway.com/networking/private-networking
   Os nomes `*.railway.internal` e o isolamento por ambiente: é por aqui que banco e worker conversam, sem domínio público.
 
+- **Supabase, *Database Backups*** — Supabase Docs · ~4 min de leitura
+  https://supabase.com/docs/guides/platform/backups
+  O que cada plano guarda e por quantos dias, o conselho de exportar por conta própria no plano gratuito, e o aviso de que a cópia do banco não traz os arquivos do Storage.
+
+- **Railway, *TCP Proxy*** — Railway Docs · ~2 min de leitura
+  https://docs.railway.com/networking/tcp-proxy
+  O outro jeito de um serviço do Railway ficar público, além do domínio: é o usado para expor banco de dados. Confira se o seu tem um ligado.
+
 - **AWS, *Security best practices in IAM*** — IAM User Guide · ~10 min de leitura
   https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
   A lista curta que a aula segue: gente por federação, carga de trabalho por papel, MFA, menor privilégio, condições, e apagar o que não se usa.
@@ -4554,6 +4570,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/
   O catálogo das permissões que viram escada: `iam:CreateAccessKey`, `iam:AttachUserPolicy`, `iam:PassRole` com EC2 ou Lambda. Serve de lista de alarme ao ler uma política.
 
+- **Vercel, *OpenID Connect (OIDC) Federation*** — Vercel Docs · ~5 min de leitura
+  https://vercel.com/docs/oidc
+  O mesmo truque do CI para o app publicado: a Vercel emite um token curto, e AWS, Google Cloud ou Azure o trocam por credencial temporária, sem chave guardada em variável.
+
 - **AWS, *Blocking public access to your Amazon S3 storage*** — Amazon S3 User Guide · ~10 min de leitura
   https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
   Bucket novo nasce bloqueado, e entre conta e bucket vale sempre a configuração mais restritiva.
@@ -4562,13 +4582,25 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/storage/buckets/fundamentals
   Bucket é privado por padrão; no público, o Storage pula o controle de acesso ao servir o arquivo, e qualquer um com a URL baixa.
 
+- **AWS, *Access control list (ACL) overview*, seção "Authenticated Users group"** — Amazon S3 User Guide · 2 min (a seção)
+  https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html
+  O aviso da própria AWS: esse grupo é qualquer usuário autenticado da AWS no mundo. E, no alto da página, que hoje as ACLs nascem desligadas.
+
+- **Supabase, *Serving assets from Storage*, seção "Revoke signed URLs"** — Supabase Docs · ~2 min de leitura
+  https://supabase.com/docs/guides/storage/serving/downloads
+  O `createSignedUrl` e a frase que justifica a validade curta: não se revoga um link assinado sozinho; apaga-se, move-se ou renomeia-se o arquivo, ou troca-se a chave de assinatura.
+
+- **Microsoft, *Create an account SAS*** — Microsoft Learn · consulta
+  https://learn.microsoft.com/en-us/rest/api/storageservices/create-account-sas
+  O significado de cada pedaço do link do Azure (`srt`, `sp`, `se`), para quem quiser decodificar o exemplo da aula.
+
 - **AWS, *Use the Instance Metadata Service to access instance metadata*** — Amazon EC2 User Guide · ~10 min de leitura
   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
   O `PUT` que gera o token, o cabeçalho que o leva e a recusa do `PUT` com `X-Forwarded-For`. A 6.3 já citou esta página; aqui, leia pelo lado de quem configura a VM.
 
 - **AWS, *Configure the Instance Metadata Service options*** — Amazon EC2 User Guide · ~8 min de leitura
   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html
-  O limite de saltos, de 1 a 64, com a recomendação de 2 para ambiente de contêiner, e qual configuração vence entre conta, imagem e lançamento. É a fonte da pergunta de previsão.
+  O limite de saltos, de 1 a 64, o valor 2 que vem com a imagem marcada `imds-support v2.0`, e qual configuração vence entre lançamento, conta e imagem. É a fonte da pergunta de previsão.
 
 - **prowler-cloud/prowler** — GitHub, licença Apache-2.0 · ~5 min no README
   https://github.com/prowler-cloud/prowler
@@ -4594,6 +4626,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **David Malan, *CS50 Cybersecurity, Lecture 2: Securing Systems*, capítulo "Ports"** — YouTube, canal CS50, 01/10/2023 · trecho de 7 min 45 s, de 43:48 a 51:33
+  https://www.youtube.com/watch?v=9phdZjF8qOk&t=2628s&hl=en&persist_hl=1
+  O que é uma porta, do zero, para quem nunca pensou no número depois dos dois-pontos. Passa um pouco do relógio: ofereça só a quem travou no conceito.
+
 - **David Malan, *CS50 Cybersecurity, Lecture 2: Securing Systems*, capítulo "SSH"** — YouTube, canal CS50, 01/10/2023 · trecho de 2 min 37 s, de 41:11 a 43:48
   https://www.youtube.com/watch?v=9phdZjF8qOk&t=2471s&hl=en&persist_hl=1
   Para quem nunca entrou num servidor por linha de comando: o que é o SSH e para que serve, antes de falar em endurecer. Corte em 43:48; quem quiser portas segue até 51:33.
@@ -4616,14 +4652,6 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://man.openbsd.org/sshd_config
   A referência de cada diretiva citada, com o padrão dela. Abra para conferir, não para ler inteira.
 
-- **jtesta/ssh-audit** — GitHub, licença MIT · ~4 min no README
-  https://github.com/jtesta/ssh-audit
-  A ferramenta do laboratório, sucessora mantida do projeto original: lista os algoritmos que o servidor oferece e marca os fracos.
-
-- **Positron Security, *SSH Hardening Guides*** — ssh-audit.com · ~3 min por sistema
-  https://www.ssh-audit.com/hardening_guides.html
-  O conserto pronto por versão de sistema, dos mesmos autores. Copie para a VM e leia cada linha antes de aplicar.
-
 - **Ubuntu, *Automatic updates*** — Ubuntu Server documentation · ~5 min de leitura
   https://documentation.ubuntu.com/server/how-to/software/automatic-updates/
   O `unattended-upgrades` vem instalado e ligado; a página mostra onde se escolhe de quais origens ele atualiza e se ele reinicia.
@@ -4636,13 +4664,9 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.docker.com/engine/install/linux-postinstall/
   A fonte da frase "estar no grupo `docker` é ser root".
 
-- **CISOfy/lynis** — GitHub, licença GPL-3.0 · ~3 min no README
-  https://github.com/CISOfy/lynis
-  A auditoria do antes e depois; roda dentro da máquina e não manda nada para fora.
-
-- **dev-sec/ansible-collection-hardening** — GitHub, licença Apache-2.0 · ~5 min
-  https://github.com/dev-sec/ansible-collection-hardening
-  Sirva como lista de conferência comentada, não como script para rodar às cegas.
+- **Ubuntu, *Firewall*** — Ubuntu Server documentation · ~4 min na parte do ufw
+  https://ubuntu.com/server/docs/how-to/security/firewalls/
+  Os comandos do ufw na fonte, inclusive o que libera o SSH só para um endereço ou uma rede.
 
 - **Docker, *Packet filtering and firewalls*, seção "Docker and ufw"** — Docker Docs · 1 min (a seção)
   https://docs.docker.com/engine/network/packet-filtering-firewalls/
@@ -4656,6 +4680,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
   O mesmo problema com as opções de conserto em ordem. O resto da folha é da 11.3.
 
+- **OpenBSD, *ssh(1)*, opção `-L`** — manual do OpenSSH · 2 min (a opção)
+  https://man.openbsd.org/ssh
+  O túnel da aula, na fonte: uma porta do seu computador passa a dar num endereço visto do servidor.
+
 - **Cloudflare, *Publish a self-hosted application to the Internet*** — Cloudflare One Docs · ~5 min de leitura
   https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/
   A política de acesso que falta a quem só criou o túnel: quem pode abrir o painel, decidido antes de o pedido chegar à máquina.
@@ -4663,6 +4691,22 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Tailscale, *Use ufw to lock down an Ubuntu server*** — Tailscale Docs · ~5 min de leitura
   https://tailscale.com/docs/how-to/secure-ubuntu-server-with-ufw
   A alternativa por rede privada: o SSH deixa de existir para a internet.
+
+- **jtesta/ssh-audit** — GitHub, licença MIT · ~4 min no README
+  https://github.com/jtesta/ssh-audit
+  A ferramenta do laboratório, sucessora mantida do projeto original: lista os algoritmos que o servidor oferece e marca os fracos.
+
+- **jtesta/ssh-audit, *Hardening Guides*** — seção do README · ~2 min
+  https://github.com/jtesta/ssh-audit#hardening-guides
+  O conserto pronto por versão de sistema vem dentro da ferramenta: `ssh-audit --get-hardening-guide "Ubuntu 24.04 Server"`. Leia cada linha antes de aplicar; o último bloco, com `iptables-persistent`, remove o ufw no Ubuntu 24.04.
+
+- **CISOfy/lynis** — GitHub, licença GPL-3.0 · ~3 min no README
+  https://github.com/CISOfy/lynis
+  A auditoria do antes e depois; roda dentro da máquina e não manda nada para fora.
+
+- **dev-sec/ansible-collection-hardening** — GitHub, licença Apache-2.0 · ~5 min
+  https://github.com/dev-sec/ansible-collection-hardening
+  Sirva como lista de conferência comentada, não como script para rodar às cegas.
 
 - **Gal Nagli (Wiz Research), *Wiz Research Uncovers Exposed DeepSeek Database Leaking Sensitive Information, Including Chat History*** — Wiz Blog, 29/01/2025 · ~6 min de leitura
   https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak
@@ -4676,6 +4720,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=aK6sJDOn2Hc&t=46&hl=en&persist_hl=1
   Os dois jeitos errados, `ARG` e `COPY`, mostrados na tela com o segredo aparecendo depois. O resto do vídeo (8 min 21 s no total) mostra o `--mount=type=secret`.
 
+- **Depot, *What Are Docker Layers Anyway?*** — YouTube, 05/08/2024 · 6 min 35 s
+  https://www.youtube.com/watch?v=tQgpBRfr5EY&hl=en&persist_hl=1
+  Uma imagem aberta camada por camada, com o dive. Passa um pouco do relógio: para quem não visualizou a pilha só com a conversa.
+
+- **PowerCert, *Virtual Machines vs Containers*** — YouTube, 28/12/2022 · 8 min 57 s
+  https://www.youtube.com/watch?v=eyNBf1sqdBQ&hl=en&persist_hl=1
+  Animação para quem está vendo a diferença pela primeira vez. É o mesmo vídeo da 0.2: se ele já viu, pule. Fica melhor depois da aula do que no meio.
+
 - **Liz Rice, *Containers From Scratch*, GOTO 2018** — YouTube, canal GOTO Conferences, 29/06/2018 · 42 min 53 s
   https://www.youtube.com/watch?v=8fi7uSYlOdc&hl=en&persist_hl=1
   Ela escreve um contêiner ao vivo em poucas linhas de Go. Depois disso, "contêiner é um processo do host com a visão recortada" deixa de ser frase.
@@ -4686,9 +4738,9 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://docs.docker.com/build/building/multi-stage/
   O mecanismo em dois exemplos: só o último estágio vai na imagem, e `COPY --from` escolhe o que passa.
 
-- **Next.js, *output*, seção "Automatically Copying Traced Files"** — documentação oficial · ~3 min (a seção)
+- **Next.js, *output*, seções "Automatically Copying Traced Files" e "Environment variable files"** — documentação oficial · ~4 min (as seções)
   https://nextjs.org/docs/app/api-reference/config/next-config-js/output
-  O `standalone`: a pasta mínima para rodar, sem instalar `node_modules`, e o que ele não copia sozinho (`public` e `.next/static`).
+  O `standalone`: a pasta mínima para rodar, o que ele não copia sozinho (`public` e `.next/static`) e o que copia sem avisar, o `.env` e o `.env.production`. Vale de novo no marco `camadas`.
 
 - **Docker, *Build secrets*** — Docker Docs · ~8 min de leitura
   https://docs.docker.com/build/building/secrets/
@@ -4697,6 +4749,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **wagoodman/dive** — GitHub, licença MIT · ~3 min no README
   https://github.com/wagoodman/dive
   O visor de camadas do laboratório. Ele mostra nomes de arquivo, não o conteúdo: para ler, `docker save` e `tar`.
+
+- **Docker, *docker image save*** — Docker Docs · 1 min
+  https://docs.docker.com/reference/cli/docker/image/save/
+  O comando do ataque da aula é um comando comum: grava a imagem inteira, com todas as camadas, num `.tar`.
 
 - **hadolint/hadolint** — GitHub, licença GPL-3.0 · ~3 min no README
   https://github.com/hadolint/hadolint
@@ -4712,7 +4768,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Aqua Security, *GHSA-69fq-xp46-6x23*** — GitHub Security Advisory do Trivy, mar/2026 · ~6 min de leitura
   https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23
-  O scanner como vítima de cadeia de suprimentos: as versões maliciosas (0.69.4 a 0.69.6), as tags reapontadas e quem não foi afetado por fixar versão.
+  O scanner como vítima de cadeia de suprimentos: as versões maliciosas (0.69.4 a 0.69.6), as tags reapontadas, quem não foi afetado por fixar o SHA e a exceção dos SHAs anteriores a 09/04/2025.
 
 - **OWASP, *Docker Security Cheat Sheet*, regras 2, 3, 4, 7 e 8** — OWASP Cheat Sheet Series · ~10 min (as cinco regras)
   https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
@@ -4768,6 +4824,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://vercel.com/docs/vercel-firewall
   As camadas na ordem em que rodam, da mitigação automática (em todo plano) até as regras do projeto e os conjuntos gerenciados.
 
+- **Vercel, *DDoS Mitigation*** — Vercel Docs · ~4 min de leitura
+  https://vercel.com/docs/vercel-firewall/ddos-mitigation
+  O que a mitigação automática pega em todo plano (L3, L4 e L7) e como ela decide: pelo padrão do tráfego, não pelo custo da sua rota.
+
+- **Vercel, *Shared Responsibility Model*** — Vercel Docs · ~4 min de leitura; já usada na 11.1
+  https://vercel.com/docs/security/shared-responsibility
+  Procure "Handling Malicious Traffic": o custo do tráfego malicioso é do cliente.
+
 - **UC Berkeley, *Denial-of-Service (DoS)*, CS161 Textbook** — livro do curso · ~6 min de leitura
   https://textbook.cs161.org/network/dos.html
   A diferença entre esgotar a rede e esgotar a aplicação, com a palavra que organiza a defesa: assimetria.
@@ -4790,7 +4854,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Vercel, *WAF Managed Rulesets*** — Vercel Docs · ~5 min de leitura
   https://vercel.com/docs/vercel-firewall/vercel-waf/managed-rulesets
-  Quais conjuntos existem em qual plano, e a instrução da própria Vercel: comece em Log, olhe o tráfego, depois bloqueie.
+  Quais conjuntos existem em qual plano (o da OWASP pede Enterprise, ou Pro com projeto Priority), e a instrução da própria Vercel: comece em Log, olhe o tráfego, depois bloqueie.
 
 - **Vercel, *WAF Rate Limiting*** — Vercel Docs · ~5 min de leitura
   https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting
@@ -4812,6 +4876,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://vercel.com/docs/caching/cdn-cache
   A lista exata que responde à pergunta de previsão: procure "cookie" nela e veja que só aparecem `set-cookie` na resposta e `Vary: Cookie`.
 
+- **Next.js, *Self-Hosting*, parte sobre cache e CDN** — Next.js Docs · ~3 min (a parte)
+  https://nextjs.org/docs/app/guides/self-hosting
+  O `Cache-Control` que o framework já manda em página montada a cada pedido: `private, no-cache, no-store`.
+
+- **Cloudflare, *Default cache behavior*** — Cloudflare Docs · ~4 min de leitura
+  https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+  A lista de extensões que o Cloudflare guarda sozinho, e os cabeçalhos que o fazem não guardar. É o "termina em `.css`" da aula, na fonte.
+
 - **Cloudflare, *Cache Deception Armor*** — Cloudflare Docs · ~3 min de leitura
   https://developers.cloudflare.com/cache/cache-security/cache-deception-armor/
   A defesa na CDN: só guarda se a extensão da URL combinar com o `Content-Type` da resposta.
@@ -4824,6 +4896,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://zhero-web-sec.github.io/research-and-things/nextjs-cache-and-chains-the-stale-elixir
   A pesquisa por trás do CVE, sétima no top 10 de técnicas de 2025 da PortSwigger: um cabeçalho interno aceito de fora e o cache do próprio framework contra ele.
 
+- **MDN, *X-Forwarded-For header*, seções "Security and privacy concerns" e "Selecting an IP address"** — MDN Web Docs · ~4 min (as duas seções)
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For
+  A explicação mais clara de qual pedaço da lista vale: só o que um proxy seu escreveu, contando da direita. Boa para quem está vendo o cabeçalho pela primeira vez.
+
+- **nginx, *Module ngx_http_realip_module*** — nginx.org · ~3 min de leitura
+  https://nginx.org/en/docs/http/ngx_http_realip_module.html
+  `set_real_ip_from` diz em quais proxies confiar, e o nginx entrega o IP certo já pronto para o limite e para o log.
+
 - **James Kettle, *HTTP/1.1 must die: the desync endgame*** — PortSwigger Research, 06/08/2025 · ~5 min no começo; 40 min o texto inteiro
   https://portswigger.net/research/http1-must-die
   O argumento de que o problema é do protocolo, não de cada implementação, com CDNs grandes entre os exemplos. Para esta aula bastam a introdução e a defesa.
@@ -4832,6 +4912,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/research/top-10-web-hacking-techniques-of-2025
   O décimo lugar (parser differentials) e o sétimo (o cache do Next.js) são esta aula: duas camadas lendo a mesma coisa de jeitos diferentes.
 
+- **Cloudflare, *Cloudflare HTTP headers*, seção "CF-Connecting-IP"** — Cloudflare Docs · ~3 min (a seção)
+  https://developers.cloudflare.com/fundamentals/reference/http-headers/
+  O cabeçalho com o IP do visitante e o aviso que importa: antes de usá-lo em limite por IP, garanta que a origem só aceita o que veio da sua zona.
+
 - **Vercel, *Request headers*, seção `x-forwarded-for`** — Vercel Docs · ~2 min (a seção)
   https://vercel.com/docs/headers/request-headers
   A fonte de "na Vercel o valor vale": ela sobrescreve o cabeçalho justamente para impedir IP forjado.
@@ -4839,6 +4923,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Cloudflare, *Protect your origin server*** — Cloudflare Fundamentals · ~6 min de leitura
   https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/
   A lista de vazamentos do IP da origem e a de defesas, com a frase que falta em todo tutorial: as faixas de IP são compartilhadas entre clientes, e não provam que as suas regras rodaram.
+
+- **Cloudflare, *Authenticated Origin Pulls (mTLS)*** — Cloudflare Docs · ~4 min de leitura
+  https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/
+  O certificado de cliente que prova que o pedido veio da sua zona, e por que o modo global, dividido entre contas, não prova.
 
 - **Vercel, *Reverse Proxy Servers and Vercel*** — Vercel Docs · ~4 min de leitura
   https://vercel.com/docs/security/reverse-proxy
@@ -4856,6 +4944,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://blog.cloudflare.com/5-december-2025-outage/
   O preço da pressa: o aumento do pedaço do corpo examinado (de 128 KB para 1 MB) e a queda que veio da mudança feita junto.
 
+- **PortSwigger, *DNS settings*, seção "Hostname resolution overrides"** — Burp Suite Documentation · ~1 min (a seção)
+  https://portswigger.net/burp/documentation/desktop/settings/network/dns
+  Como dar um nome ao IP da VM só dentro do Burp, sem mexer no arquivo `hosts` do computador.
+
 ### 11.5 Domínio, DNS e email
 
 **Sugerida**
@@ -4863,6 +4955,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **NetworkChuck, *subdomain takeover (stealing websites)*** — YouTube, 14/11/2022 · trecho de 2 min 15 s, de 0:18 a 2:33
   https://www.youtube.com/watch?v=GH6O3oBZLK8&t=18&hl=en&persist_hl=1
   A ideia e o perigo em dois capítulos curtos. Corte em 2:33, onde começa o patrocínio; a demonstração que vem depois não se repete contra domínio alheio.
+
+- **Learn and Test DMARC** — learndmarc.com · ~5 min, interativo, gratuito
+  https://www.learndmarc.com/
+  O melhor começo para quem nunca viu isso: ele manda um email para o endereço que a página mostra e assiste à conversa entre os servidores, com SPF, DKIM e DMARC conferidos um a um. Também aceita o cabeçalho colado. Use um email de teste, sem dado de cliente.
 
 - **Jason Rebholz, *What is SPF, DKIM, DMARC, and BIMI*** — YouTube, canal Teach Me Cyber, 17/02/2024 · trecho de 3 min 31 s, de 0:30 a 4:01
   https://www.youtube.com/watch?v=IXF3YucGy7M&t=30&hl=en&persist_hl=1
@@ -4877,6 +4973,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Let's Encrypt, *Certification Authority Authorization (CAA)*** — letsencrypt.org · ~5 min de leitura
   https://letsencrypt.org/docs/caa/
   O que escrever no registro, como a CA procura subindo pelo nome e os erros que fazem a renovação falhar.
+
+- **Vercel, *Troubleshooting domains*, seção "Missing CAA records"** — Vercel Docs · ~2 min (a seção)
+  https://vercel.com/docs/domains/troubleshooting
+  As três autoridades que a Vercel usa e a linha exata de CAA para cada uma. Confira a lista antes de publicar: ela muda.
 
 - **RFC 8659, *DNS Certification Authority Authorization (CAA) Resource Record*** — IETF, nov/2019 · consulta; a seção 3 em 3 min
   https://www.rfc-editor.org/rfc/rfc8659.html
@@ -4916,7 +5016,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **RFC 9989, *Domain-Based Message Authentication, Reporting, and Conformance (DMARC)*** — IETF, mai/2026 · ~10 min nas seções 4.4, 4.7, 7.4 e no apêndice A.6
   https://www.rfc-editor.org/rfc/rfc9989.html
-  O padrão atual: alinhamento, as marcas `p`, `np` e `t`, por que `pct` saiu, e o trecho sobre `p=reject` com o mês em cada degrau.
+  O padrão atual: alinhamento, as marcas `p`, `np` e `t`, por que `pct` saiu, e a seção 7.4, sobre `p=reject`: nunca só com SPF, e a ressalva para domínio de gente que escreve em listas de discussão, com o mês em cada degrau.
+
+- **RFC 8461, *SMTP MTA Strict Transport Security (MTA-STS)*** — IETF, set/2018 · consulta; 2 min no resumo e na introdução
+  https://www.rfc-editor.org/rfc/rfc8461.html
+  O extra que pede TLS conferido a quem entrega email para você. Só para quem perguntar.
+
+- **BIMI Group** — bimigroup.org · consulta
+  https://bimigroup.org/
+  O outro extra: o logotipo na caixa de entrada. Só depois do DMARC em `quarantine` ou `reject`.
 
 - **RFC 9990, *DMARC Aggregate Reporting*** — IETF, mai/2026 · consulta
   https://www.rfc-editor.org/rfc/rfc9990.html
@@ -5126,6 +5234,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://github.com/Quitten/Autorize
   Extensão do Burp que repete cada requisição com a sessão do papel mais fraco e sem sessão. Aponta candidatos; quem decide é a matriz.
 
+- **PortSwigger, *Examples of business logic vulnerabilities*** — Web Security Academy · ~10 min de leitura
+  https://portswigger.net/web-security/logic-flaws/examples
+  Escrita para quem está começando: cada falha nasce de uma suposição errada do dev, e as listas de perguntas no meio do texto servem de roteiro. Se ele já leu na 7.6, reveja só as perguntas.
+
 - **X41 D-Sec, *Penetration Test on Backstage*** — no repositório public-pentesting-reports, 24/08/2022 · 63 páginas; ~4 min nas pp. 9 e 10
   https://github.com/juliocesarfort/public-pentesting-reports/blob/master/X41%20D-Sec/X41-Backstage-Audit-2022-Final-Report-PUBLIC.pdf
   A seção 2.4, *Coverage*, diz qual pergunta do escopo não foi respondida e por quê. É o modelo de "onde o teste não chegou".
@@ -5133,6 +5245,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 12.4 Relatório, severidade, priorização e divulgação
 
 **Sugerida**
+
+- **The Cyber Mentor, *Writing a Pentest Report*** — YouTube, 2019 · 16 min
+  https://www.youtube.com/watch?v=EOoBAq6z4Zk&hl=en&persist_hl=1
+  Um profissional percorre um relatório de exemplo, parte por parte, para quem está começando. No meio da aula bastam os cinco primeiros minutos; o resto serve antes da fluência. O relatório aberto no vídeo está no link da descrição.
 
 - **Daniel Stenberg, *"ignore the slop"*** — daniel.haxx.se, 22/10/2026 · ~4 min de leitura
   https://daniel.haxx.se/blog/2026/10/22/ignore-the-slop/
@@ -5162,11 +5278,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **FIRST, *CVSS v4.0 Calculator*** — first.org · ferramenta
   https://www.first.org/cvss/calculator/4.0
-  Onde ele monta o vetor da fluência. Cada opção mostra a definição ao passar o mouse.
+  Onde ele monta o vetor da fluência. Cada opção mostra a definição ao passar o mouse. Para abrir um vetor pronto, ponha-o no endereço depois do `#`; para copiar, clique no vetor.
 
 - **FIRST, *CVSS v4.0 Examples*** — first.org · consulta
   https://www.first.org/cvss/v4.0/examples
-  Falhas reais já pontuadas, com a justificativa de cada métrica. Serve para conferir se ele leu `PR` e `UI` como a especificação lê.
+  Falhas reais já pontuadas, com a justificativa de cada métrica. Procure a CVE-2022-21500: exige login, mas o cadastro é livre, e por isso recebe `PR:N`.
 
 - **CISA, *Known Exploited Vulnerabilities Catalog*** — cisa.gov · ferramenta
   https://www.cisa.gov/known-exploited-vulnerabilities-catalog
@@ -5210,7 +5326,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **curl, *Vulnerability Disclosure Policy*** — curl.se · ~5 min de leitura
   https://curl.se/dev/vuln-disclosure.html
-  Uma política real de 2026: sem recompensa, voz humana no relato, e grave em privado com baixo e médio em público.
+  Uma política real de 2026: sem recompensa, voz humana no relato, e grave em privado com baixo e médio em público. É também onde o projeto explica por que não usa CVSS.
 
 - **reddelexc/hackerone-reports** — GitHub · consulta
   https://github.com/reddelexc/hackerone-reports

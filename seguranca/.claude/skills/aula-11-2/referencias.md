@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Todas as URLs foram conferidas em 13/12/2026. A Infraestrutura 3.4 explica como o Docker monta as regras de rede; aqui basta saber que elas vêm antes das do ufw e medir de fora.
+Todas as URLs foram conferidas em 14/12/2026. As saídas de `ss`, `nmap`, `sshd -T`, `ufw status` e ssh-audit da aula saíram de um Ubuntu 24.04 com Docker 29 nesse dia, em rede local. A Infraestrutura 3.4 explica como o Docker monta as regras de rede; aqui basta saber que elas vêm antes das do ufw e medir de fora.
 
 ## Citadas
 
@@ -26,14 +26,6 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://man.openbsd.org/sshd_config
   A referência de cada diretiva citada, com o padrão dela. Abra para conferir, não para ler inteira.
 
-- **jtesta/ssh-audit** — GitHub, licença MIT · ~4 min no README
-  https://github.com/jtesta/ssh-audit
-  A ferramenta do laboratório, sucessora mantida do projeto original: lista os algoritmos que o servidor oferece e marca os fracos.
-
-- **Positron Security, *SSH Hardening Guides*** — ssh-audit.com · ~3 min por sistema
-  https://www.ssh-audit.com/hardening_guides.html
-  O conserto pronto por versão de sistema, dos mesmos autores. Copie para a VM e leia cada linha antes de aplicar.
-
 - **Ubuntu, *Automatic updates*** — Ubuntu Server documentation · ~5 min de leitura
   https://documentation.ubuntu.com/server/how-to/software/automatic-updates/
   O `unattended-upgrades` vem instalado e ligado; a página mostra onde se escolhe de quais origens ele atualiza e se ele reinicia.
@@ -46,15 +38,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://docs.docker.com/engine/install/linux-postinstall/
   A fonte da frase "estar no grupo `docker` é ser root".
 
-- **CISOfy/lynis** — GitHub, licença GPL-3.0 · ~3 min no README
-  https://github.com/CISOfy/lynis
-  A auditoria do antes e depois; roda dentro da máquina e não manda nada para fora.
-
-- **dev-sec/ansible-collection-hardening** — GitHub, licença Apache-2.0 · ~5 min
-  https://github.com/dev-sec/ansible-collection-hardening
-  Sirva como lista de conferência comentada, não como script para rodar às cegas.
-
 **marco `firewall-docker`**
+
+- **Ubuntu, *Firewall*** — Ubuntu Server documentation · ~4 min na parte do ufw
+  https://ubuntu.com/server/docs/how-to/security/firewalls/
+  Os comandos do ufw na fonte, inclusive o que libera o SSH só para um endereço ou uma rede.
 
 - **Docker, *Packet filtering and firewalls*, seção "Docker and ufw"** — Docker Docs · 1 min (a seção)
   https://docs.docker.com/engine/network/packet-filtering-firewalls/
@@ -70,6 +58,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 **marco `servicos`**
 
+- **OpenBSD, *ssh(1)*, opção `-L`** — manual do OpenSSH · 2 min (a opção)
+  https://man.openbsd.org/ssh
+  O túnel da aula, na fonte: uma porta do seu computador passa a dar num endereço visto do servidor.
+
 - **Cloudflare, *Publish a self-hosted application to the Internet*** — Cloudflare One Docs · ~5 min de leitura
   https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/
   A política de acesso que falta a quem só criou o túnel: quem pode abrir o painel, decidido antes de o pedido chegar à máquina.
@@ -77,6 +69,24 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **Tailscale, *Use ufw to lock down an Ubuntu server*** — Tailscale Docs · ~5 min de leitura
   https://tailscale.com/docs/how-to/secure-ubuntu-server-with-ufw
   A alternativa por rede privada: o SSH deixa de existir para a internet.
+
+**marco `medir-de-novo`**
+
+- **jtesta/ssh-audit** — GitHub, licença MIT · ~4 min no README
+  https://github.com/jtesta/ssh-audit
+  A ferramenta do laboratório, sucessora mantida do projeto original: lista os algoritmos que o servidor oferece e marca os fracos.
+
+- **jtesta/ssh-audit, *Hardening Guides*** — seção do README · ~2 min
+  https://github.com/jtesta/ssh-audit#hardening-guides
+  O conserto pronto por versão de sistema vem dentro da ferramenta: `ssh-audit --get-hardening-guide "Ubuntu 24.04 Server"`. Leia cada linha antes de aplicar; o último bloco, com `iptables-persistent`, remove o ufw no Ubuntu 24.04.
+
+- **CISOfy/lynis** — GitHub, licença GPL-3.0 · ~3 min no README
+  https://github.com/CISOfy/lynis
+  A auditoria do antes e depois; roda dentro da máquina e não manda nada para fora.
+
+- **dev-sec/ansible-collection-hardening** — GitHub, licença Apache-2.0 · ~5 min
+  https://github.com/dev-sec/ansible-collection-hardening
+  Sirva como lista de conferência comentada, não como script para rodar às cegas.
 
 **Caso real**
 
@@ -87,6 +97,12 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 ## Sugeridas
 
 Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao marco; longo, um só, no fechamento.
+
+**marco `visto-de-fora`**
+
+- **David Malan, *CS50 Cybersecurity, Lecture 2: Securing Systems*, capítulo "Ports"** — YouTube, canal CS50, 01/10/2023 · trecho de 7 min 45 s, de 43:48 a 51:33
+  https://www.youtube.com/watch?v=9phdZjF8qOk&t=2628s&hl=en&persist_hl=1
+  O que é uma porta, do zero, para quem nunca pensou no número depois dos dois-pontos. Passa um pouco do relógio: ofereça só a quem travou no conceito.
 
 **marco `ssh-e-sistema`**
 

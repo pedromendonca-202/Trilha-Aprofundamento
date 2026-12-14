@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Todas as URLs foram conferidas em 13/12/2026. Os comportamentos do hadolint (não reclama de `USER` ausente), do `trivy config` (regra DS-0002) e do `trivy image` (acha chave da AWS em arquivo apagado por camada posterior, não acha segredo de formato próprio) foram testados nesse dia com o Trivy 0.77.0. Versão nova pode mudar: se o laboratório mostrar outra coisa, vale o laboratório.
+Todas as URLs foram conferidas em 14/12/2026. Os comportamentos do hadolint (não reclama de `USER` ausente), do `trivy config` (regra DS-0002) e do `trivy image` (acha chave da AWS em arquivo apagado por camada posterior, não acha segredo de formato próprio) foram testados em 13 e 14/12/2026 com o Trivy 0.77.0; nesse segundo dia também foram rodados o Dockerfile do marco `imagem-minima` (Next.js 16.5.1), a cópia do `.env` pelo `standalone`, a leitura das camadas com `tar`, a linha de execução de `rodar-com-pouco` e o socket montado com `:ro`. Versão nova pode mudar: se o laboratório mostrar outra coisa, vale o laboratório.
 
 ## Citadas
 
@@ -16,9 +16,9 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://docs.docker.com/build/building/multi-stage/
   O mecanismo em dois exemplos: só o último estágio vai na imagem, e `COPY --from` escolhe o que passa.
 
-- **Next.js, *output*, seção "Automatically Copying Traced Files"** — documentação oficial · ~3 min (a seção)
+- **Next.js, *output*, seções "Automatically Copying Traced Files" e "Environment variable files"** — documentação oficial · ~4 min (as seções)
   https://nextjs.org/docs/app/api-reference/config/next-config-js/output
-  O `standalone`: a pasta mínima para rodar, sem instalar `node_modules`, e o que ele não copia sozinho (`public` e `.next/static`).
+  O `standalone`: a pasta mínima para rodar, o que ele não copia sozinho (`public` e `.next/static`) e o que copia sem avisar, o `.env` e o `.env.production`. Vale de novo no marco `camadas`.
 
 **marco `camadas`**
 
@@ -29,6 +29,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **wagoodman/dive** — GitHub, licença MIT · ~3 min no README
   https://github.com/wagoodman/dive
   O visor de camadas do laboratório. Ele mostra nomes de arquivo, não o conteúdo: para ler, `docker save` e `tar`.
+
+- **Docker, *docker image save*** — Docker Docs · 1 min
+  https://docs.docker.com/reference/cli/docker/image/save/
+  O comando do ataque da aula é um comando comum: grava a imagem inteira, com todas as camadas, num `.tar`.
 
 **marco `varredura`**
 
@@ -46,7 +50,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Aqua Security, *GHSA-69fq-xp46-6x23*** — GitHub Security Advisory do Trivy, mar/2026 · ~6 min de leitura
   https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23
-  O scanner como vítima de cadeia de suprimentos: as versões maliciosas (0.69.4 a 0.69.6), as tags reapontadas e quem não foi afetado por fixar versão.
+  O scanner como vítima de cadeia de suprimentos: as versões maliciosas (0.69.4 a 0.69.6), as tags reapontadas, quem não foi afetado por fixar o SHA e a exceção dos SHAs anteriores a 09/04/2025.
 
 **marco `rodar-com-pouco`**
 
@@ -95,6 +99,16 @@ Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao m
 - **Anthony Sottile, *docker: secrets at build time!*** — YouTube, canal anthonywritescode, 07/06/2023 · trecho de 2 min 56 s, de 0:46 a 3:42
   https://www.youtube.com/watch?v=aK6sJDOn2Hc&t=46&hl=en&persist_hl=1
   Os dois jeitos errados, `ARG` e `COPY`, mostrados na tela com o segredo aparecendo depois. O resto do vídeo (8 min 21 s no total) mostra o `--mount=type=secret`.
+
+- **Depot, *What Are Docker Layers Anyway?*** — YouTube, 05/08/2024 · 6 min 35 s
+  https://www.youtube.com/watch?v=tQgpBRfr5EY&hl=en&persist_hl=1
+  Uma imagem aberta camada por camada, com o dive. Passa um pouco do relógio: para quem não visualizou a pilha só com a conversa.
+
+**marco `container-nao-e-vm`**
+
+- **PowerCert, *Virtual Machines vs Containers*** — YouTube, 28/12/2022 · 8 min 57 s
+  https://www.youtube.com/watch?v=eyNBf1sqdBQ&hl=en&persist_hl=1
+  Animação para quem está vendo a diferença pela primeira vez. É o mesmo vídeo da 0.2: se ele já viu, pule. Fica melhor depois da aula do que no meio.
 
 **fechamento**
 

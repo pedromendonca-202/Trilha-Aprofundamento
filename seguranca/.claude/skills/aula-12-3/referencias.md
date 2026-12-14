@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Tudo em inglês. URLs abertas em 13/12/2026. Nenhum item aqui é dica do Balcão cego, e você não deve apresentar como se fosse.
+Tudo em inglês. URLs abertas em 14/12/2026. Nenhum item aqui é dica do Balcão cego, e você não deve apresentar como se fosse.
 
 ## Citadas
 
@@ -39,6 +39,12 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **Quitten/Autorize** — GitHub · README ~5 min
   https://github.com/Quitten/Autorize
   Extensão do Burp que repete cada requisição com a sessão do papel mais fraco e sem sessão. Aponta candidatos; quem decide é a matriz.
+
+**marco `variacoes-e-ineditas`**
+
+- **PortSwigger, *Examples of business logic vulnerabilities*** — Web Security Academy · ~10 min de leitura
+  https://portswigger.net/web-security/logic-flaws/examples
+  Escrita para quem está começando: cada falha nasce de uma suposição errada do dev, e as listas de perguntas no meio do texto servem de roteiro. Se ele já leu na 7.6, reveja só as perguntas.
 
 **marco `fechar`**
 

@@ -8,19 +8,221 @@ user-invocable: false
 
 **Goal:** o aluno trata o domínio como a credencial mais forte que o cliente tem, protege registrador e zona, acha e remove registro que aponta para recurso que já não é dele, sabe o que SPF, DKIM e DMARC provam e o que não provam, leva o DMARC até `p=reject` pelos relatórios sem derrubar email legítimo, e não deixa o formulário do app virar arma.
 
-Contexto para discorrer, do seu jeito: tudo que a trilha montou se apoia num nome. Quem controla o DNS aponta o site para onde quiser, recebe os emails (inclusive os de reset, 4.6) e tira um certificado válido em minutos, porque para a CA controlar o DNS **é** ser o dono. Duas contas para proteger: a do registrador, onde o domínio está em seu nome, e a de onde a zona é editada, muitas vezes outra (Cloudflare, Vercel). Nas duas, passkey ou MFA forte (4.5), email de contato que não dependa do próprio domínio, trava de transferência onde existir e renovação automática com cartão válido: domínio expirado é comprado por outro. E domínio de cliente fica em nome do cliente.
+Contexto para discorrer, do seu jeito: abra com uma pergunta de herança. Se você pudesse deixar para um ladrão uma única senha do seu cliente, qual faria mais estrago: a do banco de dados, a da hospedagem ou a do site onde ele comprou o domínio? Quase ninguém escolhe a terceira, e é ela. Com o domínio na mão, o ladrão aponta o site para outro lugar, recebe os emails e pede a senha de todo o resto.
 
-CAA é o registro que diz quais autoridades podem emitir certificado para o nome: `0 issue "letsencrypt.org"`. Sem CAA, qualquer CA pública pode. Liste **todas** as que os seus provedores usam, ou a renovação falha numa madrugada. Não protege de quem já controla o DNS. Os logs de CT (3.2) avisam de emissão que você não pediu.
+Tudo que a trilha montou se apoia num nome, e o nome depende de duas coisas que costumam ficar esquecidas: a conta onde ele está registrado e uma lista de registros de DNS que só cresce. A aula vai de cima para baixo: quem manda no nome, o registro que sobrou apontando para o nada, quem pode mandar email em seu nome, como fechar essa porta sem derrubar o email bom, e o email que o próprio app envia.
 
-Registro pendurado. `blog.cliente.com` é um CNAME para um bucket, um GitHub Pages ou uma loja que alguém apagou. O registro ficou. Quem criar de novo o recurso com aquele nome passa a servir o conteúdo sob o domínio do cliente, sem invadir nada. Ganha: phishing com domínio verdadeiro e cadeado; os cookies com `Domain=.cliente.com`; ser "mesmo site" (2.3), o que fura `SameSite`; e cada allowlist que aceita `*.cliente.com` (CORS, CSP, redirect de OAuth). Várias plataformas pedem um TXT de verificação; outras entregam o nome a quem chegar primeiro, como o bucket S3 apagado. A ordem certa ao desligar algo é **primeiro o registro, depois o recurso**, e a conferência é trimestral. Duas versões piores: o alvo do CNAME é um **domínio** que expirou, e basta registrá-lo; ou um `NS` delegado a servidor que não existe mais, que entrega a zona inteira.
+Configurar SPF, DKIM e DMARC do zero é da Infraestrutura 4.6; aqui interessa o que cada um prova, e o que um atacante faz quando falta. Fica para depois: subdomínios como reconhecimento (12.1), alertas que chegam (13.1) e backup (13.3).
 
-Por que email é falsificável (revisão; configurar é da Infraestrutura 4.6). O SMTP deixa quem envia escrever o remetente que quiser. SPF publica quais servidores podem enviar por um domínio, mas confere o endereço do **envelope**, que o leitor não vê; passou de 10 termos que consultam o DNS, dá erro permanente, como se não houvesse SPF. DKIM assina a mensagem com uma chave publicada no DNS, sob um seletor; o domínio de quem assina também pode não ser o do From. DMARC liga as pontas: pelo menos um dos dois tem de passar **e** estar alinhado ao domínio do From, que é o que a pessoa lê. E diz o que fazer com o resto (`none`, `quarantine`, `reject`) e para onde mandar relatório (`rua`). Desde maio de 2026 o padrão é a RFC 9989, que aposentou a 7489: a marca `pct` saiu, porque quase ninguém a aplicava direito, e entrou `t=y`, modo de teste, que pede um degrau abaixo da política. Tutorial com `pct=25` é velho.
+## Antes de começar
 
-De `none` a `reject`. `p=none` não protege ninguém: só liga os relatórios. Eles são XML diário, um por provedor, com IP, quantidade e quem passou. O parsedmarc transforma em tabela, com três grupos: o que você conhece e está certo; o que é seu e está errado (o emissor de nota fiscal, o CRM), que você conserta assinando com DKIM do seu domínio; e o que não é seu. Quando o segundo grupo zera, sobe para `quarantine`, espera, e depois `reject`. A RFC fala em pelo menos um mês em cada degrau e proíbe quem publica `reject` de depender só de SPF, porque encaminhamento quebra o SPF e preserva o DKIM. Domínio que **não** envia email nenhum vai direto: SPF `v=spf1 -all` e DMARC `p=reject`, hoje. Transacional e marketing em subdomínios separados, para a campanha não queimar o reset. Desde fevereiro de 2024 o Gmail exige SPF, DKIM e DMARC de quem manda mais de 5 mil mensagens por dia, e descadastro em um clique; a política pode ser `none`. Cumprir o Gmail não é estar protegido, e DMARC não cobre domínio **parecido**: `cIiente.com` tem o DMARC dele.
+- **DNS:** a lista pública que liga nomes a destinos. Um registro `A` leva a um IP. Um `CNAME` diz "este nome é um apelido daquele outro". `MX` diz quem recebe o email. `TXT` guarda um texto qualquer.
+- **Certificado, CA e logs de CT** (3.2): a CA emite certificado para quem prova controlar o nome, e toda emissão fica num registro público.
+- **Site e cookie de domínio** (2.2, 2.3): um subdomínio seu é "mesmo site", e cookie com `Domain=.cliente.com` vai para todos eles.
+- **Link de reset** (4.6): quem lê o email da conta troca a senha da conta.
 
-O email do app. Formulário que põe o email do visitante no From reprova no DMARC dele: From seu, visitante em `Reply-To`. Entrada de usuário nunca vira cabeçalho montado à mão, porque uma quebra de linha no "assunto" acrescenta um `Bcc:` (CRLF, parente da 6.2); use os campos da biblioteca. Convite com texto livre é phishing assinado pelo seu domínio: limite (7.3) e modelo fixo. E alerta também é email: no GitLab, em 2017, os avisos de falha do backup eram recusados pelo DMARC, e ninguém soube (13.3).
+## Como explicar
 
-Sala e oficina. A 2.2, a 2.3, a 3.2, a 4.6 e a 7.3 já foram dadas: referencie. Fica para depois: subdomínios como reconhecimento (12.1), alertas que chegam (13.1), backup (13.3).
+### dominio-raiz
+
+**Comece por:** "você esqueceu a senha da conta onde comprou o domínio. Para que endereço vai o email de recuperação?". Se a resposta for `contato@cliente.com`, o próprio domínio, há um nó: quem tomar o domínio recebe o email que devolveria o domínio.
+
+**A ideia:** há duas contas, e muita gente só lembra de uma. O **registrador** é onde o nome está em nome de alguém, e é ele que diz quais servidores de DNS respondem por esse nome. A **zona** é a lista de registros, e muitas vezes mora em outro lugar, como Cloudflare ou Vercel. Quem controla o registrador troca a zona inteira. Quem controla a zona troca qualquer linha dela.
+
+**Mostre:** leia com ele, linha por linha, o que acontece se alguém trocar aquela linha.
+
+```
+no registrador:
+cliente.com.                  NS     ns1.provedor.example.     → troca isto e controla tudo abaixo
+
+na zona:
+cliente.com.                  A      203.0.113.10              → o site passa a ser outro
+cliente.com.                  MX     10 mx.provedor.example.   → os emails, inclusive os de reset, vão para ele
+_acme-challenge.cliente.com.  TXT    "x7Gk..."                 → sai um certificado válido, com cadeado
+cliente.com.                  CAA    0 issue "letsencrypt.org" → só esta autoridade pode emitir
+```
+
+Pare na quarta linha, a do `_acme-challenge`. A CA não pergunta quem é o dono da empresa. Ela pede "ponha este texto no DNS" e confere. Para a CA, controlar o DNS **é** ser o dono. Por isso o cadeado não denuncia o ladrão.
+
+A última linha é uma defesa pequena e barata. O registro **CAA** diz quais autoridades podem emitir para o nome. Sem ele, qualquer CA pública pode. Ele não protege de quem já controla o DNS, porque esse apaga o CAA. Para ver uma emissão que você não pediu, existem os logs de CT.
+
+O que fazer nas duas contas: passkey ou MFA forte (4.5); email de contato que **não** dependa do próprio domínio; trava de transferência, onde existir (impede levar o domínio para outro registrador sem você destravar antes); renovação automática com cartão válido, porque domínio expirado outra pessoa compra. E domínio de cliente fica em nome do cliente, não no seu.
+
+**Onde confunde:** "meu DNS é no Cloudflare, com MFA, então está protegido". A zona está. O registrador, que pode mandar o mundo ignorar o Cloudflare, talvez seja uma conta de 2014 com a senha de sempre.
+
+**Se ele travar:** a escritura e a portaria. O registrador é o cartório, onde está escrito de quem é a casa. A zona é o porteiro, que diz para onde cada visita vai. Subornar o porteiro é ruim. Trocar a escritura é pior, porque o ladrão contrata outro porteiro.
+
+**Para ir mais fundo:**
+- Ao publicar CAA, liste **todas** as autoridades que os seus provedores usam, ou a renovação falha numa madrugada. A Vercel tenta a Let's Encrypt e, se falhar, passa para outras duas; em dezembro de 2026 são `letsencrypt.org`, `pki.goog` e `sectigo.com`.
+- A CA procura o CAA no nome pedido e vai subindo até achar. O registro de `cliente.com` vale para `app.cliente.com`, a não ser que este tenha o seu.
+- DNSSEC assina as respostas do DNS, para ninguém adulterá-las no caminho. Não ajuda quando o ladrão entrou na sua conta: ele assina junto.
+
+### registro-pendurado
+
+**Comece por:** peça que ele conte quantos projetos de teste, landing pages e promoções já pôs no ar com um subdomínio. E quantos registros de DNS apagou depois.
+
+**A ideia:** `natal.cliente.com` é um CNAME, um apelido para um projeto numa hospedagem. A promoção acaba e alguém apaga o projeto. O apelido fica: ele aponta para um nome que não é mais de ninguém. Se a plataforma deixar outra pessoa criar um recurso com aquele nome, ela passa a servir o que quiser em `natal.cliente.com`. Isso se chama **subdomain takeover**, e repare: nada foi invadido. O cliente continua dizendo ao mundo "confie no que está ali".
+
+**Mostre:** as duas caras do problema, só com consulta pública.
+
+```
+$ dig +short CNAME natal.cliente.com
+promo-natal.hospedagem.example.
+
+$ dig promo-natal.hospedagem.example
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN      ← o destino não existe: suspeito
+
+ou: status NOERROR, e o navegador mostra a página de erro DA PLATAFORMA
+    ("não há site aqui")                             ← o destino existe, o seu projeto não
+```
+
+O que o atacante ganha vai muito além de uma página falsa. Pergunte, uma por uma, por que cada coisa acontece:
+
+- um golpe com o **domínio verdadeiro**, e em geral com cadeado, porque a plataforma pede o certificado sozinha;
+- os **cookies** marcados com `Domain=.cliente.com`, que o navegador da vítima manda para lá. `HttpOnly` não ajuda: quem recebe é o servidor dele;
+- ser **mesmo site**, o que fura o `SameSite` (2.3);
+- entrar em toda lista que aceita `*.cliente.com`: CORS, CSP, retorno de OAuth.
+
+A correção é uma questão de ordem. Ao desligar: **primeiro o registro, depois o recurso**. Entre um e outro, espere o **TTL** do registro, o tempo em que os outros servidores de DNS ainda guardam a resposta antiga. Se você apaga o recurso antes e deixa o DNS "para depois", a porta fica aberta o tempo todo entre um e outro, que costuma ser para sempre. E, a cada três meses, alguém confere a zona linha por linha: o que é, de quem é, ainda existe?
+
+**Onde confunde:** "se está dando erro 404, não tem perigo". O 404 é justamente o sinal. Está quebrado para você e livre para outro.
+
+**Se ele travar:** você mudou de casa e deixou no site da empresa o endereço antigo para entregas. Ninguém roubou nada. O novo morador só abre a porta, assina e recebe.
+
+**Para ir mais fundo:**
+- Várias plataformas pedem um TXT de verificação, e aí o nome solto não basta. Outras entregam a quem chegar primeiro; o bucket S3 apagado é o exemplo conhecido. A lista `can-i-take-over-xyz` mostra como isso varia, e muda: não conte com a plataforma.
+- Duas versões piores. O CNAME aponta para um **domínio** que expirou: basta comprá-lo. Ou um `NS` delega um pedaço da zona a servidores que já não existem: quem os assumir controla a zona inteira daquele pedaço.
+- Achou um pendurado? Remova. Não "teste" reivindicando, nem no seu: a prova é o destino que não existe.
+
+### spf-dkim-dmarc
+
+**Comece por:** "quem escreve o remetente de um email?". Quem envia. O protocolo, o SMTP, aceita o que vier escrito. Qualquer servidor do mundo pode mandar um email dizendo que é `financeiro@cliente.com`.
+
+**A ideia:** pense numa carta de papel. Existe o endereço no **envelope**, que o correio usa, e o nome no **papel timbrado** de dentro, que a pessoa lê. No email também são dois: o do envelope, invisível para o leitor, e o `From`, que aparece na tela. Não precisam ser iguais. Os três mecanismos existem por causa disso, e cada um responde a uma pergunta:
+
+| | Pergunta | Olha para |
+|---|---|---|
+| **SPF** | este servidor pode enviar por este domínio? | o domínio do **envelope** |
+| **DKIM** | esta mensagem foi assinada por quem, e mudou no caminho? | o domínio de quem **assinou** (`d=`) |
+| **DMARC** | algum dos dois passou **e** é do mesmo domínio do `From`? | o `From`, que a pessoa lê |
+
+SPF é uma lista de servidores no DNS. DKIM é uma chave pública no DNS e uma assinatura em cada mensagem. Sozinhos, os dois deixam um buraco: um golpista passa nos dois com o domínio **dele** no envelope e na assinatura, e escreve o seu no `From`. O DMARC fecha, exigindo que bata com o que a pessoa lê. Isso se chama **alinhamento**. Ele também diz o que fazer com quem reprova e para onde mandar relatórios.
+
+**Mostre:** os cabeçalhos de um email bom ("mostrar original", no webmail). Ache com ele as três ocorrências do domínio.
+
+```
+Return-Path: <retorno-881@mail.cliente.com>                         ← envelope
+From: "Cliente" <pedidos@cliente.com>                               ← o que a pessoa lê
+DKIM-Signature: v=1; a=rsa-sha256; d=cliente.com; s=k1; ...         ← quem assinou, com que chave
+Authentication-Results: mx.destino.example;
+   spf=pass  smtp.mailfrom=mail.cliente.com;
+   dkim=pass header.d=cliente.com;
+   dmarc=pass header.from=cliente.com
+```
+
+E os registros que sustentam isso:
+
+```
+mail.cliente.com.            TXT  "v=spf1 include:_spf.provedor.example -all"
+k1._domainkey.cliente.com.   TXT  "v=DKIM1; k=rsa; p=MIIBIjANBg..."
+_dmarc.cliente.com.          TXT  "v=DMARC1; p=reject; rua=mailto:dmarc@cliente.com"
+```
+
+**Onde confunde:** duas coisas. "SPF passou, então é verdadeiro": o SPF só falou do envelope. E "DMARC passou, então é confiável": passou quer dizer que veio mesmo daquele domínio. O domínio pode ser `cIiente.com`, com um `i` maiúsculo no lugar do `l`, que tem o DMARC dele em perfeita ordem.
+
+**Se ele travar:** esqueça as siglas. Pergunte: "o golpista consegue escrever `From: voce@seudominio`?". Sim. "Consegue que o seu provedor assine a mensagem dele?". Não. O DMARC só liga as duas respostas.
+
+**Para ir mais fundo:**
+- O SPF só pode ter 10 termos que consultam o DNS (`include`, `a`, `mx` e companhia, contando os de dentro). Passou disso, dá erro permanente, como se não houvesse SPF. Cada fornecedor novo gasta um ou mais.
+- O `s=` do DKIM é o **seletor**, o nome da chave. Com ele, dá para ter duas chaves no ar e trocar sem parar o email: publica a nova, passa a assinar com ela, tira a velha.
+- Um subdomínio conta como alinhado por padrão: assinar com `d=mail.cliente.com` vale para `From: ...@cliente.com`.
+- Desde maio de 2026 o DMARC é a RFC 9989, que aposentou a 7489. A marca `pct` saiu, porque quase ninguém a aplicava direito. Entrou `t=y`, modo de teste, que pede um degrau abaixo da política escrita. Tutorial com `pct=25` é velho.
+- Extras, para depois de tudo isso: MTA-STS pede que os outros só entreguem email a você com TLS conferido, e BIMI mostra o seu logotipo na caixa de entrada. Nenhum dos dois substitui o DMARC.
+
+### ate-reject
+
+**Comece por:** a pergunta de previsão do marco. Deixe ele apostar em quem reclama primeiro.
+
+**A ideia:** o DMARC tem três políticas. `none`: não faça nada, só me conte. `quarantine`: mande para o spam. `reject`: peça para recusar. É um pedido: quem recebe pesa isso com outros sinais e decide. Quem publica `p=none` e para ali não protegeu ninguém; só ligou os relatórios. Quem pula direto para `reject` descobre, pelos gritos, quem mandava email em seu nome: o emissor de nota fiscal, o CRM, a ferramenta de boletos que alguém do financeiro contratou.
+
+O caminho entre os dois é **ler**. Os provedores que recebem email mandam relatórios, em geral um por dia, para o endereço do `rua`. Essa caixa precisa existir. E, se ela fica em outro domínio, esse outro domínio tem de autorizar, com um TXT `v=DMARC1` em `cliente.com._report._dmarc.outro-dominio.example`. Sem isso os relatórios não vêm, e nenhum erro aparece. Um Gmail pessoal não serve, porque ninguém publica TXT no domínio do Google.
+
+Os relatórios são arquivos XML feios. O parsedmarc transforma em tabela, e nela tudo cai em três grupos.
+
+**Mostre:**
+
+```
+quem enviou              por dia   SPF alinhado   DKIM alinhado   DMARC
+Google Workspace           420     sim            sim             passa      1. seu e certo
+emissor-de-nota.example    180     não            não             reprova    2. seu e ERRADO
+203.0.113.77              2300     não            não             reprova    3. não é seu
+```
+
+Pergunte o que fazer com cada linha, antes de responder. A primeira, nada. A segunda é o trabalho: ligar, na ferramenta, a assinatura DKIM com o **seu** domínio. Na prática, a ferramenta mostra um ou mais registros, você os cola no DNS e clica em verificar. A terceira é quem você quer barrar, e ela não vai sumir por conta própria.
+
+Quando o grupo 2 zera, suba para `quarantine`, espere, e depois `reject`. A cada degrau, continue lendo.
+
+```
+_dmarc.cliente.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@cliente.com"         ← hoje
+                          "v=DMARC1; p=quarantine; rua=mailto:dmarc@cliente.com"   ← grupo 2 zerado
+                          "v=DMARC1; p=reject; rua=mailto:dmarc@cliente.com"       ← um mês limpo
+```
+
+A política vale também para os subdomínios, como `loja.cliente.com`, a não ser que eles tenham registro próprio ou que o seu traga `sp=`, a política só deles. Quem envia por um subdomínio entra na leitura também.
+
+Um domínio que **não envia** email nenhum, como o `.com.br` comprado só para proteger a marca, vai direto, hoje: SPF `v=spf1 -all` e DMARC `p=reject`.
+
+**Onde confunde:** esperar o grupo 3 sumir para subir a política. Ele só para quando você barra. Olhe para o 2.
+
+**Se ele travar:** a lista de convidados de uma festa. `none` é um porteiro que deixa entrar todo mundo e anota os nomes. Você lê a lista, descobre que esqueceu de convidar a sua tia, corrige, e só então manda barrar quem não está nela.
+
+**Para ir mais fundo:**
+- A RFC 9989 proíbe quem publica `reject` de depender só de SPF. Quando alguém encaminha um email, o servidor que entrega passa a ser outro e o SPF quebra; a assinatura DKIM em geral sobrevive.
+- A mesma RFC tem uma ressalva honesta: domínio de pessoas que escrevem em **listas de discussão** não deveria ir a `reject`, porque a lista altera a mensagem e o email delas some. Quem quiser ir mesmo assim passa pelo menos um mês em `none` e outro em `quarantine`. O mês é um bom ritmo para todo mundo, e `quarantine` é um ponto de parada legítimo para esse caso.
+- Envio transacional (reset, recibo) e marketing em subdomínios separados: uma campanha denunciada como spam não queima a reputação do reset.
+- Desde fevereiro de 2024, quem manda mais de 5 mil mensagens por dia para contas do Gmail precisa de SPF, DKIM e DMARC, e de descadastro em um clique no marketing. A política pode ser `none`. Cumprir a regra do Gmail não é estar protegido.
+
+### email-do-app
+
+**Comece por:** abra o formulário de contato de um site dele. O visitante escreve o email, e o dono recebe uma mensagem. Em que campo o código pôs o email do visitante?
+
+**A ideia:** o seu app também envia email, e há três jeitos de ele virar problema.
+
+1. **O visitante no `From`.** Parece natural, "a mensagem é dela". Mas é o seu servidor dizendo que é `ana@empresa-dela.com`: você está falsificando a Ana, e o DMARC dela reprova. O certo é `From` seu e o visitante em `Reply-To`.
+2. **Entrada que vira cabeçalho.** Cabeçalho de email é texto, uma linha por campo. Se alguém põe uma **quebra de linha** no assunto, a linha seguinte é um cabeçalho novo, escolhido por ele. É a mesma família da 6.2: dado virando estrutura.
+3. **Convite com texto livre.** "Convide um colega e escreva uma mensagem" é um disparador de golpe com a assinatura do seu domínio. Use modelo fixo e limite de envios (7.3).
+
+**Mostre:** o segundo, do jeito errado e do certo.
+
+```js
+// errado: o cabeçalho é montado à mão
+const bruto = `From: site@cliente.com\r\nTo: contato@cliente.com\r\nSubject: ${assunto}\r\n\r\n${texto}`
+
+// assunto = "Oi\r\nBcc: lista@golpe.example"
+From: site@cliente.com
+To: contato@cliente.com
+Subject: Oi
+Bcc: lista@golpe.example        ← quem envia lendo os cabeçalhos manda cópia para cá
+```
+
+```js
+// certo: cada coisa no seu campo. O Nodemailer tira a quebra de linha do assunto
+await transporte.sendMail({
+  from: 'Site <site@cliente.com>',
+  to: 'contato@cliente.com',
+  replyTo: email,               // já validado como email (7.1)
+  subject: assunto,
+  text: texto,
+})
+```
+
+**Onde confunde:** "uso um serviço de envio, então isso é com eles". O serviço assina o que você mandar. Se o `From` e o conteúdo vêm do visitante, é o seu domínio que assina o golpe.
+
+**Se ele travar:** um formulário de papel com um campo "assunto" de uma linha. O visitante escreve duas, e a segunda cai no campo "enviar cópia para".
+
+**Para ir mais fundo:**
+- Alerta também é email. No GitLab, em 2017, os avisos de que o backup estava falhando eram recusados por quem recebia, por causa do DMARC. Ninguém soube até precisar do backup (13.3). Inclua nos relatórios o servidor que só manda alerta.
+- O email de reset (4.6) deve sair de um domínio seu, com DKIM alinhado. Peça que ele descubra, nos cabeçalhos, qual `d=` assina o do app dele.
 
 ## Marcos
 
@@ -28,23 +230,41 @@ Sala e oficina. A 2.2, a 2.3, a 3.2, a 4.6 e a 7.3 já foram dadas: referencie. 
 
 - `dominio-raiz`: ele diz o que se alcança com a conta do registrador e o que CAA e CT fazem.
 - `registro-pendurado`: ele explica o CNAME órfão, o que se ganha com ele e a ordem de desligar. *Aplicação:* acabou a promoção, e `natal.cliente.com` aponta para um projeto que você vai apagar hoje. Em que ordem você faz o quê, e o que confere em três meses? Caça quem apaga o projeto e deixa o DNS "para depois".
-- `spf-dkim-dmarc`: ele diz o que cada um confere. *Conceito:* chega um email com From `financeiro@cliente.com`, o SPF passou e o DMARC reprovou. Como os dois podem ser verdade? Caça quem acha que SPF olha o remetente que a pessoa lê.
+- `spf-dkim-dmarc`: ele diz o que cada um confere. *Conceito:* chega um email com From `financeiro@cliente.com`, o SPF passou e o DMARC reprovou. Como os dois podem ser verdade? (O SPF passou para o domínio do envelope, que é outro.) Caça quem acha que SPF olha o remetente que a pessoa lê.
 - `ate-reject`: ele lê um relatório em três grupos e escreve o plano. *Previsão, antes:* o domínio do cliente nunca teve DMARC; você publica `p=reject` numa segunda-feira. Que emails param, e quem reclama primeiro? Caça quem acha que só o golpista é barrado.
 - `email-do-app`: ele corrige o formulário de contato e diz que domínio assina o reset.
 
 ## Caso real
 
-SubdoMailing (Guardio Labs, 26/02/2024). `marthastewart.msn.com` era um CNAME de uma promoção de 2001, apontando para um domínio que expirou. Em setembro de 2022 alguém o registrou de novo e pôs nele um SPF com mais de 17 mil IPs: um servidor qualquer passou a enviar email **autorizado** por um subdomínio da Microsoft. Em outros casos o defeito estava dentro do SPF do domínio principal, que ainda citava um fornecedor morto em 2006 (a Swatch). A Guardio contou mais de 8 mil domínios tomados, de marcas como VMware e eBay, e milhões de mensagens por dia. Nenhum servidor foi invadido: a autorização é que estava pendurada.
+SubdoMailing (Guardio Labs, 26/02/2024). Conte depois do marco `spf-dkim-dmarc`, porque junta os dois assuntos. Os pesquisadores pegaram um golpe que tinha caído na caixa principal das vítimas, e o SPF dizia: enviado por `marthastewart.msn.com`, aprovado. Um subdomínio da Microsoft autorizando um servidor em Kiev.
+
+Em 2001 houve uma promoção da Martha Stewart no MSN, e o subdomínio era um CNAME para o domínio da promoção. Ela acabou, o domínio expirou, o CNAME ficou. Em setembro de 2022 alguém comprou o domínio esquecido e publicou nele um SPF com mais de 17 mil IPs. Como o CNAME é um apelido, o subdomínio da Microsoft passou a ter aquele SPF.
+
+Havia uma segunda porta. O SPF do domínio principal da Swatch ainda citava, num `a:`, o domínio de um fornecedor inativo desde 2006; bastou comprar esse domínio. A Guardio contou mais de 8 mil domínios tomados, de marcas como VMware e eBay, e milhões de mensagens por dia. Nenhum servidor das marcas precisou ser invadido: a autorização é que estava pendurada. A lição para ele: a conferência trimestral inclui cada **domínio citado no SPF** (`include:`, `a:`, `mx:`, `redirect=`), e não só os CNAMEs.
 
 ## Laboratório
 
-Nos domínios **seus**, só com consultas DNS públicas; nada é reivindicado. Sem domínio próprio, use a zona `confeitaria.test` do kit (`./oficina subir dns`), que tem um pendurado e um SPF estourado. Opcional.
+Nos domínios **dele**, só com consultas públicas de DNS; nada é reivindicado. Opcional, uns 40 minutos. Se o domínio é de um cliente, só com o cliente sabendo.
 
-1. `~/oficina/kit/lab-11-5/auditar.sh <dominio>`: checkdmarc, CAA, e a lista de subdomínios do crt.sh com o destino de cada CNAME. Refaça duas linhas à mão, com `dig`.
-2. Para cada CNAME: o que é, de quem é, ainda existe? Pendurado se remove, não se testa.
-3. DKIM não se descobre de fora: abra um email real do seu sistema, ache `d=` e `s=` em `DKIM-Signature` e consulte `<s>._domainkey.<d>`.
-4. Publique `p=none` com `rua` (se não houver política melhor) e escreva o plano até `reject`: quem envia, o que falta alinhar, datas e o sinal que autoriza cada degrau.
+1. **SPF e DMARC.** Rode o checkdmarc: `docker run --rm python:3.13-slim sh -c "pip install -q checkdmarc && checkdmarc <dominio>"`. Se o kit já tiver `~/oficina/kit/lab-11-5/auditar.sh <dominio>`, ele faz os passos 1 e 2 juntos. *Esperado:* um JSON longo. Procure `spf`, com `valid` e `dns_lookups` (até 10), e `dmarc`, com a política e os avisos. *Se disser que não existe registro:* esse é o achado.
+2. **Subdomínios.** Liste os nomes pelo painel de DNS e pelo `https://crt.sh/?q=%25.<dominio>`. Para cada um, `dig +short CNAME <nome>` (no Windows, `nslookup -type=CNAME <nome>`). Escreva ao lado: o que é, de quem é, ainda existe? *Esperado:* ao menos um "não lembro". *Se o crt.sh não responder:* é comum; siga com a lista do painel. Pendurado se remove, não se testa.
+3. **DKIM.** Não se descobre de fora, porque falta o nome da chave. Abra um email real do sistema dele, ache `d=` e `s=` em `DKIM-Signature` e consulte `dig +short TXT <s>._domainkey.<d>` (no Windows, `nslookup -type=TXT <s>._domainkey.<d>`). *Esperado:* um texto com `p=` e a chave. *Se o `d=` não for o domínio dele:* o provedor assina com o nome dele mesmo, e a correção é ligar o domínio próprio.
+4. **O plano.** Se não houver política melhor, publique `p=none` com `rua` numa caixa que existe, de preferência no mesmo domínio. *Esperado:* o primeiro relatório em um ou dois dias, se o domínio envia email todo dia. *Se não vier nenhum:* confira a caixa e, se ela for de outro domínio, a autorização. Escreva o caminho até `reject`: quem envia, o que falta alinhar, datas e o sinal que autoriza cada degrau.
 
-Passa se o relatório mostra SPF válido com no máximo 10 consultas, a chave DKIM do provedor, DMARC com política e `rua`, e todo subdomínio com destino conhecido, sem nenhum pendurado (ou com o registro já removido).
+Sem domínio próprio, use a zona `confeitaria.test` (`./oficina subir dns`), se o kit já a tiver. Sem ela, faça os passos 2 e 4 sobre as saídas mostradas nos marcos: funciona, porque o que se treina é ler.
 
-Próxima: Q11, Quiz do Módulo 11.
+Ele traz o relatório e o plano. Passa se o SPF é válido com no máximo 10 consultas, a chave DKIM do provedor aparece, há DMARC com política e `rua`, e todo subdomínio tem destino conhecido, sem nenhum pendurado (ou com o registro já removido).
+
+## Para fixar
+
+No fim, ele deveria conseguir dizer, sem olhar:
+
+- Quem controla o registrador controla o site, o email e os certificados; o contato dele não pode depender do próprio domínio.
+- Ao desligar algo, primeiro sai o registro, depois o recurso.
+- SPF olha o envelope, DKIM olha quem assinou, e o DMARC exige que um deles bata com o `From` que a pessoa lê.
+- `p=none` só me conta; eu subo quando o que é meu e estava errado chega a zero.
+- No domínio do meu cliente, quem envia email hoje é ___, e a política é ___.
+
+Onde isso entra: na entrega do próximo projeto, uma linha no contrato diz de quem é o domínio, e uma tarefa trimestral na agenda confere a zona.
+
+Próxima: Q11, Quiz do Módulo 11. Gancho: dez cenários curtos, do firewall que não segura o Redis ao boleto que reprova no DMARC.

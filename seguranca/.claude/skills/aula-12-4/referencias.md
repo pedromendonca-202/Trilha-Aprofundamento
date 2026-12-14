@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Tudo em inglês. URLs abertas em 13/12/2026. O tamanho do KEV e o EPSS de um CVE mudam todo dia: os números da aula são de 11 e 13/12/2026, e vale consultar de novo ao vivo com ele. As notas CVSS do exemplo foram calculadas com a implementação de referência do FIRST; para qualquer outro vetor, use a calculadora, nunca a memória.
+Tudo em inglês. URLs abertas em 14/12/2026. O tamanho do KEV e o EPSS de um CVE mudam todo dia: os números da aula são de 11 e 13/12/2026, e vale consultar de novo ao vivo com ele. As notas CVSS do exemplo foram calculadas com a implementação de referência do FIRST; para qualquer outro vetor, use a calculadora, nunca a memória.
 
 ## Citadas
 
@@ -32,11 +32,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **FIRST, *CVSS v4.0 Calculator*** — first.org · ferramenta
   https://www.first.org/cvss/calculator/4.0
-  Onde ele monta o vetor da fluência. Cada opção mostra a definição ao passar o mouse.
+  Onde ele monta o vetor da fluência. Cada opção mostra a definição ao passar o mouse. Para abrir um vetor pronto, ponha-o no endereço depois do `#`; para copiar, clique no vetor.
 
 - **FIRST, *CVSS v4.0 Examples*** — first.org · consulta
   https://www.first.org/cvss/v4.0/examples
-  Falhas reais já pontuadas, com a justificativa de cada métrica. Serve para conferir se ele leu `PR` e `UI` como a especificação lê.
+  Falhas reais já pontuadas, com a justificativa de cada métrica. Procure a CVE-2022-21500: exige login, mas o cadastro é livre, e por isso recebe `PR:N`.
 
 **marco `priorizar`**
 
@@ -84,7 +84,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **curl, *Vulnerability Disclosure Policy*** — curl.se · ~5 min de leitura
   https://curl.se/dev/vuln-disclosure.html
-  Uma política real de 2026: sem recompensa, voz humana no relato, e grave em privado com baixo e médio em público.
+  Uma política real de 2026: sem recompensa, voz humana no relato, e grave em privado com baixo e médio em público. É também onde o projeto explica por que não usa CVSS.
 
 **marco `bounty`**
 
@@ -93,6 +93,12 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   Índice de relatórios divulgados no HackerOne, por classe e por programa: como escreve quem recebe por isso.
 
 ## Sugeridas
+
+**colado ao marco `estrutura`, se ele nunca viu um relatório**
+
+- **The Cyber Mentor, *Writing a Pentest Report*** — YouTube, 2019 · 16 min
+  https://www.youtube.com/watch?v=EOoBAq6z4Zk&hl=en&persist_hl=1
+  Um profissional percorre um relatório de exemplo, parte por parte, para quem está começando. No meio da aula bastam os cinco primeiros minutos; o resto serve antes da fluência. O relatório aberto no vídeo está no link da descrição.
 
 **colado ao marco `receber`, se ele quiser ver o outro lado**
 

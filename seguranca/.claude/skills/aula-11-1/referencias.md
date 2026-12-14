@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Todas as URLs foram conferidas em 13/12/2026. O flAWS e o flAWS2 só respondem em `http://`: é assim mesmo, são sites estáticos servidos direto do S3, e isso já é parte do desafio.
+Todas as URLs foram conferidas em 14/12/2026. O flAWS e o flAWS2 só respondem em `http://`: é assim mesmo, são sites estáticos servidos direto do S3, e isso já é parte do desafio.
 
 ## Citadas
 
@@ -24,6 +24,14 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://docs.railway.com/networking/private-networking
   Os nomes `*.railway.internal` e o isolamento por ambiente: é por aqui que banco e worker conversam, sem domínio público.
 
+- **Supabase, *Database Backups*** — Supabase Docs · ~4 min de leitura
+  https://supabase.com/docs/guides/platform/backups
+  O que cada plano guarda e por quantos dias, o conselho de exportar por conta própria no plano gratuito, e o aviso de que a cópia do banco não traz os arquivos do Storage.
+
+- **Railway, *TCP Proxy*** — Railway Docs · ~2 min de leitura
+  https://docs.railway.com/networking/tcp-proxy
+  O outro jeito de um serviço do Railway ficar público, além do domínio: é o usado para expor banco de dados. Confira se o seu tem um ligado.
+
 **marco `iam-minimo`**
 
 - **AWS, *Security best practices in IAM*** — IAM User Guide · ~10 min de leitura
@@ -38,6 +46,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/
   O catálogo das permissões que viram escada: `iam:CreateAccessKey`, `iam:AttachUserPolicy`, `iam:PassRole` com EC2 ou Lambda. Serve de lista de alarme ao ler uma política.
 
+- **Vercel, *OpenID Connect (OIDC) Federation*** — Vercel Docs · ~5 min de leitura
+  https://vercel.com/docs/oidc
+  O mesmo truque do CI para o app publicado: a Vercel emite um token curto, e AWS, Google Cloud ou Azure o trocam por credencial temporária, sem chave guardada em variável.
+
 **marco `storage-publico`**
 
 - **AWS, *Blocking public access to your Amazon S3 storage*** — Amazon S3 User Guide · ~10 min de leitura
@@ -48,6 +60,18 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://supabase.com/docs/guides/storage/buckets/fundamentals
   Bucket é privado por padrão; no público, o Storage pula o controle de acesso ao servir o arquivo, e qualquer um com a URL baixa.
 
+- **AWS, *Access control list (ACL) overview*, seção "Authenticated Users group"** — Amazon S3 User Guide · 2 min (a seção)
+  https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html
+  O aviso da própria AWS: esse grupo é qualquer usuário autenticado da AWS no mundo. E, no alto da página, que hoje as ACLs nascem desligadas.
+
+- **Supabase, *Serving assets from Storage*, seção "Revoke signed URLs"** — Supabase Docs · ~2 min de leitura
+  https://supabase.com/docs/guides/storage/serving/downloads
+  O `createSignedUrl` e a frase que justifica a validade curta: não se revoga um link assinado sozinho; apaga-se, move-se ou renomeia-se o arquivo, ou troca-se a chave de assinatura.
+
+- **Microsoft, *Create an account SAS*** — Microsoft Learn · consulta
+  https://learn.microsoft.com/en-us/rest/api/storageservices/create-account-sas
+  O significado de cada pedaço do link do Azure (`srt`, `sp`, `se`), para quem quiser decodificar o exemplo da aula.
+
 **marco `imds`**
 
 - **AWS, *Use the Instance Metadata Service to access instance metadata*** — Amazon EC2 User Guide · ~10 min de leitura
@@ -56,7 +80,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **AWS, *Configure the Instance Metadata Service options*** — Amazon EC2 User Guide · ~8 min de leitura
   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html
-  O limite de saltos, de 1 a 64, com a recomendação de 2 para ambiente de contêiner, e qual configuração vence entre conta, imagem e lançamento. É a fonte da pergunta de previsão.
+  O limite de saltos, de 1 a 64, o valor 2 que vem com a imagem marcada `imds-support v2.0`, e qual configuração vence entre lançamento, conta e imagem. É a fonte da pergunta de previsão.
 
 **marco `auditar-conta`**
 
@@ -88,7 +112,15 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao marco; longo, um só, no fechamento.
 
-Não há vídeo curto nesta aula: os que existem sobre IAM são tutoriais de console, e montar a conta é da Infraestrutura 11.1.
+**marco `iam-minimo`**
+
+- **Descomplicando Cloud, *AWS IAM, o que é, parte 1*** — YouTube, 03/05/2025, em português · trecho de 3 min, do início a 3:02 (7 min 9 s no total)
+  https://www.youtube.com/watch?v=_9bxJdj10lc&hl=en&persist_hl=1
+  Para quem nunca abriu a AWS: usuário, grupo, papel e política com a analogia do acesso a um prédio. Corte em 3:02; o resto explica como a AWS avalia políticas que se contradizem, e serve para quem quiser mais.
+
+- **Digital Cloud Training, *Overview of Users, Groups, Roles and Policies*** — YouTube, 09/11/2020 · trecho de 2 min 47 s, de 4:52 ao fim (7 min 39 s no total)
+  https://www.youtube.com/watch?v=PjKvwxTTSUk&t=292s&hl=en&persist_hl=1
+  Em inglês, só o pedaço de papéis e do documento de política, para quem travou na diferença entre usuário e papel.
 
 **fechamento**
 

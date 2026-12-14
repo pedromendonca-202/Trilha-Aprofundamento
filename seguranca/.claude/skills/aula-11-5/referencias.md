@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Todas as URLs foram conferidas em 13/12/2026. Quase todo tutorial de DMARC na internet ainda ensina a RFC 7489: se o aluno trouxer um `pct=`, mostre o apêndice A.6 da RFC 9989. O crt.sh cai e demora com frequência; se não responder, siga com a lista que ele tem no painel de DNS e volte depois. A página do Gmail responde 404 ao pedido `HEAD` (o `curl -I`) e 200 ao `GET`: abre normalmente no navegador.
+Todas as URLs foram conferidas em 14/12/2026. Quase todo tutorial de DMARC na internet ainda ensina a RFC 7489: se o aluno trouxer um `pct=`, mostre o apêndice A.6 da RFC 9989. O crt.sh cai, demora ou responde 429 (pedidos demais) com frequência; se não responder, siga com a lista que ele tem no painel de DNS e volte depois. A página do Gmail responde 404 ao pedido `HEAD` (o `curl -I`) e 200 ao `GET`: abre normalmente no navegador.
 
 ## Citadas
 
@@ -15,6 +15,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **Let's Encrypt, *Certification Authority Authorization (CAA)*** — letsencrypt.org · ~5 min de leitura
   https://letsencrypt.org/docs/caa/
   O que escrever no registro, como a CA procura subindo pelo nome e os erros que fazem a renovação falhar.
+
+- **Vercel, *Troubleshooting domains*, seção "Missing CAA records"** — Vercel Docs · ~2 min (a seção)
+  https://vercel.com/docs/domains/troubleshooting
+  As três autoridades que a Vercel usa e a linha exata de CAA para cada uma. Confira a lista antes de publicar: ela muda.
 
 - **RFC 8659, *DNS Certification Authority Authorization (CAA) Resource Record*** — IETF, nov/2019 · consulta; a seção 3 em 3 min
   https://www.rfc-editor.org/rfc/rfc8659.html
@@ -58,7 +62,15 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **RFC 9989, *Domain-Based Message Authentication, Reporting, and Conformance (DMARC)*** — IETF, mai/2026 · ~10 min nas seções 4.4, 4.7, 7.4 e no apêndice A.6
   https://www.rfc-editor.org/rfc/rfc9989.html
-  O padrão atual: alinhamento, as marcas `p`, `np` e `t`, por que `pct` saiu, e o trecho sobre `p=reject` com o mês em cada degrau.
+  O padrão atual: alinhamento, as marcas `p`, `np` e `t`, por que `pct` saiu, e a seção 7.4, sobre `p=reject`: nunca só com SPF, e a ressalva para domínio de gente que escreve em listas de discussão, com o mês em cada degrau.
+
+- **RFC 8461, *SMTP MTA Strict Transport Security (MTA-STS)*** — IETF, set/2018 · consulta; 2 min no resumo e na introdução
+  https://www.rfc-editor.org/rfc/rfc8461.html
+  O extra que pede TLS conferido a quem entrega email para você. Só para quem perguntar.
+
+- **BIMI Group** — bimigroup.org · consulta
+  https://bimigroup.org/
+  O outro extra: o logotipo na caixa de entrada. Só depois do DMARC em `quarantine` ou `reject`.
 
 **marco `ate-reject`**
 
@@ -107,6 +119,10 @@ Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao m
   A ideia e o perigo em dois capítulos curtos. Corte em 2:33, onde começa o patrocínio; a demonstração que vem depois não se repete contra domínio alheio.
 
 **marco `spf-dkim-dmarc`**
+
+- **Learn and Test DMARC** — learndmarc.com · ~5 min, interativo, gratuito
+  https://www.learndmarc.com/
+  O melhor começo para quem nunca viu isso: ele manda um email para o endereço que a página mostra e assiste à conversa entre os servidores, com SPF, DKIM e DMARC conferidos um a um. Também aceita o cabeçalho colado. Use um email de teste, sem dado de cliente.
 
 - **Jason Rebholz, *What is SPF, DKIM, DMARC, and BIMI*** — YouTube, canal Teach Me Cyber, 17/02/2024 · trecho de 3 min 31 s, de 0:30 a 4:01
   https://www.youtube.com/watch?v=IXF3YucGy7M&t=30&hl=en&persist_hl=1
