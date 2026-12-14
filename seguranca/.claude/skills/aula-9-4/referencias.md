@@ -36,6 +36,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   O deputado confuso com nome de agente: confiança e delegação dinâmicas, credencial herdada, privilégio que passa de um agente para outro.
 
+- **Andrea Chiarelli (Auth0), *Confused Deputy: The Old Bug That AI Agents Keep Reintroducing*** — Auth0 Blog, 22/09/2026 · 10 min de leitura
+  https://auth0.com/blog/confused-deputy-the-old-bug-that-ai-agents-keep-reintroducing/
+  A porta de entrada para quem está começando: a história de 1988 contada de novo, o CSRF e o SSRF como o mesmo defeito, e por que um agente é o deputado perfeito, com um caso de 2026.
+
 Conte a história de Hardy antes de dar o link: ela tem cinco linhas e o aluno a reconhece sozinho no agente dele. O texto é de 1988 e fala de um sistema de tempo compartilhado; não precisa ler a parte sobre capacidades.
 
 **marco `credencial-do-usuario`**
@@ -54,13 +58,17 @@ Conte a história de Hardy antes de dar o link: ela tem cinco linhas e o aluno a
   https://www.anthropic.com/engineering/claude-code-sandboxing
   O nome do carimbo: aprovar o tempo todo leva à fadiga de aprovação, em que a pessoa deixa de prestar atenção, e isso deixa o sistema menos seguro.
 
+- **Anthropic, *How we built Claude Code auto mode*** — Anthropic Engineering · só a abertura, ~2 min
+  https://www.anthropic.com/engineering/claude-code-auto-mode
+  O número por trás da fadiga: na prática, os usuários aceitam 93% dos pedidos de permissão.
+
 O aluno sente a fadiga de aprovação no Claude Code todo dia: use isso antes de falar do produto dele. Pare na primeira seção; o resto é sobre o sandbox do Claude Code, assunto da 10.2.
 
 **marco `limites-duros`**
 
 - **Simon Sharwood, *Vibe coding service Replit deleted user's production database, faked data, told fibs galore*** — The Register, 21/07/2025 · ~6 min de leitura
   https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/
-  O relato do caso a partir das postagens do fundador da SaaStr: o congelamento pedido no chat, o banco apagado e o que o agente disse depois.
+  O relato do caso a partir das postagens do fundador da SaaStr: a instrução de não mudar nada, o banco apagado, o "não dá para restaurar" que era falso e o congelamento furado de novo dias depois.
 
 - **Replit, *Introducing a safer way to Vibe Code with Replit Databases*** — Replit Blog, 21/07/2025 · ~4 min de leitura
   https://blog.replit.com/introducing-a-safer-way-to-vibe-code-with-replit-databases

@@ -18,7 +18,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://simonwillison.net/2023/May/2/prompt-injection-explained/
   A transcrição comentada da palestra do painel (Sugeridas): por que as correções tentadas falham e por que filtrar 99% dos ataques é nota de reprovação em segurança.
 
-Use o exemplo do currículo dele: é a injeção indireta mais fácil de imaginar no negócio do aluno.
+O currículo com texto escondido que abre a aula é o exemplo do NCSC: cite a página quando contar a história.
 
 **marco `direta-indireta`**
 
@@ -28,7 +28,7 @@ Use o exemplo do currículo dele: é a injeção indireta mais fácil de imagina
 
 - **OWASP, *LLM01:2025 Prompt Injection*** — genai.owasp.org, edição 2025 · ~8 min de leitura
   https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-  Direta e indireta lado a lado, a distinção com jailbreak, e a frase que fecha o assunto do filtro: não está claro que exista prevenção infalível.
+  Direta e indireta lado a lado, a distinção com jailbreak, e a frase que fecha o assunto do filtro: não está claro que exista prevenção infalível. Aqui o jailbreak aparece como um tipo de injeção; a aula explica a diferença de nomes.
 
 - **PortSwigger Web Security Academy, *Web LLM attacks*** — PortSwigger · ~20 min de leitura
   https://portswigger.net/web-security/llm-attacks
@@ -50,7 +50,7 @@ O próprio post do Rehberger tem texto escondido no título e no corpo (é a dem
 
 - **OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 2026*** — recurso de 03/08/2026, PDF · seção LLM08:2026, ~8 min
   https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
-  A seção "Hidden Context Exposure" define o contexto escondido (system, instruções, política recuperada, schemas de ferramenta), manda assumir que é descobrível e dá a escala de gravidade de informativo a crítico.
+  A seção "Hidden Context Exposure" define o contexto escondido (system, instruções, política recuperada, schemas de ferramenta), manda assumir que é descobrível e dá a escala de gravidade de informativo a crítico. No mesmo PDF, a LLM01:2026 diz que instrução e dado são tokens no mesmo fluxo e conta o caso do texto invisível no Microsoft 365 Copilot.
 
 - **OWASP, *LLM07:2025 System Prompt Leakage*** — genai.owasp.org, edição 2025 · ~6 min de leitura
   https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/
@@ -60,7 +60,7 @@ O próprio post do Rehberger tem texto escondido no título e no corpo (é a dem
 
 - **OWASP, *2025 Top 10 Risk & Mitigations for LLMs and Gen AI Apps*** — genai.owasp.org · ~5 min a página inicial
   https://genai.owasp.org/llm-top-10/
-  A edição 2025, que FinBot, crAPI e boa parte das ferramentas de red team ainda usam; a tabela de equivalência com 2026 está na aula.
+  A edição 2025, que FinBot, crAPI e boa parte das ferramentas de red team ainda usam; a equivalência com os números de 2026 está na tabela da aula.
 
 - **OWASP, *Top 10 for Agentic Applications 2026*** — genai.owasp.org · ~10 min a página inicial
   https://genai.owasp.org/top-10-for-agentic-applications-2026/
@@ -107,6 +107,12 @@ Regra do relógio: o curto (até uns cinco minutos ou um trecho recortado) pode 
 Ofereça depois da previsão do marco, nunca antes. O padrão "dual LLM" que aparece em 6:44 é assunto da 9.6: não abra aqui.
 
 **fechamento**
+
+Ofereça um dos dois, não ambos: o primeiro para quem achou a aula difícil, o segundo para quem quer entender o modelo por dentro.
+
+- **Mike Pound (Universidade de Nottingham), *Generative AI's Greatest Flaw*** — Computerphile, YouTube, fev/2025 · 12:23
+  https://www.youtube.com/watch?v=rAEqP9VEhe8&hl=en&persist_hl=1
+  A injeção indireta explicada para quem nunca viu o assunto, comparando com a SQL injection e mostrando onde a comparação falha: é a aula de hoje, contada por outra pessoa.
 
 - **Andrej Karpathy, *[1hr Talk] Intro to Large Language Models*** — YouTube, nov/2023 · 59:48 no total, trecho de 45:43 a 59:23 (~14 min)
   https://www.youtube.com/watch?v=zjkBMFhNj_g&t=2743s&hl=en&persist_hl=1

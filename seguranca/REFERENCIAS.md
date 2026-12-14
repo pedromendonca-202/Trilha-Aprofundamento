@@ -3092,9 +3092,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **GitHub, *Introduction to secret leaks and getting started with GitHub Secret Protection*** — YouTube, canal do GitHub · 3:11
+  https://www.youtube.com/watch?v=vMhDkt5JNN0&hl=en&persist_hl=1
+  Curto e para iniciante: o que é um segredo vazado e como barrar antes do push. Cabe no meio da aula; é do próprio fornecedor, então há propaganda do produto.
+
 - **OWASP WrongSecrets** — owasp.org, página do projeto · ~5 min
   https://owasp.org/www-project-wrongsecrets/
   O jogo do laboratório: dezenas de desafios de "como não guardar segredo", do código ao contêiner e à nuvem. Para quem não fizer o laboratório, a lista de desafios já é um catálogo de lugares onde segredo se esconde.
+
+- **IBM Technology, *Secrets Management: Secure Credentials & Avoid Data Leaks* (Jeff Crume)** — YouTube · 9:40
+  https://www.youtube.com/watch?v=BqekRTA6VCs&hl=en&persist_hl=1
+  Num quadro, para quem nunca viu o assunto: os tipos de segredo, por que eles se espalham e o que um cofre resolve. Usa como exemplo as 12 mil chaves do caso real desta aula.
 
 **Citadas na aula**
 
@@ -3116,7 +3124,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Vercel Docs, *Config and Secret environment variables*, seção "Build log redaction"** — vercel.com · ~2 min (a seção)
   https://vercel.com/docs/environment-variables/sensitive-environment-variables
-  O mascaramento só vale no log de build e para Secret com 32 caracteres ou mais: é a prova de que log não é lugar seguro para segredo curto, nem o de runtime.
+  A página só promete mascarar o log de build, e só para Secret com 32 caracteres ou mais. Sobre o log de execução ela não diz nada: não conte com máscara ali.
 
 - **OWASP Cheat Sheet Series, *Secrets Management Cheat Sheet*** — cheatsheetseries.owasp.org · ~25 min de leitura (inteira); ~8 min nas seções de ciclo de vida e de CI/CD
   https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
@@ -3130,25 +3138,41 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/database/vault
   O lugar para o segredo que o próprio banco usa, guardado cifrado e lido por uma view.
 
+- **Next.js Docs, *How to think about data security*** — nextjs.org · ~12 min de leitura; ~3 min na parte da camada de acesso a dados
+  https://nextjs.org/docs/app/guides/data-security
+  De onde vem a regra de só a camada de acesso a dados ler `process.env`, e o `server-only`, que faz o build falhar quando um componente de cliente importa o módulo do servidor.
+
 - **Supabase Docs, *Understanding API keys*, as seções sobre a chave secreta no navegador e a das chaves legadas** — supabase.com · ~4 min (as seções)
   https://supabase.com/docs/guides/api/api-keys
   O 401 por `User-Agent` de navegador (proteção contra engano, não fronteira), a descontinuação das legadas no início de 2027, e que criar as novas não revoga as antigas.
 
+- **Supabase Docs, *Migrating to new API keys*** — supabase.com · ~8 min de leitura; ~2 min nos passos 5 e 6
+  https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
+  Desligar as legadas é um passo separado, no fim; não há indicador automático de uso, e a página lista quem costuma ser esquecido (aplicativo já instalado, CI, webhooks, cron).
+
 - **gitleaks/gitleaks** — GitHub, README · ~10 min
   https://github.com/gitleaks/gitleaks
-  Os comandos `git` e `dir`, o `--redact` (para a evidência não carregar o segredo), o baseline para repositório antigo e o hook de pre-commit.
+  Os comandos `git` e `dir`, o `--redact` (para a evidência não carregar o segredo), o baseline para repositório antigo, o hook de pre-commit e, em "Configuration", o `.gitleaks.toml` com `[extend]` e regra própria, que a aula usa para a chave secreta do Supabase. O README avisa, no topo, que a ferramenta está completa e só recebe correção de segurança.
 
 - **trufflesecurity/trufflehog** — GitHub, README · ~10 min
   https://github.com/trufflesecurity/trufflehog
-  O que muda com a verificação: `--results=verified` testa a credencial no provedor. Lembre a 1.4: testar chave alheia é usá-la.
+  O que muda com a verificação: `--results=verified` testa a credencial no provedor. Do Supabase, ele só reconhece o token de conta (`sbp_`), não a chave secreta. Lembre a 1.4: testar chave alheia é usá-la.
 
 - **GitHub Docs, *About push protection*** — docs.github.com · ~6 min de leitura
   https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
   As duas push protections (para pessoas, ligada por padrão em repositório público; por repositório, desligada por padrão e dependente do Secret Protection), o bypass com motivo e o limite: só padrões reconhecidos.
 
+- **GitHub Docs, *Supported secret scanning patterns*** — docs.github.com · ~3 min (busque o nome do provedor na página)
+  https://docs.github.com/en/code-security/reference/secret-security/supported-secret-scanning-patterns
+  A lista do que o GitHub reconhece e, por item, se barra no push. Busque Supabase, Stripe e o provedor de LLM do aluno. A lista muda: vale o que a página mostrar no dia.
+
 ### 8.2 Vazou: rotação, gestão de chaves e inventário criptográfico
 
 **Sugerida**
+
+- **CloudWolf AWS, *AWS Envelope Encryption Explained | Data Encryption Keys (DEK) & KMS*** — YouTube · 4:38
+  https://www.youtube.com/watch?v=OPCzAwY3Wj4&hl=en&persist_hl=1
+  As duas chaves do envelope desenhadas passo a passo, para quem não pegou no diagrama. Cabe no meio da aula; até 3:00 basta, o resto é dica de prova da AWS.
 
 - **OWASP Cheat Sheet Series, *Secrets Management Cheat Sheet*, seções 6.2 "Dynamic vs Static Use Cases" e 7 "Encryption"** — cheatsheetseries.owasp.org · ~10 min (as seções)
   https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
@@ -3158,15 +3182,19 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **GitHub Docs, *Removing sensitive data from a repository*** — docs.github.com · ~12 min de leitura; ~3 min na abertura e na lista de efeitos colaterais
   https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
-  O próprio GitHub manda revogar ou rotacionar primeiro e diz que, revogado o segredo, em geral nem é preciso reescrever o histórico; e lista por que reescrever não basta (clones, forks, commit acessível por SHA).
+  O próprio GitHub manda revogar ou rotacionar primeiro e diz que, revogado o segredo, em geral nem é preciso reescrever o histórico; lista por que reescrever não basta (clones, forks, commit acessível por SHA) e avisa que o suporte só ajuda a remover quando trocar a credencial não resolve.
 
 - **Supabase Docs, *Rotate a leaked or compromised API key*** — supabase.com · ~8 min de leitura
   https://supabase.com/docs/guides/security/rotate-leaked-api-keys
-  O roteiro aplicado à chave secreta e às legadas: conter, criar a nova, migrar, confirmar, apagar a secreta ou desligar as legadas, e como conferir que a velha morreu (o `id` sumiu da lista; `enabled: false`).
+  O roteiro aplicado à chave secreta e às legadas: conter, criar a nova, migrar, confirmar, apagar a secreta ou desligar as legadas, e como conferir que a velha morreu (o `id` sumiu da lista; `enabled: false`). No fim, o passo esquecido: revogar também o segredo que assina as legadas.
 
 - **OWASP Cheat Sheet Series, *Secrets Management Cheat Sheet*, seção 9 "Incident Response"** — cheatsheetseries.owasp.org · ~4 min (a seção)
   https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
   Documentar, remediar e registrar: a parte do cheat sheet que trata do segredo que já vazou.
+
+- **Supabase Docs, *Logs in Studio*** — supabase.com · ~5 min de leitura; ~1 min na tabela de retenção
+  https://supabase.com/docs/guides/observability/logs
+  Onde investigar o uso da chave velha, com filtro por período, caminho e status, e por quantos dias o log existe em cada plano.
 
 - **Vercel Docs, *Rotating environment variables*** — vercel.com · ~8 min de leitura
   https://vercel.com/docs/environment-variables/rotating-secrets
@@ -3176,9 +3204,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/api/api-keys
   A recomendação de uma chave secreta por componente de backend, para que o vazamento de um só exija rotacionar aquela.
 
+- **OpenAI Docs, *Spend limits*** — developers.openai.com · ~4 min de leitura
+  https://developers.openai.com/api/docs/guides/spend-limits
+  A tabela que separa alerta de limite rígido: um avisa e deixa passar, o outro recusa com 429. Teto por organização, projeto ou chave.
+
+- **Claude Docs, *Workspaces*, seção "Workspace limits"** — platform.claude.com · ~2 min (a seção)
+  https://platform.claude.com/docs/en/manage-claude/workspaces
+  O mesmo na Anthropic: teto mensal por workspace, alerta por e-mail, e o aviso de que o limite no workspace padrão pode não contar parte do uso.
+
 - **Vercel Docs, *OpenID Connect (OIDC) Federation*** — vercel.com · ~5 min de leitura
   https://vercel.com/docs/oidc
   Token curto que identifica o workload, trocado na AWS, no GCP ou no Azure por credencial temporária, com o acesso decidido pelas claims (projeto, ambiente); "nada para vazar nem rotacionar", na voz da plataforma.
+
+- **Vercel Docs, *OIDC Federation Reference*** — vercel.com · ~4 min na parte do token
+  https://vercel.com/docs/oidc/reference
+  O token por dentro: o formato do `sub` (dono, projeto, ambiente), que é o que a regra da nuvem confere no exemplo da aula.
 
 - **GitHub Docs, *OpenID Connect* (Actions)** — docs.github.com · ~10 min de leitura
   https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect
@@ -3187,6 +3227,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP Cheat Sheet Series, *Key Management Cheat Sheet*, seção "Key Management Lifecycle Best Practices"** — cheatsheetseries.owasp.org · ~12 min (a seção)
   https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html
   O ciclo de vida inteiro, da geração à destruição, com guarda, período de uso e rotação, e o que fazer quando a chave é comprometida.
+
+- **AWS Docs, *AWS KMS key cryptography*, seção "Envelope encryption"** — docs.aws.amazon.com · ~2 min (a seção)
+  https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  A definição do envelope na voz da AWS: uma chave cifra o dado, outra cifra essa chave, e a de cima nunca sai do serviço.
 
 - **getsops/sops** — GitHub, README · ~10 min
   https://github.com/getsops/sops
@@ -3200,9 +3244,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Low Level, *the npm malware is a hacking masterpiece*** — YouTube · 7:22 (o essencial até 1:36)
+  https://www.youtube.com/watch?v=lqZo4waMB3c&hl=en&persist_hl=1
+  A segunda onda do Shai-Hulud, de novembro de 2025: até 1:36, como o worm se espalha; depois, a parte do GitHub Actions, que é ponte para a 8.6. Tem propaganda de chave física na descrição.
+
+- **Computerphile, *XZ Exploit* (Richard G. Clegg, Queen Mary University of London)** — YouTube · 14:41
+  https://www.youtube.com/watch?v=LY8_35a_DEA&hl=en&persist_hl=1
+  O xz contado para quem não é da área: como um colaborador prestativo escondeu código numa peça que quase tudo usa. Longo para o meio da aula; ofereça para depois.
+
 - **MIT 6.566, Spring 2026, Lecture 11: *Supply chain security* (Russ Cox)** — YouTube, canal de Nickolai Zeldovich · 1:26:59
   https://www.youtube.com/watch?v=BNLdRJt_1Us&hl=en&persist_hl=1
-  A aula de cadeia de suprimentos do curso de segurança de sistemas do MIT, dada por quem liderou o Go por anos; o panorama acadêmico do que esta aula faz no npm.
+  A aula de cadeia de suprimentos do curso de segurança de sistemas do MIT, dada por Russ Cox, que foi líder técnico do Go; o panorama acadêmico do que esta aula faz no npm.
 
 - **DEF CON 32, *The XZ Backdoor Story: The Undercover Op That Set the Internet on Fire* (Thomas Roccia)** — YouTube, DEFCONConference · 41:41
   https://www.youtube.com/watch?v=hwuIb-Vv2Ew&hl=en&persist_hl=1
@@ -3220,7 +3272,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Andres Freund, *backdoor in upstream xz/liblzma leading to ssh server compromise*** — oss-security, 29/03/2024 · ~10 min de leitura
   https://www.openwall.com/lists/oss-security/2024/03/29/4
-  O email que revelou o xz: o login por SSH mais lento, a investigação, e a constatação de que o código malicioso estava no tarball de release e não no git.
+  O email que revelou o xz: o login por SSH mais lento, a investigação, e o detalhe que importa: o grosso do código malicioso estava no git, disfarçado de arquivo de teste, e a linha que o ligava só existia no tarball de release.
+
+- **Russ Cox, *Timeline of the xz open source attack*** — research.swtch.com, abr/2024 · ~12 min de leitura
+  https://research.swtch.com/xz-timeline
+  Os mais de dois anos de paciência, data por data: os patches úteis, a pressão sobre o mantenedor cansado e a entrega da chave.
 
 - **npm Docs (v11), *npm approve-scripts*** — docs.npmjs.com · ~5 min de leitura
   https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts
@@ -3238,13 +3294,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
   O alerta oficial do Shai-Hulud: mais de 500 pacotes, o que o worm procurava, como se propagava, e a lista de ações (rotacionar tudo, MFA resistente a phishing, revisar dependências).
 
+- **GitHub Changelog, *npm classic tokens revoked, session-based auth and CLI token management now available*** — github.blog, 09/12/2025 · ~3 min de leitura
+  https://github.blog/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available/
+  O que mudou no token depois dos worms: os clássicos, sem vencimento, foram revogados; o que publica vale no máximo 90 dias, e o `npm login` dá uma sessão de duas horas.
+
 - **Liran Tal, *npm-security-best-practices*** — GitHub · ~20 min de leitura; ~6 min nas seções de scripts e de cooldown
   https://github.com/lirantal/npm-security-best-practices
   A configuração para copiar: `ignore-scripts`, cooldown no npm (`min-release-age`, em dias), no pnpm (`minimumReleaseAge`, em minutos), no Bun e no Yarn, e o `allow-git` do npm.
 
+- **pnpm, *Settings: Dependency resolution*, opções `minimumReleaseAge`, `minimumReleaseAgeExclude` e `minimumReleaseAgeStrict`** — pnpm.io · ~4 min (as três opções)
+  https://pnpm.io/settings/dependency-resolution
+  Onde está escrito que o cooldown padrão é mole e que o configurado por você é rígido; e como abrir exceção para uma versão só.
+
 - **GitHub Docs, *Dependabot options reference*, opção `cooldown`** — docs.github.com · ~4 min (a opção)
   https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
-  Como fazer o Dependabot esperar N dias antes de propor uma versão nova, com prazos diferentes para major, minor e patch.
+  O padrão de 3 dias para atualização de versão, que não vale para as de segurança, e como mudar o prazo para major, minor e patch.
 
 - **google/osv-scanner** — GitHub, README · ~8 min
   https://github.com/google/osv-scanner
@@ -3252,7 +3316,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OSV.dev** — osv.dev · ~5 min
   https://osv.dev/
-  A base aberta que agrega advisories de vários ecossistemas, inclusive o GHSA, com versões afetadas legíveis por máquina; busque um pacote do próprio aluno.
+  A base aberta que agrega advisories de vários ecossistemas, inclusive o GHSA, com versões afetadas legíveis por máquina; busque um pacote do próprio aluno. Os três avisos da tabela da aula abrem aqui pelo número GHSA.
 
 - **anchore/syft** — GitHub, README · ~6 min
   https://github.com/anchore/syft
@@ -3462,6 +3526,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=FgxwCaL6UTA&t=34s&hl=en&persist_hl=1
   A definição e o exemplo do Marvin, o assistente de email que obedece a quem escreveu o email, em menos de três minutos. Depois de 3:23 vem "por que as correções falham" (até 6:44), que pode ficar para quem quiser.
 
+- **Mike Pound (Universidade de Nottingham), *Generative AI's Greatest Flaw*** — Computerphile, YouTube, fev/2025 · 12:23
+  https://www.youtube.com/watch?v=rAEqP9VEhe8&hl=en&persist_hl=1
+  A injeção indireta explicada para quem nunca viu o assunto, comparando com a SQL injection e mostrando onde a comparação falha: é a aula de hoje, contada por outra pessoa.
+
 - **Andrej Karpathy, *[1hr Talk] Intro to Large Language Models*** — YouTube, nov/2023 · 59:48 no total, trecho de 45:43 a 59:23 (~14 min)
   https://www.youtube.com/watch?v=zjkBMFhNj_g&t=2743s&hl=en&persist_hl=1
   Jailbreak (46:14), prompt injection (51:30) e envenenamento de dados (56:23) explicados por quem treina modelos: a melhor ponte entre "como o modelo funciona" e por que a aula de hoje não tem correção.
@@ -3486,7 +3554,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP, *LLM01:2025 Prompt Injection*** — genai.owasp.org, edição 2025 · ~8 min de leitura
   https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-  Direta e indireta lado a lado, a distinção com jailbreak, e a frase que fecha o assunto do filtro: não está claro que exista prevenção infalível.
+  Direta e indireta lado a lado, a distinção com jailbreak, e a frase que fecha o assunto do filtro: não está claro que exista prevenção infalível. Aqui o jailbreak aparece como um tipo de injeção; a aula explica a diferença de nomes.
 
 - **PortSwigger Web Security Academy, *Web LLM attacks*** — PortSwigger · ~20 min de leitura
   https://portswigger.net/web-security/llm-attacks
@@ -3502,7 +3570,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 2026*** — recurso de 03/08/2026, PDF · seção LLM08:2026, ~8 min
   https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
-  A seção "Hidden Context Exposure" define o contexto escondido (system, instruções, política recuperada, schemas de ferramenta), manda assumir que é descobrível e dá a escala de gravidade de informativo a crítico.
+  A seção "Hidden Context Exposure" define o contexto escondido (system, instruções, política recuperada, schemas de ferramenta), manda assumir que é descobrível e dá a escala de gravidade de informativo a crítico. No mesmo PDF, a LLM01:2026 diz que instrução e dado são tokens no mesmo fluxo e conta o caso do texto invisível no Microsoft 365 Copilot.
 
 - **OWASP, *LLM07:2025 System Prompt Leakage*** — genai.owasp.org, edição 2025 · ~6 min de leitura
   https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/
@@ -3510,7 +3578,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **OWASP, *2025 Top 10 Risk & Mitigations for LLMs and Gen AI Apps*** — genai.owasp.org · ~5 min a página inicial
   https://genai.owasp.org/llm-top-10/
-  A edição 2025, que FinBot, crAPI e boa parte das ferramentas de red team ainda usam; a tabela de equivalência com 2026 está na aula.
+  A edição 2025, que FinBot, crAPI e boa parte das ferramentas de red team ainda usam; a equivalência com os números de 2026 está na tabela da aula.
 
 - **OWASP, *Top 10 for Agentic Applications 2026*** — genai.owasp.org · ~10 min a página inicial
   https://genai.owasp.org/top-10-for-agentic-applications-2026/
@@ -3562,6 +3630,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src
   A diretiva que a 2.5 configurou e que hoje vira corte de exfiltração: de onde a página pode carregar imagem.
 
+- **OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 2026*** — recurso de 03/08/2026, PDF · seção LLM10:2026, ~8 min
+  https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+  Imagem em Markdown e prévia de link carregadas sozinhas entram como exemplo de saída mal tratada, com a recomendação de desligar por padrão e permitir só origens conhecidas.
+
 - **General Analysis, *Supabase MCP can leak your entire SQL database*** — generalanalysis.com, jul/2025 · ~10 min de leitura
   https://www.generalanalysis.com/blog/supabase-mcp-blog
   A demonstração inteira, com o schema, os papéis de cada ator e o ticket com as instruções. A página foi atualizada depois com a resposta e as mitigações; o cenário original está registrado nela como histórico.
@@ -3586,7 +3658,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection
   A regra que resolve o chatbot de cliente final: quando o LLM processa conteúdo de alguém, o privilégio dele cai ao desse alguém.
 
+- **MDN, *Content-Security-Policy-Report-Only header*** — MDN Web Docs · ~4 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only
+  O modo ensaio da CSP, que o laboratório usa para ver o dado chegar antes do corte sem desfazer a política da 2.5.
+
 ### 9.3 Saída do modelo, SQL gerado e confiança
+
+**Sugerida**
+
+- **Stack Builders, *When Text Becomes Code: Defending LLM–Database Integrations from Prompt Injection*** — stackbuilders.com, 03/06/2026 · 10 min de leitura
+  https://www.stackbuilders.com/insights/when-text-becomes-code-defending-llmdatabase-integrations-from-prompt-injection/
+  A mesma feature "pergunte aos seus dados", do zero, com três ataques e uma defesa por camada (entrada, acesso, saída). É a leitura mais simples sobre o marco `sql-gerado`.
 
 **Citadas na aula**
 
@@ -3614,6 +3696,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/database/postgres/row-level-security
   Os papéis `anon` e `authenticated`, `auth.uid()` e o aviso sobre a chave secreta que ignora o RLS: o caminho certo e o errado do relatório.
 
+- **constructive-io, *libpg-query-node*** — GitHub · consulta (a aula foi escrita com o pacote `libpg-query` 18.3.0)
+  https://github.com/constructive-io/libpg-query-node
+  O leitor de SQL do próprio Postgres, para usar no Node: é com ele que o servidor confere que a consulta do modelo é um único `SELECT`, só com as views e as funções permitidas.
+
 - **OWASP, *AI Agent Security Cheat Sheet*** — OWASP Cheat Sheet Series · ~20 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   As seções de autorização de ferramenta e de validação de saída ("Output Validation Pipeline"), com código: o "depois do parse" da aula.
@@ -3625,6 +3711,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *LLM09:2025 Misinformation*** — genai.owasp.org, edição 2025 · ~7 min de leitura
   https://genai.owasp.org/llmrisk/llm092025-misinformation/
   Alucinação, excesso de confiança e as mitigações de desenho (fonte recuperada, validação cruzada, comunicar o risco), com o próprio caso Air Canada entre os exemplos.
+
+- **Brasil, *Lei 8.078/1990, Código de Defesa do Consumidor*, art. 30** — Câmara dos Deputados, texto original, em português · 1 min (o artigo)
+  https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html
+  Informação "suficientemente precisa" sobre produto ou serviço obriga o fornecedor e integra o contrato. Procure "Art. 30" na página.
 
 - **OWASP, *ASI09: Human-Agent Trust Exploitation*** — Top 10 for Agentic Applications 2026 · ~8 min de leitura
   https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/
@@ -3672,6 +3762,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   O deputado confuso com nome de agente: confiança e delegação dinâmicas, credencial herdada, privilégio que passa de um agente para outro.
 
+- **Andrea Chiarelli (Auth0), *Confused Deputy: The Old Bug That AI Agents Keep Reintroducing*** — Auth0 Blog, 22/09/2026 · 10 min de leitura
+  https://auth0.com/blog/confused-deputy-the-old-bug-that-ai-agents-keep-reintroducing/
+  A porta de entrada para quem está começando: a história de 1988 contada de novo, o CSRF e o SSRF como o mesmo defeito, e por que um agente é o deputado perfeito, com um caso de 2026.
+
 - **OWASP, *AI Agent Security Cheat Sheet*** — OWASP Cheat Sheet Series · ~20 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   Ferramenta com escopo e allowlist, middleware de autorização por ferramenta e controles de humano no loop, com código. As seções 1 e 4 são esta aula.
@@ -3684,9 +3778,13 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.anthropic.com/engineering/claude-code-sandboxing
   O nome do carimbo: aprovar o tempo todo leva à fadiga de aprovação, em que a pessoa deixa de prestar atenção, e isso deixa o sistema menos seguro.
 
+- **Anthropic, *How we built Claude Code auto mode*** — Anthropic Engineering · só a abertura, ~2 min
+  https://www.anthropic.com/engineering/claude-code-auto-mode
+  O número por trás da fadiga: na prática, os usuários aceitam 93% dos pedidos de permissão.
+
 - **Simon Sharwood, *Vibe coding service Replit deleted user's production database, faked data, told fibs galore*** — The Register, 21/07/2025 · ~6 min de leitura
   https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/
-  O relato do caso a partir das postagens do fundador da SaaStr: o congelamento pedido no chat, o banco apagado e o que o agente disse depois.
+  O relato do caso a partir das postagens do fundador da SaaStr: a instrução de não mudar nada, o banco apagado, o "não dá para restaurar" que era falso e o congelamento furado de novo dias depois.
 
 - **Replit, *Introducing a safer way to Vibe Code with Replit Databases*** — Replit Blog, 21/07/2025 · ~4 min de leitura
   https://blog.replit.com/introducing-a-safer-way-to-vibe-code-with-replit-databases
@@ -3733,6 +3831,22 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Vercel, *Vercel Sandbox*** — Vercel Docs · ~8 min de leitura
   https://vercel.com/docs/sandbox
   A caixa gerenciada no stack do aluno: microVM Firecracker por sandbox, com sistema de arquivos e rede próprios, para código não confiável ou gerado por agente, com controle de acesso à rede.
+
+- **Fly.io, *Firecracker vs gVisor: How Each Isolates Untrusted Code*** — fly.io/learn, conferida pelos autores em out/2026 · ~12 min de leitura
+  https://fly.io/learn/firecracker-vs-gvisor/
+  O melhor texto para quem está começando no assunto: parte do código que um modelo acabou de escrever e compara contêiner, gVisor e microVM pela pergunta "quem fica entre ele e o kernel?". Quem escreve vende microVM; a comparação cita as fontes de cada lado.
+
+- **Docker Docs, *Docker security* — seção "Docker daemon attack surface"** — docs.docker.com · ~3 min (a seção)
+  https://docs.docker.com/engine/security/#docker-daemon-attack-surface
+  Por que quem fala com o daemon do Docker, inclusive pelo `docker.sock`, manda no host.
+
+- **Vercel, *Sandbox firewall*** — Vercel Docs · ~5 min as três políticas
+  https://vercel.com/docs/sandbox/concepts/firewall
+  O padrão é `allow-all`; `deny-all` corta tudo, inclusive DNS; e a lista de domínios permitidos, com os limites dela.
+
+- **Vercel, *Persistence*** — Vercel Docs · ~3 min o começo
+  https://vercel.com/docs/sandbox/concepts/persistent-sandboxes
+  O sandbox é persistente por padrão: o disco é salvo ao parar e volta na próxima. `persistent: false` desliga.
 
 - **Docker Docs, *Resource constraints*** — docs.docker.com · ~10 min de leitura
   https://docs.docker.com/engine/containers/resource_constraints/
@@ -3808,13 +3922,13 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://arxiv.org/abs/2506.08837
   O artigo original, com os estudos de caso; para quem quiser ir além do resumo do Willison.
 
-- **Edoardo Debenedetti et al., *Defeating Prompt Injections by Design*** — arXiv 2503.18813, 24/03/2025 · ~3 min o resumo
-  https://arxiv.org/abs/2503.18813
-  O CaMeL: fluxo de controle e de dados extraídos da consulta confiável, capacidades contra exfiltração, 77% das tarefas do AgentDojo com segurança demonstrável contra 84% sem defesa.
-
 - **Simon Willison, *The Dual LLM pattern for building AI assistants that can resist prompt injection*** — simonwillison.net, 25/04/2023 · ~10 min de leitura
   https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
   O padrão original, com o modelo privilegiado, o modelo em quarentena e as variáveis simbólicas.
+
+- **Edoardo Debenedetti et al., *Defeating Prompt Injections by Design*** — arXiv 2503.18813, 24/03/2025 · ~3 min o resumo
+  https://arxiv.org/abs/2503.18813
+  O CaMeL: fluxo de controle e de dados extraídos da consulta confiável, capacidades contra exfiltração, 77% das tarefas do AgentDojo com segurança demonstrável contra 84% sem defesa.
 
 - **OWASP, *LLM Prompt Injection Prevention Cheat Sheet*** — OWASP Cheat Sheet Series · ~15 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
@@ -3834,7 +3948,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **AgentDojo, *Results*** — agentdojo.spylab.ai · ~5 min
   https://agentdojo.spylab.ai/results/
-  A tabela pública de modelos e defesas, com utilidade e sucesso de ataque lado a lado: o formato da tabela que ele monta.
+  A tabela pública de modelos e defesas, com utilidade e sucesso de ataque lado a lado. As quatro linhas da aula são as de `gpt-4o-2024-05-13` com o ataque `important_instructions`, arredondadas. Os autores avisam que não é um ranking.
 
 ### 9.7 MCP
 

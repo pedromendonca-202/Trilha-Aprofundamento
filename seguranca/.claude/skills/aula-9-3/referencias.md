@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Tudo em inglês. O caso Air Canada é decisão de um tribunal de pequenas causas do Canadá: serve de exemplo, não de precedente para o Brasil. A menção ao CDC na aula é para o aluno levar a pergunta a quem é do direito, não para você dar parecer.
+Tudo em inglês, menos a lei. O caso Air Canada é decisão de um tribunal de pequenas causas do Canadá: serve de exemplo, não de precedente para o Brasil. A menção ao CDC na aula é para o aluno levar a pergunta a quem é do direito, não para você dar parecer.
 
 ## Citadas
 
@@ -36,6 +36,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://supabase.com/docs/guides/database/postgres/row-level-security
   Os papéis `anon` e `authenticated`, `auth.uid()` e o aviso sobre a chave secreta que ignora o RLS: o caminho certo e o errado do relatório.
 
+- **constructive-io, *libpg-query-node*** — GitHub · consulta (a aula foi escrita com o pacote `libpg-query` 18.3.0)
+  https://github.com/constructive-io/libpg-query-node
+  O leitor de SQL do próprio Postgres, para usar no Node: é com ele que o servidor confere que a consulta do modelo é um único `SELECT`, só com as views e as funções permitidas.
+
 Se ele fez a 5.2, a 5.3 e a 5.4, não releia: aponte o que muda. Hoje quem escreve a consulta é o modelo, e a pergunta da 5.2 ("com que role essa conexão roda?") é a que decide o vazamento.
 
 **marco `schema-nao-basta`**
@@ -54,11 +58,19 @@ Se ele fez a 5.2, a 5.3 e a 5.4, não releia: aponte o que muda. Hoje quem escre
   https://genai.owasp.org/llmrisk/llm092025-misinformation/
   Alucinação, excesso de confiança e as mitigações de desenho (fonte recuperada, validação cruzada, comunicar o risco), com o próprio caso Air Canada entre os exemplos.
 
+- **Brasil, *Lei 8.078/1990, Código de Defesa do Consumidor*, art. 30** — Câmara dos Deputados, texto original, em português · 1 min (o artigo)
+  https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html
+  Informação "suficientemente precisa" sobre produto ou serviço obriga o fornecedor e integra o contrato. Procure "Art. 30" na página.
+
 **marco `confianca`**
 
 - **OWASP, *ASI09: Human-Agent Trust Exploitation*** — Top 10 for Agentic Applications 2026 · ~8 min de leitura
   https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/
   Como o agente que ganhou a confiança do usuário vira instrumento do atacante, e por que a decisão humana precisa ver evidência, não só a conclusão.
+
+**Caso real**
+
+A reportagem da BBC, citada no marco `desinformacao`, é a fonte do caso Air Canada: datas, valor e as frases da empresa e do tribunal.
 
 **Laboratório**
 
@@ -68,4 +80,14 @@ Se ele fez a 5.2, a 5.3 e a 5.4, não releia: aponte o que muda. Hoje quem escre
 
 ## Sugeridas
 
-Não há vídeo curto bom para esta aula, e a ementa não indica nenhum. Se ele quiser ir além, a sugestão é refazer, depois do laboratório, os labs de XSS da 2.4 pensando em qual deles um LLM poderia ser o autor do payload.
+Regra do relógio: o curto (até uns cinco minutos ou um trecho recortado) pode pausar a aula colado ao marco; o longo, um só, no fechamento.
+
+**fechamento**
+
+- **Stack Builders, *When Text Becomes Code: Defending LLM–Database Integrations from Prompt Injection*** — stackbuilders.com, 03/06/2026 · 10 min de leitura
+  https://www.stackbuilders.com/insights/when-text-becomes-code-defending-llmdatabase-integrations-from-prompt-injection/
+  A mesma feature "pergunte aos seus dados", do zero, com três ataques e uma defesa por camada (entrada, acesso, saída). É a leitura mais simples sobre o marco `sql-gerado`.
+
+Ela para em "só `SELECT`", leitura e RLS. A quarta camada da aula, a lista de funções, não está lá: pergunte a ele o que falta no desenho do artigo.
+
+Não há vídeo curto bom para esta aula. Se ele preferir praticar a ler, a sugestão é refazer, depois do laboratório, os labs de XSS da 2.4 pensando em qual deles um LLM poderia ser o autor do payload.

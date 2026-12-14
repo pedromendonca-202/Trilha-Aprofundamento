@@ -30,15 +30,15 @@ Use o resumo de Nasr et al. para o número e o Willison para o argumento. A cont
   https://arxiv.org/abs/2506.08837
   O artigo original, com os estudos de caso; para quem quiser ir além do resumo do Willison.
 
+- **Simon Willison, *The Dual LLM pattern for building AI assistants that can resist prompt injection*** — simonwillison.net, 25/04/2023 · ~10 min de leitura
+  https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
+  O padrão original, com o modelo privilegiado, o modelo em quarentena e as variáveis simbólicas.
+
 **marco `camel`**
 
 - **Edoardo Debenedetti et al., *Defeating Prompt Injections by Design*** — arXiv 2503.18813, 24/03/2025 · ~3 min o resumo
   https://arxiv.org/abs/2503.18813
   O CaMeL: fluxo de controle e de dados extraídos da consulta confiável, capacidades contra exfiltração, 77% das tarefas do AgentDojo com segurança demonstrável contra 84% sem defesa.
-
-- **Simon Willison, *The Dual LLM pattern for building AI assistants that can resist prompt injection*** — simonwillison.net, 25/04/2023 · ~10 min de leitura
-  https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
-  O padrão original, com o modelo privilegiado, o modelo em quarentena e as variáveis simbólicas.
 
 O furo do dual LLM (o destinatário que vem das notas) está no post do CaMeL, seção "Addressing a flaw in my Dual-LLM pattern": é a pergunta do marco. Não mande ler antes de ele responder.
 
@@ -66,7 +66,7 @@ Não deixe a aula virar escolha de produto de guardrail. A pergunta de cada cama
 
 - **AgentDojo, *Results*** — agentdojo.spylab.ai · ~5 min
   https://agentdojo.spylab.ai/results/
-  A tabela pública de modelos e defesas, com utilidade e sucesso de ataque lado a lado: o formato da tabela que ele monta.
+  A tabela pública de modelos e defesas, com utilidade e sucesso de ataque lado a lado. As quatro linhas da aula são as de `gpt-4o-2024-05-13` com o ataque `important_instructions`, arredondadas. Os autores avisam que não é um ranking.
 
 ## Caso real
 

@@ -32,7 +32,23 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://vercel.com/docs/sandbox
   A caixa gerenciada no stack do aluno: microVM Firecracker por sandbox, com sistema de arquivos e rede próprios, para código não confiável ou gerado por agente, com controle de acesso à rede.
 
+- **Fly.io, *Firecracker vs gVisor: How Each Isolates Untrusted Code*** — fly.io/learn, conferida pelos autores em out/2026 · ~12 min de leitura
+  https://fly.io/learn/firecracker-vs-gvisor/
+  O melhor texto para quem está começando no assunto: parte do código que um modelo acabou de escrever e compara contêiner, gVisor e microVM pela pergunta "quem fica entre ele e o kernel?". Quem escreve vende microVM; a comparação cita as fontes de cada lado.
+
+- **Docker Docs, *Docker security* — seção "Docker daemon attack surface"** — docs.docker.com · ~3 min (a seção)
+  https://docs.docker.com/engine/security/#docker-daemon-attack-surface
+  Por que quem fala com o daemon do Docker, inclusive pelo `docker.sock`, manda no host.
+
 **marco `o-que-importa`**
+
+- **Vercel, *Sandbox firewall*** — Vercel Docs · ~5 min as três políticas
+  https://vercel.com/docs/sandbox/concepts/firewall
+  O padrão é `allow-all`; `deny-all` corta tudo, inclusive DNS; e a lista de domínios permitidos, com os limites dela.
+
+- **Vercel, *Persistence*** — Vercel Docs · ~3 min o começo
+  https://vercel.com/docs/sandbox/concepts/persistent-sandboxes
+  O sandbox é persistente por padrão: o disco é salvo ao parar e volta na próxima. `persistent: false` desliga.
 
 - **Docker Docs, *Resource constraints*** — docs.docker.com · ~10 min de leitura
   https://docs.docker.com/engine/containers/resource_constraints/

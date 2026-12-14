@@ -24,6 +24,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src
   A diretiva que a 2.5 configurou e que hoje vira corte de exfiltração: de onde a página pode carregar imagem.
 
+- **OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 2026*** — recurso de 03/08/2026, PDF · seção LLM10:2026, ~8 min
+  https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+  Imagem em Markdown e prévia de link carregadas sozinhas entram como exemplo de saída mal tratada, com a recomendação de desligar por padrão e permitir só origens conhecidas.
+
 **marco `casos`**
 
 - **General Analysis, *Supabase MCP can leak your entire SQL database*** — generalanalysis.com, jul/2025 · ~10 min de leitura
@@ -46,7 +50,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://arxiv.org/abs/2509.10540
   O CVE-2025-32711 no M365 Copilot: um email, nenhum clique, e a cadeia que passou por classificador, redação de links, imagem buscada automaticamente e um domínio permitido pela CSP.
 
-Os três casos têm a mesma tabela de três linhas; peça que ele a preencha antes de você mostrar a sua. No EchoLeak, o detalhe que mais ensina é o domínio da própria Microsoft liberado na CSP servindo de proxy: allowlist de domínio só vale se nada dentro dele redireciona ou busca para fora.
+Os três casos têm a mesma tabela de três linhas; peça que ele a preencha antes de você mostrar a sua. No EchoLeak, o detalhe que mais ensina é o domínio da própria Microsoft liberado na CSP servindo de proxy: allowlist de domínio só vale se nada dentro dele busca para fora a mando de quem escreveu a URL. Redirecionamento é outro caso: com a CSP ligada, o navegador confere também o destino final.
 
 **marco `cortar-perna`**
 
@@ -56,9 +60,23 @@ Os três casos têm a mesma tabela de três linhas; peça que ele a preencha ant
 
 A página do NCSC não tem âncora estável para a seção: diga o título da seção ("Secure design") ao citar.
 
+**marco `prova`**
+
+- **MDN, *Content-Security-Policy-Report-Only header*** — MDN Web Docs · ~4 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only
+  O modo ensaio da CSP, que o laboratório usa para ver o dado chegar antes do corte sem desfazer a política da 2.5.
+
+**Caso real e laboratório**
+
+O caso é o da General Analysis, já citado no marco `casos`. O laboratório não depende de material externo.
+
 ## Sugeridas
 
 Regra do relógio: o curto (até uns cinco minutos ou um trecho recortado) pode pausar a aula colado ao marco; o longo, um só, no fechamento.
+
+**marco `tres-pernas`**
+
+O post de Simon Willison sobre a tríade (Citadas) é a melhor leitura para quem está começando: sete minutos, linguagem simples, um exemplo por perna. Ofereça no fechamento se ele preferir ler a ver vídeo.
 
 **fechamento**
 
