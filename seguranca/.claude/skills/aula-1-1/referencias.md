@@ -52,6 +52,8 @@ A varredura dos 1.645 projetos, que sustenta a resposta dos "quarenta clientes",
   https://simonwillison.net/2025/Jul/26/official-statement-from-tea/
   A nota da empresa com os números (cerca de 72 mil imagens, 13 mil selfies e documentos) e a avaliação do Willison: como o problema vem de código anterior a fevereiro de 2024, não dá para culpar o vibe coding. É a leitura dele, não uma perícia; cite assim. A atualização de 28/07 no fim do texto registra a segunda falha, das mensagens.
 
+Duas fontes para você, se ele perguntar. O erro `42501` nas tabelas novas, com as datas: https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically (changelog). A contestação do CVE pela Lovable: https://nvd.nist.gov/vuln/detail/CVE-2025-48757 (NVD).
+
 **marco `cascata`**
 
 - **Cyber Safety Review Board, *Review of the Summer 2023 Microsoft Exchange Online Intrusion*** — CISA/DHS, 20/03/2024 (publicado em 02/04/2024) · 34 páginas; comece pelo sumário executivo

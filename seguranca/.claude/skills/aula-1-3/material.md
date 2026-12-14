@@ -40,7 +40,7 @@ Versão: <data> · Quem modelou: <nome> · Sistema: real | Balcão
 
 ### Diagrama
 
-<Mermaid (flowchart) ou o nome do JSON exportado do Threat Dragon em ~/oficina/modelos/, com as fronteiras desenhadas.>
+<Mermaid (flowchart) ou o nome do JSON do Threat Dragon, guardado em oficina-seguranca/ no host, com as fronteiras desenhadas.>
 
 ## 2. Fronteiras de confiança
 
@@ -58,7 +58,7 @@ Entradas não confiáveis, uma linha cada: <o que o LLM devolve, o que chega no 
 
 ## 4. Árvore de ataque (uma, para o objetivo que mais assusta)
 
-<Objetivo na raiz; caminhos com OU e E; a folha mais barata marcada.>
+<Lista com hífens, fora de bloco de código: objetivo na raiz; caminhos com OU e E; a folha mais barata marcada.>
 
 ## 5. Top 5
 
@@ -70,6 +70,18 @@ Entradas não confiáveis, uma linha cada: <o que o LLM devolve, o que chega no 
 <O DFD bate com o sistema? Cada ameaça tem resposta? Cada mitigação do top 5 pode ser testada, e como? O que ficou de fora e por quê.>
 ```
 
+## A árvore da seção 4, em lista
+
+Na aula a árvore aparece num bloco de código, só para alinhar o desenho. No arquivo, escreva a árvore como lista com hífens, fora de bloco de código: o conferidor não lê o que está dentro do bloco. O recuo mostra quem está embaixo de quem. A forma é esta, com o exemplo da aula (copie só as linhas, sem as crases em volta):
+
+```markdown
+- OBJETIVO: ler a agenda e os telefones de outra barbearia
+  - OU pedir à API com o número da outra barbearia (a mais barata)
+  - OU fazer o assistente de IA contar
+    - E o assistente consegue consultar todas as barbearias
+    - E alguém de fora escreve um texto que ele lê
+```
+
 ## Um diagrama Mermaid mínimo, para copiar a forma
 
 Vai na subseção "Diagrama" do arquivo, dentro de um bloco de código `mermaid`. Cada `subgraph` desenha uma fronteira, `[ ]` é entidade externa, `(( ))` é processo, `[( )]` é depósito e o texto entre barras é o nome da seta. As peças são do exemplo da aula (a agenda de barbearias); ele troca pelas dele.
@@ -78,6 +90,7 @@ Vai na subseção "Diagrama" do arquivo, dentro de um bloco de código `mermaid`
 flowchart LR
   E1[E1 Navegador do cliente]
   E2[E2 Provedor de LLM]
+  E3[E3 Gateway de pagamento]
   subgraph B1 [B1 Minha conta na Vercel]
     P1((P1 Funções))
   end
@@ -91,12 +104,14 @@ flowchart LR
   P2 -->|F4 SQL| D1
   P1 -->|F5 pergunta| E2
   E2 -->|F6 resposta| P1
+  P1 -->|F7 cria a cobrança| E3
+  E3 -->|F8 aviso de pago| P1
 ```
 
 A fronteira entre dois clientes na mesma tabela não tem caixa nem seta: ela só aparece na tabela da seção 2, escrita à mão. Para ver o desenho, ele abre o arquivo num editor que mostre Mermaid ou num repositório privado no GitHub. Não cole o modelo em site de terceiros: ele é a lista do que está fraco no sistema.
 
 ## O que o conferidor checa (e o que só você confere)
 
-O `./oficina conferir 1.3` confere a forma: as seis seções existem; todo fluxo com "sim" em "cruza fronteira" aparece como alvo de ao menos uma linha da tabela STRIDE; há a linha "Entradas não confiáveis" citando o LLM, o webhook e as automações (ou dizendo que o sistema não tem um deles); o top 5 tem cinco linhas com dono e ação preenchidos. O que ele não confere, e você confere: se as ameaças são do sistema dele e concretas ("um bot dispara mil pedidos por minuto") em vez de rótulo ("tampering no fluxo"), e se a fronteira entre tenants aparece quando o sistema tem mais de um cliente no mesmo banco.
+O `./oficina conferir 1.3` confere a forma: as seis seções existem; todo fluxo com "sim" em "cruza fronteira" aparece como alvo de ao menos uma linha da tabela STRIDE; há a linha "Entradas não confiáveis" citando o LLM, o webhook e as automações (ou dizendo que o sistema não tem um deles); a árvore da seção 4 está escrita, fora de bloco de código; o top 5 tem cinco linhas com dono e ação preenchidos; e não há nada com cara de chave ou token no arquivo. O que ele não confere, e você confere: se as ameaças são do sistema dele e concretas ("um bot dispara mil pedidos por minuto") em vez de rótulo ("tampering no fluxo"), e se a fronteira entre tenants aparece quando o sistema tem mais de um cliente no mesmo banco.
 
-Se o `conferir 1.3` não existir no kit dele, passem por esta mesma lista à mão, na ordem: seções, setas que cruzam fronteira, linha das entradas não confiáveis, top 5. Leva cinco minutos e vale o mesmo.
+Se o `conferir 1.3` não existir no kit dele, passem por esta mesma lista à mão, na ordem: seções, setas que cruzam fronteira, linha das entradas não confiáveis, árvore, top 5. Leva cinco minutos e vale o mesmo.

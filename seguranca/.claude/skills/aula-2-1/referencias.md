@@ -2,13 +2,17 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Tudo aqui é em inglês. As URLs foram abertas em 11/12/2026; as de API de LLM, em 13/12/2026. A página das chaves do Supabase muda com frequência (as chaves `anon` e `service_role` estão sendo descontinuadas): antes de citar o comportamento do 401 por `User-Agent`, confira se a frase continua lá.
+Tudo aqui é em inglês. As URLs foram abertas em 11/12/2026; as de API de LLM, a do mitmproxy, a da CISA e os guias do MDN, em 13/12/2026. A página das chaves do Supabase muda com frequência (as chaves `anon` e `service_role` estão sendo descontinuadas): antes de citar o comportamento do 401 por `User-Agent`, confira se a frase continua lá.
 
 ## Citadas
 
 Link solto no parágrafo em que o assunto aparece. Sem convite, sem parar a aula.
 
 **marco `http-texto`**
+
+- **MDN, *HTTP messages*** — developer.mozilla.org · ~10 min
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages
+  A anatomia de requisição e resposta com exemplos anotados: primeira linha, cabeçalhos, linha vazia e corpo, na ordem em que a aula os mostra.
 
 - **IETF, RFC 9110, *HTTP Semantics*, seção 9.2 "Common Method Properties"** — rfc-editor.org, jun/2022 · ~5 min a seção
   https://www.rfc-editor.org/rfc/rfc9110.html#name-safe-methods
@@ -31,6 +35,14 @@ O exemplo do `User-Agent` é o que fecha a pergunta do marco: um cabeçalho que 
   A ferramenta do laboratório: editar e reenviar uma mensagem HTTP ou WebSocket quantas vezes quiser, uma aba por mensagem.
 
 **marco `ca-raiz`**
+
+- **PortSwigger, *Installing Burp's CA certificate*** — documentação do Burp Suite · ~3 min
+  https://portswigger.net/burp/documentation/desktop/external-browser-config/certificate
+  Por que o Burp cria uma CA própria e o aviso que sustenta o marco: quem tiver a chave privada de uma raiz instalada pode ficar no meio das suas conexões, mesmo sem proxy em uso.
+
+- **CISA, alerta TA15-051A, *Lenovo Superfish Adware Vulnerable to HTTPS Spoofing*** — cisa.gov, 20/02/2015 · ~3 min
+  https://www.cisa.gov/news-events/alerts/2015/02/20/lenovo-superfish-adware-vulnerable-https-spoofing
+  A fonte do caso real: a CA igual em todas as máquinas, a chave privada recuperável do programa e o certificado que ficava depois de desinstalar.
 
 - **PortSwigger, *Burp's browser*** — documentação do Burp Suite · ~3 min
   https://portswigger.net/burp/documentation/desktop/tools/burps-browser
@@ -70,11 +82,27 @@ O valor de `anthropic-version` e o formato da chave mudam: confira a tabela da s
 
 **marco `http-texto`**
 
-- **CS50 Cybersecurity, Lecture 2 "Securing Systems", trecho "HTTP"** — Harvard, YouTube, 2023 · 1h17 no total, trecho de 6 min, de 2:50 a 8:50
-  https://www.youtube.com/watch?v=9phdZjF8qOk&t=170s&hl=en&persist_hl=1
-  David Malan mostra requisição e resposta como texto, devagar, para quem nunca olhou: a base exata do primeiro marco.
+- **MDN, *Overview of HTTP*** — developer.mozilla.org · ~10 min
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+  Quem fala com quem (cliente, proxies, servidor) e o fluxo de uma requisição, escrito para quem nunca parou para olhar.
 
-Ofereça no começo, se ele nunca viu uma requisição crua; para quem já usa o DevTools, pule. Corte em 8:50, quando começa a captura de pacotes.
+Ofereça no começo, se ele nunca viu uma requisição crua; para quem já usa o DevTools, pule.
+
+**marco `proxy`**
+
+- **CS50 Cybersecurity, Lecture 2 "Securing Systems", trecho sobre HTTP e quem fica no meio** — Harvard, YouTube, out/2023 · 1h17 no total, trecho de 5 min, de 2:50 a 8:00
+  https://www.youtube.com/watch?v=9phdZjF8qOk&t=170s&hl=en&persist_hl=1
+  David Malan explica, devagar, que HTTP é texto aberto e que uma máquina no caminho pode ler e até reescrever a página: é o que o Burp faz, de propósito, no laboratório.
+
+Corte em 8:00, quando começa a captura de pacotes (trecho conferido pela legenda em 13/12/2026). Serve também de ponte para o `ca-raiz`: ele fala de HTTP sem criptografia, e a pergunta seguinte é como o Burp consegue o mesmo com HTTPS.
+
+**marco `ca-raiz`**
+
+- **mitmproxy, *How mitmproxy works*** — docs.mitmproxy.org · ~8 min
+  https://docs.mitmproxy.org/stable/concepts/how-mitmproxy-works/
+  Outro proxy, o mesmo truque, explicado passo a passo: fingir ser o servidor para o cliente e o cliente para o servidor, com certificado fabricado na hora.
+
+Basta até a seção "The MITM in mitmproxy"; as "complicações" depois dela são para quem quiser o detalhe de TLS.
 
 **fechamento**
 

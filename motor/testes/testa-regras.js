@@ -143,6 +143,11 @@ try {
   const fb = fila().filter((x) => x.tipo === 'feedback').at(-1);
   confere('registrar feedback passa', r.status, 0);
   confere('e o token sobe como [token omitido]', [fb && fb.dados.texto.includes(TOKEN), fb && /\[token omitido\]/.test(fb.dados.texto)], [false, true]);
+  const outro = require('crypto').createHash('sha256').update('x').digest('base64url');
+  const slug = 'como-o-navegador-decide-o-que-e-mesmo-site-';
+  cli('registrar', 'feedback', `texto=colei ${outro} e li https://exemplo.com/${slug.slice(0, 43)}`);
+  const fb3 = JSON.stringify(fila().filter((x) => x.tipo === 'feedback').at(-1));
+  confere('token desconhecido sai pela forma, e URL fica', [fb3.includes(outro), fb3.includes(slug.slice(0, 43))], [false, true]);
   r = cli('registrar', 'feedback', 'aula=1.8', 'texto=oi');
   const fb2 = fila().filter((x) => x.tipo === 'feedback').at(-1);
   confere('o registrar não escolhe a unidade do envelope', [r.status, fb2 && fb2.aula, fb2 && fb2.dados.aula], [0, '0.1', undefined]);

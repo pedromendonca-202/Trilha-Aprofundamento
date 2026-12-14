@@ -132,7 +132,6 @@ const SEGREDOS = [
   'Bash(env)',
   'Bash(printenv)',
   'Bash(printenv *)',
-  'Bash(*/environ*)',
 ];
 
 // O que a guarda deixa rodar além do CLI (lib/descoberta.js e o `ls` da oficina, `oficina` vista da pasta da sessão), sem

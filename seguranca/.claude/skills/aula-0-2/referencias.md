@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Três cuidados que valem para a aula inteira. Tudo aqui é documentação oficial em inglês, conferida em 11/12/2026 (as páginas de sandbox do Claude Code e a de instalação do Multipass, em 13/12/2026), e boa parte muda com versão: Multipass, Docker e Claude Code mexem em comandos e padrões. Antes de afirmar um detalhe de comando, abra a página. Na dúvida, diga o princípio e mande conferir. As páginas do Claude Code citam versões mínimas para alguns comportamentos (as credenciais escondidas do sandbox pedem 2.1.341 ou posterior); o bloco 2 do roteiro confere o `claude --version` da caixa. E nenhuma destas páginas substitui o roteiro do `material.md`: elas explicam o porquê de cada passo.
+Três cuidados que valem para a aula inteira. Tudo aqui é documentação oficial em inglês, conferida em 11/12/2026 (as páginas de sandbox do Claude Code, a de instalação do Multipass e as de Local Network Access, em 13/12/2026), e boa parte muda com versão: Multipass, Docker e Claude Code mexem em comandos e padrões. Antes de afirmar um detalhe de comando, abra a página. Na dúvida, diga o princípio e mande conferir. As páginas do Claude Code citam versões mínimas para alguns comportamentos (as credenciais escondidas do sandbox pedem 2.1.341 ou posterior); o bloco 2 do roteiro confere o `claude --version` da caixa. E nenhuma destas páginas substitui o roteiro do `material.md`: elas explicam o porquê de cada passo.
 
 ## Citadas
 
@@ -18,7 +18,23 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5
   A frase que derruba "cada coisa numa porta": cookies não isolam por porta, e o que um serviço numa porta lê ou escreve, o de outra porta do mesmo host também lê ou escreve.
 
-Na página do Chrome, a seção de limitações conhecidas lista conexões (WebSocket, WebTransport, WebRTC) que ainda não passavam pelo prompt no lançamento inicial. Não afirme que continuam de fora: o estado muda a cada versão. Use o ponto que não muda: a proteção é de um navegador, depende de um clique e não cobre os outros navegadores. A defesa de quem escreve servidor local (token, `Host`, `Origin`) é da 10.3.
+- **MDN, *Local network access*, seção "What request types are affected?"** — MDN Web Docs, sem data · ~5 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access#what_request_types_are_affected
+  O estado atual, em linguagem simples: os três espaços de endereço, a lista do que a permissão cobre (`fetch`, subrecurso, iframe, WebSocket e outros) e o que ela não cobre, a navegação da página inteira. Diz também que página sem HTTPS nem pode pedir a permissão.
+
+- **WICG, *Local Network Access*, seção "Integration with Fetch"** — rascunho da especificação, sem data · ~2 min de leitura (a seção)
+  https://wicg.github.io/local-network-access/#integration-with-fetch
+  A fonte da primeira linha da tabela da aula: uma nota registra que o Chromium só aplica a restrição à navegação de iframe, e que navegação também serve para CSRF.
+
+- **Mozilla, *Firefox 153.0 release notes*** — firefox.com, 21/07/2026 · ~3 min de leitura
+  https://www.firefox.com/en-US/firefox/153.0/releasenotes/
+  A versão em que o Firefox passou a pedir a mesma permissão por padrão para todos; a distribuição gradual começou na 151.
+
+- **Microsoft, *Adapting your website for new Local Network Access restrictions in Microsoft Edge*** — Microsoft Learn, 09/03/2026 · ~8 min de leitura
+  https://learn.microsoft.com/en-us/deployedge/ms-edge-local-network-access
+  A mesma permissão no Edge, ligada por padrão a partir da versão 143. A página diz também que não há plano de aplicá-la à navegação da página inteira, que é o caminho do formulário da aula.
+
+A página do Chrome é de 2025 e fala em WebSocket, WebTransport e WebRTC ainda de fora; a MDN já os lista como cobertos. Para o que vale hoje, use a MDN. A tabela da aula é de dezembro de 2026, e o Safari não aparece com suporte nos dados da MDN. Nele, o `fetch` de uma página HTTPS para `http://localhost` ainda pode ser barrado por outro motivo, o conteúdo misto (bug 171934 do WebKit, aberto em dezembro de 2026: https://bugs.webkit.org/show_bug.cgi?id=171934); por isso a tabela diz que varia. Se ele testar e der outra coisa, vale o navegador dele: o ponto que não muda é que a proteção depende do navegador e de um clique, e deixa o formulário passar. A defesa de quem escreve servidor local (token, `Host`, `Origin`) é da 10.3.
 
 **marco `a-caixa`**
 
@@ -88,6 +104,8 @@ Cite o modo `isolated` como existente, sem mandar usar: a oficina não precisa d
   https://portswigger.net/burp/communitydownload
   A edição gratuita que a trilha usa do 0.2 ao fim; o navegador embutido está nela.
 
+O Burp Community só trabalha com projeto temporário, em memória, que some ao fechar; projeto em disco é da edição Professional. Por isso a aula fala em print, exportação e cópia, e não em "arquivo do Burp".
+
 **marco `agente-contido`**
 
 - **Anthropic, *Bash sandboxing reference*, seção "What runs outside the sandbox"** — Claude Code Docs, sem data · ~4 min de leitura (a seção e a tabela do começo da página)
@@ -102,9 +120,17 @@ Cite o modo `isolated` como existente, sem mandar usar: a oficina não precisa d
   https://code.claude.com/docs/en/sandbox-setup#run-commands-outside-the-sandbox-with-excludedcommands
   O `excludedCommands`, com o aviso que importa: o comando excluído roda sem nenhum limite do sandbox, e o Claude pode editar o arquivo do Compose antes de rodá-lo. A mesma página explica a aba Dependencies e o teste do `curl --noproxy` que o roteiro usa.
 
-- **Anthropic, *Configure permissions*, seção "How path patterns match"** — Claude Code Docs, sem data · ~5 min de leitura
-  https://code.claude.com/docs/en/permissions#how-path-patterns-match
-  Por que o roteiro usa `Read(//**/.env)`: sem prefixo, o padrão só vale abaixo da pasta da sessão; `~/` ancora no home e `//` na raiz. Na mesma página, "Settings precedence" diz que um deny do usuário vence um allow de projeto.
+- **Anthropic, *Configure permissions*, seção "Read and Edit"** — Claude Code Docs, sem data · ~5 min de leitura
+  https://code.claude.com/docs/en/permissions#read-and-edit
+  Por que o roteiro usa `Read(//**/.env)`: sem prefixo, o padrão só vale abaixo da pasta da sessão; `~/` ancora no home e `//` na raiz. A regra também vale para comandos que o Claude Code reconhece, como `cat`, `head` e `sed`, e não para um script que abre o arquivo sozinho: esse fica com o sandbox, e é por ele que a regra se repete com `~/` (item seguinte). Na mesma página, "Settings precedence" diz que um deny do usuário vence um allow de projeto.
+
+- **Anthropic, *All settings*, seção "Where wildcards work in sandbox paths"** — Claude Code Docs, sem data · ~2 min de leitura (a seção)
+  https://code.claude.com/docs/en/settings-reference#where-wildcards-work-in-sandbox-paths
+  Por que existem as duas formas da regra do `.env`: no Linux, um curinga no meio do caminho só funciona depois do nome da primeira pasta. `/**/*.pem` não cobre nada; um caminho com `~/` começa por `/home/ubuntu`, e ali o curinga vale.
+
+As duas formas foram testadas em 13/12/2026 num contêiner Linux, com o pacote `@anthropic-ai/sandbox-runtime`, o sandbox da Anthropic em separado: com `/**/.env` na lista de leitura proibida, o `node` do bloco 9 leu o arquivo; com `~/**/.env`, deu `EACCES: permission denied`. Dentro do Claude Code da VM, quem confere é o próprio bloco 9.
+
+Que um repositório pode afrouxar o sandbox pelo `.claude/settings.json` dele está em *Require Bash sandboxing for your organization*: https://code.claude.com/docs/en/sandbox-admin-config#repository-settings-under-an-admin-required-sandbox. Travar isso é configuração gerenciada, assunto da 10.2.
 
 A visão geral (`/sandboxing`) diz com todas as letras que o sandbox de Bash não é uma fronteira de segurança e manda usar contêiner ou VM para limitar o próprio Claude Code: é o argumento da caixa, dito por quem fez a ferramenta. O `docker` falha dentro do sandbox, e a página de problemas sugere tirá-lo com `excludedCommands`. Não configure isso na 0.2: deixe o pedido "unsandboxed" aparecer e ser decidido por ele, e guarde a discussão para a 10.2.
 
@@ -120,9 +146,17 @@ Conte só o que serve à caixa: o teste técnico é código de estranho, e o que
 
 ## Sugeridas
 
+**marco `a-caixa`**
+
+- **PowerCert Animated Videos, *Virtual Machines vs Containers*** — YouTube, dez/2022 · 9 min, com animação
+  https://www.youtube.com/watch?v=eyNBf1sqdBQ&hl=en&persist_hl=1
+  Para quem nunca separou as duas coisas: o que é uma máquina virtual, o que é um contêiner e o que cada um divide com o computador de fora.
+
+Ofereça este se ele travar na diferença entre VM e contêiner, ou enquanto o bloco 1 do laboratório baixa a imagem. É em inglês; quem preferir texto em português fica com a explicação da aula.
+
 **marco `localhost-nao-e-fronteira`**
 
-- **Feross Aboukhadijeh, *Web Security - Lecture 18 - Local HTTP server security*, Stanford CS253** — YouTube, canal do professor, 2019 · 1 h 21 min
+- **Feross Aboukhadijeh, *Web Security - Lecture 18 - Local HTTP server security*, Stanford CS253** — YouTube, canal do professor, curso de 2019, publicado em mar/2020 · 1 h 21 min
   https://www.youtube.com/watch?v=wLgcb4jZwGM&hl=en&persist_hl=1
   A aula inteira sobre servidores HTTP locais como porta de entrada pelo navegador, com casos reais de ferramentas que escutavam em localhost.
 

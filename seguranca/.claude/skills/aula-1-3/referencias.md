@@ -32,11 +32,11 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 **marco `fronteiras`**
 
-- **Supabase Docs, *Understanding API keys*** — Supabase · ~5 min de leitura
+- **Supabase Docs, *API keys*** — Supabase · ~5 min de leitura
   https://supabase.com/docs/guides/getting-started/api-keys
   O que cada chave alcança: a publicável obedece à RLS, a secreta passa por cima dela. É a fonte de "o poder muda" na seta da função para o banco.
 
-- **CISA, *Review of the Summer 2023 Microsoft Exchange Online Intrusion*** — Cyber Safety Review Board, mar/2024 · consulta
+- **Cyber Safety Review Board, *Review of the Summer 2023 Microsoft Exchange Online Intrusion*** — CISA/DHS, mar/2024 · consulta
   https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf
   O caso da 1.1, agora como fronteira que ninguém modelou: chaves de conta pessoal e corporativa publicadas num endereço comum. Só para citar; a leitura está indicada na 1.1.
 
@@ -48,7 +48,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 O post é antigo e o exemplo é uma API do Windows; use o raciocínio, não o exemplo. A tabela completa de letras por elemento está no `material.md` desta aula.
 
-- **Microsoft Learn, *Threats — Microsoft Threat Modeling Tool*** — Microsoft, atualizado em 2026 · ~4 min de leitura
+- **Microsoft Learn, *Threats — Microsoft Threat Modeling Tool*** — Microsoft, texto de 2017 · ~4 min de leitura
   https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
   As seis categorias com definição e exemplo cada; bom para quem trava em diferenciar repúdio de adulteração.
 
@@ -80,7 +80,7 @@ Não é leitura linear: ofereça só se ele travar na árvore. As árvores do ap
 
 ## Sugeridas
 
-Pela regra do relógio: curto, até uns cinco minutos ou trecho recortado, pode pausar a aula colado ao marco; longo, um só, no fechamento. Os três primeiros são curtos, do autor das quatro perguntas, em inglês falado devagar e com legenda.
+Pela regra do relógio: curto, até uns cinco minutos ou trecho recortado, pode pausar a aula colado ao marco; longo, um só, no fechamento. Os três primeiros são curtos, do autor das quatro perguntas, em inglês, com legenda.
 
 - **Adam Shostack, *The Four Question Framework For Threat Modeling*** — YouTube, jun/2021 · 0:59
   https://www.youtube.com/watch?v=Yt0PhyEdZXU&hl=en&persist_hl=1

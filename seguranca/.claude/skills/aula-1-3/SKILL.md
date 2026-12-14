@@ -55,7 +55,7 @@ Isso já é um modelo de ameaças. O documento de várias páginas é a mesma co
 
 **Se ele travar:** uma viagem com criança pequena. Para onde vamos, o que pode dar errado, o que levo, esqueci algo? Ele já faz isso; aqui há um desenho no meio, para a lista não depender da memória.
 
-**Para ir mais fundo:** as perguntas são do Adam Shostack e estão no Threat Modeling Manifesto (2020), que define modelar como analisar uma representação do sistema para achar problemas de segurança e privacidade. O Shostack defende cada palavra da primeira. É "em que estamos *trabalhando*", porque "o que estamos *construindo*" convida a analisar o sistema inteiro de uma vez. E é "estamos", não "vocês estão". O Manifesto prefere fazer a falar sobre, refinar sempre a entregar uma vez, e pessoas conversando a ferramenta.
+**Para ir mais fundo:** as perguntas são do Adam Shostack e estão no Threat Modeling Manifesto (2020), que define modelar como analisar uma representação do sistema para achar problemas de segurança e privacidade. O Shostack defende cada palavra da primeira. É "em que estamos *trabalhando*", porque "o que estamos *construindo*" convida a analisar o sistema inteiro de uma vez. E é "estamos", não "vocês estão". O Manifesto prefere fazer a falar sobre, refinar sempre a entregar uma vez, e a conversa entre pessoas a processos e ferramentas.
 
 ### dfd
 
@@ -77,12 +77,15 @@ F3  P1 Funções na Vercel ───── consulta, chave secreta ────�
 F4  P2 API do Supabase ─────── SQL ─────────────────────────► D1 Postgres
 F5  P1 Funções na Vercel ───── pergunta + trechos da agenda ► E2 Provedor de LLM
 F6  E2 Provedor de LLM ─────── texto da resposta ───────────► P1 Funções na Vercel
-F7  E3 Gateway de pagamento ── aviso "sinal pago" ──────────► P1 Funções na Vercel
+F7  P1 Funções na Vercel ───── cria a cobrança do sinal ────► E3 Gateway de pagamento
+F8  E3 Gateway de pagamento ── aviso "sinal pago" ──────────► P1 Funções na Vercel
 ```
 
-Pare na F2, a que quase todo mundo esquece. Muitos apps buscam dados no Supabase direto do navegador, sem passar por função nenhuma. A peça que atende é o **PostgREST**, um servidor que transforma as tabelas em endereços web. Quem desenha "Supabase" como uma caixa só, pendurada atrás da função, não vê essa porta. Abra a caixa nas partes que o sistema usa: PostgREST, Auth, Storage, Realtime.
+Pare na F2, a que quase todo mundo esquece. Muitos apps buscam dados no Supabase direto do navegador, sem passar por função nenhuma. A peça que atende é o **PostgREST**, um servidor que transforma as tabelas em endereços web. Quem desenha "Supabase" como uma caixa só, pendurada atrás da função, não vê essa porta. Abra a caixa nas partes que o sistema usa: PostgREST, Auth, Storage, Realtime. O exemplo mostra só a API, para caber na tela; o login, que fica no Auth, seria mais uma seta saindo do navegador.
 
-**Onde confunde:** desenhar a intenção em vez do sistema. "As chamadas passam pelas funções" é o plano; a aba Network do DevTools mostra o que acontece. Outra: fazer um desenho com cinquenta caixas. Se não cabe numa folha, junte as peças que têm o mesmo dono e o mesmo poder.
+Uma convenção evita dobrar o desenho: a seta é o pedido, e a resposta vai junto com ela. A volta só ganha seta própria quando traz algo que o seu código precisa conferir, como o texto do LLM na F6. Já a F8 não é a volta da F7: é outro pedido, feito mais tarde, e quem começa é o gateway.
+
+**Onde confunde:** desenhar a intenção em vez do sistema. "As chamadas passam pelas funções" é o plano; a aba Network do DevTools mostra o que de fato sai do navegador. Ela não mostra o que as funções chamam (banco, LLM, gateway) nem quem chama as funções por fora, como o webhook: isso se confere no código e nas variáveis de ambiente. Outra: fazer um desenho com cinquenta caixas. Se não cabe numa folha, junte as peças que têm o mesmo dono e o mesmo poder.
 
 **Se ele travar:** esqueça os nomes. Siga um dado só, o telefone do cliente: onde ele nasce, por quem passa, onde fica guardado, quem recebe uma cópia? Cada parada é uma peça e cada mudança de lugar é uma seta.
 
@@ -103,6 +106,7 @@ Daí vem a utilidade. As fronteiras dizem onde a checagem precisa existir, e ond
 | F1, navegador → função | sim | sim | fronteira: a função confere tudo |
 | F2, navegador → API do Supabase | sim | sim | fronteira: aqui a função não roda; quem confere é a RLS |
 | F6, resposta do LLM → função | sim | sim | fronteira: o texto é entrada, como um formulário |
+| F8, aviso do gateway → função | sim | sim | fronteira: o que pode dar errado nela é do próximo marco |
 | F3, função → API do Supabase | *pergunte a ele* | *pergunte a ele* | é a pergunta do marco |
 | dentro do Postgres, barbearia A e B | sim, do dado | não | fronteira sem seta |
 
@@ -111,6 +115,8 @@ Duas linhas merecem parada.
 A do **LLM**: a empresa é séria, e mesmo assim a resposta não é confiável. O modelo leu a mensagem de um estranho e pode repetir o que o estranho mandou. Trate o modelo como um usuário desconhecido que entrou no seu sistema: o que ele *diz* é entrada a conferir, e o que ele *consegue fazer* é o que as ferramentas dele permitem.
 
 A última, entre **barbearias**: estão na mesma tabela, e nenhuma caixa as separa. É a fronteira mais importante de um SaaS e a que menos aparece no desenho, justamente porque não há seta. Escreva-a à mão.
+
+Nas setas que *saem* para quem você não controla (F5 e F7), a pergunta vira outra: o que estou entregando, e precisava mesmo ir? Se ele perguntar pela F4: a API não tem poder próprio; ela entra no banco com o papel que a chave de quem chamou indica. O que precisa de conferência já chegou pela F2 ou pela F3, e por isso API e Postgres ficam do mesmo lado da linha.
 
 **Onde confunde:** achar que fronteira é só entre "meu" e "dos outros". Não adiante a resposta: é o que a pergunta do marco caça. Outra confusão: "usa HTTPS, então é confiável". HTTPS garante que ninguém mexeu no caminho; não diz nada sobre a intenção de quem mandou.
 
@@ -137,7 +143,7 @@ Nem toda letra vale para toda peça, e dá para deduzir em vez de decorar:
 
 - **Entidade externa: S e R.** Você não controla o que acontece dentro dela. Resta saber se ela é quem diz ser e se pode negar depois.
 - **Fluxo: T, I e D.** Dado em movimento pode ser alterado, lido ou interrompido.
-- **Depósito: T, I e D**, pelo mesmo motivo, com o dado parado. Se o depósito é um **log**, some o R: ele existe para provar quem fez o quê, e log que se pode apagar não prova nada.
+- **Depósito: T, I e D**, pelo mesmo motivo, com o dado parado. Se o depósito é um **log**, acrescente o R: ele existe para provar quem fez o quê, e log que se pode apagar não prova nada.
 - **Processo: as seis.** É código com poder, e tudo pode acontecer com ele.
 
 **Mostre:** uma linha por ameaça, sempre com alguém fazendo alguma coisa.
@@ -153,7 +159,7 @@ Nem toda letra vale para toda peça, e dá para deduzir em vez de decorar:
 
 Para cada uma, a terceira pergunta pede uma decisão entre quatro: **mitigar** (pôr uma defesa), **eliminar** (tirar a função que cria o problema), **transferir** (contrato ou seguro, que muda quem paga e não a chance de acontecer) ou **aceitar**, com o motivo escrito.
 
-**Onde confunde:** tratar a tabela como formulário a preencher inteiro. Sete setas e seis peças já rendem dezenas de combinações, e a maioria não importa. O trabalho é decidir quais importam e por quê; "não se aplica, porque..." é uma resposta boa.
+**Onde confunde:** tratar a tabela como formulário a preencher inteiro. Oito setas e seis peças já rendem dezenas de combinações, e a maioria não importa. O trabalho é decidir quais importam e por quê; "não se aplica, porque..." é uma resposta boa.
 
 **Se ele travar:** troque a letra pela pergunta em português e use o sistema dele: "quem pode fingir ser quem, neste ponto?".
 
@@ -183,7 +189,7 @@ OBJETIVO: ler a agenda e os telefones dos clientes de outra barbearia
 
 No ramo do assistente, não dá para impedir que clientes escrevam textos estranhos. Dá para cortar o outro **E**: se ele só consulta a barbearia da conversa, o ramo morre.
 
-Depois, decidir. **Probabilidade** (é barato e fácil de achar?) vezes **impacto** (o que acontece se der certo?), em três níveis: baixo, médio e alto. Os cinco primeiros viram o top 5, e cada linha sai com **dono** e **ação**.
+Depois, decidir. **Probabilidade** (é barato e fácil de achar?) vezes **impacto** (o que acontece se der certo?), em três níveis: baixo, médio e alto. Alta com alto vem primeiro; baixa com baixo, por último. No meio não há conta exata: ele escolhe e defende a ordem em uma frase e, no empate, começa pela mais fácil de corrigir. Os cinco primeiros viram o top 5, e cada linha sai com **dono** e **ação**.
 
 | Ameaça | Prob. | Impacto | Dono | Ação |
 |---|---|---|---|---|
@@ -195,7 +201,7 @@ Depois, decidir. **Probabilidade** (é barato e fácil de achar?) vezes **impact
 
 **Se ele travar:** peça a manchete que mais o assustaria: "App do ___ expõe ___". É a raiz. Depois pergunte "como alguém sem dinheiro faria isso hoje à tarde?": é a folha mais barata.
 
-**Para ir mais fundo:** existem escalas numéricas, como o DREAD, que dá nota a cinco critérios (dano, reprodução, facilidade, usuários afetados, descoberta) e tira uma média. Duas pessoas dão notas bem diferentes à mesma ameaça, e a casa decimal finge uma precisão que não há. A cheat sheet da OWASP lembra que probabilidade e impacto já são difíceis de estimar e deixam de fora o trabalho de corrigir: entre duas parecidas, comece pela mais fácil. Para manter o modelo junto do código, há modelo como código: pytm (em Python) e Threagile (em YAML).
+**Para ir mais fundo:** existem escalas numéricas, como o DREAD, que dá nota a cinco critérios (dano, reprodução, facilidade, usuários afetados, descoberta) e tira uma média. As notas continuam sendo opinião de quem as dá, e a casa decimal finge uma precisão que não há. A cheat sheet da OWASP lembra que probabilidade e impacto já são difíceis de estimar e deixam de fora o trabalho de corrigir; por isso esse trabalho entra no desempate. Para manter o modelo junto do código, há modelo como código: pytm (em Python) e Threagile (em YAML).
 
 ## Marcos
 
@@ -211,11 +217,11 @@ Depois, decidir. **Probabilidade** (é barato e fácil de achar?) vezes **impact
 
 Recomendado (★), cerca de uma hora. Ele escreve o modelo do sistema dele na caixa (`multipass shell oficina`), em `~/oficina/modelo-de-ameacas.md`. Ninguém ataca nada: é um arquivo de texto. Antes, mostre a ele o esqueleto do `material.md` desta aula; os títulos e as colunas são fixos porque o conferidor lê o arquivo.
 
-1. **Ferramenta.** Markdown com um diagrama Mermaid é o padrão. Quem prefere desenhar usa o Threat Dragon: `./oficina subir threat-dragon`, na pasta do kit, aberto no navegador do Burp pelo IP da VM, com o JSON exportado para `~/oficina/modelos/`. Quem modela o Balcão lê o `docs/visao-geral.md` dele, que descreve peças e fluxos, não falhas. *Se o Threat Dragon não subir*, siga com o Markdown: a ferramenta não é o exercício.
-2. **Elementos e fluxos**, com ids, e o diagrama. *Esperado:* cabe numa tela e toda seta tem nome. Para conferir, ele usa o app com a aba Network aberta: todo endereço que aparece ali tem de estar no desenho. Se faltar um, achou uma seta esquecida.
+1. **Ferramenta.** Markdown com um diagrama Mermaid é o padrão. Quem prefere desenhar usa o Threat Dragon: `./oficina subir threat-dragon`, na pasta do kit, aberto no navegador do Burp pelo IP da VM. Como o navegador roda no host, o JSON é salvo no host, não na caixa: guarde direto em `oficina-seguranca/`. Ele substitui só o diagrama; as tabelas em Markdown continuam obrigatórias, porque é delas que o conferidor lê. Quem modela o Balcão lê o `docs/visao-geral.md` dele, que descreve peças e fluxos, não falhas. *Se o Threat Dragon não subir*, siga com o Markdown: a ferramenta não é o exercício.
+2. **Elementos e fluxos**, com ids, e o diagrama. *Esperado:* cabe numa tela e toda seta tem nome. Para conferir, ele usa o app com a aba Network aberta: cada destino diferente que aparece ali tem de estar no desenho (fonte, imagem e estilo do próprio site não contam). O que sai das funções ele confere no código e nas variáveis de ambiente, e o que entra por fora, nas rotas de webhook. Se faltar um, achou uma seta esquecida.
 3. **Fronteiras**, cada uma dizendo o que muda ao cruzar. *Esperado:* ao menos uma entre peças que são dele, e a linha entre clientes se o banco é compartilhado.
-4. **STRIDE:** ao menos uma ameaça por fluxo que cruza fronteira. Mais a linha "Entradas não confiáveis", com o que o LLM devolve, o que chega no webhook e o que as automações trazem, ou a declaração de que o sistema não tem um deles. *Esperado:* cada ameaça é uma frase com alguém fazendo algo. Se saiu só o nome da letra, reescreva.
-5. **Árvore e top 5**, com probabilidade, impacto, dono e ação.
+4. **STRIDE:** ao menos uma ameaça por fluxo que cruza fronteira. Mais a linha "Entradas não confiáveis", com o que o LLM devolve, o que chega no webhook e o que as automações trazem, ou a declaração de que o sistema não tem um deles. Automação é entrada porque repassa texto dos outros: se um n8n lê e-mails e grava no banco, quem escreve o e-mail escreve no banco. *Esperado:* cada ameaça é uma frase com alguém fazendo algo. Se saiu só o nome da letra, reescreva.
+5. **Árvore e top 5**, com probabilidade, impacto, dono e ação. Escreva a árvore como lista com hífens, fora de bloco de código; o `material.md` tem a forma. O conferidor não lê o que está dentro do bloco. *Se sair "a seção 4 está vazia ou ainda com o texto do esqueleto"* e a árvore estiver lá, é isso: tire-a do bloco.
 6. **Conferência:** `./oficina conferir 1.3`, na pasta do kit. *Esperado:* `forma: passa`; se não passar, a saída diz o fluxo sem ameaça ou a seção que falta. *Se o comando não existir no kit dele*, confiram juntos pela lista no fim do `material.md`.
 7. **Guardar fora da caixa**, porque restaurar o snapshot `limpa` apaga o arquivo: no host, `multipass transfer oficina:/home/ubuntu/oficina/modelo-de-ameacas.md <pasta-da-sala>/../oficina-seguranca/`.
 
@@ -227,7 +233,7 @@ No fim, ele deveria conseguir dizer, sem olhar:
 
 - Eu desenho antes de listar, porque ninguém lembra de ameaça numa peça que não está no desenho.
 - Há fronteira quando muda o dono ou muda o poder, inclusive entre duas peças minhas e entre dois clientes na mesma tabela.
-- O que o LLM devolve e o que chega no webhook é entrada de estranho, por mais séria que seja a empresa.
+- O que o LLM devolve é entrada de estranho, porque ele leu o que um estranho escreveu. O que chega no webhook também, porque qualquer um pode chamar aquele endereço.
 - Ameaça boa tem alguém fazendo algo; ação boa tem um dono e um teste.
 - No meu sistema, a seta que eu tinha esquecido era ___.
 

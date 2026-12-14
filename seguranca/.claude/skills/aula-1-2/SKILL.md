@@ -19,7 +19,7 @@ Sala, sem oficina. Fica para depois: sessão por dentro (4.2), RLS a fundo (5.2)
 - **O atacante manda a requisição, não usa a tela** (1.1): ele copia o pedido que o navegador faria e muda um pedaço.
 - **Chave publicável e chave secreta do Supabase** (1.1): a publicável obedece às regras do banco, a RLS; a secreta (a antiga `service_role`) passa por cima de todas.
 - **Server action:** uma função que mora no servidor e que a página chama num clique. Por baixo, o clique vira uma requisição POST, como qualquer outra.
-- **Middleware:** um código que roda antes das páginas, em cada pedido, como um porteiro. No Next.js 16 o arquivo passou a se chamar `proxy`; use o nome da versão dele.
+- **Middleware:** um código que roda antes das páginas, como um porteiro, em cada pedido das rotas configuradas (todas, se ninguém configurar). No Next.js 16 o arquivo passou a se chamar `proxy`; use o nome da versão dele.
 
 ## Como explicar
 
@@ -61,7 +61,7 @@ E se uma peça precisa mesmo de muito poder? **Divida a peça.** O exemplo clás
 
 ```
 estranho ──► processo sem privilégio ──"esta senha confere?"──► monitor com root
-             lê a rede, descompacta,     poucas perguntas,       pequeno; responde sim
+             lê a rede, interpreta,      poucas perguntas,       pequeno; responde sim
              decifra: onde há bugs       lista fechada           ou não, nunca entrega a chave
 ```
 
@@ -85,6 +85,7 @@ Conferir são duas perguntas, e a segunda é a mais esquecida. Quem é você? E 
 
 ```http
 POST /painel/lojas HTTP/1.1
+Host: app.exemplo.com
 Cookie: sessao=<a sessão do próprio atendente>
 Next-Action: <identificador da função, que vai no JavaScript do site>
 
@@ -111,7 +112,7 @@ export async function excluirLojaSegura(lojaId: string) {
 }
 ```
 
-Três hábitos ajudam a fazer isso sem esquecer ninguém, um por vez:
+Três hábitos ajudam a fazer isso sem esquecer ninguém. Dê um por vez, e depois do primeiro pare e pergunte onde a checagem mora no sistema dele:
 
 - **Pouco código guardando a porta** (economia de mecanismo). Se a checagem está copiada em cem arquivos, um deles vai esquecer. O Next.js recomenda uma *Data Access Layer*: uma pasta pequena, por onde passa todo acesso a dados e onde a checagem mora.
 - **Supor que o atacante leu o código** (desenho aberto). Uma rota chamada `/admin-x7k` não está protegida, está escondida. O único segredo do sistema deve ser a chave, porque chave se troca em minutos e endereço espalhado, não.
@@ -182,7 +183,9 @@ banco       obedece à função              banco       a RLS confere a linha
 middleware cai → não sobra nada           middleware cai → duas ainda dizem não
 ```
 
-Conte aqui o caso real, em que o middleware caiu de verdade, e só então faça a pergunta de aplicação do marco.
+Camada independente pode morar até fora do servidor. A CSP (2.5) é uma regra que o site manda ao navegador dizendo quais scripts podem rodar. Se a função e o banco deixarem passar um texto malicioso, o navegador ainda pode se recusar a executá-lo.
+
+Conte aqui o caso real, em que o middleware caiu de verdade; a pergunta de aplicação do marco entra no meio dele, onde está indicado.
 
 Uma ideia vizinha, para o que é grave: exigir **duas chaves**. Publicar em produção pede revisão de uma pessoa *e* os testes verdes; um estorno alto pede duas pessoas. É o cofre de banco, e o nome em 1975 é *separação de privilégio*. Nas camadas, cada uma cobre a falha da outra; aqui, um erro ou uma pessoa sozinha nunca basta.
 
@@ -239,15 +242,17 @@ O intervalo nem sempre dura milissegundos. A sessão que diz "é admin" foi grav
 
 - `menor-privilegio`: ele sabe que o princípio reduz o custo da falha, não a chance, e aponta onde a `service_role` e os tokens dele têm poder demais.
 - `mediacao-completa`: ele sabe que toda rota e toda server action checam por conta própria. *Previsão, antes:* o botão "excluir loja" só aparece para o dono; um atendente consegue excluir a loja? Caça quem confunde esconder na interface com controlar o acesso.
-- `falhar-fechado`: ele reconhece o falhar aberto no código e no desenho. *Conceito:* o webhook de pagamento não consegue buscar a chave que valida a assinatura e processa o aviso mesmo assim, "para não perder venda"; que princípio isso viola, e por que o atacante gosta? Caça quem trata falhar aberto como gentileza com o usuário.
+- `falhar-fechado`: ele reconhece o falhar aberto no código e no desenho. *Conceito:* a empresa de pagamento avisa o seu servidor de cada venda paga por uma requisição (um *webhook*), com uma assinatura, o carimbo que prova que foi ela quem mandou; um dia o servidor não consegue buscar a chave que confere a assinatura e processa o aviso mesmo assim, "para não perder venda"; que princípio isso viola, e por que o atacante gosta? Caça quem trata falhar aberto como gentileza com o usuário.
 - `defesa-em-profundidade`: ele distingue camadas independentes de camadas encadeadas. *Aplicação:* com o CVE da aula, o app tinha o middleware checando sessão e RLS no banco; quais rotas abriram, as que consultam com o token do usuário ou as que usam `service_role` no servidor? Abriram as de `service_role`, que ignora RLS e só tinha o middleware na frente; nas outras, sem sessão, o banco continuou negando o que a política nega. Caça quem conta duas camadas onde uma depende da outra.
 - `toctou`: ele sabe o que é a janela entre checar e usar, e que a defesa é checar no uso, de forma atômica.
 
 ## Caso real
 
-CVE-2025-29927, Next.js, março de 2025. Conte dentro do marco `defesa-em-profundidade`, antes da pergunta. O middleware do Next.js podia fazer requisições para o próprio app e, para não entrar em laço, o framework marcava essas requisições com um cabeçalho interno, `x-middleware-subrequest`. Quem tinha a marca não passava pelo middleware de novo. O problema: o servidor aceitava a marca vinda de qualquer um. Bastava mandar o cabeçalho com um valor fácil de adivinhar, montado com o nome do arquivo do middleware, e o porteiro era pulado. É como entrar no prédio dizendo "já passei pela portaria".
+CVE-2025-29927, Next.js, março de 2025. Conte dentro do marco `defesa-em-profundidade`. O middleware do Next.js podia fazer requisições para o próprio app e, para não entrar em laço, o framework marcava essas requisições com um cabeçalho interno, `x-middleware-subrequest`. Quem tinha a marca não passava pelo middleware de novo. O problema: o servidor aceitava a marca vinda de qualquer um. Bastava mandar o cabeçalho com um valor fácil de adivinhar, montado com o nome do arquivo do middleware, e o porteiro era pulado. É como entrar no prédio dizendo "já passei pela portaria".
 
-Foi reportado em 27/02, corrigido nas versões 14.2.25 e 15.2.3 em 17 e 18/03 e tornado público em 21/03. Afetou quem hospedava o próprio Next.js (`next start` ou `output: 'standalone'`); na Vercel o roteamento roda em outro sistema, e ela ficou de fora. Quem decidia acesso só no middleware ficou sem decisão nenhuma. Quem conferia de novo na função, ou deixava o banco decidir com o token do usuário, perdeu uma camada e seguiu protegido. O postmortem da Vercel diz o princípio com as palavras dela: não recomenda o middleware como único método de proteger rotas.
+Foi reportado em 27/02, corrigido nas versões 14.2.25 e 15.2.3 em 17 e 18/03 e tornado público em 21/03. Afetou quem hospedava o próprio Next.js (`next start` ou `output: 'standalone'`); na Vercel o roteamento roda em outro sistema, e ela ficou de fora. Quem decidia acesso só no middleware ficou sem decisão nenhuma.
+
+Pare aqui e faça a pergunta de aplicação do marco. Depois da resposta dele, feche: quem conferia de novo na função, ou deixava o banco decidir com o token do usuário, perdeu uma camada e seguiu protegido. O postmortem da Vercel diz o princípio com as palavras dela: não recomenda o middleware como único método de proteger rotas.
 
 ## Para fixar
 

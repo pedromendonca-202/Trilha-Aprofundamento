@@ -12,7 +12,7 @@ Contexto para discorrer, do seu jeito: abra com uma história que o Bruce Schnei
 
 Para quem constrói com IA ela é urgente, porque o agente responde muito bem à primeira. Ele entrega o login, o pedido e o pagamento funcionando, e nada disso diz o que acontece quando alguém usa o sistema de má-fé. O fio dos marcos: o que significa "seguro", quem quer o quê no seu sistema, por onde a pessoa viria, o que deu errado nos casos recentes e como se lê um incidente sem procurar um culpado só.
 
-Sala, sem oficina: ninguém ataca nada hoje. Reserve uns dez minutos para a fluência no fim. Fica para depois: princípios de projeto (1.2), modelagem formal (1.3), lei (1.4), RLS a fundo (5.2) e agentes que vazam dados (9.2).
+Sala, sem oficina: ninguém ataca nada hoje. Reserve uns dez minutos para a fluência no fim; se o tempo apertar, a primeira coisa a sair é a tabela de casos do `tres-ideias`. Fica para depois: princípios de projeto (1.2), modelagem formal (1.3), lei (1.4), RLS a fundo (5.2) e agentes que vazam dados (9.2).
 
 ## Antes de começar
 
@@ -124,7 +124,7 @@ Agora a resposta para os quarenta clientes. Um ataque automatizado custa quase o
 
 **A ideia:** uma de cada vez, com o porquê.
 
-1. **Tudo que vai ao navegador é público.** Para a página funcionar, o navegador baixa o JavaScript inteiro, e quem baixa pode ler. Isso inclui toda variável que começa com `NEXT_PUBLIC_`.
+1. **Tudo que vai ao navegador é público.** Para a tela funcionar, o navegador baixa todo o JavaScript da página, e quem baixa pode ler. O código que só roda no servidor não vai junto; toda variável que começa com `NEXT_PUBLIC_`, sim.
 2. **Quem decide o acesso é o servidor e o banco, nunca a tela.** A tela escolhe o que *mostrar*. O atacante não usa a tela, então o que ela esconde não está protegido.
 3. **Agente com acesso amplo que lê texto de estranhos vaza.** O modelo não separa com segurança "texto para ler" de "ordem para cumprir". Se ele lê o que um desconhecido escreveu e tem uma credencial que abre tudo, o desconhecido pede pelo texto.
 
@@ -162,7 +162,7 @@ Feche ligando os casos às ideias:
 
 **Se ele travar:** a imagem é da documentação do Supabase. A chave publicável fica colada na porta do prédio e só abre o saguão; a secreta é a chave mestra e fica no seu bolso. Complete: sem RLS, o saguão não tem paredes.
 
-**Para ir mais fundo:** no Tea saíram cerca de 72 mil imagens, 13 mil delas selfies e documentos. A empresa diz que eram anteriores a fevereiro de 2024, e o Simon Willison conclui que é cedo demais para culpar o *vibe coding*. Dias depois, uma segunda falha expôs mais de um milhão de mensagens diretas, essas recentes. O padrão é velho; a IA leva mais gente até ele, mais rápido. No exemplo do `curl`, há uma segunda resposta segura possível: o erro `42501`, quando o visitante nem tem permissão para consultar a tabela (5.2). Sobre as chaves: o Supabase anuncia a aposentadoria de `anon` e `service_role` para o início de 2027.
+**Para ir mais fundo:** no Tea saíram cerca de 72 mil imagens, 13 mil delas selfies e documentos. A empresa diz que eram anteriores a fevereiro de 2024, e o Simon Willison conclui que é cedo demais para culpar o *vibe coding*. Dias depois, uma segunda falha expôs mais de um milhão de mensagens diretas, essas recentes. O padrão é velho; a IA leva mais gente até ele, mais rápido. No exemplo do `curl`, há uma segunda resposta segura possível: o erro `42501`, quando o visitante nem tem permissão para consultar a tabela (5.2). Pelo calendário do Supabase, esse é o padrão das tabelas novas desde 30/05/2026 nos projetos novos e desde 30/10/2026 em todos; as tabelas antigas mantêm a permissão que tinham. No caso Lovable, o registro oficial do CVE anota que o fornecedor contesta: para ele, proteger os dados é responsabilidade de cada cliente da plataforma. Sobre as chaves: o Supabase anuncia a aposentadoria de `anon` e `service_role` para o início de 2027.
 
 ### cascata
 
@@ -184,7 +184,7 @@ Para entender o caso ele precisa de uma peça: depois do login, o sistema entreg
 
 Não revele qual elo barrava o quê: é a pergunta do marco. Depois que ele responder, mostre o formato, que serve para qualquer incidente dele: linha do tempo só com fatos; os elos; para cada elo, "barrava, reduzia ou mostrava"; uma ação com responsável por elo; e o que não se sabe, dito com essas palavras. O relatório oficial faz isso: admite que não se sabe como a chave foi roubada.
 
-**Onde confunde:** procurar *a* causa raiz e *o* culpado. Se a análise termina em "fulano errou", os outros quatro elos continuam lá para o próximo. E achar que log teria impedido a invasão: log mostra, não fecha a porta.
+**Onde confunde:** procurar *a* causa raiz e *o* culpado. Se a análise termina em "fulano errou", os outros quatro elos continuam lá para o próximo. E achar que log teria impedido a invasão: ele registra o acesso que já aconteceu. Aviso que chega antes do ataque é outra coisa, porque ainda dá tempo de agir.
 
 **Se ele travar:** uma história inventada e pequena. Um dev publicou o `.env` num repositório público; a chave de LLM não tinha teto de gasto; ninguém recebia alerta de consumo; a conta veio alta no fim do mês. Pergunte, para cada uma das três falhas: se só ela estivesse certa, o que mudava?
 
@@ -197,8 +197,8 @@ Não revele qual elo barrava o quê: é a pergunta do marco. Depois que ele resp
 - `caso-negativo`: ele separa política, modelo de ameaça e mecanismo, e sabe que segurança é a ausência de caminho ruim. *Previsão, antes:* o app tem teste de ponta a ponta de login, pedido e pagamento, tudo verde; o que isso prova sobre segurança? Caça quem acha que caminho feliz testado é sistema seguro.
 - `ativos-e-atacantes`: ele nomeia ativos além de "os dados" e atacantes reais, com o que cada um já tem na mão, e sabe o que é superfície.
 - `economia`: ele raciocina pelo elo mais barato e sabe por que sistema pequeno é alvo.
-- `tres-ideias`: ele reconhece as três ideias nos casos recentes. *Conceito:* a chave publicável (a antiga `anon`) do Supabase aparece no bundle do site; vazou um segredo? Caça quem corre para esconder a chave e não vê que o que falta é autorização no dado.
-- `cascata`: ele lê um incidente como cadeia. *Aplicação:* no caso do Exchange, qual elo, corrigido sozinho, teria barrado a invasão, e qual só a teria tornado visível antes? Pelo relatório: aposentar a chave de 2016 barrava tudo; conferir o tipo de chave poupava o e-mail corporativo, não as contas pessoais; log e alerta mostram, e não fecham a porta. Caça quem procura uma causa raiz única e um culpado.
+- `tres-ideias`: ele reconhece as três ideias nos casos recentes. *Conceito:* a chave publicável (a antiga `anon`) do Supabase aparece no JavaScript do site (o *bundle*); vazou um segredo? Caça quem corre para esconder a chave e não vê que o que falta é autorização no dado.
+- `cascata`: ele lê um incidente como cadeia. *Aplicação:* no caso do Exchange, qual elo, corrigido sozinho, teria barrado a invasão, e qual só a teria tornado visível antes? Pelo relatório: aposentar a chave de 2016 barrava tudo, e o alerta de chave velha (elo 2) também, porque levaria a aposentá-la antes do ataque; conferir o tipo de chave (elo 4) poupava o e-mail corporativo, não as contas pessoais; o log do elo 5 só mostra, porque registra um acesso que já aconteceu. Se ele disser que o elo 3 barrava, está certo, mas ninguém sabe como a chave saiu, então não há ação para escrever ali. Caça quem procura uma causa raiz única e um culpado.
 
 ## Caso real
 
@@ -210,7 +210,7 @@ Duas lições. Corrigir a tabela do relato não é corrigir o problema; é preci
 
 ## Fluência
 
-Em texto, aqui: ele lista os cinco ativos que mais valem no sistema dele e, para cada um, o atacante mais barato e o primeiro movimento desse atacante. Passa se os ativos forem do sistema dele e não genéricos, se ao menos um não for "dado" (dinheiro, crédito, chave, disponibilidade), se ao menos um atacante não vier de fora (outro tenant, ex-prestador, quem escreve no banco), e se cada primeiro movimento for uma ação concreta e barata ("abre o DevTools e copia a URL do projeto"), não um rótulo ("faz um ataque"). Registre com `fluencia 1.1 passou|nao-passou <tentativas>`.
+Em texto, aqui: ele lista os cinco ativos que mais valem no sistema dele e, para cada um, o atacante mais barato e o primeiro movimento desse atacante. Passa se os ativos forem do sistema dele e não genéricos, se ao menos um não for "dado" (dinheiro, crédito, chave, disponibilidade), se ao menos um atacante não vier de fora (cliente de outra loja, ex-prestador, quem escreve no banco), e se cada primeiro movimento for uma ação concreta e barata ("abre o DevTools e copia a URL do projeto"), não um rótulo ("faz um ataque"). Registre com `fluencia 1.1 passou|nao-passou <tentativas>`.
 
 ## Para fixar
 

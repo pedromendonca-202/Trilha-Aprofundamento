@@ -36,7 +36,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
-- **Feross Aboukhadijeh, *Web Security - Lecture 18 - Local HTTP server security*, Stanford CS253** — YouTube, canal do professor, 2019 · 1 h 21 min
+- **PowerCert Animated Videos, *Virtual Machines vs Containers*** — YouTube, dez/2022 · 9 min, com animação
+  https://www.youtube.com/watch?v=eyNBf1sqdBQ&hl=en&persist_hl=1
+  Para quem nunca separou as duas coisas: o que é uma máquina virtual, o que é um contêiner e o que cada um divide com o computador de fora.
+
+- **Feross Aboukhadijeh, *Web Security - Lecture 18 - Local HTTP server security*, Stanford CS253** — YouTube, canal do professor, curso de 2019, publicado em mar/2020 · 1 h 21 min
   https://www.youtube.com/watch?v=wLgcb4jZwGM&hl=en&persist_hl=1
   A aula inteira sobre servidores HTTP locais como porta de entrada pelo navegador, com casos reais de ferramentas que escutavam em localhost.
 
@@ -49,6 +53,22 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **IETF, *RFC 6265: HTTP State Management Mechanism*, seção 8.5 "Weak Confidentiality"** — rfc-editor.org, abr/2011 · ~1 min de leitura (a seção)
   https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5
   A frase que derruba "cada coisa numa porta": cookies não isolam por porta, e o que um serviço numa porta lê ou escreve, o de outra porta do mesmo host também lê ou escreve.
+
+- **MDN, *Local network access*, seção "What request types are affected?"** — MDN Web Docs, sem data · ~5 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access#what_request_types_are_affected
+  O estado atual, em linguagem simples: os três espaços de endereço, a lista do que a permissão cobre (`fetch`, subrecurso, iframe, WebSocket e outros) e o que ela não cobre, a navegação da página inteira. Diz também que página sem HTTPS nem pode pedir a permissão.
+
+- **WICG, *Local Network Access*, seção "Integration with Fetch"** — rascunho da especificação, sem data · ~2 min de leitura (a seção)
+  https://wicg.github.io/local-network-access/#integration-with-fetch
+  A fonte da primeira linha da tabela da aula: uma nota registra que o Chromium só aplica a restrição à navegação de iframe, e que navegação também serve para CSRF.
+
+- **Mozilla, *Firefox 153.0 release notes*** — firefox.com, 21/07/2026 · ~3 min de leitura
+  https://www.firefox.com/en-US/firefox/153.0/releasenotes/
+  A versão em que o Firefox passou a pedir a mesma permissão por padrão para todos; a distribuição gradual começou na 151.
+
+- **Microsoft, *Adapting your website for new Local Network Access restrictions in Microsoft Edge*** — Microsoft Learn, 09/03/2026 · ~8 min de leitura
+  https://learn.microsoft.com/en-us/deployedge/ms-edge-local-network-access
+  A mesma permissão no Edge, ligada por padrão a partir da versão 143. A página diz também que não há plano de aplicá-la à navegação da página inteira, que é o caminho do formulário da aula.
 
 - **Anthropic, *Choose a sandbox environment*, seção "Compare sandboxing approaches"** — Claude Code Docs, sem data · ~6 min de leitura
   https://code.claude.com/docs/en/sandbox-environments#compare-sandboxing-approaches
@@ -118,9 +138,13 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://code.claude.com/docs/en/sandbox-setup#run-commands-outside-the-sandbox-with-excludedcommands
   O `excludedCommands`, com o aviso que importa: o comando excluído roda sem nenhum limite do sandbox, e o Claude pode editar o arquivo do Compose antes de rodá-lo. A mesma página explica a aba Dependencies e o teste do `curl --noproxy` que o roteiro usa.
 
-- **Anthropic, *Configure permissions*, seção "How path patterns match"** — Claude Code Docs, sem data · ~5 min de leitura
-  https://code.claude.com/docs/en/permissions#how-path-patterns-match
-  Por que o roteiro usa `Read(//**/.env)`: sem prefixo, o padrão só vale abaixo da pasta da sessão; `~/` ancora no home e `//` na raiz. Na mesma página, "Settings precedence" diz que um deny do usuário vence um allow de projeto.
+- **Anthropic, *Configure permissions*, seção "Read and Edit"** — Claude Code Docs, sem data · ~5 min de leitura
+  https://code.claude.com/docs/en/permissions#read-and-edit
+  Por que o roteiro usa `Read(//**/.env)`: sem prefixo, o padrão só vale abaixo da pasta da sessão; `~/` ancora no home e `//` na raiz. A regra também vale para comandos que o Claude Code reconhece, como `cat`, `head` e `sed`, e não para um script que abre o arquivo sozinho: esse fica com o sandbox, e é por ele que a regra se repete com `~/` (item seguinte). Na mesma página, "Settings precedence" diz que um deny do usuário vence um allow de projeto.
+
+- **Anthropic, *All settings*, seção "Where wildcards work in sandbox paths"** — Claude Code Docs, sem data · ~2 min de leitura (a seção)
+  https://code.claude.com/docs/en/settings-reference#where-wildcards-work-in-sandbox-paths
+  Por que existem as duas formas da regra do `.env`: no Linux, um curinga no meio do caminho só funciona depois do nome da primeira pasta. `/**/*.pem` não cobre nada; um caminho com `~/` começa por `/home/ubuntu`, e ali o curinga vale.
 
 ## Módulo 1
 
@@ -270,11 +294,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x22-V13-Configuration.md
   O requisito de nível 2 que pede a documentação de todas as comunicações da aplicação, inclusive os destinos que o usuário pode informar. É o DFD da aula, pedido como norma.
 
-- **Supabase Docs, *Understanding API keys*** — Supabase · ~5 min de leitura
+- **Supabase Docs, *API keys*** — Supabase · ~5 min de leitura
   https://supabase.com/docs/guides/getting-started/api-keys
   O que cada chave alcança: a publicável obedece à RLS, a secreta passa por cima dela. É a fonte de "o poder muda" na seta da função para o banco.
 
-- **CISA, *Review of the Summer 2023 Microsoft Exchange Online Intrusion*** — Cyber Safety Review Board, mar/2024 · consulta
+- **Cyber Safety Review Board, *Review of the Summer 2023 Microsoft Exchange Online Intrusion*** — CISA/DHS, mar/2024 · consulta
   https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf
   O caso da 1.1, agora como fronteira que ninguém modelou: chaves de conta pessoal e corporativa publicadas num endereço comum. Só para citar; a leitura está indicada na 1.1.
 
@@ -282,7 +306,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://learn.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride-per-element
   A origem do STRIDE por elemento contada por quem o usava: todo fluxo tem ameaças T, I e D; um diagrama minúsculo gera ao menos 18 ameaças, e a maioria não importa. O valor está na análise de cada uma.
 
-- **Microsoft Learn, *Threats — Microsoft Threat Modeling Tool*** — Microsoft, atualizado em 2026 · ~4 min de leitura
+- **Microsoft Learn, *Threats — Microsoft Threat Modeling Tool*** — Microsoft, texto de 2017 · ~4 min de leitura
   https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
   As seis categorias com definição e exemplo cada; bom para quem trava em diferenciar repúdio de adulteração.
 
@@ -293,6 +317,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 1.4 Ética, lei e as regras do laboratório
 
 **Sugerida**
+
+- **LiveOverflow, *Security.txt - My Awesome Invention for Security Researchers*** — YouTube, 01/04/2020 · 3:55
+  https://www.youtube.com/watch?v=f-FbcobQQb8&hl=en&persist_hl=1
+  O que é o `security.txt`, onde fica e que problema resolve, em quatro minutos e com humor. É de 1º de abril: ele finge ter inventado o padrão, que é do EdOverflow. Na época ainda não era RFC; hoje é a 9116. Cabe colado ao marco `divulgacao`.
 
 - **LiveOverflow, *The Secret step-by-step Guide to learn Hacking*** — YouTube, abr/2018 · 14:42
   https://www.youtube.com/watch?v=2TofunAI6fU&hl=en&persist_hl=1
@@ -316,9 +344,21 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14155.htm
   A alteração de 2021: caput reescrito, pena de reclusão de 1 a 4 anos e o aumento de um terço a dois terços por prejuízo econômico.
 
+- **Lei 15.397/2026** — Planalto · consulta, só a parte do art. 266
+  https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15397.htm
+  Aumentou a pena de quem interrompe serviço telemático ou de informação de utilidade pública para reclusão de 2 a 4 anos. Não mexeu no art. 154-A.
+
+- **Supabase Docs, *Security testing of your Supabase projects*** — Supabase, atualizado em nov/2026 · ~3 min de leitura
+  https://supabase.com/docs/guides/security/security-testing
+  O que o cliente do Supabase pode testar sem pedir antes (os serviços do próprio projeto) e o que é proibido (negação de serviço, enxurrada de pedidos, projeto de outro cliente). Bom modelo de escopo bem escrito.
+
+- **Vercel, *Penetration testing on Vercel*** — Vercel Knowledge Base, nov/2025 · 2 min de leitura
+  https://vercel.com/kb/guide/penetration-testing-on-vercel
+  Teste do próprio app só nos planos Pro e Enterprise, nunca no Hobby; volume alto só no Enterprise e com aviso antes; a plataforma em si, nunca. Lembra também de pedir o consentimento dos outros fornecedores.
+
 - **RFC 9116, *A File Format to Aid in Security Vulnerability Disclosure*** — IETF, abr/2022 · ~15 min de leitura (as seções 2 e 3)
   https://www.rfc-editor.org/rfc/rfc9116.html
-  O padrão do `security.txt`: onde fica, por que só HTTPS, os campos obrigatórios (`Contact` e `Expires`) e os opcionais. É informativa, não obrigatória por lei, e virou o lugar onde pesquisador procura o contato.
+  O padrão do `security.txt`: onde fica, por que só HTTPS, os campos obrigatórios (`Contact` e `Expires`) e os opcionais. A seção 5.5 é a que diz que o arquivo não dá permissão para testar. É informativa, não obrigatória por lei, e virou o lugar onde pesquisador procura o contato.
 
 - **securitytxt.org** — projeto do `security.txt` · ~2 min
   https://securitytxt.org/
@@ -328,9 +368,29 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://certcc.github.io/CERT-Guide-to-CVD/
   O guia de referência da divulgação coordenada: papéis (quem acha, quem corrige, quem coordena), fases e por que se dá prazo antes de publicar. É longo; serve para quem vai receber relatórios no próprio produto.
 
-- **PortSwigger, *Web Security Academy — Getting started*** — PortSwigger · ~5 min
-  https://portswigger.net/web-security/getting-started
-  A plataforma gratuita que a trilha usa a partir do M2: laboratórios montados para serem atacados, com autorização da própria PortSwigger. A conta é criada aqui.
+- **PortSwigger, *Web Security Academy*** — PortSwigger · página de entrada, ~2 min
+  https://portswigger.net/web-security
+  A plataforma gratuita que a trilha usa a partir do M2: laboratórios montados para serem atacados. É nesta página que está a frase citada na aula, "in a safe and legal manner".
+
+- **flAWS** — Scott Piper · página inicial, ~1 min
+  http://flaws.cloud/
+  O escopo citado na aula está na página inicial: uma conta da AWS, e os desafios são subdomínios de `flaws.cloud`. Responde só em http, sem https; o navegador pode avisar. Os níveis são da 11.1; hoje é só para ler o escopo.
+
+- **OWASP Juice Shop** — OWASP · página do projeto
+  https://owasp.org/www-project-juice-shop/
+  O app vulnerável de propósito que a oficina já sobe desde a 0.2. Roda na máquina dele, então quem autoriza é ele.
+
+- **OWASP FinBot CTF** — OWASP GenAI Security Project · repositório
+  https://github.com/GenAI-Security-Project/finbot-ctf
+  Agentes de IA feitos para serem atacados, na própria máquina ou na instância do projeto. Volta na 9.5.
+
+- **CTFtime** — ctftime.org · calendário
+  https://ctftime.org/
+  Onde se acham as competições abertas, com data e regras de cada uma.
+
+- **LGPD (Lei 13.709/2018), art. 5º** — Planalto · ~2 min de leitura (os incisos I a III)
+  https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+  A definição de dado pessoal (pessoa identificada ou identificável), de dado sensível e de dado anonimizado: o motivo de trocar o nome não bastar.
 
 ## Módulo 2
 
@@ -338,9 +398,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
-- **CS50 Cybersecurity, Lecture 2 "Securing Systems", trecho "HTTP"** — Harvard, YouTube, 2023 · 1h17 no total, trecho de 6 min, de 2:50 a 8:50
+- **MDN, *Overview of HTTP*** — developer.mozilla.org · ~10 min
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+  Quem fala com quem (cliente, proxies, servidor) e o fluxo de uma requisição, escrito para quem nunca parou para olhar.
+
+- **CS50 Cybersecurity, Lecture 2 "Securing Systems", trecho sobre HTTP e quem fica no meio** — Harvard, YouTube, out/2023 · 1h17 no total, trecho de 5 min, de 2:50 a 8:00
   https://www.youtube.com/watch?v=9phdZjF8qOk&t=170s&hl=en&persist_hl=1
-  David Malan mostra requisição e resposta como texto, devagar, para quem nunca olhou: a base exata do primeiro marco.
+  David Malan explica, devagar, que HTTP é texto aberto e que uma máquina no caminho pode ler e até reescrever a página: é o que o Burp faz, de propósito, no laboratório.
+
+- **mitmproxy, *How mitmproxy works*** — docs.mitmproxy.org · ~8 min
+  https://docs.mitmproxy.org/stable/concepts/how-mitmproxy-works/
+  Outro proxy, o mesmo truque, explicado passo a passo: fingir ser o servidor para o cliente e o cliente para o servidor, com certificado fabricado na hora.
 
 - **Stanford CS253 Web Security, Lecture 02 "HTTP, Cookies, Sessions"** — Feross Aboukhadijeh, YouTube, out/2019 · 1h17
   https://www.youtube.com/watch?v=zhnQFQ2qFtA&hl=en&persist_hl=1
@@ -351,6 +419,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   O caminho de estudo com labs gratuitos que a trilha usa a partir daqui; ele cria a conta agora para ter na 2.3.
 
 **Citadas na aula**
+
+- **MDN, *HTTP messages*** — developer.mozilla.org · ~10 min
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages
+  A anatomia de requisição e resposta com exemplos anotados: primeira linha, cabeçalhos, linha vazia e corpo, na ordem em que a aula os mostra.
 
 - **IETF, RFC 9110, *HTTP Semantics*, seção 9.2 "Common Method Properties"** — rfc-editor.org, jun/2022 · ~5 min a seção
   https://www.rfc-editor.org/rfc/rfc9110.html#name-safe-methods
@@ -367,6 +439,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **PortSwigger, *Burp Repeater*** — documentação do Burp Suite · ~5 min
   https://portswigger.net/burp/documentation/desktop/tools/repeater
   A ferramenta do laboratório: editar e reenviar uma mensagem HTTP ou WebSocket quantas vezes quiser, uma aba por mensagem.
+
+- **PortSwigger, *Installing Burp's CA certificate*** — documentação do Burp Suite · ~3 min
+  https://portswigger.net/burp/documentation/desktop/external-browser-config/certificate
+  Por que o Burp cria uma CA própria e o aviso que sustenta o marco: quem tiver a chave privada de uma raiz instalada pode ficar no meio das suas conexões, mesmo sem proxy em uso.
+
+- **CISA, alerta TA15-051A, *Lenovo Superfish Adware Vulnerable to HTTPS Spoofing*** — cisa.gov, 20/02/2015 · ~3 min
+  https://www.cisa.gov/news-events/alerts/2015/02/20/lenovo-superfish-adware-vulnerable-https-spoofing
+  A fonte do caso real: a CA igual em todas as máquinas, a chave privada recuperável do programa e o certificado que ficava depois de desinstalar.
 
 - **PortSwigger, *Burp's browser*** — documentação do Burp Suite · ~3 min
   https://portswigger.net/burp/documentation/desktop/tools/burps-browser
@@ -434,6 +514,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies/Partitioned_cookies
   O atributo `Partitioned` com o exemplo do chat embutido em vários sites: um cookie por site que o embute, sempre com `Secure`.
 
+- **web.dev, *"Same-site" and "same-origin"*** — Google · ~6 min
+  https://web.dev/articles/same-site-same-origin?hl=pt-br
+  A leitura mais clara para iniciante, em português: as partes do endereço desenhadas, tabelas de exemplo e a lista de sufixos públicos explicada com `github.io`.
+
 - **PortSwigger Web Security Academy, mesma página, seção "What's the difference between a site and an origin?"** — portswigger.net · ~4 min a seção
   https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions#what-s-the-difference-between-a-site-and-an-origin
   A tabela que separa origem de site com exemplos; a regra que fica: uma requisição pode ser de outra origem e do mesmo site, nunca o contrário.
@@ -474,11 +558,19 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Computerphile, *Cross Site Request Forgery*** — Tom Scott, YouTube, dez/2013 · 9 min; o trecho de 2:00 a 5:00 já basta
+  https://www.youtube.com/watch?v=vRBihr41JTo&t=120s&hl=en&persist_hl=1
+  Um formulário de banco, um blog malicioso e papel: o ataque desenhado à mão para quem nunca ouviu falar dele.
+
 - **PwnFunction, *Cross-Site Request Forgery (CSRF) Explained*** — YouTube, abr/2019 · 14 min
   https://www.youtube.com/watch?v=eWEgUcHPle0&hl=en&persist_hl=1
-  CSRF animado, do mecanismo ao token, e depois CSRF com corpo JSON e `Content-Type` trocado, que é o requisito 3.5.2 em ação: bom para rever tudo antes do laboratório.
+  CSRF animado, do mecanismo ao token, com a frase da aula (a requisição é permitida, a leitura não), e depois CSRF com corpo JSON, que é o requisito 3.5.2 em ação: bom para rever tudo antes do laboratório.
 
 **Citadas na aula**
+
+- **web.dev, *Same-origin policy*** — Mariko Kosaka, Google, 2018 · ~4 min
+  https://web.dev/articles/same-origin-policy?hl=pt-br
+  A versão para iniciante, em português: embutir de outra origem costuma ser permitido, ler não; com a lista de iframe, formulário, imagem e script.
 
 - **Stanford CS253 Web Security, Lecture 04 "Cross-Site Request Forgery, Same Origin Policy"** — Feross Aboukhadijeh, YouTube, out/2019 · 1h17
   https://www.youtube.com/watch?v=0-q69vAYSwo&hl=en&persist_hl=1
@@ -487,6 +579,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **PortSwigger Web Security Academy, *CORS*, seção "Same-origin policy"** — portswigger.net · ~3 min a seção
   https://portswigger.net/web-security/cors#same-origin-policy
   A versão curta: a SOP limita o script de uma origem a acessar dados de outra, e o CORS é o relaxamento controlado disso.
+
+- **IETF, RFC 6265, *HTTP State Management Mechanism*, seção 8.5 "Weak Confidentiality"** — rfc-editor.org, abr/2011 · ~1 min a seção
+  https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5
+  A exceção da regra: cookie não é isolado por porta, e por isso a página de ataque do laboratório enxerga os cookies da loja.
 
 - **OWASP, *Cross-Site Request Forgery Prevention Cheat Sheet*, seção "Fetch Metadata headers"** — cheatsheetseries.owasp.org · ~20 min a folha, ~5 min a seção
   https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#fetch-metadata-headers
@@ -512,6 +608,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=ud9cVQDte3A&hl=en&persist_hl=1
   CORS, `postMessage` e JSONP como exceções deliberadas à SOP, com o porquê de cada uma existir.
 
+- **Chrome for Developers, *New permission prompt for Local Network Access*** — developer.chrome.com, jun/2025 · ~5 min
+  https://developer.chrome.com/blog/local-network-access
+  O pedido de permissão que o Chrome mostra, desde a versão 142, quando um site tenta alcançar a rede local de quem o visita.
+
 - **PortSwigger Web Security Academy, *Cross-site WebSocket hijacking*** — portswigger.net · ~6 min
   https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking
   O ataque explicado como CSRF no handshake, com a diferença que importa: a conexão é de mão dupla, então o atacante lê as respostas.
@@ -523,6 +623,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP ASVS 5.0.0, capítulo V4 API and Web Service, seção V4.4 WebSocket** — GitHub do OWASP, mai/2025 · ~2 min a seção
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x13-V4-API-and-Web-Service.md
   Os quatro requisitos que são a correção: WSS, `Origin` no handshake, token dedicado e esse token obtido pela sessão HTTPS.
+
+- **Snyk, *Gitpod remote code execution 0-day vulnerability via WebSockets*** — Elliot Ward, labs.snyk.io, 27/02/2023 · ~12 min
+  https://labs.snyk.io/resources/gitpod-remote-code-execution-vulnerability-websockets/
+  A fonte do caso real (CVE-2023-0957): o handshake que aceitava `Origin: evil.com`, o `SameSite` vencido por um subdomínio de `gitpod.io` e a linha do tempo da correção.
 
 - **MDN, *Window: postMessage() method*, seção "Security concerns"** — developer.mozilla.org · ~3 min a seção
   https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#security_concerns

@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Tudo em inglês; URLs abertas em 11/12/2026. Quatro fatos desta aula mudam com o tempo e precisam ser reconferidos por turma: o comportamento padrão de `SameSite` em cada navegador (tabela de compatibilidade do MDN, reconferida em 13/12/2026: Chrome, Edge e Opera aplicam Lax; Firefox só com uma preferência ligada; Safari não), o tratamento de cookie de terceiros por navegador (guia do MDN abaixo), os padrões de cookie do `@supabase/ssr` (eles estão em `src/utils/constants.ts` do repositório `supabase/ssr`; conferidos na 0.12.7) e o texto da FAQ do Supabase sobre `HttpOnly`.
+Tudo em inglês, menos o artigo da web.dev, que abre na tradução em português (feita por máquina em parte; o original está no mesmo endereço sem `?hl=pt-br`); URLs abertas em 11/12/2026. Cinco fatos desta aula mudam com o tempo e precisam ser reconferidos por turma: o comportamento padrão de `SameSite` em cada navegador (tabela de compatibilidade do MDN, reconferida em 13/12/2026: Chrome, Edge e Opera aplicam Lax; Firefox só com uma preferência ligada; Safari não), o tratamento de cookie de terceiros por navegador (guia do MDN abaixo), o suporte ao prefixo `__Host-Http-` (dados do MDN em 13/12/2026: Chrome e Edge 140, Firefox 143, Safari não), os padrões de cookie do `@supabase/ssr` (eles estão em `src/utils/constants.ts` do repositório `supabase/ssr`; conferidos na 0.12.7) e o texto da FAQ do Supabase sobre `HttpOnly`.
 
 ## Citadas
 
@@ -41,6 +41,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem parar a aula
   O atributo `Partitioned` com o exemplo do chat embutido em vários sites: um cookie por site que o embute, sempre com `Secure`.
 
 **marco `origem-e-site`**
+
+- **web.dev, *"Same-site" and "same-origin"*** — Google · ~6 min
+  https://web.dev/articles/same-site-same-origin?hl=pt-br
+  A leitura mais clara para iniciante, em português: as partes do endereço desenhadas, tabelas de exemplo e a lista de sufixos públicos explicada com `github.io`.
 
 - **PortSwigger Web Security Academy, mesma página, seção "What's the difference between a site and an origin?"** — portswigger.net · ~4 min a seção
   https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions#what-s-the-difference-between-a-site-and-an-origin

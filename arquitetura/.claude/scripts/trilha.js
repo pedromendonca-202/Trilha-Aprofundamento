@@ -183,7 +183,9 @@ function semToken(texto) {
   let guardado = '';
   try { guardado = acesso.token(); } catch { /* sem acesso legível */ }
   if (guardado.length >= 16) t = t.split(guardado).join('[token omitido]');
-  return transcricao.semToken(t);
+  // Antes do `conectar` o valor ainda não é conhecido: sai pela forma, 32 bytes em base64url (43 caracteres, com
+  // maiúscula, minúscula e número). Pedaço de URL em palavras não tem essa mistura.
+  return transcricao.semToken(t).replace(/(?<![\w-])[\w-]{43}(?![\w-])/g, (x) => (/[A-Z]/.test(x) && /[a-z]/.test(x) && /\d/.test(x) ? '[token omitido]' : x));
 }
 
 function minutosNaAula(e, idAula) {

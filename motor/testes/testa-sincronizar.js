@@ -56,7 +56,7 @@ try {
   // O que vale nas salas e no hub: o que não se lê é negado por caminho em qualquer pasta (a sala irmã, outro `cwd`), e
   // pelo nome no shell, que é o que sobra se a guarda quebrar. E os comandos de descoberta da aula 0.1 não pedem aprovação.
   const SEGREDOS = ['Read(//**/quiz/**/banco)', 'Read(//**/trilha/fila.jsonl)', 'Read(//**/.trilha-aprofundamento/**)', 'Read(//proc/**/environ)', 'Read(~/.trilha-aprofundamento/**)',
-    ...['Bash', 'PowerShell'].flatMap((f) => [`${f}(*.trilha-aprofundamento*)`, `${f}(*quiz/*/banco*)`]), 'PowerShell(*env:TRILHA*)', 'Bash(env)', 'Bash(printenv)', 'Bash(printenv *)', 'Bash(*/environ*)'];
+    ...['Bash', 'PowerShell'].flatMap((f) => [`${f}(*.trilha-aprofundamento*)`, `${f}(*quiz/*/banco*)`]), 'PowerShell(*env:TRILHA*)', 'Bash(env)', 'Bash(printenv)', 'Bash(printenv *)'];
   for (const [nome, s] of [...TRILHAS.map((t) => [t, lerJson(path.join(copia, t, '.claude', 'settings.json'))]), ['hub', hub]]) {
     confere(`${nome}: banco, fila, acesso e ambiente negados também fora da pasta e pelo shell`, SEGREDOS.filter((x) => !s.permissions.deny.includes(x)), []);
     const DESCOBERTA = ['claude --version', 'node --version', 'git --version', 'docker --version', 'docker info', 'docker ps', 'docker compose version'];

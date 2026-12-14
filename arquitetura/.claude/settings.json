@@ -160,8 +160,7 @@
       "PowerShell(*env:TRILHA*)",
       "Bash(env)",
       "Bash(printenv)",
-      "Bash(printenv *)",
-      "Bash(*/environ*)"
+      "Bash(printenv *)"
     ]
   }
 }
