@@ -264,6 +264,33 @@ Quando esse armazenamento desprotegido foi encontrado, saíram cerca de 72 mil i
 - **Corrigir:** tipo pelos magic bytes com lista fixa, imagem reescrita com o `prepararLogo` da aula, bucket privado e URL assinada curta.
 - **Como saber que ficou certo:** o SVG é recusado, um PNG de verdade continua passando, e a URL assinada para de abrir depois do prazo.
 
+**Corrigir o que atacou.** Sem projeto com upload, ele ainda prova a correção num arquivo, sem app nenhum. Em qualquer pasta com Node 22 ou mais novo:
+
+```bash
+npm init -y && npm install sharp file-type
+```
+
+```js
+// upload.mjs
+import sharp from 'sharp'
+import { fileTypeFromBuffer } from 'file-type'
+
+// cole aqui a prepararLogo do marco "processar", trocando (bytes: Buffer) por (bytes)
+
+const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><script>alert(1)</script><circle cx="50" cy="50" r="40"/></svg>')
+const branco = (lado) => sharp({ create: { width: lado, height: lado, channels: 3, background: 'white' }, limitInputPixels: false }).png().toBuffer()
+const casos = { 'SVG com script': svg, 'PNG de 20.000 x 20.000': await branco(20000), 'PNG de verdade': await branco(800) }
+
+for (const [nome, bytes] of Object.entries(casos)) {
+  try { console.log('ACEITO  ', nome, '→', (await sharp(await prepararLogo(bytes)).metadata()).format) }
+  catch (e) { console.log('RECUSADO', nome + ':', e.message) }
+}
+```
+
+- **Procure:** qual linha da `prepararLogo` barra cada caso. Peça a previsão antes de rodar `node upload.mjs`. *Esperado:* o SVG para em `formato não aceito`, o PNG gigante em `Input image exceeds pixel limit`, e o PNG de verdade sai como `webp`.
+- **Corrija por tentativa:** ele apaga a linha da lista de tipos, roda de novo e vê o SVG ser aceito e virar `webp`. O script não sobrevive, mas o programa que abriu o arquivo do estranho foi o seu. Depois devolve a linha.
+- **Entendeu se** ele diz por que o nome `logo.png` e o `Content-Type` não aparecem em lugar nenhum desse código, e o que ainda falta quando houver um bucket: caminho gerado no servidor, bucket privado e URL assinada.
+
 Ele traz para a sala: o resultado do SVG antes e depois, o diff e as duas respostas da URL assinada. A ideia do passo 2 (o servidor acredita no tipo declarado) está no lab gratuito [Web shell upload via Content-Type restriction bypass](https://portswigger.net/web-security/file-upload/lab-file-upload-web-shell-upload-via-content-type-restriction-bypass), da PortSwigger, nível Apprentice (o mais fácil). O laboratório é opcional e não segura a aula.
 
 Na oficina, outra janela, Balcão com o Supabase Storage local. Uns 45 minutos. É a funcionalidade de enviar o logo da loja.

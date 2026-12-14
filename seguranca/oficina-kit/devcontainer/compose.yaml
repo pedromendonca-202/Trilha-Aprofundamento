@@ -19,6 +19,8 @@ services:
     ports:
       # Serviços que a trilha abre em http://localhost (o navegador só trata localhost como contexto seguro).
       - "127.0.0.1:4000:14000"    # servidor de escuta
+      - "127.0.0.1:5678:15678"    # n8n (7.5)
+      - "127.0.0.1:8025:18025"    # caixa de email da 7.5 (Mailpit)
       - "127.0.0.1:8000:18000"    # exemplo de passkeys (4.5)
       # Alvos: abra por http://127.0.0.1:<porta>, para os cookies não se misturarem com os do Balcão.
       - "127.0.0.1:3080:3000"     # Juice Shop

@@ -40,6 +40,8 @@ A primeira vez demora de 3 a 15 minutos, conforme a internet. O `entrar` abre um
 | `http://localhost:4000` | a escuta (`./balcao escuta`) |
 | `http://localhost:8000` | exemplo de passkeys |
 | `http://localhost:8180` | Keycloak |
+| `http://localhost:5678` | n8n (7.5) |
+| `http://localhost:8025` | caixa de email da 7.5 |
 
 As portas do Balcão entram aqui quando ele for publicado.
 

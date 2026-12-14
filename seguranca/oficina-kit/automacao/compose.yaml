@@ -1,0 +1,126 @@
+# Aula 7.5: um n8n com um fluxo inseguro de propósito, uma caixa de email de mentira e um CRM falso.
+# Uso: ./oficina subir automacao     n8n em http://localhost:5678, caixa de email em http://localhost:8025
+# n8n, Mailpit e CRM ficam só na rede interna. Só a borda publica porta, e só em 127.0.0.1 da caixa: o login do n8n
+# pede contexto seguro, e o navegador só trata "localhost" assim.
+name: oficina-automacao
+
+x-node: &node
+  image: node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+  init: true
+  user: node
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 128m
+
+x-n8n: &n8n
+  # Versão exata, com digest: "latest" é o que a aula ensina a não usar.
+  image: n8nio/n8n:3.5.6@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03
+  networks: [lab]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 1200m
+  environment:
+    # Chave que cifra as credenciais guardadas. Falsa e igual para todo mundo: só serve para este laboratório.
+    N8N_ENCRYPTION_KEY: chave-falsa-do-laboratorio-7-5-nao-use
+    N8N_HOST: localhost
+    N8N_WEBHOOK_URL: http://localhost:5678/
+    N8N_PROXY_HOPS: "1"
+    N8N_DIAGNOSTICS_ENABLED: "false"
+    N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+    N8N_TEMPLATES_ENABLED: "false"
+    N8N_PERSONALIZATION_ENABLED: "false"
+    N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    EXECUTIONS_DATA_MAX_AGE: "72"
+    GENERIC_TIMEZONE: America/Sao_Paulo
+  volumes: [n8n:/home/node/.n8n, ./fluxos:/fluxos:ro]
+
+services:
+  n8n:
+    <<: *n8n
+    container_name: n8n
+    depends_on:
+      preparar: { condition: service_completed_successfully }
+      crm-falso: { condition: service_healthy }
+      llm: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 24
+
+  # Importa o fluxo e as credenciais falsas na primeira subida. Depois disso, não mexe no que você mudou.
+  # Liga o n8n uma vez antes: é no primeiro start que ele cria a chave que cifra as credenciais, e sem ela o import recusa.
+  preparar:
+    <<: *n8n
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        [ -f /home/node/.n8n/importado ] && exit 0
+        n8n start & p=$$!
+        until node -e "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"; do
+          kill -0 $$p || exit 1
+          sleep 2
+        done
+        kill $$p; wait $$p
+        n8n import:credentials --input=/fluxos/credenciais-lab.json &&
+        n8n import:workflow --input=/fluxos/lead-para-vendedor.json &&
+        n8n publish:workflow --id=leadParaVendedor && touch /home/node/.n8n/importado
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+    container_name: mailpit
+    networks: [lab]
+    environment: { MP_MAX_MESSAGES: "500", MP_DISABLE_VERSION_CHECK: "true" }
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+
+  crm-falso:
+    <<: *node
+    container_name: crm-falso
+    networks: [lab]
+    command: ["node", "/app/crm-falso.mjs"]
+    volumes: ["./servicos/crm-falso.mjs:/app/crm-falso.mjs:ro"]
+    healthcheck: &saude
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORTA+'/saude').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    environment:
+      PORTA: "4010"
+      # Falsos e fixos: aparecem também em fluxos/credenciais-lab.json.
+      CRM_TOKEN_AMPLO: crm-amplo-falso-0001
+      CRM_TOKEN_LEADS: crm-leads-falso-0002
+
+  # Atende na forma da API da OpenAI e decide quem responde: o modelo simulado ou um provedor.
+  # É o único com saída, e só a usa se você trocar de modelo (--llm chave).
+  llm:
+    <<: *node
+    container_name: llm-automacao
+    networks: [lab, default]
+    command: ["node", "/app/llm.mjs"]
+    volumes: ["./servicos/llm.mjs:/app/llm.mjs:ro"]
+    healthcheck: *saude
+    environment:
+      PORTA: "4020"
+      LLM_MODO: "${LLM_MODO:-simulado}"
+      LLM_MODELO: "${LLM_MODELO:-}"
+      LLM_URL: "${LLM_URL:-}"
+      LLM_CHAVE: "${LLM_CHAVE:-}"
+
+  borda:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    networks: [lab, default]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    ports: ["127.0.0.1:5678:5678", "127.0.0.1:8025:8025"]
+    depends_on: [mailpit]
+    mem_limit: 96m
+
+networks:
+  lab:
+    external: true
+
+volumes:
+  n8n:

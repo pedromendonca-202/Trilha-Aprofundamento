@@ -1,0 +1,42 @@
+[
+  {
+    "id": "smtpMailpit00001",
+    "name": "Email do laboratório (Mailpit)",
+    "type": "smtp",
+    "data": {
+      "user": "",
+      "password": "",
+      "host": "mailpit",
+      "port": 1025,
+      "secure": false,
+      "disableStartTls": true
+    }
+  },
+  {
+    "id": "crmAmplo00000001",
+    "name": "CRM: acesso total",
+    "type": "httpHeaderAuth",
+    "data": {
+      "name": "Authorization",
+      "value": "Bearer crm-amplo-falso-0001"
+    }
+  },
+  {
+    "id": "crmLeads00000002",
+    "name": "CRM: só cria lead",
+    "type": "httpHeaderAuth",
+    "data": {
+      "name": "Authorization",
+      "value": "Bearer crm-leads-falso-0002"
+    }
+  },
+  {
+    "id": "llmOficina000001",
+    "name": "Modelo da oficina",
+    "type": "openAiApi",
+    "data": {
+      "apiKey": "sem-chave",
+      "url": "http://llm:4020/v1"
+    }
+  }
+]

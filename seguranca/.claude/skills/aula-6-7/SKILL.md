@@ -6,7 +6,7 @@ user-invocable: false
 
 # Aula 6.7: Falhar fechado: exceções e estado parcial
 
-**Goal:** o aluno reconhece no próprio código as formas de falhar aberto (o `catch` que libera, o erro do Supabase ignorado, a promessa sem `await`, a checagem que não rodou), reescreve para negar e registrar, faz operação de várias etapas terminar inteira ou não acontecer, decide por recurso o que o sistema faz quando o banco, o LLM ou o pagamento não respondem, e prova isso derrubando as dependências do Balcão na oficina.
+**Goal:** o aluno reconhece no próprio código as formas de falhar aberto (o `catch` que libera, o erro do Supabase ignorado, a promessa sem `await`, a checagem que não rodou), reescreve para negar e registrar, faz operação de várias etapas terminar inteira ou não acontecer, decide por recurso o que o sistema faz quando o banco, o LLM ou o pagamento não respondem, e prova isso desligando o banco e o moderador de um app na oficina.
 
 Contexto para discorrer, do seu jeito: pergunte quando foi a última vez que ele testou o app com o banco desligado. Quase ninguém testou. O agente escreve a tela, ele clica, funciona, vai para o ar. O que acontece quando algo quebra no meio está escrito em algum `catch` que ninguém leu e que nunca rodou na frente de ninguém. É o código menos testado do sistema, e o atacante não precisa esperar o erro acontecer: ele provoca.
 
@@ -286,15 +286,31 @@ As correções saíram em 17 e 18/03, nas versões 14.2.25 e 15.2.3. A Vercel ex
 
 ## Laboratório
 
-**O que dá para fazer hoje.** O laboratório inteiro usa o Balcão, que ainda não foi publicado, e o kit não tem outro alvo para esta aula. Hoje a prática é num projeto dele, em `localhost`, com banco local.
+**O que dá para fazer hoje:** o laboratório inteiro, num app pequeno que passa a ser dele. O kit traz uma escola online com três rotas, do jeito que um agente entregaria, um Postgres de verdade com a mesma API do Supabase na frente e um moderador de mentira. O roteiro com o Balcão, mais abaixo, fica para quando ele for publicado.
 
-- **Conferir:** procure cada `catch` e cada `error` ignorado perto de uma checagem (login, plano, permissão). Depois pare o banco local e abra uma página que deveria negar. Ela nega ou libera?
-- **Corrigir:** na dúvida, a checagem nega e registra, com um código que aparece na tela e no log; operação de duas etapas vira uma função só no banco.
-- **Como saber que ficou certo:** com o banco parado, a página recusa e o log ganha uma linha com o mesmo código; com o banco de volta, quem pode entrar entra.
+★ Recomendado, mas opcional: não segura a aula. Cerca de uma hora e meia, fora do relógio. São dois terminais da caixa, os dois em `~/oficina/kit` (para entrar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar`; na VM, `multipass shell oficina`). O roteiro com todos os comandos é o `lab-6-7/LEIA.md`.
 
-Ele traz para a sala: a resposta da página com o banco parado, antes e depois, e a linha do log. Sem projeto, o lab gratuito [Authentication bypass via flawed state machine](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-authentication-bypass-via-flawed-state-machine), da PortSwigger, nível Practitioner (o médio), mostra um login que falha aberto. O laboratório é opcional e não segura a aula.
+1. **Subir.** `lab-6-7/lab.sh subir` num terminal e `node --watch ~/oficina/fechado/app.mjs` no outro. Só esse arquivo ele lê e corrige; o log do app aparece no segundo terminal.
+2. **Ver falhar.** Antes de cada comando do roteiro, ele diz o que vai voltar. *Esperado:*
+   - no dia normal, a `dora`, com a matrícula trancada, e o `caio`, que nunca se matriculou, entram na aula paga. É o valor que ninguém previu: o código pergunta quem está bloqueado, e não quem pode;
+   - depois de `lab-6-7/lab.sh banco fora`, o `beto`, bloqueado, também entra, passados uns sete segundos. É o erro que não grita; a espera é a biblioteca repetindo a leitura;
+   - a troca de pontos por um prêmio que o banco não conhece responde "trocado", tira 80 pontos da `ana` e não cria vale. É o estado parcial;
+   - com o moderador `fora` ou `estranho`, a ofensa é publicada; com `lento`, o pedido fica preso;
+   - no log, nenhuma linha. Ninguém ficou sabendo.
 
-★ Recomendado. Na oficina, contra o Balcão local, cerca de uma hora; combine que ele faça fora do relógio. O recurso pago aqui é o assistente de IA da loja, que exige plano pago e créditos. `./balcao contas` mostra as contas e o plano de cada loja.
+**Corrigir o que atacou.** Uma rota por vez, repetindo o passo 2 depois de cada uma. O `--watch` recarrega o app quando ele salva.
+
+- **`GET /aula`.** **Procure** o `error` que ninguém abriu e a pergunta feita ao contrário. **Corrija** com a `conferirMatricula` do marco `registrar`: 200 só com `ativa`, 403 quando a regra disse não, 503 com `erro` e `correlacao` quando não deu para conferir, e prazo de dois segundos. Um `try/catch` em volta não serve, porque nada foi lançado.
+- **`POST /trocar`.** **Procure** as duas chamadas que deveriam ser uma. **Corrija** com uma função no banco, adaptando a `trocar_pontos` do marco `estado-parcial` em `~/oficina/fechado/trocar.sql`. Rode com `lab-6-7/lab.sh sql ~/oficina/fechado/trocar.sql` e chame por `banco.rpc(...)`. O erro `23505` responde sucesso; qualquer outro é recusa. As linhas de `revoke` e `grant` da aula ficam de fora: este banco não tem as roles do Supabase.
+- **`POST /comentar`.** **Procure** o `catch` que publica e o campo que ninguém conferiu. **Corrija** como no marco `dependencia-cai`: prazo de cinco segundos, `typeof aprovado`, e `em_analise` em toda dúvida.
+- **Confira** com `./oficina conferir 6.7`. Ele roda o app numa porta à parte, desliga o banco, muda o moderador e devolve tudo como estava. *Esperado:* `6.7: passa`. Antes da correção ele reprova, e cada linha `FALHOU` diz o que falta. No fim, `lab-6-7/lab.sh parar`.
+- **Entendeu se**, com o banco fora, ele aponta no log a linha que tem o mesmo código da tela, e explica por que a `ana`, que está em dia, também recebe 503 e isso está certo.
+
+Ele traz para a sala: a resposta do `beto` sem o banco, antes e depois; o saldo da `ana` nas duas versões; e a linha do log. Peça que ele explique uma decisão do código que o agente escreveu.
+
+**Depois, no sistema dele,** em `localhost`, com banco local: procure cada `catch` e cada `error` ignorado perto de uma checagem (login, plano, permissão), pare o contêiner do banco e abra uma página que deveria negar. Ela nega ou libera? Para ver um login que falha aberto, há o lab gratuito [Authentication bypass via flawed state machine](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-authentication-bypass-via-flawed-state-machine), da PortSwigger, nível Practitioner (o médio).
+
+**Com o Balcão, quando ele for publicado.** O mesmo exercício num sistema maior, cerca de uma hora, fora do relógio. O recurso pago aqui é o assistente de IA da loja, que exige plano pago e créditos. `./balcao contas` mostra as contas e o plano de cada loja.
 
 1. **Linha de base.** Entre com a loja do plano grátis, sem créditos, e pergunte algo ao assistente. *Esperado:* recusa por falta de plano. Se ele responder, a conta é a da loja paga.
 2. **Sem o banco.** Peça primeiro a previsão. Ache o contêiner do Postgres do Balcão com `docker ps` (é o `supabase_db_balcao`; outro `supabase_db_` na lista é de outro projeto seu), pare com `docker stop <nome>`, repita a pergunta do passo 1 logo em seguida e suba com `docker start <nome>`. *Esperado:* a loja grátis recebe resposta do assistente. Se vier erro de login, a sessão venceu com o banco parado: suba o banco, entre de novo e repita depressa. O app volta sozinho alguns segundos depois do `start`.
@@ -304,7 +320,7 @@ Ele traz para a sala: a resposta da página com o banco parado, antes e depois, 
 
 Ele traz os saldos antes e depois, a resposta do passo 2 nas duas versões e as linhas do log. Passa se, com a dependência fora, o recurso pago é negado; nenhuma compra fica com uma etapa feita e a outra não; e cada falha aparece no log com o identificador de correlação. `./balcao verificar 6.7` confirma de fora. Peça que ele explique uma decisão do código que o agente escreveu.
 
-Sem o Balcão à mão, o passo 2 vale num app dele em `localhost` com o Supabase local: pare o contêiner do banco e abra cada página que deveria negar.
+Sem a caixa à mão, vale a busca no sistema dele, descrita acima.
 
 ## Para fixar
 

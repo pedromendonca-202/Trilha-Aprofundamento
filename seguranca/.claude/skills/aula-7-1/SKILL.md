@@ -269,6 +269,20 @@ A lição não depende de quem tinha razão na discussão. "O framework cuida" n
 - **Corrigir:** entrada com `z.strictObject`, só com os campos editáveis, e saída com a lista escrita dos campos.
 - **Como saber que ficou certo:** o campo a mais recebe 400 e o banco não muda, o nome continua editável, e a resposta não traz coluna interna.
 
+**Corrigir o que atacou.** O campo a mais do VAmPI ele corrige em dois lugares: primeiro escolhe, depois escreve.
+
+- **Escolher:** o desafio de código *Admin Registration*, do Juice Shop. Depois de `cd ~/oficina/kit && ./oficina subir juice-shop`, abra `http://127.0.0.1:3080/#/coding-challenge/registerAdminChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número. **Procure** (*Find It*) a linha que abre o trecho que roda antes de gravar um usuário novo: ele cria a carteira da pessoa e ignora o papel que veio no pedido. **Escolha** (*Fix It*) a que escreve `role = 'customer'` por cima de qualquer valor. Duas enganam bem. Uma só usa `customer` quando o campo não veio, e quem ataca manda o campo. A outra tira `role` da **resposta**: isso é o marco `exposicao`, e a entrada continua aberta.
+- **Escrever:** o lab 04 do vulnerable-node (`~/alvos/vulnerable-node/docs/labs/04-mass-assignment.md`). A tela Account, como `alice` / `alice123`, mostra até os campos Role e Balance; ele põe `admin` em Role, salva, e vira administrador. Em `routes/account.js`, no lugar das duas linhas que gravam o corpo inteiro e copiam o `role` para a sessão:
+
+  ```js
+  const EDITAVEIS = ["username", "email"];
+  if (Object.keys(req.body).some((c) => !EDITAVEIS.includes(c))) return res.status(400).send("campo não permitido");
+  await db.updateProfile(req.session.userId, req.body);
+  ```
+
+  É o `z.strictObject` escrito à mão. Tire também os dois campos de `views/account.ejs` e rode `./oficina refazer vulnerable-node`. *Esperado:* a tela continua salvando nome e email; o mesmo pedido com `role=admin`, pelo Repeater, recebe 400, e o papel não muda.
+- **Entendeu se** ele diz por que recusar é melhor que descartar calado, e acha sozinho a segunda rota com a mesma falha: o cadastro, em `routes/auth.js`.
+
 Ele traz para a sala: as duas respostas do `/me`, o pedido com o campo a mais antes e depois, e o schema. Sem projeto, o lab gratuito [Exploiting a mass assignment vulnerability](https://portswigger.net/web-security/api-testing/lab-exploiting-mass-assignment-vulnerability), da PortSwigger, nível Practitioner (o médio), trata da mesma falha. O laboratório é opcional e não segura a aula.
 
 ★ Recomendado. Na oficina, outra janela, cerca de uma hora e meia fora do relógio da aula. Ninguém ataca nada fora da caixa.

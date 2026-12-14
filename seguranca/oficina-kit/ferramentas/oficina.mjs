@@ -15,6 +15,8 @@ const COM_O_TUTOR = {
   '4.5': 'as duas recusas aparecem no navegador: mostre ao tutor a mensagem de cada uma',
 }
 
+// Correção de referência pronta, para quem pulou o laboratório.
+const APLICAR = { '7.5': join(KIT, 'automacao', 'aplicar.mjs') }
 const FERRAMENTAS = join(KIT, 'ferramentas', 'binarios.mjs')
 
 const AJUDA = `Oficina da trilha Segurança
@@ -24,7 +26,7 @@ const AJUDA = `Oficina da trilha Segurança
   ./oficina refazer <alvo>           reconstrói depois de você editar o código do alvo
   ./oficina status                   o que está de pé, endereços e memória
   ./oficina conferir <aula>          confere o laboratório da aula (ex.: conferir 1.3)
-  ./oficina logs <alvo>              últimas linhas de log do alvo${existsSync(FERRAMENTAS) ? '\n  ./oficina ferramentas [aula]       instala os programas de uma aula, em versão fixada (ex.: ferramentas 12.1)' : ''}
+  ./oficina logs <alvo>              últimas linhas de log do alvo${existsSync(APLICAR['7.5']) ? '\n  ./oficina aplicar 7.5              troca o fluxo da 7.5 pelo corrigido (para quem pulou o laboratório)' : ''}${existsSync(FERRAMENTAS) ? '\n  ./oficina ferramentas [aula]       instala os programas de uma aula, em versão fixada (ex.: ferramentas 12.1)' : ''}
   ./oficina m3 <lab>                 laboratórios do Módulo 3 (o mesmo que ./kit m3)
   ./oficina balcao <comando>         repassa ao Balcão (o mesmo que ./balcao)
 
@@ -110,6 +112,20 @@ async function conferir(args) {
   return executar(args.slice(1))
 }
 
+async function aplicar([aula]) {
+  if (!existsSync(APLICAR[aula] ?? '')) throw new Aviso(`Só a 7.5 tem correção pronta: ./oficina aplicar 7.5`, 2)
+  caixa(); exigirDocker()
+  return (await import(pathToFileURL(APLICAR[aula]))).aplicar()
+}
+
+/** "logs <alvo>" ou o nome de um serviço dentro do alvo (a 7.5 usa "logs crm-falso"). */
+function logs(nome = '', opcoes) {
+  const dono = Object.keys(ALVO).find((n) => ALVO[n].servicos?.includes(nome))
+  const n = dono ?? alvo(nome)
+  prepararParaCompose(n)
+  compose(n, ['logs', '--tail', '100', ...opcoes, ...(dono ? [nome] : [])], { ...opComposeDe(n), tolera: true })
+}
+
 function balcao(args) {
   caixa()
   const pasta = process.env.OFICINA_BALCAO ?? join(OFICINA, 'balcao')
@@ -135,14 +151,15 @@ Não é erro seu. A nota no começo do laboratório da aula diz o que dá para f
 
 async function principal([cmd, ...args]) {
   const opcoes = args.filter((a) => a.startsWith('--'))
-  const nomes = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--paranoia') // a única opção com valor
+  const nomes = args.filter((a, i) => !a.startsWith('--') && !['--paranoia', '--llm', '--modelo'].includes(args[i - 1])) // as opções com valor
   switch (cmd) {
     case 'subir': return subir(nomes, args)
     case 'refazer': if (!nomes.length) throw new Aviso('Diga qual: ./oficina refazer vulnerable-node', 2); return subir(nomes, args, { refazer: true })
     case 'parar': return parar(nomes, opcoes.includes('--apagar-dados'))
     case 'status': return status()
     case 'conferir': case 'verificar': return conferir(args)
-    case 'logs': { const n = alvo(nomes[0] ?? ''); prepararParaCompose(n); compose(n, ['logs', '--tail', '100', ...opcoes], { ...opComposeDe(n), tolera: true }); return }
+    case 'logs': return logs(nomes[0], opcoes)
+    case 'aplicar': return aplicar(nomes)
     case 'ferramentas':
       if (!existsSync(FERRAMENTAS)) throw new Aviso('Esta cópia do kit ainda não traz as ferramentas das aulas seguintes.', 2)
       caixa(); return (await import(pathToFileURL(FERRAMENTAS))).ferramentas(args)

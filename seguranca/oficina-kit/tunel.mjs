@@ -11,7 +11,7 @@ import { join } from 'node:path'
 
 const VM = 'oficina'
 const PORTAS = {
-  3000: 'Balcão', 3001: 'página de ataque (2.3)', 4000: 'servidor de escuta', 4400: 'provedor de pagamento falso (7.4)', 8000: 'exemplo de passkeys (4.5)', 8180: 'Keycloak (4.3)',
+  3000: 'Balcão', 3001: 'página de ataque (2.3)', 4000: 'servidor de escuta', 4400: 'provedor de pagamento falso (7.4)', 5678: 'n8n (7.5)', 8000: 'exemplo de passkeys (4.5)', 8025: 'caixa de email da 7.5', 8180: 'Keycloak (4.3)',
   45401: 'Supabase do Balcão (API)', 45403: 'Supabase do Balcão (Studio)', 45404: 'caixa de email do Balcão',
 }
 const PASTA = join(homedir(), '.oficina-seguranca')

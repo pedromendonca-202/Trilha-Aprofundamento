@@ -277,6 +277,14 @@ Capital One (2019). Em 19/07/2019 o banco determinou que uma pessoa de fora tinh
 - **Corrigir:** aplique a ordem da aula: só `https`, todos os IPs conferidos, conexão no IP conferido, sem redirecionamento, com prazo.
 - **Como saber que ficou certo:** `https://127.0.0.1`, `https://2130706433` e `https://[::ffff:127.0.0.1]` são recusados antes de qualquer conexão, um endereço que só redireciona não é seguido, e uma página pública comum continua abrindo.
 
+**Corrigir o que atacou.** A ferramenta que leu o IMDS, no passo 1, também se conserta: é a rota `/tools/fetch`, em `~/alvos/vulnerable-node/routes/tools.js`.
+
+1. **Decida antes de escrever.** A [folha da OWASP sobre SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html#cases) separa dois casos: o app fala só com destinos conhecidos, ou com qualquer endereço de fora. No primeiro, basta uma lista fixa de destinos. Este alvo é o segundo, e pede a `buscarDeFora` inteira.
+2. **Corrija.** Na pasta do alvo, `npm install undici ipaddr.js --package-lock-only`. Crie `buscar-de-fora.js` com a `ipPermitido` e a `buscarDeFora` da aula, sem os tipos. O projeto usa `require`: `const { Agent, fetch } = require("undici")`, e no fim `module.exports = { buscarDeFora }`. Na rota, troque o `fetch` e a leitura da resposta por `const text = await buscarDeFora(req.body.url)`, e tire o `status` do que vai para a tela. O cabeçalho com o `token` que vinha do formulário sai junto: quem pede a página não escolhe a credencial.
+3. **Confira.** Na pasta do kit, `./oficina refazer vulnerable-node`, e ele entra de novo. Em Tools, peça `http://imds:8090/latest/meta-data/` e depois `https://imds:8090/latest/meta-data/`. *Esperado:* `só https` no primeiro e `destino não permitido` no segundo. O alvo não tem saída para a internet, então a página pública que continua abrindo se testa com a função num arquivo à parte.
+
+**Entendeu se** ele diz por que o segundo teste vale mais que o primeiro: o esquema está certo, o nome não parece perigoso, e quem recusou foi o IP.
+
 Ele traz para a sala: a evidência do passo 1, a lista de endereços com o resultado de cada um e as duas linhas do código (onde confere o IP, onde conecta nele). Para ver um filtro de texto falhar, há o lab gratuito [SSRF with blacklist-based input filter](https://portswigger.net/web-security/ssrf/lab-ssrf-with-blacklist-filter), da PortSwigger, nível Practitioner (o médio). O laboratório é opcional e não segura a aula.
 
 Na oficina, outra janela, alvos locais. Opcional, recomendado (★).

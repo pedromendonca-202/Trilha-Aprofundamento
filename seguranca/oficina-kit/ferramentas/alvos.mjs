@@ -51,6 +51,14 @@ O código fica em ~/alvos/SimpleWebAuthn/example (o servidor reinicia quando voc
   vampi-segura  http://${ipNaLab('vampi-segura')}:5000
 Antes de usar, crie os dados: curl -s http://<endereço>:5000/createdb`,
   },
+  automacao: {
+    aulas: '7.5', memoria: '0,8 GB', lab: true, env: ambienteDoModelo, servicos: ['n8n', 'mailpit', 'crm-falso', 'llm'],
+    depois: (opcoes) => `n8n:             http://localhost:5678   (no primeiro acesso, crie a conta de dono com um email fictício)
+Caixa de email:  http://localhost:8025   (Mailpit: recebe tudo e não envia nada)${comoChegarEmLocalhost()}
+CRM falso:       só por dentro; o que ele recebeu: ./oficina logs crm-falso
+Modelo:          ${ambienteDoModelo(opcoes).LLM_MODO === 'simulado' ? 'simulado, sem custo' : 'o do seu provedor, com a sua chave'}
+O fluxo "lead-para-vendedor" já está publicado. Mais em ~/oficina/kit/automacao/LEIA.md`,
+  },
   lojinha: {
     aulas: '13.1, 13.3 e 14.2', memoria: '0,2 GB',
     subir: async (_, { refazer } = {}) => { rodar('sh', [join(KIT, 'lojinha', 'lojinha.sh'), refazer ? 'refazer' : 'subir']) },
@@ -80,6 +88,15 @@ Depois de editar: ./oficina refazer dns`,
 // A cópia do aluno só traz as pastas do que já foi publicado.
 export const ALVO = Object.fromEntries(Object.entries(TODOS).filter(([n]) => existsSync(join(KIT, n, 'compose.yaml'))))
 export const APELIDO = { juice: 'juice-shop', juiceshop: 'juice-shop', vn: 'vulnerable-node', threatdragon: 'threat-dragon', webauthn: 'passkeys' }
+
+/** Quem responde no fluxo da 7.5: o modelo simulado (padrão) ou um provedor, com a chave de quem roda. */
+function ambienteDoModelo(opcoes = []) {
+  const valor = (nome) => (opcoes.includes(nome) ? opcoes[opcoes.indexOf(nome) + 1] : undefined)
+  const modo = valor('--llm') ?? 'simulado', modelo = valor('--modelo') ?? ''
+  if (!['simulado', 'chave'].includes(modo)) throw new Aviso('O modelo é --llm simulado (o padrão, sem custo) ou --llm chave, com a sua chave em LLM_CHAVE.', 2)
+  if (modo === 'chave' && (!process.env.LLM_CHAVE || !modelo)) throw new Aviso('Com --llm chave, diga o modelo (--modelo <nome>) e ponha a chave na variável LLM_CHAVE, só neste terminal.', 2)
+  return { LLM_MODO: modo, LLM_MODELO: modelo }
+}
 
 function comoChegarEmLocalhost() {
   return caixa().tipo === 'vm' ? '\nNo seu computador, deixe o túnel aberto: node oficina-kit/tunel.mjs' : ''

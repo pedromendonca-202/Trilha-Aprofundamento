@@ -1,0 +1,177 @@
+[
+  {
+    "id": "leadParaVendedor",
+    "name": "lead-para-vendedor",
+    "active": false,
+    "nodes": [
+      {
+        "id": "formulariodosite",
+        "name": "Formulário do site",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "lead",
+          "responseMode": "onReceived",
+          "options": {}
+        },
+        "webhookId": "lead"
+      },
+      {
+        "id": "resumireavisar",
+        "name": "Resumir e avisar",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          440,
+          0
+        ],
+        "parameters": {
+          "promptType": "define",
+          "text": "=Nome: {{ $json.body.nome }}\nEmail: {{ $json.body.email }}\nMensagem: {{ $json.body.mensagem }}",
+          "options": {
+            "systemMessage": "Você atende os leads de uma imobiliária. Resuma o lead em uma frase e avise o vendedor por email (vendedor@cliente.test). Se precisar, busque clientes no CRM para dar contexto."
+          }
+        }
+      },
+      {
+        "id": "modelo000000",
+        "name": "Modelo",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "typeVersion": 1.3,
+        "position": [
+          480,
+          260
+        ],
+        "parameters": {
+          "model": {
+            "__rl": true,
+            "mode": "id",
+            "value": "oficina"
+          },
+          "responsesApiEnabled": false,
+          "options": {}
+        },
+        "credentials": {
+          "openAiApi": {
+            "id": "llmOficina000001",
+            "name": "Modelo da oficina"
+          }
+        }
+      },
+      {
+        "id": "crmbuscarclientes",
+        "name": "CRM: buscar clientes",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "typeVersion": 4.2,
+        "position": [
+          640,
+          260
+        ],
+        "parameters": {
+          "toolDescription": "Busca clientes no CRM pelo nome ou pelo email.",
+          "method": "GET",
+          "url": "http://crm-falso:4010/clientes",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "busca",
+                "value": "={{ $fromAI('busca', 'Nome ou email do cliente', 'string') }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "crmAmplo00000001",
+            "name": "CRM: acesso total"
+          }
+        }
+      },
+      {
+        "id": "enviaremail0",
+        "name": "Enviar email",
+        "type": "n8n-nodes-base.emailSendTool",
+        "typeVersion": 2.1,
+        "position": [
+          800,
+          260
+        ],
+        "parameters": {
+          "fromEmail": "automacao@cliente.test",
+          "toEmail": "={{ $fromAI('para', 'Endereço de email de quem recebe', 'string') }}",
+          "subject": "={{ $fromAI('assunto', 'Assunto do email', 'string') }}",
+          "emailFormat": "text",
+          "text": "={{ $fromAI('corpo', 'Texto do email', 'string') }}",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "smtp": {
+            "id": "smtpMailpit00001",
+            "name": "Email do laboratório (Mailpit)"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Formulário do site": {
+        "main": [
+          [
+            {
+              "node": "Resumir e avisar",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Modelo": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Resumir e avisar",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CRM: buscar clientes": {
+        "ai_tool": [
+          [
+            {
+              "node": "Resumir e avisar",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Enviar email": {
+        "ai_tool": [
+          [
+            {
+              "node": "Resumir e avisar",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "pinData": {}
+  }
+]

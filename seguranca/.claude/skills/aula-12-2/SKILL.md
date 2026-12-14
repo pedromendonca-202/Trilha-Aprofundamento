@@ -242,6 +242,13 @@ A lição não é "IA não presta". O erro mudou de lugar: antes a falha era inv
 
 **O que dá para fazer hoje.** O laboratório vale hoje com o Juice Shop, que já está no kit: na caixa, `cd ~/oficina/kit && ./oficina subir juice-shop`. O que ainda não foi publicado é o comando `./oficina pentest`, a pasta pronta `pentest-12-2`, o `./oficina conferir 12.2` e o crAPI. No lugar deles, siga o fim desta seção: ele cria os três arquivos à mão e roda o ZAP com os dois comandos de lá. Se duas horas forem muito, o essencial são os passos 1, 2 e 5: escopo escrito, teste manual de autorização com duas contas e registro.
 
+**Corrigir o que atacou.** Achado sem correção proposta é meio achado. Parte das falhas do Juice Shop tem um desafio de código, com a linha da causa e três ou quatro correções para escolher. Depois do tempo marcado, quando o placar já pode abrir, ele usa esses desafios para escrever a linha "correção" de cada item do `achados.md`.
+
+- **Abra** o placar, `http://127.0.0.1:3080/#/score-board` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Nos desafios que ele já resolveu, o botão com o símbolo `<>` acende e leva ao código. Os que mais combinam com este laboratório: *Forged Review* e *Product Tampering* (autorização), *Admin Registration* (campo a mais), *Login Admin* e *NoSQL Manipulation* (injeção), *DOM XSS*, *Confidential Document* e *Exposed Metrics* (exposição).
+- **Procure** (*Find It*) a linha da causa antes de ler qualquer dica. É ela que explica o achado para quem vai consertar.
+- **Escolha** (*Fix It*) só depois de escrever a sua correção em uma frase. Acertar a opção importa menos do que saber dizer por que as outras não servem.
+- **Entendeu se** a recomendação dele diz a causa e a mudança, como "o dono entra no filtro da consulta", e não só o nome da classe, como "corrigir IDOR". A cesta alheia, o achado mais provável do teste com duas contas, não tem desafio de código: essa correção ele escreve sozinho, com a 5.1 aberta.
+
 Ele traz para a sala: o escopo, o `achados.md` com cada achado reproduzido à mão e a tabela de quem achou o quê. Você confere pedindo que ele reproduza dois. O laboratório é opcional e não segura a aula.
 
 ★ Recomendado. Na oficina, outra janela, só contra alvo local. Duas horas de relógio, marcadas antes, mais uns 20 minutos de preparo. O alvo é o Juice Shop, ou o crAPI se ele quer treinar API.

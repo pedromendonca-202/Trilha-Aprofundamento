@@ -305,6 +305,30 @@ A terceira linha é a resposta do marco: o texto da URL não tem nada de errado.
 - **Corrigir:** use a `assinaturaVale` da aula (corpo cru, HMAC, tempo constante, cinco minutos) e guarde o ID do evento na mesma transação do efeito. Um script pequeno, com o mesmo segredo, assina os avisos de teste.
 - **Como saber que ficou certo:** sem assinatura, com horário de dez minutos atrás ou com o corpo mudado, 401; o legítimo vale uma vez; repetido, responde 2xx e nada muda no banco.
 
+**Corrigir o que atacou.** Antes da rota, ele ensaia a conferência contra um gabarito oficial. A GitHub publica um segredo, um corpo e a assinatura certa, só para teste, em [Validating webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries). Ele escreve a função `confere` sozinho e só depois compara com esta:
+
+```js
+// confere.mjs
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+function confere(corpoCru, segredo, recebida) {
+  const certa = createHmac('sha256', segredo).update(corpoCru).digest()
+  const veio = Buffer.from(recebida.replace(/^sha256=/, ''), 'hex')
+  return veio.length === certa.length && timingSafeEqual(veio, certa)
+}
+
+const SEGREDO = "It's a Secret to Everybody"
+const CERTA = 'sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17'
+console.log('legítimo:        ', confere('Hello, World!', SEGREDO, CERTA))
+console.log('corpo mudado:    ', confere('Hello, World', SEGREDO, CERTA))
+console.log('assinatura curta:', confere('Hello, World!', SEGREDO, 'sha256=75'))
+console.log('sem assinatura:  ', confere('Hello, World!', SEGREDO, ''))
+```
+
+- **Esperado:** `true` e três vezes `false`, sem erro nenhum. *Se a terceira lançar `RangeError`:* falta conferir o tamanho antes, que é o marco `tempo-constante`.
+- **Procure** o que esse formato não tem. A GitHub assina só o corpo: não há horário nem número do evento dentro da assinatura. **Corrija** na rota o que sobra para você: o efeito acontece uma vez só, mesmo que o aviso repita. Com um provedor que segue o Standard Webhooks, os dois vêm assinados, e a `assinaturaVale` da aula os confere.
+- **Entendeu se** ele prevê, antes de rodar contra a própria rota, o resultado de cada teste da parte [Security Testing](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html#security-testing) da folha da OWASP sobre webhooks.
+
 Ele traz para a sala: a resposta e o estado do banco em cada um desses cinco envios, e a explicação de uma linha da verificação. O laboratório é opcional e não segura a aula.
 
 ★ Recomendado. Na oficina (`../oficina-seguranca`), em outra janela, com o Balcão. Cerca de uma hora.

@@ -252,6 +252,13 @@ Log4Shell (CVE-2021-44228, dez. 2021). No Log4j 2, das versões 2.0-beta9 a 2.14
 
 **O que dá para fazer hoje.** Quase tudo. O vulnerable-node já está no kit (na caixa, `cd ~/oficina/kit && ./oficina subir vulnerable-node`), e os passos 1 a 3 valem como estão. O lab do passo 4 é [Exploiting XXE via image file upload](https://portswigger.net/web-security/xxe/lab-xxe-via-file-upload), gratuito, nível Practitioner (o médio). Do passo 5, o Balcão ainda não foi publicado e o WebGoat não vem no kit. Se quiser algo no lugar, ele confere o próprio projeto: procura onde o código chama `exec`, monta caminho com nome vindo do usuário ou abre XML e planilha; troca por `execFile` com lista, por ID ou por um leitor sem entidade externa; e está certo quando a entrada maldosa é recusada e o uso normal continua.
 
+**Corrigir o que atacou.** O comando e o caminho ele corrige no passo 2. O `eval`, que o vulnerable-node não tem, ele vê no NodeGoat, um app de treino da OWASP que deixa a correção em comentário ao lado da falha.
+
+- **Abra** [contributions.js, linhas 28 a 63](https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/contributions.js#L28-L63). É só leitura, no navegador; não precisa instalar.
+- **Procure** os três campos do formulário que passam por `eval` para virar número, e a correção comentada logo abaixo.
+- **Escolha** entre o `parseInt` do comentário e o `Number`, rodando `node -e "console.log(parseInt('10abc'), Number('10abc'))"`. *Esperado:* `10 NaN`. Os dois tiram o código do caminho, porque nenhum executa texto. O `Number` ainda recusa o lixo, e combina com a conferência de faixa que já existe mais abaixo.
+- **Entendeu se** ele explica por que essa conferência (`isNaN`, menor que zero, mais de 30%) não protegia nada: quando ela roda, o texto do atacante já foi executado na linha do `eval`.
+
 Ele traz para a sala: os payloads de antes e depois, o diff e o lab de XXE resolvido. O laboratório é opcional e não segura a aula.
 
 Na oficina, outra janela, alvos locais.

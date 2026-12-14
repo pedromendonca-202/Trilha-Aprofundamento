@@ -302,6 +302,13 @@ O caso foi resolvido e classificado como severidade **baixa**, e o próprio rela
 - **Corrigir:** remova ou feche a que sobra e escreva um template do nuclei para ela (o comando com Docker está no passo 5 do laboratório da 6.6).
 - **Como saber que ficou certo:** o template dispara antes da correção e se cala depois.
 
+**Corrigir o que atacou.** Achar a rota esquecida é metade; a outra é propor a correção que a fecha de verdade. O desafio de código *Access Log*, do Juice Shop, treina isso com o registro de acessos da loja, publicado em `/support/logs`.
+
+- **Abra.** Depois de `cd ~/oficina/kit && ./oficina subir juice-shop`, abra `http://127.0.0.1:3080/#/coding-challenge/accessLogDisclosureChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número.
+- **Procure** (*Find It*) as duas linhas que publicam o log: a que lista a pasta e a que entrega cada arquivo.
+- **Escolha** (*Fix It*) a que tira as duas. Uma das que enganam só esconde os detalhes da lista. Outra tira a lista e deixa os arquivos: para quem só navega, sumiu; para quem usa fuzzing e conhece o formato do nome, continua lá. A terceira faz o contrário.
+- **Entendeu se** ele diz como provaria a correção, no reteste, com um pedido para a pasta e outro para um arquivo que existia, e por que conferir só a pasta deixaria passar uma correção pela metade.
+
 Ele traz para a sala: o escopo, o `mapa-superficie.md` e as duas saídas do nuclei. Sem projeto, ele faz o mapa do Juice Shop (`./oficina subir juice-shop`, na pasta do kit), só com o navegador e o Burp, e o lab gratuito [Source code disclosure via backup files](https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-via-backup-files), da PortSwigger, nível Apprentice (o mais fácil). O laboratório é opcional e não segura a aula.
 
 Na oficina, em outra janela, só contra alvo local. Uns 90 minutos, fora do relógio da aula. Ferramentas novas: katana, ffuf, httpx, nuclei e subfinder, nas versões que o kit fixa, e o SecLists em `~/alvos/SecLists`.

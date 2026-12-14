@@ -270,6 +270,33 @@ Conte depois do marco `websocket`: é a tabela dele acontecendo, linha de baixo.
 
 Nos três a página de ataque mora em outro domínio e o ataque passa; peça que ele ache no History o `SameSite` do cookie e explique por quê. O caso do cookie `Lax` com a página em outra porta do mesmo site é o que fica para o Balcão, sem prejuízo da aula.
 
+**Corrigir o que atacou.** O buraco do primeiro lab existe no vulnerable-node, e lá ele pode mexer no código. O roteiro do projeto é `~/alvos/vulnerable-node/docs/labs/06b-csrf.md`. Suba com `./oficina subir vulnerable-node`, na pasta do kit.
+
+1. **Antes.** Ele entra como `alice` e manda a mesma ordem como se viesse de outro site. O `Origin` vai escrito à mão, porque o `curl` não é navegador:
+
+   ```bash
+   V=http://$OFICINA_IP:8888; MEU='Origin: http://127.0.0.1:8888'      # na VM, http://<IP-DA-VM>:8888
+   entrar() { curl -s -o /dev/null -c /tmp/c -H "$MEU" $V/login/auth -d username=alice -d password=alice123; }
+   mudar() { curl -s -o /dev/null -b /tmp/c -w '%{http_code}\n' -H "$1" $V/account -d email=trocado@exemplo.test; }
+   entrar; mudar 'Origin: https://premio.example'
+   ```
+
+   *Esperado:* `302`. O email mudou.
+2. **Corrija** em `server.js`, logo depois do bloco `app.use(session(...))`, com a conferência do marco `csrf` valendo para todas as rotas:
+
+   ```js
+   const MINHAS_ORIGENS = new Set(["http://127.0.0.1:8888"]);          // na VM, http://<IP-DA-VM>:8888
+   app.use((req, res, next) => {
+     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
+     if (MINHAS_ORIGENS.has(req.get("origin") || "")) return next();
+     res.status(403).send("origem recusada");
+   });
+   ```
+
+3. **Depois.** `./oficina refazer vulnerable-node`, `entrar` de novo (a sessão morreu com o reinício) e `mudar` com a origem de fora, com `'Origin: null'` e com `"$MEU"`. *Esperado:* `403`, `403` e `302`, e o site funciona igual no navegador.
+
+É uma lista fixa no servidor, e a mesma resposta serve aos outros dois labs: no CORS, a lista decide quem lê; no WebSocket, a conferência vai no handshake. **Entendeu se** ele diz por que não bastava `SameSite=Lax` (a tabela dos quatro furos) e o que este código ainda deixa aberto: uma rota que muda algo por `GET`. No fim, ele apaga o bloco e refaz o alvo, porque os `curl` das próximas aulas não mandam `Origin`.
+
 Na oficina, no navegador do Burp. É ★. Uns 60 minutos, fora da sala. A vítima é a dona da loja de teste, logada numa aba; a página de ataque é dele, em outra porta (`./balcao atacante` serve a pasta `atacante/`). Outra porta é outra origem e o **mesmo site**: a página faz o papel de um subdomínio invadido, com uma diferença: por dividir o host, ela também lê no `document.cookie` os cookies sem `HttpOnly` da loja. Um subdomínio não leria; não use esse atalho. Antes de cada ataque, ele prevê: chega? Leva o cookie? Dá para ler?
 
 1. (a) Da página de ataque, `fetch` numa página autenticada do Balcão. *Esperado:* a requisição aparece no History com 200, e o console mostra "blocked by CORS policy".

@@ -262,6 +262,13 @@ Foi exatamente isso: a planta mostrou a porta, e a porta não tinha tranca. Cada
 - **Corrigir:** remova o que ninguém usa e feche a documentação.
 - **Como saber que ficou certo:** os endereços removidos dão 404, as telas continuam funcionando, e toda linha da tabela tem dono e decisão.
 
+**Corrigir o que atacou.** O desafio de código *Web3 Sandbox*, do Juice Shop, é uma linha de inventário que ninguém escreveu: uma tela de teste dos desenvolvedores que foi ao ar junto com a loja.
+
+- **Abra.** Depois de `cd ~/oficina/kit && ./oficina subir juice-shop`, abra `http://127.0.0.1:3080/#/coding-challenge/web3SandboxChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número.
+- **Procure** (*Find It*), na lista de rotas da loja, a que só servia a quem programava. A lista é longa: role até `web3-sandbox`.
+- **Escolha** (*Fix It*) a que tira a rota. As outras duas pedem login ou administrador. Parecem prudentes, e deixam de pé uma porta que ninguém usa, com código que ninguém atualiza. Na coluna "estado" do inventário, é **remover**, e não "proteger".
+- **Entendeu se** ele diz quando proteger seria a resposta certa (rota com dono e com uso), e o que essa correção não resolve: ela tira a tela, e as rotas de servidor que a tela chamava continuam respondendo até alguém olhar para elas.
+
 Ele traz para a sala: o `inventario-api.md`, a resposta da rota do passo 1 e os labs resolvidos. Sem projeto, [Finding and exploiting an unused API endpoint](https://portswigger.net/web-security/api-testing/lab-exploiting-unused-api-endpoint), também da PortSwigger, nível Practitioner, treina achar a rota esquecida. O laboratório é opcional e não segura a aula.
 
 Na oficina, outra janela, fora do relógio da aula. Os passos 1 a 4 levam cerca de uma hora; o 5, mais uns 40 minutos.

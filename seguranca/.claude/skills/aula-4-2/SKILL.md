@@ -228,6 +228,39 @@ Ligue de volta: a sessão valia a senha e o segundo fator juntos. O que teria di
 
 **O que dá para fazer hoje.** A parte do Balcão ainda não foi publicada. A falha do passo 1, o servidor que lê a identidade do token sem conferir a assinatura, ele explora hoje no lab gratuito [JWT authentication bypass via unverified signature](https://portswigger.net/web-security/jwt/lab-jwt-authentication-bypass-via-unverified-signature), da PortSwigger: troque o `sub` da carga pelo do administrador, sem reassinar. E procura a mesma falha num projeto dele, como diz o fim desta seção. A medição da revogação (passos 3 e 4) fica para depois, sem prejuízo da aula.
 
+**Corrigir o que atacou.** A revogação também se mede hoje, no vulnerable-node, que tem as duas formas de sessão da aula: o cookie `nodebazaar.sid`, opaco, e o token da API, um JWT que vale um ano. Suba com `cd ~/oficina/kit && ./oficina subir vulnerable-node`.
+
+1. **Antes.** Peça a previsão: depois de sair, o que cada um ainda abre?
+
+   ```bash
+   V=http://$OFICINA_IP:8888
+   medir() {
+     curl -s -o /dev/null -c /tmp/c $V/login/auth -d username=alice -d password=alice123
+     curl -s -o /dev/null -b /tmp/c -X POST $V/account/token
+     T=$(curl -s -b /tmp/c $V/account | grep -oE 'eyJ[A-Za-z0-9_.-]+' | head -n 1)
+     curl -s -o /dev/null -b /tmp/c $V/logout
+     curl -s -o /dev/null -b /tmp/c -w 'cookie %{http_code}\n' $V/account
+     curl -s -o /dev/null -H "Authorization: Bearer $T" -w 'JWT    %{http_code}\n' $V/api/v1/me
+   }
+   medir
+   ```
+
+   *Esperado:* `cookie 302`, mandado para o login, e `JWT 200`. O logout apagou a sessão no servidor; o token ninguém apagou, porque não há o que apagar.
+2. **Corrija**, dando ao servidor algo para consultar. O banco já guarda o token da pessoa na coluna `api_token`. Em `middleware/auth.js`, a `requireApiToken` vira `async`, e o miolo do `try` fica assim:
+
+   ```js
+   const carga = jwt.verify(token, config.jwtSecret, { algorithms: ["HS256"] });
+   const { rows } = await require("../model/db").userById(carga.id);
+   if (!rows[0] || rows[0].api_token !== token) return res.status(401).json({ error: "token revogado" });
+   req.apiUser = carga;
+   next();
+   ```
+
+   Em `routes/auth.js`, o `/logout` também vira `async` e, antes de destruir a sessão, apaga o token: `if (req.session.userId) await db.setApiToken(req.session.userId, null);`
+3. **Depois.** `./oficina refazer vulnerable-node` e `medir`. *Esperado:* `cookie 302` e `JWT 401`.
+
+**Entendeu se** ele diz o preço: cada pedido da API agora consulta o banco, e era isso que o JWT evitava. E se diz onde entra a conta desativada: na mesma consulta, conferindo também se a pessoa continua ativa. Encurtar o `expiresIn` de um ano para minutos diminui a janela, mas não a fecha.
+
 Na oficina, contra o Balcão. Uns 40 minutos.
 
 1. Ache a rota de servidor que decide quem é o usuário sem validar o token; a funcionalidade é o relatório da loja. Entre como dona da loja Aurora no navegador de laboratório, copie o cookie que começa com `sb-` (se houver `.0` e `.1`, junte os valores), abra o JSON e troque a identidade pela do dono da outra loja, sem reassinar nada. O id dele você lê do mesmo jeito, entrando como ele: o laboratório é seu. Mande o resultado com `curl`, num cookie só, sem o `.0` no nome, e peça a **outra** loja no endereço:

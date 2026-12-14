@@ -278,6 +278,23 @@ Cada peça estava certa, e o número errado entrou antes de todas. É a 7.1 (um 
 - **Corrigir:** leve esse limite para um gatilho no banco, como o da aula.
 - **Como saber que ficou certo:** a mesma chamada é recusada com a mensagem do gatilho, mandar várias linhas num pedido só também, e quem está dentro do limite continua criando.
 
+**Corrigir o que atacou.** O primeiro lab cai por uma quantidade negativa. A rota do aquecimento, no vulnerable-node, tem as duas falhas: aceita o preço e aceita qualquer quantidade. Se ele corrigiu o preço na 2.1, o passo 1 já cobra 129 euros, e falta a segunda.
+
+1. **Corrija** em `~/alvos/vulnerable-node/routes/orders.js`, no lugar da linha `const amount = ...` (e das linhas da correção da 2.1, se ele a fez), e em `item` use `quantity: quantidade`:
+
+   ```js
+   const quantidade = Number(b.quantity);
+   if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 50) return res.status(400).send("quantidade inválida");
+   const { rows: achados } = await db.productById(parseInt(b.product_id, 10));
+   if (!achados[0]) return res.status(400).send("produto desconhecido");
+   const amount = achados[0].price_cents * quantidade;
+   ```
+
+2. **Compare** com a correção do roteiro do lab, que usa `Math.max(1, ...)`. Ela troca `-1` por `1` sem avisar, e não tem teto: com uma quantidade enorme, a conta estoura no banco e a tela mostra erro 500. Recusar deixa claro que ninguém pediu aquilo pela tela.
+3. **Confira.** `./oficina refazer vulnerable-node` e o `curl` do passo 1 com `quantity` em 1, 2, 0, -1, 1.5 e 999999999. *Esperado:* 129 e 258 euros nas duas primeiras, mesmo com `amount_cents=1`, e `quantidade inválida` nas outras quatro.
+
+**Entendeu se** ele diz por que "o total tem de ser maior que zero" não fechava o lab (marco `numeros`), e onde poria o limite por cliente: no banco, e não nesta rota.
+
 Ele traz para a sala: o `limites.md`, a chamada aceita antes e recusada depois, e o gatilho. O laboratório é opcional e não segura a aula.
 
 Na oficina, outra janela, alvos locais. Opcional. Cerca de uma hora e meia; os passos 3 e 4 são os que mais valem.

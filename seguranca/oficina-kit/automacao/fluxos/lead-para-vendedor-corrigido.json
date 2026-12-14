@@ -1,0 +1,202 @@
+[
+  {
+    "id": "leadParaVendedor",
+    "name": "lead-para-vendedor",
+    "active": false,
+    "nodes": [
+      {
+        "id": "formulariodosite",
+        "name": "Formulário do site",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "lead",
+          "responseMode": "onReceived",
+          "options": {},
+          "authentication": "headerAuth"
+        },
+        "webhookId": "lead",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "webhookDoSite001",
+            "name": "Webhook do site"
+          }
+        }
+      },
+      {
+        "id": "resumir00000",
+        "name": "Resumir",
+        "type": "@n8n/n8n-nodes-langchain.chainLlm",
+        "typeVersion": 1.9,
+        "position": [
+          220,
+          0
+        ],
+        "parameters": {
+          "promptType": "define",
+          "text": "=Nome: {{ $json.body.nome }}\nEmail: {{ $json.body.email }}\nMensagem: {{ $json.body.mensagem }}\n\nResponda só com um objeto JSON: {\"resumo\": \"uma frase\", \"prioridade\": \"alta\" ou \"normal\"}.",
+          "messages": {
+            "messageValues": []
+          },
+          "batching": {}
+        }
+      },
+      {
+        "id": "modelo000000",
+        "name": "Modelo",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "typeVersion": 1.3,
+        "position": [
+          480,
+          260
+        ],
+        "parameters": {
+          "model": {
+            "__rl": true,
+            "mode": "id",
+            "value": "oficina"
+          },
+          "responsesApiEnabled": false,
+          "options": {}
+        },
+        "credentials": {
+          "openAiApi": {
+            "id": "llmOficina000001",
+            "name": "Modelo da oficina"
+          }
+        }
+      },
+      {
+        "id": "conferirformato",
+        "name": "Conferir formato",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          520,
+          0
+        ],
+        "parameters": {
+          "jsCode": "// A resposta do modelo é dado de estranho: só passam dois campos, curtos e sem link.\nlet d = {}\ntry { d = JSON.parse($input.first().json.text.match(/\\{[^]*\\}/)[0]) } catch {}\nconst resumo = String(d.resumo ?? 'Lead sem resumo: veja no CRM.').replace(/https?:\\S+|\\S+@\\S+/g, '[removido]').slice(0, 300)\nconst prioridade = d.prioridade === 'alta' ? 'alta' : 'normal'\nconst lead = $('Formulário do site').first().json.body\nreturn [{ json: { resumo, prioridade, nome: String(lead.nome ?? '').slice(0, 80), email: String(lead.email ?? '').slice(0, 120) } }]"
+        }
+      },
+      {
+        "id": "crmcriarlead",
+        "name": "CRM: criar lead",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          740,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crm-falso:4010/leads",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json) }}",
+          "options": {}
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "crmLeads00000002",
+            "name": "CRM: só cria lead"
+          }
+        }
+      },
+      {
+        "id": "avisarovendedor",
+        "name": "Avisar o vendedor",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [
+          960,
+          0
+        ],
+        "parameters": {
+          "fromEmail": "automacao@cliente.test",
+          "toEmail": "vendedor@cliente.test",
+          "subject": "=Novo lead ({{ $('Conferir formato').first().json.prioridade }})",
+          "emailFormat": "text",
+          "text": "={{ $('Conferir formato').first().json.nome }}: {{ $('Conferir formato').first().json.resumo }}",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "smtp": {
+            "id": "smtpMailpit00001",
+            "name": "Email do laboratório (Mailpit)"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Formulário do site": {
+        "main": [
+          [
+            {
+              "node": "Resumir",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Modelo": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Resumir",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Resumir": {
+        "main": [
+          [
+            {
+              "node": "Conferir formato",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Conferir formato": {
+        "main": [
+          [
+            {
+              "node": "CRM: criar lead",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CRM: criar lead": {
+        "main": [
+          [
+            {
+              "node": "Avisar o vendedor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "pinData": {}
+  }
+]

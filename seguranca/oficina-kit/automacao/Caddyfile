@@ -1,0 +1,10 @@
+{
+	auto_https off
+	admin off
+}
+:5678 {
+	reverse_proxy n8n:5678
+}
+:8025 {
+	reverse_proxy mailpit:8025
+}

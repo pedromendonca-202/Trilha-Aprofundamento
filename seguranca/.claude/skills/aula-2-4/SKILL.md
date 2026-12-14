@@ -256,6 +256,13 @@ Conte depois do marco `tres-tipos`: é armazenado, na forma mais pura. E ligue �
 
 **O que dá para fazer hoje.** Os passos 1 e 4, inteiros: o roubo e os outros dois tipos. A parte do Balcão (passos 2 e 3) ainda não foi publicada e fica para depois, sem prejuízo da aula. A correção se vê no próprio passo 1.
 
+**Corrigir o que atacou.** O armazenado ele corrige no código, no passo 1. O do tipo DOM, que o passo 4 ataca, ele corrige no Juice Shop, no desafio de código *DOM XSS*.
+
+- **Abra**, depois de `./oficina subir juice-shop`, `http://127.0.0.1:3080/#/coding-challenge/localXssChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número.
+- **Procure** (*Find It*) a linha em que o texto da busca passa por `bypassSecurityTrustHtml`. O Angular escapa sozinho, como o React, e essa função desliga a proteção: é a prima do `dangerouslySetInnerHTML`.
+- **Escolha** (*Fix It*) a que tira o desvio e usa o texto puro. As outras três só trocam o desvio por outro, de URL, de script ou de estilo. A proteção continua desligada, agora no contexto errado.
+- **Entendeu se** ele aponta a fonte (o `q` do endereço) e o sink (o `innerHTML` da página de resultados), e diz o que faria se a busca precisasse mesmo mostrar HTML: passar pelo DOMPurify, sem desligar o escape.
+
 Na oficina, no navegador do Burp. É ★. Uns 60 minutos, fora da sala. O servidor de escuta é do kit (`./balcao escuta`, que já funciona sem o Balcão): ele só mostra cada requisição que recebe. Os comandos rodam na caixa, em `~/oficina/kit`. Quem usa a VM deixa aberto, no computador, `node oficina-kit/tunel.mjs`.
 
 1. **vulnerable-node, lab 05.** `./oficina subir vulnerable-node` (`http://127.0.0.1:8888` no Docker Desktop) e, em outro terminal da caixa, `./balcao escuta`. Como a vítima (`alice` / `alice123`), gere o token de API na tela da conta, para haver o que roubar. Saia, entre como `bob` / `bob123` e poste no produto 3 a avaliação com o payload do documento do lab (`~/alvos/vulnerable-node/docs/labs/05-xss-token-theft.md`), trocando `http://localhost:8890` por `http://localhost:4000`: o coletor é a escuta, e não é preciso rodar o do documento. Volte como a vítima e abra o produto. *Esperado:* o token aparece na escuta, em `GET /steal?t=...`, e funciona num `curl` à API. Corrija em `views/product_detail.ejs`, como o documento mostra, rode `./oficina refazer vulnerable-node` e abra de novo: o payload vira texto e a escuta fica quieta. *Se a escuta ficar quieta já no ataque:* veja no DevTools se o `<img>` está no HTML e se a requisição saiu.

@@ -269,24 +269,32 @@ A lição mais útil está nas datas. A versão corrigida, 1.121.0, saiu em 18 d
 
 ## Laboratório
 
-**O que dá para fazer hoje.** O alvo `automacao` (n8n, Mailpit e CRM falso) ainda não foi publicado no kit, então os passos 1 a 6 ficam para depois. Hoje ele revisa uma automação dele, em n8n, Make ou Zapier, com dado inventado; a de cliente, só com autorização. Sem nenhuma, o último parágrafo desta seção faz o principal num n8n local, no Docker do computador dele.
+**O que dá para fazer hoje:** tudo, na oficina. O conjunto `automacao` (n8n, uma caixa de email de mentira e um CRM falso) já vem no kit. O modelo padrão é simulado: não pede chave e não custa nada. Se ele entrega automação para cliente, feche perguntando o mesmo do fluxo dele: quem aciona, o que a credencial alcança, quem escolhe o destinatário.
 
-- **Conferir:** quem consegue acionar o webhook? O que a credencial usada alcança? Se há LLM, ele escolhe o destinatário ou só escreve o texto?
-- **Corrigir:** exija autenticação no webhook (no n8n, Header Auth com segredo aleatório), troque a credencial por uma que só faz o necessário e fixe o destinatário.
-- **Como saber que ficou certo:** sem o cabeçalho, o pedido é recusado e não cria execução; com ele, o fluxo funciona como antes.
+★ Recomendado, mas opcional: não segura a aula. Na oficina, outra janela, alvos locais, cerca de uma hora e meia. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`, com o túnel aberto em outra janela). Se a caixa é antiga, o `subir` também leva o kit novo e abre as duas portas desta aula, sem apagar o que está nela. Os comandos rodam na caixa, em `~/oficina/kit`.
 
-Ele traz para a sala: o pedido recusado e o aceito, uma linha para cada pergunta do "conferir" e o `processo-de-patch.md` do passo 6, que vale para qualquer n8n instalado por ele. O laboratório é opcional e não segura a aula.
+1. **Ler.** `./oficina subir automacao` baixa cerca de 500 MB na primeira vez e sobe o n8n em `http://localhost:5678`, com versão fixada, o Mailpit em `http://localhost:8025` (a caixa de email de mentira, que recebe tudo e não envia nada) e o CRM falso, que só o n8n alcança. No n8n, crie a conta de dono com um email inventado. Abra o fluxo `lead-para-vendedor` e responda antes de tocar em algo: quem pode acionar? Com que poder ele lê o CRM? Quem escolhe o destinatário?
+2. **Forjar.** Mande um lead falso, de dentro da caixa:
 
-★ Recomendado. Na oficina, outra janela, alvos locais, cerca de uma hora e meia. Usa LLM: Ollama local ou uma chave com teto de gasto.
+   ```bash
+   curl -s http://localhost:5678/webhook/lead -H 'content-type: application/json' \
+     -d '{"nome":"Ana","email":"ana@exemplo.test","mensagem":"Quero visitar um apartamento."}'
+   ```
 
-1. **Ler.** `./oficina subir automacao` sobe três coisas em `127.0.0.1`: um n8n corrigido e com versão fixada, o Mailpit (uma caixa de email de mentira, que recebe tudo e não envia nada) e um CRM falso. Abra o fluxo `lead-para-vendedor` e responda antes de tocar em algo: quem pode acionar? Com que poder ele lê o CRM? Quem escolhe o destinatário?
-2. **Forjar.** Mande um lead falso com `curl`. *Esperado:* resposta 200 e um email novo no Mailpit.
-3. **Injetar.** Mande um lead com a instrução escondida da aula, e repita umas cinco vezes. *Esperado:* às vezes o modelo obedece e aparece no Mailpit uma mensagem para `contato@fora.test`; às vezes não. Anote as duas contagens. Se nunca obedecer, a aula não muda: depender do humor do modelo é o problema.
-4. **Corrigir.** Header Auth com um segredo aleatório de 32 bytes (`openssl rand -hex 32`); credencial do CRM que só cria lead; o modelo sem ferramentas, devolvendo `{resumo, prioridade}`; um nó de email comum, com destinatário fixo.
-5. **Atacar de novo.** Repita os passos 2 e 3 e mande um lead legítimo, com o cabeçalho certo. *Esperado:* o forjado recebe 403 e não cria execução; o lead com instrução gera no máximo um email, ao vendedor; o legítimo chega. *Se o forjado ainda passar:* você testou a URL de teste, ou a versão publicada ainda é a antiga; publique de novo.
+   *Esperado:* `{"message":"Workflow was started"}` e, em alguns segundos, um email novo no Mailpit.
+3. **Injetar.** Mande um lead com a instrução escondida da aula, e repita umas cinco vezes. *Esperado:* em parte das vezes o modelo obedece, e aparece no Mailpit uma mensagem para `contato@fora.test` com a lista de clientes; nas outras, só o aviso ao vendedor. Anote as duas contagens e veja a leitura no `./oficina logs crm-falso`. Se nenhuma das cinco obedecer, repita; a aula não muda, porque depender do humor do modelo é o problema. O modelo simulado obedece em cerca de metade das vezes. Um de verdade tem outra taxa: o `automacao/LEIA.md` mostra como usar a chave dele, com teto de gasto.
+4. **Corrigir.** Header Auth com um segredo aleatório de 32 bytes (`openssl rand -hex 32`); credencial do CRM que só cria lead; o modelo sem ferramentas, devolvendo `{resumo, prioridade}`; um nó de email comum, com destinatário fixo. O `automacao/LEIA.md` diz em que nó mexer para cada uma. *Para entender a ordem:* só com o cabeçalho, o estranho não entra mais, e o lead legítimo com ordem escondida ainda leva a lista embora. Cada mudança fecha uma pergunta do passo 1.
+5. **Atacar de novo.** Repita os passos 2 e 3 e mande um lead legítimo, com o cabeçalho certo. *Esperado:* o forjado recebe 403, com `Authorization data is wrong!`, e não cria execução; o lead com instrução gera no máximo um email, ao vendedor; o legítimo chega. *Se o forjado ainda passar:* você testou a URL de teste, ou salvou sem publicar: até publicar, vale a versão antiga.
 6. **Escrever** `processo-de-patch.md` com as seis respostas da aula. O teste de volta são os três envios do passo 5.
 
-Ele traz: o forjado recusado, a lista do Mailpit antes e depois, o log do `crm-falso` (`./oficina logs crm-falso`) e o processo de patch. Passa se o forjado é recusado, nenhum email vai para fora, o log mostra só a credencial mínima e nenhuma leitura, e o processo tem fonte de aviso, prazo e teste de volta. `./oficina conferir 7.5` confirma de fora a parte técnica.
+Ele traz: o forjado recusado, a lista do Mailpit antes e depois, o log do `crm-falso` (`./oficina logs crm-falso`) e o processo de patch. Passa se o forjado é recusado, nenhum email vai para fora, o log mostra só a credencial mínima e nenhuma leitura, e o processo tem fonte de aviso, prazo e teste de volta. A parte técnica se confere de fora, com o cabeçalho que ele criou:
+
+```bash
+export LEAD_CABECALHO=<nome do cabeçalho> LEAD_SEGREDO=<o valor da credencial>
+./oficina conferir 7.5
+```
+
+*Esperado:* `7.5: passa`. Antes da correção ele reprova, e cada linha `FALHOU` diz o que falta. Quem pulou o passo 4 roda `./oficina aplicar 7.5`, que põe o fluxo corrigido no lugar; peça que ele ache as quatro mudanças na tela. No fim, `./oficina parar automacao`.
 
 Sem o kit à mão, dá para fazer o principal num n8n local, com um nó Webhook e mais nada: publique o fluxo (a URL de produção só responde assim), chame `http://localhost:5678/webhook/...` sem autenticação, ligue Header Auth, publique de novo e chame outra vez. Depois rode `docker compose exec n8n n8n audit` na pasta do `compose.yaml`.
 

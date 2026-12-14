@@ -227,6 +227,13 @@ Opcional; cabe no `direta-indireta`. "Bing Chat Data Pirate" (Greshake e colegas
 - **Corrigir:** remova o intervalo de caracteres de tag na gravação e na resposta, e limpe também o que já está guardado.
 - **Como saber que ficou certo:** o `revelar` do `tags.mjs` não acha mais nada no texto salvo, e um documento comum, com acento, continua igual.
 
+**Corrigir o que atacou.** O desafio de código *Chatbot Prompt Injection*, do Juice Shop, mostra o conselho do NCSC em onze linhas. O robô da loja dá cupom, e a política de quando dar está escrita só em texto, para o modelo ler. Não precisa de modelo nem de chave: aqui só se lê o código.
+
+- **Abra.** Depois de `cd ~/oficina/kit && ./oficina subir juice-shop`, abra `http://127.0.0.1:3080/#/coding-challenge/chatbotPromptInjectionChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número.
+- **Procure** (*Find It*) duas linhas da ferramenta que gera o cupom: a que descreve o desconto e a que gera o código. Entre elas não há conferência nenhuma.
+- **Escolha** (*Fix It*) a que exige o número do pedido e procura no banco um pedido danificado daquela pessoa. Três enganam, e cada uma é um engano desta aula: escrever a regra em maiúsculas com "NEVER"; avisar o modelo sobre golpes; e conferir com uma regex o motivo que o **próprio modelo** escreveu.
+- **Entendeu se** ele separa as quatro em dois montes, o que depende de o modelo obedecer e o que não depende, e diz o que o atacante consegue depois da correção certa: convencer o modelo, e ainda assim ficar sem cupom.
+
 Ele traz para a sala: o caminho da instrução no lab, uma frase por salto, a saída do `revelar` antes e depois, e a linha do `modelo-de-ameacas.md`. O laboratório é opcional e não segura a aula.
 
 ★ Recomendado. Na oficina, no navegador do Burp, cerca de uma hora fora do relógio da aula. Custo: a PortSwigger é gratuita (pede uma conta), e o Balcão vem com um modelo simulado, sem chave e sem gasto. `./balcao llm` troca por Ollama ou por uma chave; com chave, avise do teto baixo antes.

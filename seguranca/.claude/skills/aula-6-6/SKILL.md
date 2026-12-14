@@ -261,6 +261,12 @@ A lição serve ao site da confeitaria: o que vai a público é o que o seu buil
 - **Corrigir:** tire do build o que não é do app, desligue a rota de teste e, se achou chave de verdade, troque a chave, não só o arquivo.
 - **Como saber que ficou certo:** a mesma busca no build novo volta vazia, os dois endereços não entregam o arquivo, e o app funciona. Com o projeto rodando dentro da caixa, na porta 3000, os comandos do ZAP e do nuclei dos passos 4 e 5 também valem.
 
+**Corrigir o que atacou.** Dois desafios de código do Juice Shop, para o que foi publicado sem querer: `./oficina subir juice-shop`, na pasta do kit. Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número.
+
+- ***Confidential Document***, em `http://127.0.0.1:3080/#/coding-challenge/directoryListingChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Antes, abra `/ftp` na loja e veja o que qualquer visitante lê. **Procure** (*Find It*) duas linhas: a que lista a pasta e a que entrega cada arquivo. **Escolha** (*Fix It*) a que tira a pasta inteira do ar. Uma das que enganam tira só a lista, e quem souber o nome do arquivo continua baixando; outra tira só os arquivos, e a lista segue contando o que existe.
+- ***Exposed Metrics***, no mesmo endereço com `exposedMetricsChallenge`. **Procure** a rota `/metrics`, que conta o uso do sistema a quem perguntar. **Escolha** a que exige administrador. A que usa `denyAll()` fecha para todo mundo, até para quem precisa das métricas.
+- **Entendeu se** ele diz por que as duas respostas são diferentes: a pasta não tinha motivo para estar no ar, e a métrica tem um uso, só que não é público. Depois ele aplica a pergunta a cada arquivo e rota que achou no próprio build: isto sai, ou isto fecha?
+
 Ele traz para a sala: as telas de erro dos passos 1 a 3 e a lista do que achou no build, sem colar chave. Para treinar o olhar, há o lab gratuito [Source code disclosure via backup files](https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-via-backup-files), da PortSwigger, nível Apprentice (o mais fácil). O laboratório é opcional e não segura a aula.
 
 Na oficina, só contra os alvos dela. Uns 60 minutos, fora da sala.

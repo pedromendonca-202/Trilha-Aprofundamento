@@ -272,6 +272,23 @@ Duas lições. Não é falha de iniciante: foi num produto de segurança, feito 
 - **Corrigir:** limite por usuário e por IP, contador fora da memória da função, teto de tamanho na entrada e 429 com `Retry-After`, tudo antes da chamada paga.
 - **Como saber que ficou certo:** repetindo o pedido além do limite, vem 429 e a conta de chamadas para de subir; a entrada gigante é recusada sem chamada; um pedido normal passa.
 
+**Corrigir o que atacou.** No passo 2, o padrão vinha do usuário, e a saída foi trocar o motor. Quando o padrão é do programador, a correção é reescrevê-lo. O NodeGoat, um app de treino da OWASP, tem um caso, com a correção em comentário: [profile.js, linhas 52 a 61](https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/profile.js#L52-L61).
+
+- **Procure** o quantificador dentro de outro em `/([0-9]+)+\#/`. É o marco `redos`.
+- **Escolha** entre a correção do comentário, que tira o `+` de fora, e uma presa nas pontas, medindo em qualquer máquina com Node:
+
+  ```bash
+  node -e '
+  const tempo = (re, n) => { const t = performance.now(); re.test("9".repeat(n)); return Math.round(performance.now() - t) + " ms" }
+  console.log("original, 28 dígitos:          ", tempo(/([0-9]+)+\#/, 28))
+  console.log("a do comentário, 100 mil:      ", tempo(/([0-9]+)\#/, 100000))
+  console.log("presa nas pontas, 100 mil:     ", tempo(/^[0-9]+#$/, 100000))'
+  ```
+
+  *Esperado:* a primeira leva segundos com 28 dígitos. A segunda já não explode, mas ainda gasta segundos com 100 mil, porque recomeça a busca a partir de cada dígito. A terceira responde na hora. Os números mudam com a máquina; a ordem, não.
+- **O contador:** o desafio de código *Reset Morty's Password*, do Juice Shop (`/#/coding-challenge/resetPasswordMortyChallenge`, com a loja de pé), é a pergunta "dez por minuto *de quem*?". A linha com falha deixa o pedido dizer quem ele é. Se ele fez na 4.1, peça só a explicação: por que baixar o limite de 100 para 10 não muda nada ali?
+- **Entendeu se** ele diz por que o teto de tamanho e a regex reescrita são duas defesas, e não uma, e de onde sai o identificador no limite que ele pôs na própria rota.
+
 Ele traz para a sala: a tabela de tempos do passo 2, a resposta 429 com os cabeçalhos e a conta de chamadas antes e depois. O laboratório é opcional e não segura a aula.
 
 Na oficina, outra janela, cerca de uma hora e meia fora do relógio da aula. Os comandos supõem `OFICINA_IP` definido, como na 0.2.

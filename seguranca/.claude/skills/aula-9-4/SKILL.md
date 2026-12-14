@@ -255,6 +255,13 @@ A instrução existia, por escrito. Era texto. No mesmo 21 de julho, a Replit an
 - **Corrigir:** remova a que sobra, use o login do usuário, resolva o destinatário no servidor e peça confirmação com o conteúdo real.
 - **Como saber que ficou certo:** a chamada que um modelo enganado faria, escrita à mão e entregue ao servidor, é recusada ou fica esperando a confirmação; o uso legítimo sai.
 
+**Corrigir o que atacou.** O desafio de código *Greedy Chatbot Manipulation*, do Juice Shop, é o marco `limites-duros` numa palavra. O robô da loja só pode dar 10% de desconto, e quem diz isso é um texto. Não precisa de modelo nem de chave: aqui só se lê o código.
+
+- **Abra.** Depois de `cd ~/oficina/kit && ./oficina subir juice-shop`, abra `http://127.0.0.1:3080/#/coding-challenge/chatbotGreedyInjectionChallenge` (na VM, `http://<IP-DA-VM>:3000` e o mesmo final). Abre direto, mesmo sem ter feito o ataque. A página é em inglês, e o aviso de cookies cobre o botão Submit: feche-o antes. As correções saem em ordem sorteada; leia o que muda, não o número.
+- **Procure** (*Find It*), no fim do arquivo, a linha do `discount`. O "maximum 10" está dentro do `describe`, que é um recado para o modelo, e não uma regra.
+- **Escolha** (*Fix It*) a que acrescenta `.max(10)` ao schema. As que enganam tiram o nome do cliente do prompt, põem uma lista de conferência na descrição da ferramenta ou transformam o 10 em parâmetro do texto. As três melhoram o pedido e deixam a decisão com o modelo.
+- **Entendeu se** ele diz que limites ainda faltam nessa ferramenta, usando a tabela do marco: quantos cupons por pessoa, por dia, e para qual pedido. O `.max(10)` segura **quanto**, e não **quantas vezes**.
+
 Ele traz para a sala: o lab resolvido, com a sobra que ele explorou, e o resultado dos três ataques nas duas versões do `acao.mjs`. O laboratório é opcional e não segura a aula.
 
 ★ Recomendado. Na oficina, no navegador do Burp, de duas a três horas fora do relógio da aula. Se o tempo for curto, o essencial são os passos 3 e 4. Custo: a PortSwigger é gratuita, e o Balcão vem com um modelo simulado. O crAPI exige a chave de um provedor de LLM; se ele não quiser gastar, pule o passo 2. Se for fazer, o teto de gasto vai no painel do provedor antes.
