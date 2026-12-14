@@ -34,14 +34,13 @@ const ler = (p) => { try { return fs.readFileSync(p, 'utf8'); } catch { return n
 
 // O número da escola de origem, solto. Seguido de "Accepted", ou depois de "HTTP" ou "status", é o código de status, que uma aula de API pode
 // precisar citar, e não a escola.
-const NUMERO = new RegExp('(?<![0-9])' + '2' + '02' + '(?![0-9])', 'g');
+const NUMERO = new RegExp('(?<![0-9+])' + '2' + '02' + '(?![0-9])');
 const STATUS_HTTP = new RegExp('(?:HTTP|status|c[oó]digo)\\s+' + '2' + '02' + '(?![0-9])|' + '2' + '02' + '\\s+Accepted', 'gi');
 function mencionaOrigem(texto) {
   const semStatus = texto.replace(STATUS_HTTP, '');
   const linhas = semStatus.split(/\r?\n/);
   const outras = new RegExp('Math' + 'eus|turma de ' + 'outubro|' + '2' + '02' + 'lab', 'i');
   const i = linhas.findIndex((l) => NUMERO.test(l) || outras.test(l));
-  NUMERO.lastIndex = 0;
   return i < 0 ? null : { linha: i + 1, texto: linhas[i].trim().slice(0, 120) };
 }
 
