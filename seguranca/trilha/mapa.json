@@ -77,12 +77,12 @@
       "fluencia": false,
       "milestones": [
         {
-          "id": "calibragem",
-          "titulo": "O que ele já construiu"
-        },
-        {
           "id": "formato",
           "titulo": "O jogo da trilha"
+        },
+        {
+          "id": "calibragem",
+          "titulo": "O que ele já construiu"
         },
         {
           "id": "sala-e-oficina",
@@ -94,30 +94,30 @@
         },
         {
           "id": "regras",
-          "titulo": "As quatro regras do laboratório"
+          "titulo": "As quatro regras"
         }
       ],
       "glossario": [
         {
           "termo": "Sala",
-          "definicao": "A pasta da trilha, onde o tutor dá a aula. Aqui só se conversa."
+          "definicao": "A pasta da trilha, onde o tutor ensina; nada de laboratório roda nela."
         },
         {
           "termo": "Oficina",
-          "definicao": "A caixa isolada onde rodam os laboratórios, sem as credenciais do aluno."
+          "definicao": "A caixa isolada onde rodam os laboratórios, aberta em outra janela do Claude Code."
         },
         {
           "termo": "Alvo",
-          "definicao": "O sistema que se ataca no laboratório: sempre do aluno e na máquina dele."
+          "definicao": "O sistema que se ataca num laboratório, sempre seu e local, ou de uma plataforma que autoriza por escrito."
         },
         {
           "termo": "Prática às cegas",
-          "definicao": "Atacar sem saber a classe nem o lugar da falha."
+          "definicao": "Atacar um alvo sem saber a classe nem o lugar da falha, como na 12.3 e no projeto final."
         }
       ],
       "padrao": [
         {
-          "id": "laboratorio-sem-credenciais",
+          "id": "0-1-1",
           "texto": "Laboratório roda numa caixa sem as minhas credenciais; só ataco o que é meu ou o que autoriza por escrito."
         }
       ]

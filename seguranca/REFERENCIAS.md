@@ -12,25 +12,25 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Citadas na aula**
 
-- **Anthropic, *Models, usage, and limits in Claude Code*** — Central de Ajuda do Claude · 10 min de leitura
+- **Anthropic, *Models, usage, and limits in Claude Code*** — Central de Ajuda do Claude · ~10 min de leitura
   https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code
-  Em que modelo você está, como trocar, e o que fazer quando o limite do plano bate.
+  Em que modelo cada janela está, como trocar, e o que fazer quando o limite do plano bate.
 
-- **Anthropic, *Interactive mode*, seção "Wait for a usage limit to reset"** — documentação do Claude Code · 3 min a seção
+- **Anthropic, *Interactive mode*, seção "Wait for a usage limit to reset"** — Claude Code Docs, sem data · ~3 min de leitura (a seção)
   https://code.claude.com/docs/en/interactive-mode#wait-for-a-usage-limit-to-reset
-  O mecanismo do "nunca perde trabalho": o Claude Code espera o limite renovar e retoma do ponto em que parou.
+  O que acontece quando o limite bate no meio de uma tarefa: o Claude Code espera na sessão aberta e continua sozinho depois da renovação.
 
-- **Anthropic, *Commands*** — documentação do Claude Code · consulta
+- **Anthropic, *Commands*** — Claude Code Docs, sem data · consulta
   https://code.claude.com/docs/en/commands
-  A lista oficial dos comandos. É aqui que se confere quando um comando que viu num vídeo antigo não existe mais.
+  A lista oficial dos comandos. É aqui que se confere se um comando visto num vídeo antigo ainda existe.
 
-- **PortSwigger, *Mystery lab challenge*** — Web Security Academy · consulta
+- **PortSwigger, *Mystery lab challenge*** — Web Security Academy, sem data · consulta
   https://portswigger.net/web-security/mystery-lab-challenge
-  Como é praticar sem saber a classe da falha: o desafio esconde o título e a descrição do laboratório.
+  A prática às cegas numa plataforma que autoriza o ataque: um laboratório sorteado, com título e descrição escondidos, para treinar reconhecimento e análise.
 
-- **OWASP, *Juice Shop*** — repositório no GitHub · consulta
+- **OWASP, *Juice Shop*** — repositório no GitHub, licença MIT · consulta
   https://github.com/juice-shop/juice-shop
-  O tipo de alvo que a trilha usa: um app vulnerável de propósito, feito para rodar na máquina de quem estuda.
+  O tipo de alvo que a trilha usa: uma aplicação web insegura de propósito, que roda na máquina de quem estuda. É o primeiro alvo que sobe na oficina, na 0.2.
 
 ### 0.2 A oficina: uma caixa sem as suas credenciais
 
