@@ -8,17 +8,223 @@ user-invocable: false
 
 **Goal:** o aluno explica por que concatenar entrada numa consulta põe dado e comando no mesmo canal, explora SQL injection (inclusive cega) num alvo local, corrige com parâmetro e allowlist sabendo onde o placeholder não chega (identificador, ordenação, `EXECUTE` no Postgres, `raw` de ORM) e reconhece duas formas modernas do erro: o filtro de ORM montado com o JSON do cliente e o operador injetado em Mongo ou Prisma.
 
-Contexto para discorrer, do seu jeito: abra pela ideia que volta na 9.1. Consulta concatenada é um programa escrito pela metade que o usuário completa: `"... WHERE nome = '" + q + "'"` vira outro programa quando `q` traz uma aspa. SQL, NoSQL, comando, template (6.2) e prompt (9.1) são a mesma família: um interpretador recebe comando e dado no mesmo canal. SQL e comando têm correção estrutural, isto é, dois canais de verdade. No SQL, o prepared statement manda texto e valores separados (no protocolo do Postgres, mensagens diferentes), e o banco nunca lê o valor como sintaxe. No comando, o `execFile` entrega o programa e uma lista de argumentos, sem shell para interpretar (6.2). Prompt não tem equivalente: instrução e dado chegam ao modelo no mesmo texto; por isso a 9.1 é mais difícil.
+Contexto para discorrer, do seu jeito: a busca de produtos do app. A pessoa digita "caneca", o servidor monta uma consulta com essa palavra e o banco responde. Agora a pergunta da aula: quando o banco recebe a consulta, como ele sabe qual pedaço foi escrito por você e qual veio de um estranho? Se você colou tudo num texto só, ele não sabe.
 
-Como o atacante explora. Por erro: com a mensagem na tela (o debug da 6.6), um `CAST((SELECT senha ...) AS int)` faz o Postgres escrever o valor no próprio erro. Por UNION: soma o resultado dele ao original, acertando número de colunas e tipos (`ORDER BY 1, 2, 3...` ou `UNION SELECT NULL...` descobrem); a vitrine passa a mostrar usuários e senhas. Cega por booleano: a página muda conforme uma condição dele, e a senha sai um caractere por pergunta. Cega por tempo: nada muda, e um `pg_sleep` condicional vira resposta; é o caso da ordenação, que nunca mostra dado. Ele tira: qualquer tabela que o usuário do banco lê, bypass de login (`admin'--`), escrita e, se o driver aceitar várias instruções (o `pg` do Node aceita quando a consulta vai sem parâmetros), `; UPDATE ...`. Segunda ordem: o valor gravado com segurança é concatenado depois por quem confiou que "já veio do banco".
+O fio dos marcos é esse. Primeiro, por que colar texto é o erro. Depois, o que esse erro custa, para o aluno saber o tamanho do que está fechando. Então a correção, que é curta, e os lugares em que ela não alcança. Por fim, dois parentes modernos, em que ninguém escreveu SQL e o erro está lá do mesmo jeito: o filtro de ORM que veio pronto do cliente e o valor que chegou como objeto.
 
-A correção e os buracos dela. Parâmetro (`$1`, `?`) resolve valores; nome de coluna, de tabela e `ASC/DESC` são sintaxe e vão por allowlist, um mapa de chave pública para identificador fixo (`{ preco: 'preco_centavos' }`), com o resto caindo no padrão. ORM protege até alguém usar a porta de serviço: `$queryRawUnsafe` do Prisma, `sql.raw()` do Drizzle, `knex.raw` com template string; o agente de código escolhe a versão "unsafe" quando a outra não compila. No Supabase o ponto cego é a função RPC em PL/pgSQL com `EXECUTE 'SELECT ... ORDER BY ' || ordem`: o PostgREST passou o valor como parâmetro para a função, e a função concatenou lá dentro. Correção: `format('... ORDER BY %I', coluna)` (identificador) ou `%L` (literal), valores por `EXECUTE ... USING`, e allowlist antes, porque `%I` de `'preco desc'` vira uma coluna inexistente e a direção precisa de lista própria. Se a função é `SECURITY DEFINER` (5.3), a injeção roda acima do RLS; se é `SECURITY INVOKER`, o RLS limita o estrago, mas não o tempo nem o que o papel já lê. Quando a entrada vira padrão de `LIKE` ou `RegExp`, escape `%`, `_` e os metacaracteres, senão a busca casa tudo ou trava (ReDoS, 7.3).
+Fica para depois: comando, template e caminho (6.2), campo a mais gravado por descuido (7.1), expressão regular que trava (7.3), SQL escrito por LLM (9.3) e revisão de código (8.5).
 
-O ORM que vaza (Alex Brown, elttam; 2º no top 10 de técnicas de 2025 da PortSwigger). Busca "flexível" que repassa o filtro do cliente para o ORM (`where: req.body.filtro`) deixa filtrar por coluna que a tela não mostra: `{"resetToken": {"startsWith": "a"}}` responde sim ou não, e o token sai letra a letra, inclusive atravessando relações. O mesmo no PostgREST: `?select=id&reset_token=like.a*` filtra por uma coluna que o papel lê, mesmo sem devolvê-la; RLS é por linha, não por coluna, e o remédio é tirar a coluna do alcance: revogar o `SELECT` da tabela e conceder só as colunas permitidas (revogar uma coluna não anula o grant da tabela), ou mover a coluna para outra tabela. E a string do `.or()` do supabase-js é sintaxe do PostgREST: entrada concatenada nela acrescenta condições.
+## Antes de começar
 
-NoSQL e tipo. Em Mongo a fronteira é entre valor e operador: `{"senha": {"$ne": null}}` não compara nada. Chega também por query string, porque o parser estendido transforma `senha[$ne]=x` em objeto (padrão no Express 4; o Express 5 passou a usar o simples, mas `express.urlencoded({ extended: true })` continua fazendo). O Prisma tem o mesmo problema: `where: { resetToken: req.body.resetToken as string }` com `{"not": "E"}` acha o primeiro usuário com token, e o `as string` do TypeScript não executa nada em tempo de execução. Correção: validar o tipo no servidor (zod, `typeof`) antes de consultar.
+- **Canal misturado** (o campo "observações" da 1.1): instrução e dado viajam no mesmo texto, e quem lê não tem como separar um do outro.
+- **RLS** (5.2): regra no banco que decide quais *linhas* cada usuário alcança. Ela não fala de colunas.
+- **Função RPC e `SECURITY DEFINER`** (5.3): função do banco que o app chama pela API. No Supabase, quem atende essa API é o **PostgREST**, o programa que transforma a requisição em consulta (5.2). Com `SECURITY DEFINER`, ela roda com o poder do dono, e em geral passa por cima do RLS. Com `SECURITY INVOKER`, roda com o poder de quem chamou.
+- **ORM**: biblioteca, como Prisma ou Drizzle, que monta o SQL a partir de objetos do seu código.
 
-Sala e oficina. A 1.1 (canal misturado), a 5.2 e a 5.3 (RLS, `SECURITY DEFINER`) já foram dadas: referencie. Fica para depois: comando, template e caminho (6.2), mass assignment (7.1), ReDoS (7.3), SQL gerado por LLM (9.3), revisão de código (8.5).
+## Como explicar
+
+### dado-vira-codigo
+
+**Comece por:** mostre a linha errada abaixo e pergunte: "e se a pessoa procurar por `copo d'água`?". A aspa do nome fecha o texto antes da hora, e a consulta quebra. Nenhum atacante até aqui: só um cliente com sede.
+
+**A ideia:** quem cola a entrada na consulta escreve um programa pela metade e deixa o usuário completar. A aspa do `copo d'água` quebrou a consulta por acidente. Quem escolhe o que vem depois da aspa não quebra: muda o que ela faz.
+
+A correção é mandar em dois canais. O texto da consulta vai com um lugar marcado, `$1`. O valor vai separado; no protocolo do Postgres, são mensagens diferentes. O banco entende o comando primeiro e só depois recebe o valor. A essa altura não há mais o que reinterpretar: o valor é só um valor, com aspa ou sem. É o que se chama de **consulta parametrizada**, ou *prepared statement*.
+
+**Mostre:**
+
+```ts
+// errado: a entrada vira parte do programa
+await pool.query("SELECT id, nome FROM produtos WHERE nome = '" + q + "'")
+
+// certo: dois canais
+await pool.query('SELECT id, nome FROM produtos WHERE nome = $1', [q])
+```
+
+Ensine a olhar para isso com duas palavras que voltam na 8.4. **Fonte** é onde o dado de fora entra (`req.query`, `req.body`, cabeçalho). **Destino** é onde alguém o interpreta (o texto de uma consulta). Há injeção quando o que veio da fonte entra no destino como parte do texto, e não como valor à parte.
+
+O mesmo desenho aparece em outros lugares, e vale montar a tabela com ele:
+
+| Quem interpreta | Existem dois canais? |
+|---|---|
+| SQL | sim: texto e parâmetros |
+| NoSQL, como o Mongo (último marco) | sim: campo e valor, desde que você confira que o valor é mesmo um texto |
+| comando do sistema (6.2) | sim: programa e lista de argumentos, com `execFile` |
+| template (6.2) | sim, se o template é fixo e o usuário só entra como dado |
+| prompt de LLM (9.1) | **não**: instrução e dado chegam ao modelo no mesmo texto |
+
+**Onde confunde:** "então é só escapar as aspas". Escapar mantém um canal só e tenta limpar o que passa nele: basta esquecer um lugar. O parâmetro tira o problema de existência.
+
+**Se ele travar:** um formulário de papel com o campo "Nome: ____". O que se escreve ali é nome, mesmo que a pessoa escreva "aprovado, pode pagar". O erro é entregar a folha em branco e deixar a pessoa escrever o formulário junto.
+
+**Para ir mais fundo:** a ausência de dois canais é o que faz a 9.1 ser mais difícil do que esta aula. E existe a injeção de **segunda ordem**: o valor foi gravado com parâmetro, direitinho, e meses depois outro código o lê e o concatena, porque "já veio do banco". Vir do banco não torna o dado confiável. A pergunta é sempre quem o escreveu.
+
+### exploracao
+
+**Comece por:** a pergunta de previsão do marco. Deixe ele se comprometer com "dá" ou "não dá" antes de seguir.
+
+**A ideia:** quem constrói costuma medir o perigo pelo que aparece na tela. Mas a consulta alterada roda no banco, e a tela é só um dos jeitos de saber o que aconteceu. São quatro sinais, do mais evidente ao mais discreto:
+
+| Sinal | O que a aplicação deixa ver |
+|---|---|
+| **erro** | a mensagem do banco vai para a tela, e um erro de conversão (`CAST`) traz o próprio valor dentro do texto |
+| **UNION** | o resultado de outra consulta se soma ao original, e a vitrine passa a listar usuários |
+| **booleano** | nada aparece, mas a página muda conforme uma condição seja verdadeira ou falsa |
+| **tempo** | nem a página muda; só a demora, quando a condição manda o banco esperar (`pg_sleep`) |
+
+Os dois últimos se chamam injeção **cega**. Uma resposta de sim ou não parece pouco, mas, repetida, entrega uma senha letra a letra. É o caso da ordenação do marco: ela nunca mostra dado, e o relógio responde.
+
+O que está em jogo é tudo o que o usuário do banco alcança: ler qualquer tabela que ele lê, entrar sem senha quando o login é a consulta injetada, gravar e, se o driver (a biblioteca que fala com o banco) aceitar várias instruções, rodar uma segunda. O `pg` do Node aceita várias quando a consulta vai *sem* parâmetros.
+
+**Mostre:** por que esconder o erro não é a correção.
+
+```ts
+try {
+  const { rows } = await pool.query(
+    'SELECT id, nome FROM produtos WHERE nome = $1', [q])        // fecha os quatro sinais
+  return Response.json(rows)
+} catch (erro) {
+  console.error('falha na busca de produtos', erro)              // o detalhe fica no servidor
+  return Response.json({ erro: 'Não foi possível buscar.' }, { status: 500 })  // fecha só o primeiro
+}
+```
+
+Peça para ele apagar mentalmente o `$1` e voltar à concatenação, mantendo o `catch`. O que continua aberto? UNION, booleano e tempo.
+
+**Onde confunde:** "sem erro e sem dado na tela, não há injeção". Falta de sinal na tela é falta de sinal na tela. O que prova a ausência de injeção é o código: o valor vai por parâmetro ou não vai.
+
+**Se ele travar:** o jogo das vinte perguntas. O outro só responde sim ou não, e mesmo assim você descobre em que ele pensou. Na injeção por tempo, ele nem fala: demora para responder quando é sim.
+
+**Para ir mais fundo:** para somar um UNION, o número de colunas e os tipos têm de bater com os da consulta original, e descobrir isso é a primeira parte do lab da PortSwigger. Do lado da defesa, o usuário do banco decide o tamanho do estrago: o app não precisa conectar como dono das tabelas (menor privilégio, 1.2). A mensagem de erro detalhada é assunto da 6.6.
+
+### parametrizar
+
+**Comece por:** "você trocou todo valor por `$1`. Agora a tela deixa ordenar por preço ou por nome. Dá para escrever `ORDER BY $1`?". Dá para escrever; não funciona como ele espera. O banco recebe o *texto* `'preco'`, um valor igual para todas as linhas, e não ordena por coluna nenhuma.
+
+**A ideia:** o parâmetro ocupa o lugar de um **valor**. Nome de tabela, nome de coluna e `ASC`/`DESC` não são valores, são a própria frase. O banco precisa deles para entender a consulta, antes de receber qualquer parâmetro.
+
+Para essas partes, a regra é outra: o cliente não escreve, **escolhe**. Você mantém uma lista curta do que existe, a **allowlist**. O cliente manda uma chave, e quem entra na consulta é o texto que *você* escreveu. O que não está na lista cai no padrão.
+
+**Mostre:** no código do app.
+
+```ts
+const COLUNAS = new Map([['preco', 'preco_centavos'], ['nome', 'nome']])
+const coluna = COLUNAS.get(ordem) ?? 'nome'                      // só sai daqui texto meu
+const direcao = sentido === 'desc' ? 'DESC' : 'ASC'
+const termo = q.replace(/[\\%_]/g, '\\$&')                       // % e _ viram letras comuns
+
+await pool.query(
+  `SELECT id, nome FROM produtos WHERE nome ILIKE $1 ORDER BY ${coluna} ${direcao}`,
+  [`%${termo}%`])
+```
+
+Aponte o `${coluna}`. É concatenação, e está certo, porque nenhuma letra ali veio do cliente. A regra não é "nunca concatene"; é "nunca concatene o que veio de fora".
+
+Agora o ponto cego de quem usa Supabase. O app chama uma função RPC, e o PostgREST passa o valor como parâmetro, certinho. Só que a função, lá dentro, monta texto e executa:
+
+```sql
+-- errado, dentro da função:  EXECUTE 'SELECT * FROM pedidos ORDER BY ' || ordem;
+
+create function listar_pedidos(p_loja bigint, p_ordem text, p_direcao text)
+returns setof public.pedidos
+language plpgsql stable security invoker set search_path = ''
+as $$
+declare
+  v_coluna  text := case p_ordem when 'preco' then 'preco_centavos' else 'criado_em' end;
+  v_direcao text := case when p_direcao = 'asc' then 'asc' else 'desc' end;
+begin
+  return query execute
+    format('select * from public.pedidos where loja_id = $1 order by %I %s', v_coluna, v_direcao)
+    using p_loja;
+end $$;
+```
+
+Leia com ele: o valor vai por `USING`; a coluna passa pela lista e depois por `%I`, que a escreve como identificador, com aspas se precisar; a direção usa `%s`, que não protege nada, e só pode porque as duas palavras possíveis são suas.
+
+**Onde confunde:** "`%I` resolve sozinho". Ele impede que o texto vire comando, mas aceita qualquer nome de coluna, e `'preco desc'` vira uma coluna chamada "preco desc", que não existe. Por isso a lista vem antes e a direção tem lista própria. E "uso ORM, estou protegido": até alguém usar a porta de serviço.
+
+**Se ele travar:** um cardápio. O cliente pede pelo número, e a cozinha faz o prato que está escrito no cardápio da casa. Número que não existe não vira prato novo.
+
+**Para ir mais fundo:**
+
+- **As portas de serviço dos ORMs:** `$queryRawUnsafe` no Prisma, `sql.raw()` no Drizzle, `knex.raw` com template string. O agente de código costuma escolher a versão "unsafe" quando a outra não compila. Procure esses nomes no projeto.
+- `%L` escreve um valor como literal, com aspas. Serve quando não dá para usar `USING`, que continua sendo a primeira escolha para valores.
+- **Quem executa decide o estrago.** Numa função `SECURITY DEFINER`, uma injeção roda acima do RLS. Numa `SECURITY INVOKER`, o RLS limita as linhas, mas não o tempo gasto nem o que aquele papel já podia ler.
+- **`LIKE` e expressão regular têm gramática própria.** O parâmetro protege a consulta, não o padrão: sem escapar, `%` sozinho casa tudo. Entrada que vira `RegExp` precisa do mesmo cuidado, senão casa demais ou trava o processo (ReDoS, 7.3).
+
+### orm-vaza
+
+**Comece por:** "a tela de busca manda um JSON com os filtros, e o servidor faz `where: req.body.filtro`. Não tem SQL nenhum escrito à mão. Quem decide por quais colunas dá para filtrar?". O cliente.
+
+**A ideia:** aqui ninguém quebra a consulta. O ORM monta um SQL perfeito, com parâmetros, a partir de uma pergunta que o usuário não devia poder fazer.
+
+E filtrar já é ler. Se a coluna `resetToken` aceita filtro, "existe alguém cujo token começa com `a`?" tem resposta: a lista vem cheia ou vazia. A tela nunca mostra o token, e ele sai letra a letra, como na injeção cega. Pelas relações do ORM, o filtro alcança até tabelas vizinhas.
+
+A correção é a do marco anterior: o cliente escolhe numa lista, e quem escreve o `where` é você.
+
+**Mostre:**
+
+```ts
+// errado: o cliente escreve o where
+await prisma.produto.findMany({ where: req.body.filtro })
+
+// certo: o cliente preenche campos que você definiu
+const Filtro = z.strictObject({                                  // campo fora da lista: recusado
+  nome: z.string().max(80).optional(),
+  categoria: z.enum(['canecas', 'camisetas']).optional(),
+})
+const f = Filtro.parse(req.body.filtro ?? {})                    // sem filtro: lista tudo da loja
+await prisma.produto.findMany({
+  where: { lojaId: sessao.lojaId, nome: { contains: f.nome }, categoria: f.categoria },
+  select: { id: true, nome: true, precoCentavos: true },
+})
+```
+
+No Supabase, o navegador fala direto com a API, e o PostgREST aceita filtro por qualquer coluna que o papel possa ler, mesmo que o `select` não a peça. O RLS não ajuda, porque decide linha, não coluna. O remédio é tirar a coluna do alcance do papel:
+
+```sql
+revoke select on public.perfis from anon, authenticated;         -- primeiro, a tabela inteira
+grant select (id, nome, avatar) on public.perfis to authenticated;   -- depois, só o que pode
+```
+
+**Onde confunde:** "a coluna não está no `select`, então ninguém vê". O `select` decide o que volta; o filtro decide o que se pergunta. E "revoguei só a coluna `reset_token`": não adianta, porque a permissão na tabela inteira continua valendo. A ordem certa é a do exemplo.
+
+**Se ele travar:** o atendente que não pode dizer o seu saldo, mas responde "é maior que mil?", "é maior que dois mil?". Ele nunca disse o número, e você já sabe.
+
+**Para ir mais fundo:**
+
+- A pesquisa é de Alex Brown, da elttam, e ficou em 2º lugar no top 10 de técnicas web de 2025 da PortSwigger.
+- Depois do `grant` por coluna, `select *` passa a falhar para aquele papel: o app tem de pedir as colunas pelo nome. A alternativa é mover a coluna sensível para outra tabela, sem acesso pela API.
+- A string do `.or()` do supabase-js vai para o PostgREST como está, e é sintaxe. Entrada concatenada nela acrescenta condições. Prefira `.eq()` e `.ilike()`, em que o valor tem lugar próprio; se precisar do `.or()`, monte-o só com valores que passaram por validação estrita.
+
+### nosql
+
+**Comece por:** a pergunta de aplicação do marco, com a rota na tela. Pergunte: "o que garante que `resetToken` é um texto?". Se ele apontar o `as string`, siga daí.
+
+**A ideia:** JSON não traz só textos. Traz objetos também. E, em Mongo e no Prisma, um objeto no lugar de um valor quer dizer outra coisa: é um **operador**. Um texto diz "igual a isto". Um `{"$ne": null}` diz "diferente de nulo", e aí não há comparação com senha nenhuma: qualquer documento serve. No Prisma, `{"not": "E"}` faz o mesmo papel e encontra o primeiro usuário que tenha um token.
+
+É o canal misturado outra vez, mas a fronteira mudou de lugar. Em SQL, era entre texto e comando. Aqui, é entre **valor e operador**, e quem a atravessa é o *tipo* do dado. Então é o tipo que se confere.
+
+**Mostre:**
+
+```ts
+// errado: "as string" é um recado para o compilador, e some quando o código roda
+const usuario = await prisma.user.findFirst({
+  where: { resetToken: req.body.resetToken as string },
+})
+
+// certo: a conferência acontece de verdade, antes da consulta
+const { resetToken } = z.object({ resetToken: z.string().min(20).max(200) }).parse(req.body)
+const usuario = await prisma.user.findFirst({ where: { resetToken } })
+```
+
+Com o `parse`, um objeto no lugar do texto gera erro e a consulta nem acontece. O campo ausente também é recusado. Sem biblioteca, a linha é `if (typeof req.body.resetToken !== 'string') return recusar()`. Aproveite para lembrar a 4.6: no banco fica o hash do token, e a busca é pelo hash.
+
+**Onde confunde:** "o TypeScript já garante o tipo". Ele confere o *seu* código, antes de rodar. O corpo da requisição chega depois, escrito por outra pessoa, e o `as` só manda o compilador parar de reclamar.
+
+**Se ele travar:** peça para ele escrever dois JSONs para o mesmo campo, um com texto e um com objeto. Os dois são JSON válido. Qual linha do código dele recusaria o segundo?
+
+**Para ir mais fundo:** isso não depende de corpo JSON. Pela URL ou por formulário, `senha[$ne]=x` vira objeto quando o parser (a peça que lê a requisição e monta o `req.body` ou o `req.query`) é o "estendido". Na query string, ele era o padrão do Express 4; o Express 5 passou a usar o simples, mas `express.urlencoded({ extended: true })` continua montando objetos. Por isso a conferência fica na rota, e não na esperança de que o framework só entregue texto.
 
 ## Marcos
 
@@ -44,5 +250,17 @@ Na oficina, outra janela, alvos locais. Opcional, recomendado (★).
 4. Opcional, no Balcão: ache a ordenação que chega a uma função do banco e prove a injeção cega por tempo; corrija com `format('%I')` e allowlist.
 
 Ele mostra: o payload funcionando antes, o diff da correção (parâmetro e allowlist, nada de escape manual) e o mesmo payload falhando depois.
+
+## Para fixar
+
+No fim, ele deveria conseguir dizer, sem olhar:
+
+- Injeção acontece quando o dado de fora entra no texto do comando; com parâmetro, texto e valor vão separados, e o valor nunca vira comando.
+- Não aparecer nada na tela não prova nada: sim, não e demora já são resposta.
+- O `$1` serve para valor. Coluna, tabela e direção o cliente escolhe numa lista que eu escrevi.
+- Filtrar por uma coluna já é ler essa coluna; quem escreve o `where` sou eu.
+- `as string` não confere nada quando o código roda; quem confere é o `parse` ou o `typeof`.
+
+Onde isso entra: ele procura no projeto `raw`, `Unsafe`, `EXECUTE`, `.or(` e `where: req.body`, e em cada achado responde quem escreveu cada pedaço daquele texto.
 
 Próxima: 6.2, Comando, template, caminho e XML.
