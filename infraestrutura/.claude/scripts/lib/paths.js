@@ -1,7 +1,7 @@
 'use strict';
 // Caminhos da sala. Tudo é resolvido a partir da posição deste arquivo, então
 // funciona independente do diretório de onde o Node foi chamado: a sala é a
-// pasta da trilha (seguranca/, infraestrutura/ ou arquitetura/), três níveis
+// pasta da trilha (seguranca/, infraestrutura/, arquitetura/ ou codebase/), três níveis
 // acima de .claude/scripts/lib.
 const fs = require('fs');
 const os = require('os');
@@ -13,7 +13,7 @@ const SKILLS = path.join(RAIZ, '.claude', 'skills');
 const QUIZ = path.join(RAIZ, 'quiz');
 const CONFIG = path.join(TRILHA, 'config.json');
 
-// O id da trilha desta sala (`seguranca`, `infraestrutura`, `arquitetura`), do
+// O id da trilha desta sala (`seguranca`, `infraestrutura`, `arquitetura`, `codebase`), do
 // config.json. Sem config legível, o nome da pasta.
 function idDaTrilha() {
   try {

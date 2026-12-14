@@ -1,0 +1,5 @@
+CREATE TABLE alunos (
+  id INTEGER PRIMARY KEY,
+  nome TEXT,
+  email TEXT NOT NULL UNIQUE
+);

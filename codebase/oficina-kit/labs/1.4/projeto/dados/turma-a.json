@@ -1,0 +1,11 @@
+{
+  "alunos": [{ "matricula": "m1", "nome": "Aluna 1" }, { "matricula": "m2", "nome": "Aluno 2" }],
+  "eventos": [
+    { "matricula": "m1", "tipo": "aula_aberta", "aula": "1.1" },
+    { "matricula": "m1", "tipo": "aula_pausada", "aula": "1.1" },
+    { "matricula": "m1", "tipo": "aula_concluida", "aula": "1.1" },
+    { "matricula": "m1", "tipo": "aula_concluida", "aula": "1.2" },
+    { "matricula": "m2", "tipo": "aula_concluida", "aula": "1.1" }
+  ],
+  "notas": [{ "matricula": "m1", "valor": 5 }, { "matricula": "m1", "valor": 7 }, { "matricula": "m2", "valor": 9.5 }]
+}

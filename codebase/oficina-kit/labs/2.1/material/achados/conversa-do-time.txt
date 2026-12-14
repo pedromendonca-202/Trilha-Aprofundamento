@@ -1,0 +1,12 @@
+[03/12 08:14] Téo: os certificados não saíram essa noite, alguém entra no Railway?
+[03/12 08:20] Ana: eu não tenho acesso. Bia?
+[03/12 11:47] Bia: tava no avião, desculpa. o cartão venceu e parou tudo. arrumei
+[03/12 11:49] Téo: e os PDFs do mês passado? o site tá dando "arquivo não encontrado"
+[03/12 12:03] Bia: ih. acho que sumiram quando publiquei a versão nova
+[07/12 20:15] Caio: alguém mexeu na matricula? minha migration quebrou, diz que nota_final já existe
+[07/12 20:31] Bia: fui eu, criei pelo painel que era mais rápido
+[07/12 20:32] Caio: e o certificado novo tá no ar? não achei o merge
+[07/12 20:33] Bia: subi do meu notebook, o PR ainda tá aberto
+[07/12 20:40] Caio: então eu faço igual, tenho um conserto no site pronto aqui
+[08/12 09:02] Ana: pra ligar o certificado no banco é a DATABASE_URL: postgres://farol:senha-de-mentira@banco.farol.test:5432/farol
+[08/12 09:03] Ana: e o site usa SUPABASE_URL e SUPABASE_SECRET_KEY, estão nas variáveis da Vercel

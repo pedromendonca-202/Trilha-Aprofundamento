@@ -7,7 +7,7 @@ const os = require('os');
 const path = require('path');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura'];
+const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura', 'codebase'];
 const ws = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'trilha-teste-')));
 const copia = path.join(ws, 'repo');
 fs.mkdirSync(copia);

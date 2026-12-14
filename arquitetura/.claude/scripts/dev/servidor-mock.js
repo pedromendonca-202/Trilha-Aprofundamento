@@ -29,7 +29,7 @@ function recusar(res, token) {
   res.end(JSON.stringify({ error: 'unauthorized' }));
 }
 
-const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura'];
+const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura', 'codebase'];
 function trilhaDe(token) {
   return (porToken.get(token) || {}).trilha || TRILHAS.find((t) => token.startsWith(`${t}-`)) || null;
 }

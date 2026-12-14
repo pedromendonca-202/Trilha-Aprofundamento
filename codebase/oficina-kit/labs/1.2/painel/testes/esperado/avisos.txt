@@ -1,0 +1,7 @@
+Para: rui@exemplo.test
+Assunto: Rui, a próxima aula está esperando
+Faz 10 dias que você não abre o curso. A próxima é "Luz dura e luz suave".
+
+Para: davi@exemplo.test
+Assunto: Davi, a próxima aula está esperando
+Faz 20 dias que você não abre o curso. A próxima é "A luz da janela".

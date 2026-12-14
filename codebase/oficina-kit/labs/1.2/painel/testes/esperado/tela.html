@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Turma de setembro | Farol</title>
+<style>
+  :root { --papel: #fbfaf7; --tinta: #1d2433; --linha: #d9d5cb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 16px/1.5 system-ui, sans-serif; }
+  header { padding: 24px 32px; border-bottom: 1px solid var(--linha); }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 14px; opacity: 0.7; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-size: 14px; padding-bottom: 12px; opacity: 0.7; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--linha); }
+  th { font-size: 13px; font-weight: 600; }
+  td.nota, td.presenca { text-align: right; font-variant-numeric: tabular-nums; }
+  .verde { color: #0a7a3d; font-weight: 600; }
+  .cinza { color: #6b6f7a; }
+  .vazia { padding: 48px 0; text-align: center; opacity: 0.7; }
+  footer { padding: 24px 32px; font-size: 13px; opacity: 0.6; }
+  @media (max-width: 600px) {
+    main { padding: 16px; }
+    th, td { padding: 8px 6px; }
+  }
+  @media print {
+    header, footer { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<header><h1>Turma de setembro</h1><p>Painel da equipe</p></header>
+<main>
+<table>
+<caption>Fotografia &amp; Luz, desde 01/09/2026</caption>
+<thead><tr><th>Aluno</th><th>Nota</th><th>Presença</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>Ágata Prado</td><td class="nota">3.3</td><td class="presenca">50%</td><td class="cinza">Em andamento</td></tr>
+<tr><td>Davi &quot;Dado&quot; Reis</td><td class="nota">0.0</td><td class="presenca">0%</td><td class="cinza">Em andamento</td></tr>
+<tr><td>Marina Lopes</td><td class="nota">8.3</td><td class="presenca">100%</td><td class="verde">Aprovado</td></tr>
+<tr><td>Rui Tavares</td><td class="nota">4.3</td><td class="presenca">75%</td><td class="cinza">Em andamento</td></tr>
+</tbody>
+</table>
+</main>
+<footer>Farol, uso interno</footer>
+</body>
+</html>

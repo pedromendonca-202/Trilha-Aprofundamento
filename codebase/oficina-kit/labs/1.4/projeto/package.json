@@ -1,0 +1,15 @@
+{
+  "name": "painel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "lint": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@types/node": "*",
+    "typescript": "latest"
+  }
+}

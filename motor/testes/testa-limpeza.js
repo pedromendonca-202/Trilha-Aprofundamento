@@ -9,7 +9,7 @@ const path = require('path');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const MOTOR = path.join(REPO, 'motor');
-const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura'];
+const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura', 'codebase'];
 
 const proibidas = [
   { nome: 'o número da outra trilha', re: new RegExp('(?<![0-9])' + '2' + '02' + '(?![0-9])') },

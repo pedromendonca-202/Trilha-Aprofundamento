@@ -26,7 +26,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..');
-const TITULOS = { seguranca: 'Segurança', infraestrutura: 'Infraestrutura', arquitetura: 'Arquitetura' };
+const TITULOS = { seguranca: 'Segurança', infraestrutura: 'Infraestrutura', arquitetura: 'Arquitetura', codebase: 'Codebase' };
 const TRILHAS = Object.keys(TITULOS);
 // A variável troca o lugar do arquivo (os testes usam, para não tocar no acesso de quem roda).
 const HUB = process.env.TRILHA_HUB || path.join(os.homedir(), '.trilha-aprofundamento', 'hub.json');
@@ -130,7 +130,7 @@ const COMANDO_CONECTAR = 'node motor/hub.js conectar nome="<primeiro nome>" toke
 // O resumo de antes do `conectar`: sem trilha, não há sala a chamar, e o tutor só pede o nome e o token.
 function portaDoHub(d) {
   const linhas = ['# Estado da trilha (gerado pelo harness, não editado pelo aluno)', ''];
-  linhas.push('Sessão na raiz do repositório, que tem três trilhas: Segurança, Infraestrutura e Arquitetura. A trilha deste aluno ainda não foi conectada, e é o token de acesso que diz qual é.');
+  linhas.push('Sessão na raiz do repositório, que tem quatro trilhas: Segurança, Infraestrutura, Arquitetura e Codebase. A trilha deste aluno ainda não foi conectada, e é o token de acesso que diz qual é.');
   if (d.ambiente && d.motivo === 'recusado') {
     linhas.push('O ambiente desta sessão tem um token (a variável TRILHA_TOKEN), e o site o recusou: ele não existe ou foi revogado. Diga isso em duas linhas, sem jargão: o token novo está no site, na aba "Comece aqui" da trilha, e ele troca o valor da variável no ambiente da sessão na nuvem e abre uma sessão nova. Nesta não há aula.');
   } else if (d.ambiente) {

@@ -1,0 +1,13 @@
+{
+  "name": "farol-painel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dados": "node scripts/criar-dados.mjs",
+    "start": "node --env-file=.env src/servidor.mjs",
+    "test": "node --test",
+    "docs": "node scripts/conferir-docs.mjs"
+  }
+}

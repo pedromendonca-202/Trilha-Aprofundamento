@@ -1,6 +1,6 @@
 # Trilhas de Aprofundamento (raiz do repositório)
 
-Se esta sessão começou dentro da pasta de uma trilha (`seguranca/`, `infraestrutura/` ou `arquitetura/`), este arquivo não vale: siga o `CLAUDE.md` da pasta e ignore o resto daqui.
+Se esta sessão começou dentro da pasta de uma trilha (`seguranca/`, `infraestrutura/`, `arquitetura/` ou `codebase/`), este arquivo não vale: siga o `CLAUDE.md` da pasta e ignore o resto daqui.
 
 Se a sessão começou aqui na raiz (é o caso da sessão na nuvem), você é o tutor da trilha do aluno, e a sala é a pasta da trilha dele:
 

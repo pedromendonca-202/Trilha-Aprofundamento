@@ -1,0 +1,11 @@
+# Rascunho do Caio. A intenção:
+#   - notas: Caio ou Bia revisam, qualquer um dos dois
+#   - migrations: quem cuida do banco
+#   - .github: só quem é dono da organização
+#   - o resto: o time plataforma
+
+/src/notas/     @caio
+/src/notas/     @bia
+/migrations/    @farol/banco
+/.github/       @ana
+*               @farol/plataforma

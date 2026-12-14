@@ -1,0 +1,879 @@
+{
+  "$comment": "Mapa da trilha Codebase: a ordem das unidades, os marcos de cada uma (os mesmos ids da skill), se exige fluência, e o que o site lê no build (glossario, padrao).",
+  "versao": 1,
+  "modulos": [
+    {
+      "id": 0,
+      "titulo": "Como funciona a trilha"
+    },
+    {
+      "id": 1,
+      "titulo": "Um repositório profissional"
+    },
+    {
+      "id": 2,
+      "titulo": "Vários sistemas e um time"
+    },
+    {
+      "id": 3,
+      "titulo": "Aplicar"
+    }
+  ],
+  "aulas": [
+    {
+      "id": "0.1",
+      "modulo": 0,
+      "tipo": "aula",
+      "titulo": "Como funciona a trilha",
+      "skill": "aula-0-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "formato",
+          "titulo": "O formato da trilha"
+        },
+        {
+          "id": "duas-pecas",
+          "titulo": "A oficina, o modelo e o guia"
+        },
+        {
+          "id": "maquina-ok",
+          "titulo": "Node e Git conferidos"
+        },
+        {
+          "id": "projeto-ancora",
+          "titulo": "Projeto-âncora escolhido"
+        },
+        {
+          "id": "regras",
+          "titulo": "As regras da prática"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Sala",
+          "definicao": "A pasta da trilha, onde o professor dá a aula e nada é construído."
+        },
+        {
+          "termo": "Oficina",
+          "definicao": "A pasta irmã da sala, aberta em outra janela, onde ficam os laboratórios, o modelo e o guia."
+        },
+        {
+          "termo": "Repositório-modelo",
+          "definicao": "Um projeto pequeno e de verdade, pronto para copiar no começo de cada projeto novo."
+        },
+        {
+          "termo": "Guia de organização",
+          "definicao": "Páginas curtas com o que o time combinou: a regra, o porquê e quando ela não vale."
+        },
+        {
+          "termo": "Projeto-âncora",
+          "definicao": "O projeto sobre o qual o aluno decide em cada aula: um dele ou a Farol, a empresa fictícia da trilha."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "0-1-1",
+          "texto": "Ter acesso a um repositório não é ter combinado a mudança: exercício e experiência rodam numa cópia minha."
+        },
+        {
+          "id": "0-1-2",
+          "texto": "Nos documentos do time escrevo o papel da pessoa e o nome da variável, nunca o nome de alguém nem o valor do segredo."
+        }
+      ]
+    },
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Anatomia de um repositório profissional",
+      "skill": "aula-1-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "baratear-a-mudanca",
+          "titulo": "Organizar é baratear a próxima mudança"
+        },
+        {
+          "id": "alem-da-pasta",
+          "titulo": "A codebase não é só a pasta"
+        },
+        {
+          "id": "ler-por-fora",
+          "titulo": "Ler um repositório em dez minutos"
+        },
+        {
+          "id": "o-que-nao-copiar",
+          "titulo": "O que não copiar de um projeto grande"
+        },
+        {
+          "id": "nota-e-lacuna",
+          "titulo": "A nota do seu projeto e a primeira lacuna"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Codebase",
+          "definicao": "Tudo de que a próxima mudança do sistema depende: código, histórico, configuração, dados, publicação, contas e o que as pessoas sabem."
+        },
+        {
+          "termo": "Pronto para mudar",
+          "definicao": "A propriedade de um sistema em que a mudança que vem cabe sem reescrever o que já existe."
+        },
+        {
+          "termo": "Ponto quente",
+          "definicao": "Arquivo que muda muito, já é grande e muda por motivos diferentes; é o primeiro candidato a arrumar."
+        },
+        {
+          "termo": "Lockfile",
+          "definicao": "Arquivo gerado pelo gerenciador de pacotes com a versão exata de cada dependência; um projeto tem um só."
+        },
+        {
+          "termo": "Bus factor",
+          "definicao": "Quantas pessoas precisariam sumir para o projeto parar; quando é uma, aquilo só existe na cabeça dela."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-1-1",
+          "texto": "Antes de copiar uma peça de um projeto que admiro, digo qual problema nosso ela resolve e quem vai cuidar dela."
+        },
+        {
+          "id": "1-1-2",
+          "texto": "Duas pessoas sabem publicar cada sistema, e o passo a passo está no repositório."
+        },
+        {
+          "id": "1-1-3",
+          "texto": "A cada três meses passo o raio-x no projeto e comparo com a nota anterior."
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Pastas e arquivos",
+      "skill": "aula-1-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "o-que-muda-junto",
+          "titulo": "Cortar pelo que pode mudar"
+        },
+        {
+          "id": "por-assunto",
+          "titulo": "Pastas por assunto, e quando não"
+        },
+        {
+          "id": "quem-importa-quem",
+          "titulo": "Para que lado a seta aponta"
+        },
+        {
+          "id": "dividir-ou-deixar",
+          "titulo": "Dividir ou deixar, com prova"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Módulo",
+          "definicao": "Peça do sistema que esconde uma decisão que pode mudar; pode ser uma função, um arquivo ou uma pasta."
+        },
+        {
+          "termo": "Interface (de um módulo)",
+          "definicao": "Tudo que quem usa o módulo precisa saber: o que ele exporta, mas também a ordem de uso e o que ele grava ou envia."
+        },
+        {
+          "termo": "Módulo fundo",
+          "definicao": "Módulo com interface pequena e muito trabalho escondido atrás dela; o contrário é o raso, que dá quase tanto trabalho usar quanto escrever."
+        },
+        {
+          "termo": "Dependência",
+          "definicao": "O que nasce de um import: se A importa B, mudar B pode quebrar A."
+        },
+        {
+          "termo": "Import em volta",
+          "definicao": "Dois módulos que se importam, direto ou passando por outros; nenhum muda nem é testado sem o outro. Em inglês, circular import."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-2-1",
+          "texto": "A primeira pasta de src diz o assunto, com a palavra que o time usa falando; utils não é assunto."
+        },
+        {
+          "id": "1-2-2",
+          "texto": "A regra do negócio recebe os dados prontos: não lê banco, não escreve na tela e não importa quem faz isso."
+        },
+        {
+          "id": "1-2-3",
+          "texto": "Divido um arquivo quando pessoas diferentes mexem nele por motivos diferentes, um assunto por commit, e aviso antes quem tem branch aberta ali."
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Nomes e código que se explica",
+      "skill": "aula-1-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "um-nome-por-coisa",
+          "titulo": "Um nome para cada coisa"
+        },
+        {
+          "id": "repeticao",
+          "titulo": "Repetição que é defeito e que é coincidência"
+        },
+        {
+          "id": "morto-e-porque",
+          "titulo": "Código morto e o porquê no comentário"
+        },
+        {
+          "id": "decisao-de-nomes",
+          "titulo": "O que renomear agora e o que esperar"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Glossário do projeto",
+          "definicao": "Tabela curta no repositório com cada termo do negócio, o que ele quer dizer, o nome dele no código e os nomes que saem de uso."
+        },
+        {
+          "termo": "Linguagem ubíqua",
+          "definicao": "As mesmas palavras na conversa, na tela, no código e no banco. Do inglês ubiquitous language."
+        },
+        {
+          "termo": "Duplicação por coincidência",
+          "definicao": "Dois trechos iguais hoje que mudam por motivos diferentes; devem ficar separados, com o porquê escrito."
+        },
+        {
+          "termo": "Código morto",
+          "definicao": "Código que ninguém usa, inclusive o que só o próprio teste chama e o que ficou em comentário."
+        },
+        {
+          "termo": "Fronteira de nomes",
+          "definicao": "O único arquivo que conhece os nomes de outro sistema e os traduz para os nossos."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-3-1",
+          "texto": "Termo novo do negócio entra no glossário antes de entrar no código, com a lista do que não usar."
+        },
+        {
+          "id": "1-3-2",
+          "texto": "Antes de juntar dois trechos parecidos, pergunto se mudam pelo mesmo motivo; se ficam separados, escrevo por quê."
+        },
+        {
+          "id": "1-3-3",
+          "texto": "Só apago depois de procurar no repositório inteiro, fora dele e com as pessoas, e apago num commit só disso."
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Padrões automáticos",
+      "skill": "aula-1-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "pedir-avisar-impedir",
+          "titulo": "Pedir, avisar e impedir"
+        },
+        {
+          "id": "quatro-perguntas",
+          "titulo": "Formatador, linter, tipos e testes"
+        },
+        {
+          "id": "mesma-resposta",
+          "titulo": "A mesma resposta em toda máquina"
+        },
+        {
+          "id": "projeto-que-ja-existe",
+          "titulo": "Ligar as travas num projeto que já existe"
+        },
+        {
+          "id": "o-que-a-maquina-cobra",
+          "titulo": "O que a máquina cobra e o que fica com as pessoas"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Formatador",
+          "definicao": "Programa que reescreve o código sempre no mesmo formato, sem mudar o que ele faz; encerra a discussão sobre aspas e recuo."
+        },
+        {
+          "termo": "Linter",
+          "definicao": "Programa que procura no código construções conhecidas por dar errado, como comparar uma coisa com ela mesma."
+        },
+        {
+          "termo": "Check obrigatório",
+          "definicao": "Conferência da CI que uma regra da branch principal exige verde antes do merge; sem a regra, a CI só informa."
+        },
+        {
+          "termo": "npm ci",
+          "definicao": "Instalação que obedece ao lockfile e para se ele discordar do package.json; é a que a CI usa."
+        },
+        {
+          "termo": "Catraca",
+          "definicao": "Conferência que aceita as violações antigas, contadas ou marcadas uma a uma, e reprova só o que é novo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-4-1",
+          "texto": "Antes de abrir um PR eu rodo npm run verificar, o mesmo comando que a CI roda."
+        },
+        {
+          "id": "1-4-2",
+          "texto": "Reformatar e mudar o que o código faz vão em PRs separados."
+        },
+        {
+          "id": "1-4-3",
+          "texto": "Regra que a máquina consegue cobrar sai do texto e vira trava; exceção tem pasta, motivo e prazo."
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "modulo": 1,
+      "tipo": "aula",
+      "titulo": "Documentação que as pessoas usam",
+      "skill": "aula-1-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "um-leitor-uma-pergunta",
+          "titulo": "Cada documento, um leitor e uma pergunta"
+        },
+        {
+          "id": "documento-que-mente",
+          "titulo": "Documento que mente é pior que nenhum"
+        },
+        {
+          "id": "registrar-a-decisao",
+          "titulo": "O porquê, com a opção que perdeu"
+        },
+        {
+          "id": "claude-md-do-time",
+          "titulo": "O CLAUDE.md é configuração do time"
+        },
+        {
+          "id": "o-que-fica-de-fora",
+          "titulo": "O que o seu projeto não vai documentar"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "README",
+          "definicao": "O documento da raiz do repositório, que responde a uma pergunta: como começo?"
+        },
+        {
+          "termo": "Registro de decisão (ADR)",
+          "definicao": "Uma página com o contexto, as opções, a decisão, as consequências e o que faria rever; não se edita depois de aceita."
+        },
+        {
+          "termo": "Guia de operação",
+          "definicao": "O documento para quando o sistema para: como saber se está de pé, o primeiro passo de cada erro, como voltar e quem decide."
+        },
+        {
+          "termo": "Clone limpo",
+          "definicao": "Uma cópia nova do repositório, só com o que está commitado; mostra o que só funcionava na máquina de quem escreveu."
+        },
+        {
+          "termo": "Teste do novato",
+          "definicao": "Alguém que não conhece o projeto o põe para rodar só com o que está escrito, enquanto o autor fica calado."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-5-1",
+          "texto": "Quem muda comando, porta, erro ou variável muda o documento no mesmo PR, e a conferência de documentos roda junto com as outras."
+        },
+        {
+          "id": "1-5-2",
+          "texto": "Toda escolha cara de desfazer vira uma página no dia em que é tomada, com a opção que perdeu e o sinal para rever."
+        },
+        {
+          "id": "1-5-3",
+          "texto": "Cada linha do CLAUDE.md do time passa no teste: se eu apagar, o agente erra?"
+        }
+      ]
+    },
+    {
+      "id": "2.1",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Vercel, Supabase e Railway",
+      "skill": "aula-2-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "onde-roda",
+          "titulo": "Onde cada trabalho roda"
+        },
+        {
+          "id": "distancia",
+          "titulo": "A distância até o banco"
+        },
+        {
+          "id": "conta-e-dono",
+          "titulo": "De quem é cada conta"
+        },
+        {
+          "id": "uma-linha",
+          "titulo": "Um caminho só até a produção"
+        },
+        {
+          "id": "decisao-de-servicos",
+          "titulo": "Decidir e saber quando sair"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Ficha da carga",
+          "definicao": "As quatro perguntas que se faz sobre um trabalho antes de escolher onde ele roda: termina ou fica ligado, quanto dura, grava arquivo que precisa ficar, e se alguém espera por ele."
+        },
+        {
+          "termo": "Função (na hospedagem)",
+          "definicao": "Forma de rodar código em que ele dorme, acorda com um pedido, responde e some. Tem tempo máximo, e o que grava no disco não fica."
+        },
+        {
+          "termo": "Viagem em fila",
+          "definicao": "Pedido ao banco que só começa depois que o anterior voltou. A espera de uma tela é o número de viagens em fila vezes a distância até o banco."
+        },
+        {
+          "termo": "Região",
+          "definicao": "A cidade onde um serviço roda ou guarda os dados. No Supabase ela não muda depois que o projeto é criado."
+        },
+        {
+          "termo": "Mapa de serviços",
+          "definicao": "Página do repositório que diz, de cada serviço, para que serve, de quem é a conta, quem publica, quanto custa e o que para se ele cair."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-1-1",
+          "texto": "Eu escolho onde um trabalho roda pela ficha dele e deixo a função na mesma cidade do banco."
+        },
+        {
+          "id": "2-1-2",
+          "texto": "Toda conta do meu projeto é da empresa e tem uma segunda pessoa que manda."
+        },
+        {
+          "id": "2-1-3",
+          "texto": "No meu projeto só se chega à produção pela main."
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Como os sistemas conversam",
+      "skill": "aula-2-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "um-dono",
+          "titulo": "Um dono por dado"
+        },
+        {
+          "id": "regra-num-lugar",
+          "titulo": "Quem mede e quem conclui"
+        },
+        {
+          "id": "contrato",
+          "titulo": "O que o outro lado já supõe"
+        },
+        {
+          "id": "versoes-convivem",
+          "titulo": "Ontem e hoje ao mesmo tempo"
+        },
+        {
+          "id": "decisao-de-contrato",
+          "titulo": "Até quando aceitar o velho"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Dono do dado",
+          "definicao": "O único sistema que grava aquele dado; os outros leem ou pedem a ele que mude."
+        },
+        {
+          "termo": "Cópia declarada",
+          "definicao": "Cópia de um dado que diz de quem veio, de quando é e o que acontece quando o original muda."
+        },
+        {
+          "termo": "Contrato",
+          "definicao": "Tudo de que o outro lado já depende numa ligação entre sistemas, prometido ou não: nomes, tipos, ordem, significado."
+        },
+        {
+          "termo": "Evento",
+          "definicao": "Aviso de que algo aconteceu, enviado de um sistema a outro, com o que foi medido e a versão do formato."
+        },
+        {
+          "termo": "Lista de separados",
+          "definicao": "Onde fica o que chegou e não foi entendido, com o texto original e o motivo, até alguém olhar. Nas filas prontas, dead-letter queue."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-2-1",
+          "texto": "Cada dado tem um sistema que grava, anotado; cópia diz de quem veio e de quando é."
+        },
+        {
+          "id": "2-2-2",
+          "texto": "Texto que vem de fora passa por uma conferência na porta: confiro o que uso, ignoro o resto, separo o que não entendi e nunca completo com palpite."
+        },
+        {
+          "id": "2-2-3",
+          "texto": "Todo evento leva a versão, e o teste roda com um exemplo guardado de cada formato que ainda existe na rua."
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Um repositório ou vários",
+      "skill": "aula-2-3",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "tres-decisoes",
+          "titulo": "Três decisões que parecem uma"
+        },
+        {
+          "id": "tres-perguntas",
+          "titulo": "Dono, quem vê, o que muda junto"
+        },
+        {
+          "id": "medir-o-historico",
+          "titulo": "Contar sem se enganar"
+        },
+        {
+          "id": "parte-publica",
+          "titulo": "Público sai por lista"
+        },
+        {
+          "id": "decisao-de-repositorios",
+          "titulo": "A escolha e a defesa da recusada"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Monorepo",
+          "definicao": "Um repositório só para vários sistemas. Diz onde o código mora, e não que tudo seja publicado junto."
+        },
+        {
+          "termo": "Workspaces",
+          "definicao": "Recurso do npm e de outros gerenciadores que trata várias pastas de um repositório como pacotes ligados entre si."
+        },
+        {
+          "termo": "Acoplamento de mudança",
+          "definicao": "Quanto dois sistemas mudam pela mesma causa, medido no histórico. Em inglês, change coupling."
+        },
+        {
+          "termo": "Mudança mecânica",
+          "definicao": "Troca feita por ferramenta em muitos lugares de uma vez; parece ligação entre sistemas e não é."
+        },
+        {
+          "termo": "Lista do que pode",
+          "definicao": "Só sai, entra ou roda o que foi liberado por nome; o que ninguém previu fica de fora. Em inglês, allowlist."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-3-1",
+          "texto": "Onde o código mora, o que é publicado junto e quem grava no banco são três decisões, registradas uma a uma."
+        },
+        {
+          "id": "2-3-2",
+          "texto": "Todo commit leva o número da tarefa, e conto o que muda junto por causa, nunca por data."
+        },
+        {
+          "id": "2-3-3",
+          "texto": "O que é público sai por uma lista do que pode, sem histórico, com conferência antes de copiar o primeiro arquivo."
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "GitHub de empresa",
+      "skill": "aula-2-4",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "conta-da-empresa",
+          "titulo": "O código mora na organização"
+        },
+        {
+          "id": "menor-alcance",
+          "titulo": "Times e cargos do menor alcance"
+        },
+        {
+          "id": "trava-na-main",
+          "titulo": "A trava na branch principal"
+        },
+        {
+          "id": "entrada-e-saida",
+          "titulo": "Quando alguém entra e quando sai"
+        },
+        {
+          "id": "decisao-do-time",
+          "titulo": "O combinado do time"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Organização (GitHub)",
+          "definicao": "Conta de empresa no GitHub, sem login próprio. Os repositórios são dela, e cada pessoa entra com a própria conta."
+        },
+        {
+          "termo": "Permissão-base",
+          "definicao": "O acesso que todo membro da organização tem a todos os repositórios dela. Vale o maior entre a base, o time e o acesso dado direto à pessoa."
+        },
+        {
+          "termo": "Ruleset",
+          "definicao": "Conjunto de regras que o GitHub impõe a uma branch, como só aceitar mudança por PR e com a verificação verde."
+        },
+        {
+          "termo": "CODEOWNERS",
+          "definicao": "Arquivo que diz quem é chamado para revisar cada pasta. Vale a última linha que casar com o arquivo mudado."
+        },
+        {
+          "termo": "Chave de deploy",
+          "definicao": "Chave que dá a um servidor acesso a um repositório. Está ligada ao repositório e não à pessoa, por isso continua valendo depois que quem a criou sai."
+        },
+        {
+          "termo": "Roteiro de saída",
+          "definicao": "A lista do que fechar e do que trocar quando alguém deixa o time, com quem faz cada passo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-4-1",
+          "texto": "Todo acesso que eu dou passa por um time e vem com uma linha no roteiro de saída."
+        },
+        {
+          "id": "2-4-2",
+          "texto": "Na minha main só entra PR com a verificação verde, e o resto que eu espero do time está escrito no combinado."
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Várias pessoas mexendo na mesma coisa",
+      "skill": "aula-2-5",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "dividir-a-tarefa",
+          "titulo": "Dividir sem criar fila"
+        },
+        {
+          "id": "tres-conflitos",
+          "titulo": "O conflito que o Git não mostra"
+        },
+        {
+          "id": "migrations-paralelas",
+          "titulo": "Duas migrations, uma versão"
+        },
+        {
+          "id": "tres-publicacoes",
+          "titulo": "Expandir, migrar, contrair"
+        },
+        {
+          "id": "acordo-do-time",
+          "titulo": "Decisão: o acordo do time"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Conflito de sentido",
+          "definicao": "Duas mudanças que o Git junta sem reclamar e que, juntas, fazem o programa se comportar errado."
+        },
+        {
+          "termo": "Migration",
+          "definicao": "Um arquivo com a próxima mudança do banco, aplicado uma única vez em cada banco e reconhecido pela versão no nome."
+        },
+        {
+          "termo": "Expandir, migrar, contrair",
+          "definicao": "Trocar algo em uso em três publicações: criar o novo ao lado do velho, levar todos para o novo, apagar o velho."
+        },
+        {
+          "termo": "Fatia de ponta a ponta",
+          "definicao": "Pedaço pequeno de uma funcionalidade que já funciona sozinho, da tela ao banco."
+        },
+        {
+          "termo": "Rollback",
+          "definicao": "Pôr de volta no ar a versão anterior do código. O banco e os dados não voltam junto."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-5-1",
+          "texto": "Antes de dividir uma tarefa, combino em um commit o contrato entre as partes."
+        },
+        {
+          "id": "2-5-2",
+          "texto": "Só confio na checagem que rodou depois da junção com a main, e versão repetida de migration deixa essa checagem vermelha."
+        },
+        {
+          "id": "2-5-3",
+          "texto": "Troco o que está em uso em três publicações, e a tarefa de apagar o velho nasce com dono e data."
+        }
+      ]
+    },
+    {
+      "id": "3.1",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Arrumar um sistema bagunçado sem quebrar",
+      "skill": "aula-3-1",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "reescrever-ou-arrumar",
+          "titulo": "O que se perde ao reescrever"
+        },
+        {
+          "id": "foto-do-comportamento",
+          "titulo": "A foto antes de mexer"
+        },
+        {
+          "id": "passos-pequenos",
+          "titulo": "Arrumar é um commit, mudar é outro"
+        },
+        {
+          "id": "por-onde-comecar",
+          "titulo": "Decisão: o primeiro alvo e o que fica feio"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Código legado",
+          "definicao": "Código que não dá para mudar com confiança, quase sempre porque falta teste. A idade não importa."
+        },
+        {
+          "termo": "Teste de caracterização",
+          "definicao": "Teste que registra o que o sistema faz hoje, certo ou errado, para acusar qualquer mudança. Também chamado de foto."
+        },
+        {
+          "termo": "Refatorar",
+          "definicao": "Mudar como o código está escrito sem mudar o que ele faz."
+        },
+        {
+          "termo": "Emenda",
+          "definicao": "Lugar por onde o teste troca uma parte do código, como a data de hoje, sem mexer no resto. Em inglês, seam."
+        },
+        {
+          "termo": "Lei de Hyrum",
+          "definicao": "Com usuários suficientes, todo comportamento que dá para observar vira dependência de alguém."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-1-1",
+          "texto": "Antes de mexer em código sem teste, fotografo o comportamento e estrago o código de propósito para ver se a foto acusa."
+        },
+        {
+          "id": "3-1-2",
+          "texto": "Arrumação e mudança nunca vão no mesmo commit."
+        },
+        {
+          "id": "3-1-3",
+          "texto": "O que decido não arrumar fica escrito, com o motivo."
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "modulo": 3,
+      "tipo": "aula",
+      "titulo": "Seu padrão da casa",
+      "skill": "aula-3-2",
+      "fluencia": false,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "cortar",
+          "titulo": "Cortar o que ninguém vai seguir"
+        },
+        {
+          "id": "no-caminho",
+          "titulo": "O que se copia e o que se consulta"
+        },
+        {
+          "id": "adotar",
+          "titulo": "Como o time adota"
+        },
+        {
+          "id": "mudar-e-sair",
+          "titulo": "Como o padrão muda e quando sair dele"
+        },
+        {
+          "id": "estreia",
+          "titulo": "A estreia: do clone ao PR sem ajuda"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Padrão da casa",
+          "definicao": "O que as pessoas do time fazem por costume, com pressa e sem ninguém por perto; o guia só ajuda se estiver nesse caminho."
+        },
+        {
+          "termo": "Template repository",
+          "definicao": "Repositório marcado no GitHub como modelo: o novo nasce com as pastas e os arquivos dele, num commit só, e não recebe as mudanças futuras."
+        },
+        {
+          "termo": "Golden path",
+          "definicao": "O caminho recomendado e apoiado para construir um tipo de coisa, com um tutorial do começo ao fim."
+        },
+        {
+          "termo": "Exceção com vencimento",
+          "definicao": "Registro de decisão em que um projeto sai de uma regra, com o motivo e a data em que isso é revisto."
+        },
+        {
+          "termo": "Estreia",
+          "definicao": "Teste em que alguém que nunca viu o repositório vai do clone ao PR sem ajuda, e cada pergunta vira uma correção."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-2-1",
+          "texto": "Quando alguém me pergunta algo sobre o projeto, a resposta vai primeiro para o repositório e depois para a pessoa."
+        },
+        {
+          "id": "3-2-2",
+          "texto": "Regra nova no guia entra por PR, dizendo que problema evita e quem cobra; sem isso, não entra."
+        },
+        {
+          "id": "3-2-3",
+          "texto": "Quem chega ao time abre um PR na primeira semana, e a primeira tarefa é consertar o que a confundiu."
+        }
+      ]
+    }
+  ]
+}

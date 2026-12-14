@@ -1,0 +1,14 @@
+{
+  "pessoa": "sao-paulo",
+  "banco": "sao-paulo",
+  "cidades": {
+    "sao-paulo": { "nome": "São Paulo", "vercel": "gru1", "supabase": "sa-east-1", "railway": null },
+    "washington": { "nome": "Washington", "vercel": "iad1", "supabase": "us-east-1", "railway": "us-east4-eqdc4a" }
+  },
+  "idaEVoltaEmMs": {
+    "entreAsDuasCidades": 118,
+    "pessoaNaMesmaCidade": 10,
+    "funcaoEBancoNaMesmaCidade": 2
+  },
+  "deOndeVemOsNumeros": "118 ms é a mediana medida pela Microsoft entre São Paulo e a Virgínia, onde fica a região de Washington, em julho de 2026: https://learn.microsoft.com/en-us/azure/networking/azure-network-latency . 10 ms e 2 ms são números de exemplo, para comparar; meça os seus."
+}

@@ -64,7 +64,7 @@ function servidorPermitido(url) {
 }
 
 // Os títulos das trilhas, para a mensagem de token trocado. Trilha desconhecida aparece pelo id.
-const TITULOS = { seguranca: 'Segurança', infraestrutura: 'Infraestrutura', arquitetura: 'Arquitetura' };
+const TITULOS = { seguranca: 'Segurança', infraestrutura: 'Infraestrutura', arquitetura: 'Arquitetura', codebase: 'Codebase' };
 function tituloDaTrilha(id) {
   return TITULOS[id] || id;
 }

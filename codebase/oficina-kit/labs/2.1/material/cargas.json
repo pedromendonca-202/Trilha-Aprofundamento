@@ -1,0 +1,23 @@
+{
+  "painel-da-turma": {
+    "oQueFaz": "A tela do sistema painel que você mediu. A equipe abre várias vezes por dia e espera na frente dela.",
+    "comoTrabalha": "responde a um pedido e termina",
+    "segundosNoPiorCaso": 1,
+    "ficaLigadoOTempoTodo": false,
+    "gravaArquivos": "não"
+  },
+  "certificados-em-lote": {
+    "oQueFaz": "No fim do curso, gera um PDF para cada aluno da escola inteira. Roda de madrugada e ninguém fica esperando. Hoje ele grava na pasta ./certificados e o site lê de lá.",
+    "comoTrabalha": "começa, trabalha muito tempo seguido e termina",
+    "segundosNoPiorCaso": 2400,
+    "ficaLigadoOTempoTodo": false,
+    "gravaArquivos": "uns 400 PDFs, que precisam estar lá no mês que vem"
+  },
+  "escuta-dos-motores": {
+    "oQueFaz": "Mantém uma conversa aberta com o motor no computador de cada aluno, para avisar a equipe na hora em que alguém trava.",
+    "comoTrabalha": "nunca termina: fica esperando o próximo aviso",
+    "segundosNoPiorCaso": null,
+    "ficaLigadoOTempoTodo": true,
+    "gravaArquivos": "não"
+  }
+}

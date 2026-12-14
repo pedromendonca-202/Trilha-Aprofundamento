@@ -1,7 +1,7 @@
 // Os textos fixos das salas (o roteador CLAUDE.md, a guarda, as skills do tutor e a aula 0.1) e o README da raiz.
 // O motor confia neles: o hook manda carregar a skill que o mapa diz, o `milestone` aceita só os ids do mapa, o
 // `resumir` acha o resumo pelo formato que a skill `resumo-da-aula` ensina. Este teste lê os arquivos de verdade das
-// três salas e falha quando:
+// quatro salas e falha quando:
 //   - uma skill não tem frontmatter válido (sem `name` igual à pasta, sem `description`, chave desconhecida);
 //   - um texto menciona a escola de origem (o número dela, o nome do dono, a turma);
 //   - o mapa tem unidade escrita depois de uma não escrita, unidade pela metade ou skill que ele não lista;
@@ -21,6 +21,7 @@ const TRILHAS = [
   { id: 'seguranca', titulo: 'Segurança' },
   { id: 'infraestrutura', titulo: 'Infraestrutura' },
   { id: 'arquitetura', titulo: 'Arquitetura' },
+  { id: 'codebase', titulo: 'Codebase' },
 ];
 const FIXAS = ['tutor', 'resumo-da-aula', 'referencias', 'sugestao', 'aula-0-1'];
 const CHAVES = new Set(['name', 'description', 'user-invocable', 'disable-model-invocation', 'argument-hint', 'allowed-tools', 'model']);
@@ -242,5 +243,5 @@ if (cli !== null) {
   if (m) falha(`motor/scripts/trilha.js manda juntar comandos da trilha numa chamada ("${m[0]}"), e a guarda só aceita o CLI sozinho`);
 }
 
-console.log(falhas ? `\n${falhas} problema(s) nos textos das salas` : `ok  ${conferidos} conferência(s) nos textos das três salas e da raiz`);
+console.log(falhas ? `\n${falhas} problema(s) nos textos das salas` : `ok  ${conferidos} conferência(s) nos textos das quatro salas e da raiz`);
 process.exit(falhas ? 1 : 0);

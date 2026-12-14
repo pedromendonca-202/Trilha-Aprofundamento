@@ -1,0 +1,47 @@
+{
+  "alunos": [
+    { "id": "a1", "nome": "Marina Lopes", "email": "marina@exemplo.test" },
+    { "id": "a2", "nome": "Rui Tavares", "email": "rui@exemplo.test" },
+    { "id": "a3", "nome": "Ágata Prado", "email": "agata@exemplo.test" }
+  ],
+  "cursos": [
+    {
+      "id": "c1",
+      "titulo": "Fotografia e Luz",
+      "horas": 12,
+      "aulas": [
+        { "id": "l1", "titulo": "A luz da janela" },
+        { "id": "l2", "titulo": "Três pontos de luz" },
+        { "id": "l3", "titulo": "Retrato" },
+        { "id": "l4", "titulo": "Luz dura e luz suave" }
+      ],
+      "atividades": [
+        { "id": "t1", "titulo": "Um retrato na janela", "publicada_em": "2026-10-10" },
+        { "id": "t2", "titulo": "Ensaio final", "publicada_em": "2026-10-28" }
+      ]
+    }
+  ],
+  "turmas": [{ "id": "T1", "nome": "Turma de outubro", "curso_id": "c1", "inicio": "2026-10-01" }],
+  "matriculas": [
+    { "id": "m1", "aluno_id": "a1", "turma_id": "T1" },
+    { "id": "m2", "aluno_id": "a2", "turma_id": "T1" },
+    { "id": "m3", "aluno_id": "a3", "turma_id": "T1" }
+  ],
+  "progresso": [
+    { "matricula_id": "m1", "aula_id": "l1", "percentual": 100, "vista_em": "2026-10-03" },
+    { "matricula_id": "m1", "aula_id": "l2", "percentual": 96, "vista_em": "2026-10-08" },
+    { "matricula_id": "m1", "aula_id": "l3", "percentual": 100, "vista_em": "2026-10-15" },
+    { "matricula_id": "m1", "aula_id": "l4", "percentual": 91, "vista_em": "2026-10-20" },
+    { "matricula_id": "m2", "aula_id": "l1", "percentual": 100, "vista_em": "2026-10-02" },
+    { "matricula_id": "m2", "aula_id": "l2", "percentual": 100, "vista_em": "2026-10-04" },
+    { "matricula_id": "m2", "aula_id": "l3", "percentual": 94, "vista_em": "2026-10-11" },
+    { "matricula_id": "m2", "aula_id": "l4", "percentual": 78, "vista_em": "2026-10-17" },
+    { "matricula_id": "m3", "aula_id": "l1", "percentual": 100, "vista_em": "2026-10-29" }
+  ],
+  "entregas": [
+    { "matricula_id": "m1", "atividade_id": "t1", "entregue_em": "2026-10-12" },
+    { "matricula_id": "m1", "atividade_id": "t2", "entregue_em": "2026-10-30" },
+    { "matricula_id": "m2", "atividade_id": "t1", "entregue_em": "2026-10-14" },
+    { "matricula_id": "m2", "atividade_id": "t2", "entregue_em": "2026-11-01" }
+  ]
+}

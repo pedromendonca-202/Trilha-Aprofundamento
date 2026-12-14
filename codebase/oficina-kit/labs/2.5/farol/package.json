@@ -1,0 +1,8 @@
+{
+  "name": "farol-plataforma",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verificar": "node --test"
+  }
+}

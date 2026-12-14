@@ -1,0 +1,43 @@
+{
+  "organizacao": {
+    "nome": "farol",
+    "plano": "free",
+    "permissaoBase": "write",
+    "membros": ["ana", "bia", "caio", "teo"],
+    "donos": ["caio"],
+    "porqueDestesDonos": ""
+  },
+  "times": {
+    "todos": ["ana", "bia", "caio", "teo"]
+  },
+  "repositorios": {
+    "site": { "conta": "farol", "visibilidade": "privado", "arquivado": false, "acesso": { "todos": "write" } },
+    "painel": { "conta": "farol", "visibilidade": "privado", "arquivado": false, "acesso": { "todos": "write" } },
+    "motor": { "conta": "caio", "visibilidade": "privado", "arquivado": false, "acesso": { "ana": "write" } },
+    "conteudo": { "conta": "farol", "visibilidade": "privado", "arquivado": false, "acesso": { "todos": "write" } },
+    "site-antigo": { "conta": "farol", "visibilidade": "privado", "arquivado": false, "acesso": { "todos": "write" } }
+  },
+  "regrasDaMain": {
+    "exigirPR": false,
+    "aprovacoes": 0,
+    "exigirDonoDaPasta": false,
+    "porqueDasAprovacoes": "",
+    "checagemExigida": "",
+    "bloquearForcePush": false,
+    "podemIgnorar": ["caio"],
+    "repositoriosSemTrava": {}
+  },
+  "credenciais": [
+    { "nome": "token que publica o conteúdo", "tipo": "token pessoal", "de": "caio", "quemConhece": ["caio"] },
+    { "nome": "chave de deploy do motor", "tipo": "chave de deploy", "de": "motor", "quemConhece": ["caio"] },
+    { "nome": "DATABASE_URL de produção", "tipo": "segredo", "de": "supabase", "quemConhece": ["ana", "bia", "caio"] }
+  ],
+  "servicos": {
+    "vercel": { "donos": ["caio"], "outros": [] },
+    "supabase": { "donos": ["ana"], "outros": ["bia", "caio"] },
+    "railway": { "donos": ["bia"], "outros": [] }
+  },
+  "roteiroDeSaida": [
+    { "fechar": "github", "como": "", "quemPodeFazer": [] }
+  ]
+}

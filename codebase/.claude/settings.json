@@ -1,0 +1,166 @@
+{
+  "$comment": "Gerado por `node motor/sincronizar.js`: não edite aqui, edite o gerador. Hooks da sala em Node, para rodar em Windows, Mac e Linux. Início, turno, atividade e fim nunca bloqueiam nada: se falharem, a aula segue. A guarda (PreToolUse) é a exceção: bloqueia escrita no harness a partir do chat; no terminal ela só deixa rodar o comando da trilha e uns poucos de descoberta, e o que não consegue conferir não roda. As permissões liberam o mínimo: os comandos do harness, a leitura do estado, o rascunho em trilha/tmp e as duas ferramentas que abrem uma referência no painel ao lado. Regra de caminho só é consultada para Edit e Read, por isso a lista de deny é toda em Edit; ela cobre Write, MultiEdit, NotebookEdit e redirecionamento de shell, vale em todo modo, e o bypass está desligado (`disableBypassPermissionsMode` só aceita a string \"disable\"). A fila não se lê do chat, o código do harness também não (o tutor não é engenheiro dele), e o banco de um quiz guarda o gabarito: só o comando `quiz` o abre, depois da resposta gravada. A memória automática do Claude Code está desligada: a única memória do tutor é trilha/aluno.md. Web aberta e o Chrome do aluno estão negados; do painel ficam só preview_start e navigate, e a guarda confere a URL. Do aplicativo, a única coisa liberada é renomear a própria sessão; ler outra sessão, trocar a pasta de trabalho e ler o terminal do aluno estão negados. O acesso do aluno mora em ~/.trilha-aprofundamento/, fora do repositório: quem escreve lá é o comando `conectar`, e do chat ele não se lê nem se edita. No Windows o tutor tem a ferramenta PowerShell além do Bash, e por isso ela está no matcher da guarda e no allow do CLI. As regras do CLI têm espaço antes do `*`: liberam o comando com os argumentos dele, e não outro arquivo cujo nome comece igual (`trilha.js.bak`).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/inicio.js",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__Claude_Browser__navigate|mcp__Claude_Browser__preview_start",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/guarda.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/turno.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/atividade.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/atividade.js --interrompido",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/fim.js",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(node .claude/scripts/trilha.js *)",
+      "PowerShell(node .claude/scripts/trilha.js *)",
+      "PowerShell(node .\\.claude\\scripts\\trilha.js *)",
+      "Bash(claude --version)",
+      "Bash(node --version)",
+      "Bash(git --version)",
+      "Bash(docker --version)",
+      "Bash(docker info)",
+      "Bash(docker ps)",
+      "Bash(docker compose version)",
+      "Bash(uname -a)",
+      "Bash(ver)",
+      "Bash(ls ../oficina-codebase)",
+      "Bash(ls -la ../oficina-codebase)",
+      "PowerShell(claude --version)",
+      "PowerShell(node --version)",
+      "PowerShell(git --version)",
+      "PowerShell(docker --version)",
+      "PowerShell(docker info)",
+      "PowerShell(docker ps)",
+      "PowerShell(docker compose version)",
+      "PowerShell(uname -a)",
+      "PowerShell(ver)",
+      "PowerShell(ls ../oficina-codebase)",
+      "PowerShell(ls -la ../oficina-codebase)",
+      "PowerShell(dir ../oficina-codebase)",
+      "PowerShell(Get-ChildItem ../oficina-codebase)",
+      "Read(./trilha/**)",
+      "Edit(./trilha/tmp/**)",
+      "mcp__Claude_Browser__preview_start",
+      "mcp__Claude_Browser__navigate",
+      "mcp__ccd_session_mgmt__set_session_title"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "mcp__claude-in-chrome",
+      "mcp__ccd_session_mgmt__list_sessions",
+      "mcp__ccd_session_mgmt__get_session",
+      "mcp__ccd_session_mgmt__list_events",
+      "mcp__ccd_session_mgmt__search_session_transcripts",
+      "mcp__ccd_session_mgmt__send_message",
+      "mcp__ccd_session_mgmt__archive_session",
+      "mcp__ccd_directory__change_directory",
+      "mcp__ccd_directory__request_directory",
+      "mcp__terminal__read_terminal",
+      "Monitor",
+      "mcp__Claude_Browser__browser_batch",
+      "mcp__Claude_Browser__computer",
+      "mcp__Claude_Browser__find",
+      "mcp__Claude_Browser__form_input",
+      "mcp__Claude_Browser__get_page_text",
+      "mcp__Claude_Browser__read_page",
+      "mcp__Claude_Browser__javascript_tool",
+      "mcp__Claude_Browser__read_console_messages",
+      "mcp__Claude_Browser__read_network_requests",
+      "mcp__Claude_Browser__resize_window",
+      "mcp__Claude_Browser__tabs_create",
+      "mcp__Claude_Browser__preview_logs",
+      "mcp__Claude_Browser__preview_stop",
+      "Read(./trilha/fila.jsonl)",
+      "Read(./quiz/**/banco)",
+      "Read(./.claude/scripts/**)",
+      "Read(./.claude/hooks/**)",
+      "Edit(./.claude/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./REFERENCIAS.md)",
+      "Edit(./.gitignore)",
+      "Edit(./trilha/mapa.json)",
+      "Edit(./trilha/config.json)",
+      "Edit(./trilha/estado.json)",
+      "Edit(./trilha/fila.jsonl)",
+      "Edit(./trilha/aluno.md)",
+      "Edit(./quiz/**)",
+      "Read(//**/quiz/**/banco)",
+      "Read(//**/trilha/fila.jsonl)",
+      "Read(//**/.trilha-aprofundamento/**)",
+      "Read(//proc/**/environ)",
+      "Read(~/.trilha-aprofundamento/**)",
+      "Edit(~/.trilha-aprofundamento/**)",
+      "Bash(*.trilha-aprofundamento*)",
+      "Bash(*quiz/*/banco*)",
+      "PowerShell(*.trilha-aprofundamento*)",
+      "PowerShell(*quiz/*/banco*)",
+      "PowerShell(*env:TRILHA*)",
+      "Bash(env)",
+      "Bash(printenv)",
+      "Bash(printenv *)"
+    ]
+  }
+}

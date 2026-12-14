@@ -1,0 +1,21 @@
+{
+  "painel-da-turma": {
+    "onde": "",
+    "limiteEmMsCom40Alunos": null,
+    "porque": "",
+    "mudariaSe": ""
+  },
+  "certificados-em-lote": {
+    "onde": "",
+    "segundosPorExecucao": null,
+    "osPDFsFicamEm": "",
+    "porque": "",
+    "mudariaSe": ""
+  },
+  "escuta-dos-motores": {
+    "onde": "",
+    "porque": "",
+    "mudariaSe": ""
+  },
+  "publicacoesForaDaLinha": []
+}

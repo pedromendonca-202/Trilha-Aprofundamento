@@ -1,0 +1,5 @@
+{
+  "alunos": [{ "matricula": "m3", "nome": "Aluna 3" }, { "matricula": "m4", "nome": "Aluno 4" }],
+  "eventos": [{ "matricula": "m3", "tipo": "aula_concluida", "aula": "1.1" }],
+  "notas": [{ "matricula": "m3", "valor": 8 }]
+}

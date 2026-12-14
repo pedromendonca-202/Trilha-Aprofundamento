@@ -1,0 +1,15 @@
+{
+  "quemEscreve": {
+    "site": ["ana", "bia", "caio"],
+    "painel": ["ana", "bia", "caio"],
+    "motor": ["ana", "bia", "caio"],
+    "conteudo": ["ana", "bia", "teo"],
+    "site-antigo": []
+  },
+  "quemSoLe": {
+    "site": ["teo"],
+    "conteudo": ["caio"]
+  },
+  "publicaSozinho": ["site", "painel", "motor"],
+  "emUso": { "site": true, "painel": true, "motor": true, "conteudo": true, "site-antigo": false }
+}

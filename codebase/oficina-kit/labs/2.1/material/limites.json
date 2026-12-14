@@ -1,0 +1,18 @@
+{
+  "lidoEm": "2026-12-14",
+  "aviso": "Plano e limite mudam. Para um projeto de verdade, abra os endereços e confira de novo.",
+  "vercel": {
+    "oQueE": "função: acorda com um pedido, responde e some",
+    "segundosPorExecucao": { "Hobby (grátis)": 300, "Pro": 800, "Pro, em teste (beta)": 1800 },
+    "disco": "só leitura, com 500 MB temporários em /tmp que somem com a função",
+    "emSaoPaulo": "sim, gru1",
+    "fontes": ["https://vercel.com/docs/functions/limitations", "https://vercel.com/docs/functions/runtimes", "https://vercel.com/docs/regions"]
+  },
+  "railway": {
+    "oQueE": "processo: fica ligado até alguém desligar, ou roda numa hora marcada até terminar",
+    "segundosPorExecucao": null,
+    "disco": "o que fica fora de um volume some a cada publicação; com volume fica, e cada publicação causa uma parada curta",
+    "emSaoPaulo": "não; a mais perto da lista é a Virgínia, ao lado de Washington",
+    "fontes": ["https://docs.railway.com/services", "https://docs.railway.com/volumes/reference", "https://docs.railway.com/deployments/regions"]
+  }
+}

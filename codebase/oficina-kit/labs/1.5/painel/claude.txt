@@ -1,0 +1,37 @@
+# CLAUDE.md
+
+Este é o painel da Farol. A Farol é uma plataforma de cursos. O painel mostra os alunos. Ele foi feito com muito carinho por quatro pessoas.
+
+## Estrutura
+
+- `package.json` tem os scripts do projeto.
+- `src/` tem o código fonte.
+- `src/paginas/` tem as páginas.
+- `testes/` tem os testes.
+- `README.md` tem a explicação do projeto.
+
+## Regras
+
+- Escreva código limpo, legível e de qualidade.
+- Use sempre as melhores práticas.
+- Use aspas duplas.
+- Nunca quebre nada.
+- O painel só lê `dados/`: quem escreve lá é o motor.
+- Pense passo a passo antes de responder.
+
+## Histórico
+
+- 03/03: criado o painel. Escolhemos Node puro.
+- 10/03: o progresso era guardado em `progresso.json`, deu diferença com o motor, voltamos atrás.
+- 12/03: Bia tirou o `progresso.json`. Agora conta dos eventos.
+- 19/03: evento repetido contava em dobro. Arrumado em `src/eventos/ler.mjs`, vale o primeiro de cada id.
+- 02/04: tentamos gráfico, ficou lento, tirado.
+- 15/04: reunião com a direção, pediram PDF da semana. Ficou para depois.
+- 28/04: Caio trocou a porta para não brigar com o site.
+- 06/05: o agente apagou os dados de exemplo rodando o teste. Cuidado.
+
+## Mais regras
+
+- Aspas simples sempre.
+- Erro que aparece para quem opera tem código, como `PAINEL-1`, e está em `docs/operacao.md`.
+- Rode `npm run lint` antes de terminar.

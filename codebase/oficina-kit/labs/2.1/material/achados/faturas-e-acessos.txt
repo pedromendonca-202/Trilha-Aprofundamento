@@ -1,0 +1,18 @@
+O que o Téo achou abrindo cada painel, em 10/12/2026
+
+VERCEL
+  time: "projetos do caio", plano Hobby, US$ 0
+  dono: Caio, que entra com o e-mail pessoal
+  outras pessoas: nenhuma
+  publica: site e painel
+
+SUPABASE
+  organização: "farol", plano Pro, US$ 25 por mês, cartão da empresa
+  dona: Ana. Administrador: Caio. Desenvolvedoras: Bia
+  projeto "farol-producao" em São Paulo (sa-east-1)
+  cópia diária do banco, guardada por 7 dias
+
+RAILWAY
+  workspace: "bia's projects", plano Hobby, US$ 5 por mês, cartão da Bia
+  admin: Bia. Outras pessoas: nenhuma
+  roda: certificados e escuta, os dois na Virgínia

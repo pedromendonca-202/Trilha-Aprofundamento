@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// O motor tem uma fonte só, esta pasta, e três cópias: uma em cada sala
+// O motor tem uma fonte só, esta pasta, e uma cópia em cada sala
 // (<trilha>/.claude/hooks e <trilha>/.claude/scripts). A sala precisa da cópia
 // porque o Claude Code só lê .claude/ da pasta onde a sessão começa, e o motor
 // resolve tudo a partir do próprio arquivo. Este script refaz as cópias, gera o
@@ -17,7 +17,7 @@ const DESCOBERTA = require('./scripts/lib/descoberta');
 
 const MOTOR = __dirname;
 const REPO = path.resolve(MOTOR, '..');
-const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura'];
+const TRILHAS = ['seguranca', 'infraestrutura', 'arquitetura', 'codebase'];
 const PASTAS = ['hooks', 'scripts'];
 
 // Os arquivos de uma pasta, relativos a ela, em ordem.
@@ -184,7 +184,7 @@ function settingsDaSala(trilha) {
 
 // A raiz é o hub da sessão na nuvem, que sempre começa ali: cada hook chama
 // `node motor/hub.js <evento>`, que descobre a trilha pelo token e chama o hook
-// dela. O que vale numa sala vale aqui para as três, pelos caminhos com prefixo.
+// dela. O que vale numa sala vale aqui para todas, pelos caminhos com prefixo.
 function settingsDoHub() {
   const porTrilha = (f) => TRILHAS.map(f);
   return {
@@ -258,7 +258,7 @@ function main() {
   }
   if (conferir) {
     for (const p of problemas) console.log(`FAIL ${p}`);
-    console.log(problemas.length ? `\n${problemas.length} diferença(s): rode node motor/sincronizar.js` : 'ok  as três salas estão iguais ao motor');
+    console.log(problemas.length ? `\n${problemas.length} diferença(s): rode node motor/sincronizar.js` : 'ok  as quatro salas estão iguais ao motor');
     process.exit(problemas.length ? 1 : 0);
   }
   console.log(`Salas sincronizadas com o motor (${TRILHAS.join(', ')}): ${mudou} arquivo(s) alterado(s).`);
