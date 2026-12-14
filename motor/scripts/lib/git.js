@@ -14,7 +14,7 @@ const { RAIZ } = require('./paths');
 const CAMINHOS = ['.claude', 'CLAUDE.md', 'REFERENCIAS.md', '.gitignore', 'trilha/mapa.json', 'trilha/config.json'];
 
 function git(args) {
-  return execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', timeout: 2000, stdio: ['ignore', 'pipe', 'ignore'] });
+  return execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', timeout: 2000, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
 }
 
 let cacheCommit;
