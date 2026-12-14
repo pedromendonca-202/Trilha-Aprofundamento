@@ -34,6 +34,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data
   O cabeçalho que manda o navegador apagar cookies, storage e cache da origem; só funciona em contexto seguro, e o suporte varia por diretiva (a tabela no fim da página mostra).
 
+- **Supabase, *Signing out*, seção "Sign out and scopes"** — Supabase Docs, sem data · ~3 min de leitura
+  https://supabase.com/docs/guides/auth/signout#sign-out-and-scopes
+  Os três alcances do `signOut` (todos os aparelhos, só este, só os outros), qual é o padrão em cada linguagem, e o aviso de que o access token de uma sessão encerrada continua válido até o `exp`.
+
 **marco `conta-desativada`**
 
 - **Supabase, *Realtime Authorization*, seção "Updating RLS policies"** — Supabase Docs, sem data · ~2 min de leitura (a seção)
@@ -52,9 +56,9 @@ Use a pergunta da doc para dar o terceiro caminho além de JWT curto e `getUser`
 
 **marco `supabase-servidor`**
 
-- **Supabase, *Setting up Server-Side Auth for Next.js*, seção "Hook up proxy"** — Supabase Docs, sem data · ~6 min de leitura (a seção)
-  https://supabase.com/docs/guides/auth/server-side/nextjs#hook-up-proxy
-  O aviso que é o marco: qualquer um forja o cookie de sessão; `getSession` lê o cookie sem revalidar; `getClaims` verifica a assinatura a cada chamada, localmente com chave assimétrica e no servidor de Auth com chave simétrica.
+- **Supabase, *Creating a Supabase client for SSR*, seção "Hook up proxy" e fim da página** — Supabase Docs, sem data · ~8 min de leitura (os dois trechos)
+  https://supabase.com/docs/guides/auth/server-side/creating-a-client?queryGroups=framework&framework=nextjs#hook-up-proxy
+  O aviso que é o marco: qualquer um forja o cookie de sessão, e `getSession` o lê sem revalidar. No fim, a comparação em um parágrafo: `getClaims` para saber quem é, `getUser` para o registro atualizado, `getSession` só para pegar o token.
 
 - **Supabase, *JavaScript reference*, `getUser`** — Supabase Docs, sem data · ~2 min de leitura
   https://supabase.com/docs/reference/javascript/auth-getuser
@@ -69,6 +73,18 @@ Use a pergunta da doc para dar o terceiro caminho além de JWT curto e `getUser`
 Leia com o aluno só o parágrafo "What happened?"; a linha do tempo e os indicadores são da 13.2 (resposta a incidente). O ponto da aula é um só: cookie de sessão roubado pula o segundo fator.
 
 ## Sugeridas
+
+**marco `opaco-x-autocontido`**
+
+- **Fireship, *Session vs Token Authentication in 100 Seconds*** — canal Fireship, outubro de 2020 · 2:18
+  https://www.youtube.com/watch?v=UBUNrFtufWo&hl=en&persist_hl=1
+  As duas formas de sessão desenhadas em dois minutos; cabe no meio da aula, logo depois da comparação.
+
+- **ByteByteGo, *Session Vs JWT: The Differences You May Not Know!*** — canal ByteByteGo, julho de 2024 · 7:00
+  https://www.youtube.com/watch?v=fyTxwIa-1U0&hl=en&persist_hl=1
+  A mesma comparação com mais calma, com critérios para escolher; para quem quer ver de novo antes de seguir.
+
+Um ou outro, não os dois. Nenhum trata de conta desativada: depois do vídeo, volte à pergunta do atendente demitido.
 
 **marco `ciclo-de-vida`**
 

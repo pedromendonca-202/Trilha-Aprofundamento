@@ -1,6 +1,6 @@
 ---
 name: quiz-m4
-description: Q4, Quiz do Módulo 4 (Identidade). Dez perguntas fechadas de cenário sobre política de senha, enumeração e stuffing, sessão e conta desativada, PKCE e redirect_uri, vinculação de contas, BFF, passkey contra phishing e link de reset, sem nota e sem portão, conduzidas pelo script. Carregue apenas quando o estado indicar este quiz.
+description: Q4, Quiz do Módulo 4 (Identidade). Dez perguntas fechadas de cenário sobre política de senha, enumeração e stuffing, sessão e conta desativada, mix-up e iss, vinculação de contas, BFF, passkey contra phishing e link de reset, sem nota e sem portão, conduzidas pelo script. Carregue apenas quando o estado indicar este quiz.
 user-invocable: false
 ---
 
@@ -8,7 +8,9 @@ user-invocable: false
 
 **Goal:** o aluno passa pelas dez perguntas, uma de cada vez, e sai com o módulo fixado e com a lista honesta do que ficou para revisitar. Não é prova: não vira nota, não bloqueia o M5, não reprova. A correção de cada pergunta, na hora, é o que fixa. De 20 a 30 minutos.
 
-Contexto para discorrer, do seu jeito, na abertura: ele chega depois das seis aulas do módulo e, se fez os laboratórios, com o login, a sessão e o reset do Balcão corrigidos e um Keycloak montado na oficina. As perguntas são cenários que misturam as aulas, fora da ordem do módulo: a conta que se denuncia pelo tempo, o limite que tranca a dona, a identidade lida do cookie, o tutor desativado que continua no chat, o PKCE que não salva o curinga, a senha do atacante dentro da conta da vítima, o código malicioso que pega tokens novos, o proxy que repassa o TOTP, o link de reset que aponta para fora e a regra de senha que produz senha previsível. Nenhuma se resolve sabendo um nome de parâmetro, e as alternativas erradas são coisas que gente competente põe em produção; errar aqui é informação, não vergonha. O que sobe para o site é cada resposta, com a alternativa escolhida: é assim que a trilha descobre qual aula precisa melhorar. Erro vira nota na memória dele, apontando a aula, e revisitar é oferecido, nunca imposto. Diga isso em quatro ou cinco linhas e comece.
+Contexto para discorrer, do seu jeito, na abertura: ele chega depois das seis aulas do módulo e, se fez os laboratórios, com o login, a sessão e o reset do Balcão corrigidos e um Keycloak montado na oficina. As perguntas são cenários novos, com uma evidência na mesa: um log, uma medida de tempo, um email encaminhado ao suporte. Pedem que ele diga o que aconteceu ou o que muda. Nenhuma se resolve só lembrando uma definição, e as alternativas erradas são coisas que gente competente põe em produção; errar aqui é informação, não vergonha. O que sobe para o site é cada resposta, com a alternativa escolhida: é assim que a trilha descobre qual aula precisa melhorar. Erro vira nota na memória dele, apontando a aula, e revisitar é oferecido, nunca imposto. Diga isso em quatro ou cinco linhas e comece.
+
+Só para você, e não para anunciar na abertura, porque a lista entrega respostas: as dez tratam da conta que se denuncia pelo tempo, da tranca usada contra a dona, da identidade lida do cookie, do tutor desativado que ainda baixa a planilha, do código trocado no servidor de login errado, da senha do atacante dentro da conta da vítima, do proxy que repassa o TOTP, do link de reset que aponta para fora, do script que pede tokens novos e da regra de senha que produz senha previsível.
 
 Só conversa, aqui na sala. Sem oficina, sem fluência.
 

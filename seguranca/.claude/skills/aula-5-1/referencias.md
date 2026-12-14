@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-Quase tudo aqui é em inglês. As folhas da OWASP abrem no topo; diga qual seção ele procura. A documentação do Next.js muda de nome de arquivo entre versões (o `middleware` virou `proxy` no 16): cite pelo conceito, e se o projeto do aluno estiver numa versão antiga, o nome é outro e a regra é a mesma. Todas as URLs foram conferidas em 11/12/2026.
+Quase tudo aqui é em inglês. As folhas da OWASP abrem no topo; diga qual seção ele procura. A documentação do Next.js muda de nome de arquivo entre versões (o `middleware` virou `proxy` no 16): cite pelo conceito, e se o projeto do aluno estiver numa versão antiga, o nome é outro e a regra é a mesma. Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -62,7 +62,11 @@ O ASVS é a régua que a 15.2 transforma no checklist dele; aqui, mostre só que
 
 - **Next.js, *How to think about data security*** — documentação do Next.js · ~15 min de leitura
   https://nextjs.org/docs/app/guides/data-security
-  A fonte primária das duas frases da aula: Server Action exportada é alcançável por POST direto, e a checagem da página não se estende às actions; e o desenho do Data Access Layer, com `server-only` e retorno só dos campos necessários.
+  A fonte primária das duas frases da aula: Server Action exportada é alcançável por POST direto, e a checagem da página não se estende às actions; e o desenho do Data Access Layer, com `server-only` e retorno só dos campos necessários. A seção "Built-in Server Actions Security features" diz também que action sem uso é removida no build.
+
+- **Next.js, *Authentication*, seção "Layouts and auth checks"** — documentação do Next.js · ~2 min de leitura (a seção)
+  https://nextjs.org/docs/app/guides/authentication#layouts-and-auth-checks
+  Por que a checagem no layout não basta: ele não roda de novo a cada navegação e não impede o resto da rota de rodar; a doc manda checar perto do dado.
 
 - **Next.js, *proxy.js* (antigo middleware)** — documentação do Next.js · ~3 min o trecho
   https://nextjs.org/docs/app/api-reference/file-conventions/proxy
@@ -70,7 +74,7 @@ O ASVS é a régua que a 15.2 transforma no checklist dele; aqui, mostre só que
 
 - **Ty Sbano (Vercel), *Postmortem on Next.js Middleware bypass*** — blog do Next.js, 25/03/2025 · ~5 min de leitura
   https://nextjs.org/blog/cve-2025-29927
-  O CVE-2025-29927 contado por quem corrigiu: um cabeçalho interno que fazia o middleware ser pulado; ilustra por que a checagem não pode morar só ali.
+  O CVE-2025-29927 contado por quem corrigiu: um cabeçalho interno que fazia o middleware ser pulado em quem hospeda por conta própria, e as versões com a correção (14.2.25 e 15.2.3); ilustra por que a checagem não pode morar só ali.
 
 **marco `plataforma`**
 

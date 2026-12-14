@@ -30,7 +30,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 
 - **Twilio, *Incident Report: Employee and Customer Account Compromise*** — Twilio Blog, agosto a outubro de 2022 · ~10 min de leitura (as atualizações de 24/08 e 27/10)
   https://www.twilio.com/en-us/blog/archive/2022/august-2022-social-engineering-attack
-  O outro lado do mesmo ataque: a campanha que colhia credenciais e OTPs em páginas falsas de login, 163 clientes com dados acessados e, entre as medidas, chaves FIDO2 para todos os funcionários.
+  O outro lado do mesmo ataque: a página falsa de login, o acesso a ferramentas internas, a conta final de 209 clientes e 93 usuários do Authy (os 163 da atualização de agosto eram parciais) e, entre as medidas, chaves FIDO2 para todos os funcionários.
 
 **marco `origem-amarrada`**
 
@@ -41,6 +41,14 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **W3C, *Web Authentication Level 3*, seção "Verifying an Authentication Assertion"** — W3C Recommendation, 25/08/2026 · consulta pontual
   https://www.w3.org/TR/webauthn-3/#sctn-verifying-assertion
   A lista de passos que o servidor executa no login, com a conferência da origem no `clientDataJSON` e do hash do RP ID nos dados do autenticador.
+
+- **passkeys.dev, *Related Origin Requests*** — passkeys.dev, atualizada em 08/12/2026 · consulta pontual
+  https://passkeys.dev/docs/advanced/related-origins/
+  A exceção à trava do navegador: o dono do RP ID publica a lista de outros domínios que podem usar a mesma passkey.
+
+- **Chrome for Developers, *WebAuthn: Emulate authenticators*** — Chrome DevTools, documentação · consulta pontual
+  https://developer.chrome.com/docs/devtools/webauthn
+  Como ligar o autenticador virtual que o laboratório usa, para registrar e testar passkeys sem tocar no aparelho de verdade.
 
 **marco `registro-e-login`**
 
@@ -58,6 +66,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://supabase.com/docs/guides/auth/auth-mfa
   O `aal1` e o `aal2` no JWT e a instrução de usar esse valor nas regras do frontend, do backend e do banco: é o MFA exigido no servidor.
 
+- **Supabase Auth, *internal/models/amr.go*** — código no GitHub · consulta pontual
+  https://github.com/supabase/auth/blob/master/internal/models/amr.go
+  A função `IsAAL2Claim` lista os métodos que elevam a sessão a `aal2`: TOTP, telefone, WebAuthn como segundo fator e código de recuperação. O login direto por passkey não está na lista.
+
 - **PortSwigger, *Lab: 2FA simple bypass*** — PortSwigger, lab gratuito · ~10 min
   https://portswigger.net/web-security/authentication/multi-factor/lab-2fa-simple-bypass
   O MFA de enfeite na prática: com a senha da vítima, pular a tela do código e ir direto à página da conta.
@@ -74,9 +86,11 @@ Na OWASP, aponte a seção "Resetting MFA": ela diz que não existe um jeito mel
 
 **marco `aitm`**
 
-- **CS50 Cybersecurity, *Lecture 0: Securing Accounts*, trecho "Machine-in-the-Middle Attacks"** — Harvard, canal CS50, 2023 · trecho de 3 min 17 s, de 55:21 a 58:38
-  https://www.youtube.com/watch?v=kUovJpWqEMk&t=3321s&hl=en&persist_hl=1
-  O trecho da aula de Harvard sobre ataques de intermediário, curto o bastante para caber depois da pergunta de previsão.
+- **Huntress, *How Adversary-in-the-Middle (AitM) Attacks Steal Session Tokens & Bypass MFA*** — canal Huntress, julho de 2025 · 3:12
+  https://www.youtube.com/watch?v=G-d1cZosd9M&hl=en&persist_hl=1
+  O ataque da aula passo a passo: o site falso repassa a senha e o código ao site verdadeiro e fica com a sessão.
+
+Ofereça depois da pergunta de previsão do marco, nunca antes: o vídeo dá a resposta.
 
 **marco `origem-amarrada`**
 
@@ -85,6 +99,14 @@ Na OWASP, aponte a seção "Resetting MFA": ela diz que não existe um jeito mel
   Uma volta rápida pelo que é a passkey, para quem nunca usou uma; cabe no meio da aula.
 
 Ofereça o da Microsoft só se ele disser que nunca usou passkey; para quem já usa, pule.
+
+**marco `registro-e-login`**
+
+- **Duo, *Guide to Web Authentication*** — webauthn.guide · ~10 min de leitura, com código
+  https://webauthn.guide/
+  A página mais didática sobre o mecanismo: chave pública do zero, e o registro e o login passo a passo, com o que o navegador manda e recebe em cada um.
+
+Ofereça depois do bloco, para quem quiser ver os campos. O texto é mais antigo do que o WebAuthn nível 3: vale pelo mecanismo, não pela lista de navegadores.
 
 **fechamento**
 

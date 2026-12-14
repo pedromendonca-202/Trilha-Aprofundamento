@@ -30,7 +30,9 @@ Use a página do Supabase para o aluno ver, na doc de uma ferramenta que ele usa
 
 - **Troy Hunt, *Have I Been Pwned API v3*, seção "Searching by hash range using k-anonymity"** — haveibeenpwned.com, sem data · ~3 min de leitura (a seção e a de padding)
   https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange
-  O mecanismo descrito por quem o mantém: os 5 primeiros caracteres do SHA-1 vão para a API, os sufixos voltam com a contagem, e o cabeçalho `Add-Padding` deixa toda resposta com 800 a 1.000 linhas.
+  O mecanismo descrito por quem o mantém: os 5 primeiros caracteres do SHA-1 vão para a API, os sufixos voltam com a contagem, e o cabeçalho `Add-Padding` mistura linhas falsas, de contagem zero, para o tamanho da resposta não denunciar o que foi pedido.
+
+A página ainda fala em respostas de 800 a 1.000 linhas com padding; em dezembro de 2026 cada faixa já vinha com cerca de 2.000. Não cite o número da página como atual. As contagens da aula (`password`, `Clinica@2024`) são da mesma data e só crescem: rode de novo se for mostrar ao vivo.
 
 **marco `stuffing`**
 
@@ -46,9 +48,15 @@ Use a página do Supabase para o aluno ver, na doc de uma ferramenta que ele usa
   https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
   O caso real: credenciais de infostealers, algumas de 2020, contra contas sem MFA; cerca de 165 organizações notificadas e as três causas (sem MFA, sem troca, sem lista de redes).
 
-- **Supabase, *CLI configuration*, `auth.rate_limit.sign_in_sign_ups`** — Supabase Docs, sem data · ~1 min de leitura (o item)
-  https://supabase.com/docs/guides/local-development/cli/config#auth.rate_limit.sign_in_sign_ups
-  O limite embutido do Auth local: 30 logins e cadastros a cada 5 minutos por endereço IP. É por IP, e por isso não basta contra stuffing distribuído.
+- **Supabase, *Auth rate limits*** — Supabase Docs, sem data · ~4 min de leitura
+  https://supabase.com/docs/guides/auth/rate-limits
+  A tabela de limites do Auth e por que chave cada um conta: login com senha entra em "Token endpoint requests", 150 pedidos a cada 5 minutos por endereço IP, junto com a renovação de sessão; cadastro, recuperação e magic link ficam em 30. É por IP, e por isso não basta contra stuffing distribuído.
+
+- **Supabase, *Enable CAPTCHA Protection*** — Supabase Docs, sem data · ~5 min de leitura
+  https://supabase.com/docs/guides/auth/auth-captcha
+  Como exigir o desafio (hCaptcha ou Turnstile) no login, no cadastro e no reset, no próprio Auth: vale também para quem chama o endereço do Supabase sem passar pela tela.
+
+O limite por conta e por IP do lado do app não cobre quem chama o Auth direto com a chave publicável. No Supabase há ainda um gancho de verificação de senha (*Password Verification Hook*) que permite contar falhas por usuário, mas na nuvem ele é dos planos Team e Enterprise. No Supabase local, o item `auth.rate_limit.sign_in_sign_ups` da configuração do CLI se descreve como limite de cadastro e login; no código do Auth, o login com senha cai na cota de tokens, como diz a página acima.
 
 Na 3.2.2, seja exato: a norma manda desativar o autenticador no teto e religá-lo à conta depois; ela não diz "nunca tranque". Responder com fricção bem antes do teto é a escolha da aula, apoiada nos complementos que a seção lista.
 
@@ -60,7 +68,23 @@ No caso Snowflake, não diga que a Snowflake foi invadida: o relatório atribui 
   https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-and-error-messages
   A resposta genérica no login, no reset e no cadastro, e o aviso de que a diferença de tempo de processamento também denuncia a conta.
 
+- **Supabase, *JavaScript reference*, `signUp`** — Supabase Docs, sem data · ~2 min de leitura
+  https://supabase.com/docs/reference/javascript/auth-signup
+  O que o cadastro responde quando o email já existe: um usuário de mentira se as confirmações estão ligadas, ou o erro `User already registered` se não.
+
+Os tempos do reset na aula são de um teste só, no Supabase Auth v2.199.0 local: cite como ilustração. O `429` é regra do serviço, e a página *Auth rate limits*, do marco `stuffing`, traz a janela: 60 segundos por usuário, no padrão.
+
+O caso real (Snowflake) tem a fonte no marco `stuffing`, acima: é o relatório da Mandiant.
+
 ## Sugeridas
+
+**marco `senha-vazada`**
+
+- **Computerphile, *Have You Been Pwned?*** — Mike Pound, canal Computerphile, março de 2019 · 10:59
+  https://www.youtube.com/watch?v=hhUb5iknVJs&hl=en&persist_hl=1
+  Para quem está começando: o Dr. Pound mostra como conferir se uma senha já vazou sem entregá-la ao site que confere, com um programa curto.
+
+Passa de dez minutos: ofereça no fechamento, se o k-anonimato não entrou. Os números ditos ali são de 2019.
 
 **marco `stuffing`**
 

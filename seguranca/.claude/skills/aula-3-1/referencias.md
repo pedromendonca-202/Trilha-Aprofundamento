@@ -62,6 +62,18 @@ Use a NIST só para sustentar o número do limite; não mande ler. A libsodium e
 
 **marco `aleatoriedade-e-pq`**
 
+- **OWASP, ASVS 5.0, capítulo V11 *Cryptography*** — GitHub, OWASP/ASVS · ~10 min de leitura
+  https://github.com/OWASP/ASVS/blob/master/5.0/en/0x20-V11-Cryptography.md
+  A régua da aula em forma de requisito: 11.5.1 pede CSPRNG com ao menos 128 bits e avisa que UUID não cumpre; 11.2.2 pede agilidade criptográfica; 11.3.1 a 11.3.3 tratam de ECB e de cifra autenticada.
+
+- **V8, *There's Math.random(), and then there's Math.random()*** — v8.dev, 17/12/2015 · ~5 min de leitura
+  https://v8.dev/blog/math-random
+  O próprio time do motor do Chrome e do Node explica o gerador por trás do `Math.random` (xorshift128+) e avisa que ele não serve para segurança.
+
+- **Vercel, *Encryption and TLS*** — vercel.com, documentação · ~5 min de leitura
+  https://vercel.com/docs/cdn-security/encryption
+  O `X25519MLKEM768` ligado por padrão na borda, com a versão de cada navegador que o negocia (Chrome 131, Firefox 132, Safari 26).
+
 - **Google Security Blog, *A new path for Kyber on the web*** — Google, 13/09/2024 · ~5 min de leitura
   https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
   A fonte do Chrome 131 trocando o Kyber de rascunho pelo ML-KEM768+X25519 padronizado.
@@ -76,7 +88,7 @@ Use a NIST só para sustentar o número do limite; não mande ler. A libsodium e
 
 - **CSO Online, *NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs*** — Gyana Swain, 03/12/2026 · ~5 min de leitura
   https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
-  O relato do alerta com as duas pontas: as agências dizem que os avanços não são ameaça imediata e generalizada, e criptógrafos leem a lista de curvas permitidas como suspeita sobre as de 256 bits.
+  O relato do alerta com as duas pontas: as agências dizem que os avanços não são ameaça imediata e generalizada, e criptógrafos leem a lista de curvas permitidas como suspeita sobre as de 256 bits; um deles, Valsorda, acha que o ataque roda em computador comum.
 
 - **NIST, FIPS 203, *Module-Lattice-Based Key-Encapsulation Mechanism Standard* (ML-KEM)** — csrc.nist.gov, ago/2024 · referência, não leitura
   https://csrc.nist.gov/pubs/fips/203/final
@@ -100,6 +112,12 @@ Trate o alerta de dezembro com cuidado: o fato é o pedido de acelerar a migraç
 
 ## Sugeridas
 
+**marco `hash-x-mac`**
+
+- **Computerphile, *Securing Stream Ciphers (HMAC)*** — YouTube, Dr Mike Pound, ago/2017 · 9:24
+  https://www.youtube.com/watch?v=wlSG3pEiQdc&hl=en&persist_hl=1
+  O truque do cupom desenhado à mão: virar um bit do cifrado muda o texto sem a chave, e o HMAC é o que denuncia; cobre os dois primeiros marcos, para quem nunca viu cripto.
+
 **marco `cifra-autenticada`**
 
 - **Harvard CS50 Cybersecurity, aula 1 "Securing Data", trecho "Secret-Key Cryptography"** — YouTube, canal CS50, 2023 · 1:55:22 no total, trecho de 23 min, de 39:52 a 1:03:21
@@ -111,6 +129,10 @@ Trate o alerta de dezembro com cuidado: o fato é o pedido de acelerar a migraç
 - **Harvard CS50 Cybersecurity, aula 1, trechos "Public-Key Cryptography" e "Digital Signatures"** — YouTube, canal CS50, 2023 · trecho de 24 min, de 1:03:21 a 1:27:57
   https://www.youtube.com/watch?v=X3DVaMnl5n8&t=3801s&hl=en&persist_hl=1
   Chave pública e assinatura explicadas como continuação do trecho anterior; para quem quer ver o desenho antes da conta.
+
+- **Computerphile, *Secret Key Exchange (Diffie-Hellman)*** — YouTube, Dr Mike Pound, dez/2017 · 8:40
+  https://www.youtube.com/watch?v=NmM9HA2MQGI&hl=en&persist_hl=1
+  Como dois lados chegam ao mesmo segredo em público, primeiro sem conta nenhuma; a porta de entrada para quem travou na troca de chaves.
 
 - **Hussein Nasser, *The TLS Handshake Explained with Example (the Math)*** — YouTube, 5:40
   https://www.youtube.com/watch?v=64geP_LAZ5U&hl=en&persist_hl=1
@@ -128,4 +150,4 @@ No fechamento, para quem quiser um longo só:
   https://www.youtube.com/watch?v=tjwobAmnKTo&hl=en&persist_hl=1
   Hash, KDF, cifra simétrica e assimétrica e chaves SSH na linha de comando; repete a aula de outro ângulo e prepara a 3.3.
 
-Ofereça o Nasser colado ao marco `assinatura`, depois da pergunta de aplicação, nunca antes. Os trechos do CS50 são para quem pediu ver a ideia desenhada; o de chave secreta tem 23 minutos, então ofereça para depois da aula, não no meio. O Missing Semester só no fechamento, um longo por aula.
+Ofereça o Computerphile do HMAC depois da pergunta de conceito do `hash-x-mac` (antes dela, ele entrega a previsão do cupom). No marco `assinatura`, um dos dois curtos, depois da pergunta de aplicação: o Computerphile para quem travou, o Nasser para quem quer a conta. Os trechos do CS50 são para quem pediu ver a ideia desenhada; o de chave secreta tem 23 minutos, então ofereça para depois da aula, não no meio. O Missing Semester só no fechamento, um longo por aula.

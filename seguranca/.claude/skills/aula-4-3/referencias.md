@@ -22,6 +22,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
   https://www.rfc-editor.org/rfc/rfc7636.html
   A origem do PKCE: o ataque de interceptação do código num app de celular, que é a pergunta de previsão da aula.
 
+- **Aaron Parecki e Okta, *OAuth 2.0 Playground*** — oauth.com, sem data · ~10 min (interativo)
+  https://www.oauth.com/playground/
+  O fluxo com PKCE passo a passo no navegador, com a URL de cada etapa montada na tela; bom para o aluno ver a viagem inteira uma vez antes do laboratório.
+
 **marco `state-nonce-redirect`**
 
 - **IETF, *RFC 9700*, seção 2.1 "Protecting Redirect-Based Flows"** — janeiro de 2025 · ~4 min de leitura (a seção)
@@ -31,6 +35,10 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem cerimônia, 
 - **OWASP, *OAuth 2.0 Protocol Cheat Sheet*** — OWASP Cheat Sheet Series, sem data · ~10 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html
   A RFC 9700 resumida em lista de verificação, na mesma ordem dela; boa para o aluno guardar.
+
+- **Supabase, *Redirect URLs*** — Supabase Docs, sem data · ~4 min de leitura
+  https://supabase.com/docs/guides/auth/redirect-urls
+  Onde ficam os endereços de volta no stack do aluno, quais curingas o Supabase aceita e a recomendação de usar o caminho exato em produção.
 
 **marco `iss-e-mixup`**
 
@@ -50,11 +58,23 @@ Na seção 4.4, o aviso que vale ler em voz alta: guardar só a URL do servidor 
   https://portswigger.net/web-security/oauth/openid
   Papéis, claims e o ID token explicados pelo lado de quem ataca, com as falhas típicas de quem implementa.
 
+- **Salt Labs, *Oh-Auth: Abusing OAuth to take over millions of accounts*** — Aviad Carmel, Salt Security, 24/10/2023 · ~15 min de leitura
+  https://salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts
+  O token emitido para um app aceito no login de outro, em Vidio, Bukalapak e Grammarly; todos corrigiram antes da publicação. É o ataque do marco com nome e data.
+
 **marco `servidor-de-recurso`**
 
 - **OWASP, *ASVS 5.0.0*, capítulo V10 "OAuth and OIDC"** — OWASP, 2025 · ~15 min de leitura
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x19-V10-OAuth-and-OIDC.md
   Os requisitos verificáveis por papel (cliente, servidor de recurso, servidor de autorização); é daqui que saem os itens do "Meu padrão" desta aula e a checagem da 15.2.
+
+**caso real**
+
+- **Salt Labs, *Traveling with OAuth: Account Takeover on Booking.com*** — Aviad Carmel, Salt Security, 02/03/2023 · ~15 min de leitura
+  https://salt.security/blog/traveling-with-oauth-account-takeover-on-booking-com
+  As três falhas encadeadas: caminho livre no `redirect_uri`, redirecionamento aberto no mesmo domínio e o endereço da troca escolhido pelo cliente no app de celular; com a linha do tempo da correção.
+
+É pesquisa de uma empresa que vende segurança de API, divulgada em acordo com as empresas citadas: use os fatos técnicos e a linha do tempo, não a propaganda. Não diga que houve contas roubadas; nenhuma das fontes afirma isso.
 
 **laboratório**
 
@@ -77,6 +97,18 @@ Na seção 4.4, o aviso que vale ler em voz alta: guardar só a URL do servidor 
 A versão do Keycloak que o kit fixa manda; o comando da página usa a versão do dia. O guia de administração é enorme: use a busca da página por "Valid Redirect URIs" e não mande o aluno ler.
 
 ## Sugeridas
+
+**marco `fluxo-pkce`**
+
+- **OktaDev, *An Illustrated Guide to OAuth and OpenID Connect*** — canal OktaDev, novembro de 2019 · 16:36
+  https://www.youtube.com/watch?v=t18YB3xDfXI&hl=en&persist_hl=1
+  Para quem nunca viu OAuth: os papéis, o código, os tokens e o OIDC em desenhos, com palavras simples. É a melhor porta de entrada da lista.
+
+- **ByteByteGo, *OAuth 2 Explained In Simple Terms*** — canal ByteByteGo, junho de 2023 · 4:32
+  https://www.youtube.com/watch?v=ZV5yTm4pT8g&hl=en&persist_hl=1
+  A ideia central em menos de cinco minutos; cabe no meio da aula, antes dos parâmetros.
+
+O curto cabe na aula; o ilustrado vai para o fechamento, no lugar dos dois abaixo se o aluno travou no fluxo.
 
 **fechamento**
 

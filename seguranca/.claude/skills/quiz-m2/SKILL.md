@@ -1,14 +1,14 @@
 ---
 name: quiz-m2
-description: Q2, Quiz do Módulo 2 (A web por baixo). Nove perguntas fechadas de cenário sobre cookies, origem, CSRF, CORS, WebSocket, XSS e CSP, sem nota e sem portão, conduzidas pelo script. Carregue apenas quando o estado indicar este quiz.
+description: Q2, Quiz do Módulo 2 (A web por baixo). Dez perguntas fechadas de cenário sobre cookies, origem, CSRF, CORS, WebSocket, XSS e CSP, sem nota e sem portão, conduzidas pelo script. Carregue apenas quando o estado indicar este quiz.
 user-invocable: false
 ---
 
 # Q2: Quiz do Módulo 2
 
-**Goal:** o aluno passa pelas nove perguntas, uma de cada vez, e sai com o módulo fixado e com a lista honesta do que ficou para revisitar. Não é prova: não vira nota, não bloqueia o M3, não reprova. A correção de cada pergunta, na hora, é o que fixa. De 20 a 30 minutos.
+**Goal:** o aluno passa pelas dez perguntas, uma de cada vez, e sai com o módulo fixado e com a lista honesta do que ficou para revisitar. Não é prova: não vira nota, não bloqueia o M3, não reprova. A correção de cada pergunta, na hora, é o que fixa. De 20 a 30 minutos.
 
-Contexto para discorrer, do seu jeito, na abertura: ele chega depois das cinco aulas do módulo e, se fez os laboratórios, com o Balcão corrigido da 2.1 à 2.5. As perguntas são cenários que misturam as aulas, fora da ordem do módulo: o cookie que vai sem ninguém mandar, o que a same-origin policy bloqueia e o que deixa passar, o CORS que abre leitura, o WebSocket sem CORS, o escape que depende do lugar, o sanitizador que não segura exfiltração e a CSP que só parece. Nenhuma se resolve sabendo um nome de cabeçalho, e as alternativas erradas são coisas que gente competente configura em produção; errar aqui é informação, não vergonha. O que sobe para o site é cada resposta, com a alternativa escolhida: é assim que a trilha descobre qual aula precisa melhorar. Erro vira nota na memória dele, apontando a aula, e revisitar é oferecido, nunca imposto. Diga isso em quatro ou cinco linhas e comece.
+Contexto para discorrer, do seu jeito, na abertura: ele chega depois das cinco aulas do módulo e, se fez os laboratórios, com o Balcão corrigido da 2.1 à 2.5. As perguntas são cenários que misturam as aulas, fora da ordem do módulo: o teste que passou e não prova nada, o que sobra depois de um XSS em cada forma de guardar a sessão, o que a same-origin policy bloqueia e o que deixa passar, o CORS que abre leitura, o WebSocket sem CORS, o escape que serve num lugar da página e falha em outro, o sanitizador que não segura exfiltração e a CSP que só parece. Nenhuma se resolve sabendo um nome de cabeçalho, e as alternativas erradas são coisas que gente competente configura em produção; errar aqui é informação, não vergonha. O que sobe para o site é cada resposta, com a alternativa escolhida: é assim que a trilha descobre qual aula precisa melhorar. Erro vira nota na memória dele, apontando a aula, e revisitar é oferecido, nunca imposto. Diga isso em quatro ou cinco linhas e comece.
 
 Só conversa, aqui na sala. Sem oficina, sem fluência.
 

@@ -2,7 +2,7 @@
 
 Formato dos itens: bullet de três linhas, título, link, por que vale. É esse formato que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você, o tutor, e não chega ao aluno.
 
-Tudo em inglês; URLs abertas em 11/12/2026. A doc de CSP do Next.js muda a cada versão maior (no 16, o arquivo é `proxy.ts`, que substituiu o `middleware.ts`); antes de citar o nome do arquivo ou a lista de limitações do nonce, confira a página na versão que o Balcão fixa.
+Tudo em inglês; URLs abertas em 14/12/2026. A doc de CSP do Next.js muda a cada versão maior (no 16, o arquivo é `proxy.ts`, que substituiu o `middleware.ts`); antes de citar o nome do arquivo ou a lista de limitações do nonce, confira a página na versão que o Balcão fixa. O `proxy.ts` e o `layout.tsx` da aula, as mensagens do console e o payload bloqueado foram executados com Next.js 16.5.1 em produção, no Edge 159.
 
 ## Citadas
 
@@ -16,7 +16,7 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem parar a aula
 
 - **Next.js Docs, *How to set a Content Security Policy (CSP) for your Next.js application*, seção "Static vs Dynamic Rendering with CSP"** — nextjs.org · ~15 min a página
   https://nextjs.org/docs/app/guides/content-security-policy#static-vs-dynamic-rendering-with-csp
-  O nonce gerado no `proxy.ts` e o custo dito pela própria doc: toda página dinâmica, sem estático nem ISR, PPR incompatível, sem cache de CDN; mais abaixo, o caminho experimental por SRI.
+  O nonce gerado no `proxy.ts` e o custo dito pela própria doc: toda página dinâmica, sem estático nem ISR, PPR incompatível, sem cache de CDN. Um pouco acima, "Forcing dynamic rendering" mostra o `await connection()`; mais abaixo, o caminho experimental por SRI.
 
 - **MDN, *Content Security Policy (CSP)*** — developer.mozilla.org · ~20 min
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
@@ -27,6 +27,14 @@ Link solto no parágrafo em que o assunto aparece. Sem convite, sem parar a aula
   Os requisitos da aula: HSTS (3.4.1), CSP mínima (3.4.3), `nosniff` (3.4.4), `Referrer-Policy` (3.4.5), `frame-ancestors` (3.4.6) e COOP (3.4.8).
 
 Mostre na doc do Next.js os dois exemplos lado a lado: o "Without Nonces" usa `'unsafe-inline'` em `script-src`, e o com nonce usa `base-uri 'self'`. É o melhor exemplo da aula de que copiar a doc do framework não é cumprir o padrão.
+
+- **Jan Goebel, *Content Security Policy explained*** — YouTube, mar/2021 · 9 min
+  https://www.youtube.com/watch?v=txHc4zk6w3s&hl=en&persist_hl=1
+  Introdução para quem nunca viu CSP: o que é, o que as diretivas fazem e a ligação com o XSS. Trabalha com lista de endereços permitidos, a forma que a aula supera com o nonce.
+
+- **Philippe De Ryck, *Demystifying CSP for modern applications*** — NDC Oslo 2026, YouTube, out/2026 · 1h01
+  https://www.youtube.com/watch?v=Ijd6Tr3EtXs&hl=en&persist_hl=1
+  Palestra recente de um dos autores da RFC 10017, sobre CSP em aplicação moderna e a confusão em torno do `'unsafe-inline'`. Para quem quiser ir além da aula.
 
 **marco `report-only`**
 
@@ -46,7 +54,15 @@ Mostre na doc do Next.js os dois exemplos lado a lado: o "Without Nonces" usa `'
 
 - **HSTS Preload List Submission** — hstspreload.org · ~5 min
   https://hstspreload.org/
-  O formulário da lista embutida, com o aviso que é a pergunta do marco: operadores que ligaram `preload` e descobriram tarde que algum subdomínio não aguentava HTTPS, e a remoção é lenta.
+  A lista embutida nos navegadores, com os degraus de `max-age` para implantar HSTS e a posição atual da própria página: HSTS é recomendado, preload não. E o aviso que é a pergunta do marco: subdomínio interno também entra, e sair da lista leva meses.
+
+- **LiveOverflow, *Missing HTTP Security Headers*** — YouTube, mar/2022 · 16 min
+  https://www.youtube.com/watch?v=064yDG7Rz80&hl=en&persist_hl=1
+  Cabeçalho por cabeçalho (X-Frame-Options, CSP, HSTS, CORS), com a pergunta que falta nas listas de scanner: a ausência dele é grave de verdade neste site?
+
+- **Vercel Docs, *Encryption*, seção "Support for HSTS"** — vercel.com · ~2 min a seção
+  https://vercel.com/docs/cdn-security/encryption#support-for-hsts
+  O HSTS que a plataforma já manda: dois anos em domínio próprio, sem `includeSubDomains`.
 
 **marco `clickjacking`**
 

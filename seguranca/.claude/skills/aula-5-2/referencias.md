@@ -4,7 +4,7 @@ Formato dos itens: bullet de três linhas, título, link, por que vale. É esse 
 que o `REFERENCIAS.md` da raiz lê. A prosa fora dos bullets é instrução para você,
 o tutor, e não chega ao aluno.
 
-A documentação do Supabase mudou muito em 2026 (chaves novas, grants padrão, testes com pgTAP na própria página de RLS) e continua mudando: antes de citar um detalhe, abra a página. Toda página de guia do Supabase tem uma versão em Markdown no mesmo endereço com `.md` no fim, que é a melhor para ler com o agente. Todas as URLs foram conferidas em 11/12/2026.
+A documentação do Supabase mudou muito em 2026 (chaves novas, grants padrão, testes com pgTAP na própria página de RLS) e continua mudando: antes de citar um detalhe, abra a página. Toda página de guia do Supabase tem uma versão em Markdown no mesmo endereço com `.md` no fim, que é a melhor para ler com o agente. Todas as URLs foram conferidas em 14/12/2026.
 
 ## Citadas
 
@@ -36,7 +36,7 @@ Se o projeto dele é de antes de 2026, a mudança não o protege em nada: mande 
 
 - **PostgreSQL, *CREATE POLICY*** — documentação do PostgreSQL · ~10 min de leitura
   https://www.postgresql.org/docs/current/sql-createpolicy.html
-  A fonte de como permissivas e restritivas se combinam e de qual cláusula vale para qual comando; a tabela "Policies Applied by Command Type" no fim da página é a referência rápida.
+  A fonte de como permissivas e restritivas se combinam e de qual cláusula vale para qual comando; a tabela "Policies Applied by Command Type" no fim da página é a referência rápida, e mostra que no UPDATE a linha nova também passa pela policy de SELECT quando o comando lê a tabela.
 
 **marco `quem-fura`**
 
@@ -48,7 +48,11 @@ Se o projeto dele é de antes de 2026, a mudança não o protege em nada: mande 
   https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
   Role de aplicação sem `BYPASSRLS`, checar `rolsuper` e `rolbypassrls` da role que roda de verdade, e por que o contexto do usuário vai na transação e não na sessão quando há pool.
 
-A mesma folha volta inteira na 5.4. Aqui, só as duas seções.
+- **PostgreSQL, *System Administration Functions*, `set_config`** — documentação do PostgreSQL · ~2 min de leitura (o item)
+  https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SET
+  A função que põe o id do usuário na conexão; com o terceiro argumento verdadeiro, o valor vale só até o fim da transação.
+
+A folha da OWASP volta inteira na 5.4. Aqui, só as duas seções.
 
 **marco `ataque-curl`**
 
@@ -66,7 +70,7 @@ O post mostra a chave e a URL do projeto real. Use pelo método; ninguém testa 
 
 - **Matt Palmer, *Statement on CVE-2025-48757*** — mattpalmer.io, 2025 · ~6 min de leitura
   https://mattpalmer.io/posts/statement-on-CVE-2025-48757/
-  Os números da varredura (303 endpoints em 170 de 1.645 projetos) e o `POST` que gravou `payment_status: "paid"`. Diga sempre "segundo o pesquisador".
+  Os números da varredura de março (303 endpoints em 170 de 1.645 projetos) e, em maio, a volta ao primeiro site: sem o cabeçalho de login os controles caíam, e um `POST` gravou `payment_status: "paid"`. O texto não mostra qual era a policy. Diga sempre "segundo o pesquisador".
 
 - **NIST NVD, *CVE-2025-48757*** — National Vulnerability Database · ~2 min de leitura
   https://nvd.nist.gov/vuln/detail/CVE-2025-48757
@@ -74,11 +78,19 @@ O post mostra a chave e a URL do projeto real. Use pelo método; ninguém testa 
 
 - **Crissy Field, *Lovable: Many Apps Built on the Platform Expose Sensitive Data*** — crissyfield.de, nov/2026 · ~10 min de leitura
   https://crissyfield.de/research/lovable-en/
-  O retrato de 2026, feito com o Handelsblatt: 159.041 projetos do Common Crawl, 24.664 mandando registros do Supabase sem login; leia também a seção "Limitations", que diz o que os números não provam.
+  O retrato de 2026, feito com o Handelsblatt: 159.041 projetos do Common Crawl, 24.664 mandando registros do Supabase sem login e, desses, 7.403 com e-mails; leia também a seção "Limitations", que diz o que os números não provam.
 
 ## Sugeridas
 
 Regra do relógio: curto (até uns cinco minutos) pode pausar a aula colado ao marco; longo, um só, no fechamento.
+
+**marco `papeis-e-grants`**
+
+- **Net Ninja, *Supabase Tutorial #10 - Intro to RLS & Policies*** — YouTube, set/2022 · 7 min 34 s
+  https://www.youtube.com/watch?v=WAa3a-HxLVs&hl=en&persist_hl=1
+  Introdução para quem nunca viu RLS, dentro de um curso de Supabase para iniciantes.
+
+Ofereça só se ele travar na ideia de policy. É de 2022: o painel e os nomes das chaves mudaram, o mecanismo não.
 
 **marco `using-x-with-check`**
 

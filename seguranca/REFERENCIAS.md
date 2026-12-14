@@ -674,6 +674,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.youtube.com/watch?v=XTcqlOFhpPI&hl=en&persist_hl=1
   A aula inteira sobre XSS, com demonstrações ao vivo de cada tipo e dos filtros que falham.
 
+- **Samy Kamkar, *MySpace Worm Explanation*** — sa.my, 2005 · ~10 min
+  https://sa.my/myspace/tech.html
+  A fonte do caso real, pelo autor: cada filtro do MySpace e como foi contornado, e o passo em que o script lê a página para pegar o token do formulário.
+
+- **Samy Kamkar, *The MySpace Worm*** — sa.my, out/2005 · ~8 min
+  https://sa.my/myspace/
+  A história contada hora a hora, com os números do caso real: de 73 amigos a mais de um milhão de pedidos em menos de 20 horas.
+
 - **OWASP, *Cross Site Scripting Prevention Cheat Sheet*, seção "Output Encoding Rules Summary"** — cheatsheetseries.owasp.org · ~20 min a folha
   https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding-rules-summary
   A tabela de escape por contexto (HTML, atributo, JavaScript, CSS, URL) e, na mesma folha, a seção "Framework Security" sobre as saídas que o framework não cobre.
@@ -692,7 +700,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **MDN, *Trusted Types API*** — developer.mozilla.org · ~10 min
   https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
-  O navegador recusando string crua nos sinks perigosos; só como conceito, e a tabela de compatibilidade diz onde já funciona.
+  O navegador recusando string crua nos sinks perigosos, com a lista dos sinks. A página marca o recurso como disponível em todos os navegadores grandes desde fevereiro de 2026; na aula, só como conceito.
 
 - **remarkjs, *react-markdown*, seções "Security" e "Appendix A: HTML in markdown"** — GitHub · ~5 min as duas
   https://github.com/remarkjs/react-markdown#security
@@ -704,7 +712,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **cure53, *DOMPurify*** — GitHub · ~10 min o README
   https://github.com/cure53/DOMPurify
-  O sanitizador da aula, com o aviso que importa: sanitizar e depois modificar o HTML anula a sanitização.
+  O sanitizador da aula, com dois avisos que importam: sanitizar e depois modificar o HTML anula a sanitização, e no servidor ele depende de um `jsdom` atualizado.
 
 - **OWASP GenAI, *LLM05:2025 Improper Output Handling*** — genai.owasp.org, edição 2025 · ~8 min
   https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
@@ -726,7 +734,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Next.js Docs, *How to set a Content Security Policy (CSP) for your Next.js application*, seção "Static vs Dynamic Rendering with CSP"** — nextjs.org · ~15 min a página
   https://nextjs.org/docs/app/guides/content-security-policy#static-vs-dynamic-rendering-with-csp
-  O nonce gerado no `proxy.ts` e o custo dito pela própria doc: toda página dinâmica, sem estático nem ISR, PPR incompatível, sem cache de CDN; mais abaixo, o caminho experimental por SRI.
+  O nonce gerado no `proxy.ts` e o custo dito pela própria doc: toda página dinâmica, sem estático nem ISR, PPR incompatível, sem cache de CDN. Um pouco acima, "Forcing dynamic rendering" mostra o `await connection()`; mais abaixo, o caminho experimental por SRI.
 
 - **MDN, *Content Security Policy (CSP)*** — developer.mozilla.org · ~20 min
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
@@ -735,6 +743,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP ASVS 5.0.0, capítulo V3, seção V3.4 Browser Security Mechanism Headers** — GitHub do OWASP, mai/2025 · ~5 min a seção
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md
   Os requisitos da aula: HSTS (3.4.1), CSP mínima (3.4.3), `nosniff` (3.4.4), `Referrer-Policy` (3.4.5), `frame-ancestors` (3.4.6) e COOP (3.4.8).
+
+- **Jan Goebel, *Content Security Policy explained*** — YouTube, mar/2021 · 9 min
+  https://www.youtube.com/watch?v=txHc4zk6w3s&hl=en&persist_hl=1
+  Introdução para quem nunca viu CSP: o que é, o que as diretivas fazem e a ligação com o XSS. Trabalha com lista de endereços permitidos, a forma que a aula supera com o nonce.
+
+- **Philippe De Ryck, *Demystifying CSP for modern applications*** — NDC Oslo 2026, YouTube, out/2026 · 1h01
+  https://www.youtube.com/watch?v=Ijd6Tr3EtXs&hl=en&persist_hl=1
+  Palestra recente de um dos autores da RFC 10017, sobre CSP em aplicação moderna e a confusão em torno do `'unsafe-inline'`. Para quem quiser ir além da aula.
 
 - **MDN, *Content-Security-Policy-Report-Only header*** — developer.mozilla.org · ~5 min
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only
@@ -750,7 +766,15 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **HSTS Preload List Submission** — hstspreload.org · ~5 min
   https://hstspreload.org/
-  O formulário da lista embutida, com o aviso que é a pergunta do marco: operadores que ligaram `preload` e descobriram tarde que algum subdomínio não aguentava HTTPS, e a remoção é lenta.
+  A lista embutida nos navegadores, com os degraus de `max-age` para implantar HSTS e a posição atual da própria página: HSTS é recomendado, preload não. E o aviso que é a pergunta do marco: subdomínio interno também entra, e sair da lista leva meses.
+
+- **LiveOverflow, *Missing HTTP Security Headers*** — YouTube, mar/2022 · 16 min
+  https://www.youtube.com/watch?v=064yDG7Rz80&hl=en&persist_hl=1
+  Cabeçalho por cabeçalho (X-Frame-Options, CSP, HSTS, CORS), com a pergunta que falta nas listas de scanner: a ausência dele é grave de verdade neste site?
+
+- **Vercel Docs, *Encryption*, seção "Support for HSTS"** — vercel.com · ~2 min a seção
+  https://vercel.com/docs/cdn-security/encryption#support-for-hsts
+  O HSTS que a plataforma já manda: dois anos em domínio próprio, sem `includeSubDomains`.
 
 - **PortSwigger Web Security Academy, *Clickjacking (UI redressing)*** — portswigger.net · ~10 min
   https://portswigger.net/web-security/clickjacking
@@ -782,6 +806,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Computerphile, *Securing Stream Ciphers (HMAC)*** — YouTube, Dr Mike Pound, ago/2017 · 9:24
+  https://www.youtube.com/watch?v=wlSG3pEiQdc&hl=en&persist_hl=1
+  O truque do cupom desenhado à mão: virar um bit do cifrado muda o texto sem a chave, e o HMAC é o que denuncia; cobre os dois primeiros marcos, para quem nunca viu cripto.
+
 - **Harvard CS50 Cybersecurity, aula 1 "Securing Data", trecho "Secret-Key Cryptography"** — YouTube, canal CS50, 2023 · 1:55:22 no total, trecho de 23 min, de 39:52 a 1:03:21
   https://www.youtube.com/watch?v=X3DVaMnl5n8&t=2392s&hl=en&persist_hl=1
   David Malan explica chave secreta do zero, com exemplos visuais, no ritmo de quem nunca viu cripto.
@@ -789,6 +817,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Harvard CS50 Cybersecurity, aula 1, trechos "Public-Key Cryptography" e "Digital Signatures"** — YouTube, canal CS50, 2023 · trecho de 24 min, de 1:03:21 a 1:27:57
   https://www.youtube.com/watch?v=X3DVaMnl5n8&t=3801s&hl=en&persist_hl=1
   Chave pública e assinatura explicadas como continuação do trecho anterior; para quem quer ver o desenho antes da conta.
+
+- **Computerphile, *Secret Key Exchange (Diffie-Hellman)*** — YouTube, Dr Mike Pound, dez/2017 · 8:40
+  https://www.youtube.com/watch?v=NmM9HA2MQGI&hl=en&persist_hl=1
+  Como dois lados chegam ao mesmo segredo em público, primeiro sem conta nenhuma; a porta de entrada para quem travou na troca de chaves.
 
 - **Hussein Nasser, *The TLS Handshake Explained with Example (the Math)*** — YouTube, 5:40
   https://www.youtube.com/watch?v=64geP_LAZ5U&hl=en&persist_hl=1
@@ -844,6 +876,18 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.bbc.com/news/technology-12116051
   O caso do ECDSA com nonce repetido: a Sony usou o mesmo número em toda assinatura, e o grupo que mostrou a falha em dezembro de 2010 tirou a chave privada com álgebra simples.
 
+- **OWASP, ASVS 5.0, capítulo V11 *Cryptography*** — GitHub, OWASP/ASVS · ~10 min de leitura
+  https://github.com/OWASP/ASVS/blob/master/5.0/en/0x20-V11-Cryptography.md
+  A régua da aula em forma de requisito: 11.5.1 pede CSPRNG com ao menos 128 bits e avisa que UUID não cumpre; 11.2.2 pede agilidade criptográfica; 11.3.1 a 11.3.3 tratam de ECB e de cifra autenticada.
+
+- **V8, *There's Math.random(), and then there's Math.random()*** — v8.dev, 17/12/2015 · ~5 min de leitura
+  https://v8.dev/blog/math-random
+  O próprio time do motor do Chrome e do Node explica o gerador por trás do `Math.random` (xorshift128+) e avisa que ele não serve para segurança.
+
+- **Vercel, *Encryption and TLS*** — vercel.com, documentação · ~5 min de leitura
+  https://vercel.com/docs/cdn-security/encryption
+  O `X25519MLKEM768` ligado por padrão na borda, com a versão de cada navegador que o negocia (Chrome 131, Firefox 132, Safari 26).
+
 - **Google Security Blog, *A new path for Kyber on the web*** — Google, 13/09/2024 · ~5 min de leitura
   https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
   A fonte do Chrome 131 trocando o Kyber de rascunho pelo ML-KEM768+X25519 padronizado.
@@ -858,7 +902,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **CSO Online, *NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs*** — Gyana Swain, 03/12/2026 · ~5 min de leitura
   https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
-  O relato do alerta com as duas pontas: as agências dizem que os avanços não são ameaça imediata e generalizada, e criptógrafos leem a lista de curvas permitidas como suspeita sobre as de 256 bits.
+  O relato do alerta com as duas pontas: as agências dizem que os avanços não são ameaça imediata e generalizada, e criptógrafos leem a lista de curvas permitidas como suspeita sobre as de 256 bits; um deles, Valsorda, acha que o ataque roda em computador comum.
 
 - **NIST, FIPS 203, *Module-Lattice-Based Key-Encapsulation Mechanism Standard* (ML-KEM)** — csrc.nist.gov, ago/2024 · referência, não leitura
   https://csrc.nist.gov/pubs/fips/203/final
@@ -879,6 +923,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 3.2 TLS, certificados e PKI
 
 **Sugerida**
+
+- **DNSimple, *Como HTTPS funciona*** — história em quadrinhos, em português · ~15 min de leitura
+  https://dnsimple.com/comics/how-https-works/pt-br/
+  Chaves, handshake e autoridade certificadora contados por um gato, um navegador e um computador; a melhor porta de entrada para quem nunca viu o assunto.
+
+- **kubucation, *How does HTTPS work? What's a CA? What's a self-signed Certificate?*** — YouTube, abr/2018 · 11:02
+  https://www.youtube.com/watch?v=T4Df5_cojAs&hl=en&persist_hl=1
+  Do zero e sem matemática: cifra, assinatura, quem é a CA e por que um certificado autoassinado cifra mas não prova nada.
 
 - **Hussein Nasser, *Transport Layer Security, TLS 1.2 and 1.3 (Explained by Example)*** — YouTube, jun/2019 · 24:20
   https://www.youtube.com/watch?v=AlE5X1NlHgg&hl=en&persist_hl=1
@@ -906,6 +958,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://letsencrypt.org/how-it-works/
   O ACME passo a passo: como o programa do servidor prova à CA que controla o domínio, por arquivo no site ou registro DNS, e recebe o certificado sem ninguém no meio.
 
+- **Vercel, *Encryption and TLS*** — vercel.com, documentação · ~5 min de leitura
+  https://vercel.com/docs/cdn-security/encryption
+  O que a plataforma faz sozinha: redirecionamento 308 que não se desliga, grupo híbrido, ECH, o HSTS de cada tipo de domínio e o certificado curinga de `*.vercel.app`.
+
 - **Projeto Certificate Transparency, *Certificate Transparency*** — certificate.transparency.dev · ~5 min de leitura
   https://certificate.transparency.dev/
   O que são os logs, quem escreve neles e por que todo certificado público acaba registrado.
@@ -918,13 +974,25 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://letsencrypt.org/docs/caa/
   O registro DNS que limita quem pode emitir certificado para o domínio, com exemplos prontos.
 
+- **MDN, *Certificate Transparency*** — developer.mozilla.org · ~4 min de leitura
+  https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Certificate_Transparency
+  Quais navegadores recusam certificado público fora dos logs: Chrome, Safari e, desde a versão 135, o Firefox.
+
+- **Vercel, *Troubleshooting domains*, seção "Missing CAA records"** — vercel.com, documentação · ~2 min a seção
+  https://vercel.com/docs/domains/troubleshooting
+  As três CAs que o CAA precisa autorizar para a Vercel renovar sem susto: Let's Encrypt, Google Trust Services e ZeroSSL.
+
 - **MDN, *Strict-Transport-Security header*** — developer.mozilla.org · ~6 min de leitura
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
   As diretivas do HSTS e o problema do primeiro acesso que o preload resolve.
 
 - **hstspreload.org, *HSTS Preload List Submission*** — Chromium · ~4 min de leitura
   https://hstspreload.org/
-  As exigências para entrar na lista (max-age de pelo menos um ano, `includeSubDomains`, `preload`) e o aviso de que sair é lento.
+  As exigências para entrar na lista (max-age de pelo menos um ano, `includeSubDomains`, `preload`), o aviso de que sair leva meses e a frase dos mantenedores: HSTS é recomendado, preload não.
+
+- **Google Security Blog, *HTTPS by default*** — Google, out/2025 · ~5 min de leitura
+  https://security.googleblog.com/2025/10/https-by-default.html
+  O anúncio de que o Chrome 154, de outubro de 2026, pede permissão antes do primeiro acesso a um site público sem HTTPS.
 
 - **Cloudflare, *Encryption modes*** — developers.cloudflare.com · ~5 min de leitura
   https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/
@@ -940,7 +1008,19 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **node-postgres, `pg-connection-string`** — GitHub, brianc/node-postgres · ~5 min de leitura (a seção de SSL)
   https://github.com/brianc/node-postgres/tree/master/packages/pg-connection-string
-  Como o `pg` do Node traduz `sslmode` hoje (`require` vira validação completa) e a opção `uselibpqcompat` para a semântica do libpq.
+  Como o `pg` 8 do Node traduz `sslmode` (`require` vira validação completa) e a opção `uselibpqcompat` para a semântica da libpq, que será o padrão na versão 9.
+
+- **node-postgres, *SSL*** — node-postgres.com, documentação · ~3 min de leitura
+  https://node-postgres.com/features/ssl
+  O exemplo com `ca` e o aviso de que o objeto `ssl` é descartado quando a string traz `sslmode`.
+
+- **Postgres.js, README, seção "SSL"** — GitHub, porsager/postgres · ~2 min a seção
+  https://github.com/porsager/postgres#ssl
+  O outro driver comum do Node, em que `require` cifra sem conferir; a própria seção avisa que `rejectUnauthorized: false` deixa a porta aberta para quem está no meio.
+
+- **n8n, *Postgres credentials*** — docs.n8n.io · ~3 min de leitura
+  https://docs.n8n.io/integrations/builtin/credentials/postgres/
+  As opções de SSL da credencial, o campo da CA (desde a 2.47.0) e o "Ignore SSL Issues (Insecure)", que desliga a conferência.
 
 - **Filippo Valsorda, mkcert** — GitHub, FiloSottile/mkcert · ~5 min o README
   https://github.com/FiloSottile/mkcert
@@ -957,6 +1037,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Chromium Blog, *New Chromium security features, June 2011*** — Chromium, jun/2011 · ~5 min de leitura
   https://blog.chromium.org/2011/06/new-chromium-security-features-june.html
   Dois meses antes do caso: a seção sobre o Chromium 13 anuncia que só um grupo pequeno de CAs podia responder pelo Gmail, a trava que pegou o certificado falso.
+
+- **Mozilla Security Blog, *DigiNotar Removal Follow Up*** — Mozilla, 02/09/2011 · ~4 min de leitura
+  https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/
+  Por que a remoção foi total: a CA sabia havia seis semanas e não avisou, foram mais de 200 certificados para mais de 20 domínios, e parte sem registro.
 
 ### 3.3 Senhas: guardar e quebrar
 
@@ -1108,6 +1192,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
+- **Computerphile, *Have You Been Pwned?*** — Mike Pound, canal Computerphile, março de 2019 · 10:59
+  https://www.youtube.com/watch?v=hhUb5iknVJs&hl=en&persist_hl=1
+  Para quem está começando: o Dr. Pound mostra como conferir se uma senha já vazou sem entregá-la ao site que confere, com um programa curto.
+
 - **CS50 Cybersecurity, *Lecture 0: Securing Accounts*, trecho "Credential Stuffing"** — Harvard, canal CS50 · 1:13:07 no total, trecho de 2 min, de 45:21 a 47:31
   https://www.youtube.com/watch?v=kUovJpWqEMk&t=2721s&hl=en&persist_hl=1
   David Malan explica o reúso de senhas e por que um vazamento num site vira tentativa em outro; curto, cabe no meio da aula.
@@ -1136,7 +1224,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Troy Hunt, *Have I Been Pwned API v3*, seção "Searching by hash range using k-anonymity"** — haveibeenpwned.com, sem data · ~3 min de leitura (a seção e a de padding)
   https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange
-  O mecanismo descrito por quem o mantém: os 5 primeiros caracteres do SHA-1 vão para a API, os sufixos voltam com a contagem, e o cabeçalho `Add-Padding` deixa toda resposta com 800 a 1.000 linhas.
+  O mecanismo descrito por quem o mantém: os 5 primeiros caracteres do SHA-1 vão para a API, os sufixos voltam com a contagem, e o cabeçalho `Add-Padding` mistura linhas falsas, de contagem zero, para o tamanho da resposta não denunciar o que foi pedido.
 
 - **NIST, *SP 800-63B-4*, seção 3.2.2 "Rate Limiting (Throttling)"** — NIST, julho de 2025 · ~3 min de leitura (a seção)
   https://pages.nist.gov/800-63-4/sp800-63b.html#throttle
@@ -1150,17 +1238,33 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
   O caso real: credenciais de infostealers, algumas de 2020, contra contas sem MFA; cerca de 165 organizações notificadas e as três causas (sem MFA, sem troca, sem lista de redes).
 
-- **Supabase, *CLI configuration*, `auth.rate_limit.sign_in_sign_ups`** — Supabase Docs, sem data · ~1 min de leitura (o item)
-  https://supabase.com/docs/guides/local-development/cli/config#auth.rate_limit.sign_in_sign_ups
-  O limite embutido do Auth local: 30 logins e cadastros a cada 5 minutos por endereço IP. É por IP, e por isso não basta contra stuffing distribuído.
+- **Supabase, *Auth rate limits*** — Supabase Docs, sem data · ~4 min de leitura
+  https://supabase.com/docs/guides/auth/rate-limits
+  A tabela de limites do Auth e por que chave cada um conta: login com senha entra em "Token endpoint requests", 150 pedidos a cada 5 minutos por endereço IP, junto com a renovação de sessão; cadastro, recuperação e magic link ficam em 30. É por IP, e por isso não basta contra stuffing distribuído.
+
+- **Supabase, *Enable CAPTCHA Protection*** — Supabase Docs, sem data · ~5 min de leitura
+  https://supabase.com/docs/guides/auth/auth-captcha
+  Como exigir o desafio (hCaptcha ou Turnstile) no login, no cadastro e no reset, no próprio Auth: vale também para quem chama o endereço do Supabase sem passar pela tela.
 
 - **OWASP, *Authentication Cheat Sheet*, seção "Authentication and Error Messages"** — OWASP Cheat Sheet Series, sem data · ~4 min de leitura (a seção)
   https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-and-error-messages
   A resposta genérica no login, no reset e no cadastro, e o aviso de que a diferença de tempo de processamento também denuncia a conta.
 
+- **Supabase, *JavaScript reference*, `signUp`** — Supabase Docs, sem data · ~2 min de leitura
+  https://supabase.com/docs/reference/javascript/auth-signup
+  O que o cadastro responde quando o email já existe: um usuário de mentira se as confirmações estão ligadas, ou o erro `User already registered` se não.
+
 ### 4.2 Sessões no seu stack
 
 **Sugerida**
+
+- **Fireship, *Session vs Token Authentication in 100 Seconds*** — canal Fireship, outubro de 2020 · 2:18
+  https://www.youtube.com/watch?v=UBUNrFtufWo&hl=en&persist_hl=1
+  As duas formas de sessão desenhadas em dois minutos; cabe no meio da aula, logo depois da comparação.
+
+- **ByteByteGo, *Session Vs JWT: The Differences You May Not Know!*** — canal ByteByteGo, julho de 2024 · 7:00
+  https://www.youtube.com/watch?v=fyTxwIa-1U0&hl=en&persist_hl=1
+  A mesma comparação com mais calma, com critérios para escolher; para quem quer ver de novo antes de seguir.
 
 - **Stanford CS253, *Lecture 03: Session Attacks*** — Feross Aboukhadijeh, Stanford, 2019 · 1:19:16
   https://www.youtube.com/watch?v=QuhgjXKzfI8&hl=en&persist_hl=1
@@ -1188,6 +1292,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data
   O cabeçalho que manda o navegador apagar cookies, storage e cache da origem; só funciona em contexto seguro, e o suporte varia por diretiva (a tabela no fim da página mostra).
 
+- **Supabase, *Signing out*, seção "Sign out and scopes"** — Supabase Docs, sem data · ~3 min de leitura
+  https://supabase.com/docs/guides/auth/signout#sign-out-and-scopes
+  Os três alcances do `signOut` (todos os aparelhos, só este, só os outros), qual é o padrão em cada linguagem, e o aviso de que o access token de uma sessão encerrada continua válido até o `exp`.
+
 - **Supabase, *Realtime Authorization*, seção "Updating RLS policies"** — Supabase Docs, sem data · ~2 min de leitura (a seção)
   https://supabase.com/docs/guides/realtime/authorization#updating-rls-policies
   A frase da aula na voz do Supabase: quem perdeu o acesso continua recebendo mensagens numa conexão aberta até o JWT expirar ou um novo chegar, e por isso o JWT precisa ser curto.
@@ -1200,9 +1308,9 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/local-development/cli/config#auth.jwt_expiry
   Onde se muda a vida do JWT no Supabase local: 3.600 segundos por padrão. É o número que o laboratório baixa para 300.
 
-- **Supabase, *Setting up Server-Side Auth for Next.js*, seção "Hook up proxy"** — Supabase Docs, sem data · ~6 min de leitura (a seção)
-  https://supabase.com/docs/guides/auth/server-side/nextjs#hook-up-proxy
-  O aviso que é o marco: qualquer um forja o cookie de sessão; `getSession` lê o cookie sem revalidar; `getClaims` verifica a assinatura a cada chamada, localmente com chave assimétrica e no servidor de Auth com chave simétrica.
+- **Supabase, *Creating a Supabase client for SSR*, seção "Hook up proxy" e fim da página** — Supabase Docs, sem data · ~8 min de leitura (os dois trechos)
+  https://supabase.com/docs/guides/auth/server-side/creating-a-client?queryGroups=framework&framework=nextjs#hook-up-proxy
+  O aviso que é o marco: qualquer um forja o cookie de sessão, e `getSession` o lê sem revalidar. No fim, a comparação em um parágrafo: `getClaims` para saber quem é, `getUser` para o registro atualizado, `getSession` só para pegar o token.
 
 - **Supabase, *JavaScript reference*, `getUser`** — Supabase Docs, sem data · ~2 min de leitura
   https://supabase.com/docs/reference/javascript/auth-getuser
@@ -1215,6 +1323,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 4.3 OAuth e OIDC pacote a pacote
 
 **Sugerida**
+
+- **OktaDev, *An Illustrated Guide to OAuth and OpenID Connect*** — canal OktaDev, novembro de 2019 · 16:36
+  https://www.youtube.com/watch?v=t18YB3xDfXI&hl=en&persist_hl=1
+  Para quem nunca viu OAuth: os papéis, o código, os tokens e o OIDC em desenhos, com palavras simples. É a melhor porta de entrada da lista.
+
+- **ByteByteGo, *OAuth 2 Explained In Simple Terms*** — canal ByteByteGo, junho de 2023 · 4:32
+  https://www.youtube.com/watch?v=ZV5yTm4pT8g&hl=en&persist_hl=1
+  A ideia central em menos de cinco minutos; cabe no meio da aula, antes dos parâmetros.
 
 - **Nate Barbettini, *OAuth 2.0 and OpenID Connect (in plain English)*** — OktaDev, fevereiro de 2018 · 1:02:17
   https://www.youtube.com/watch?v=996OiexHze0&hl=en&persist_hl=1
@@ -1238,6 +1354,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.rfc-editor.org/rfc/rfc7636.html
   A origem do PKCE: o ataque de interceptação do código num app de celular, que é a pergunta de previsão da aula.
 
+- **Aaron Parecki e Okta, *OAuth 2.0 Playground*** — oauth.com, sem data · ~10 min (interativo)
+  https://www.oauth.com/playground/
+  O fluxo com PKCE passo a passo no navegador, com a URL de cada etapa montada na tela; bom para o aluno ver a viagem inteira uma vez antes do laboratório.
+
 - **IETF, *RFC 9700*, seção 2.1 "Protecting Redirect-Based Flows"** — janeiro de 2025 · ~4 min de leitura (a seção)
   https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1
   Correspondência exata de string no `redirect_uri`, proibição de redirecionamento aberto, CSRF na volta e quando o PKCE pode fazer esse papel.
@@ -1245,6 +1365,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *OAuth 2.0 Protocol Cheat Sheet*** — OWASP Cheat Sheet Series, sem data · ~10 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html
   A RFC 9700 resumida em lista de verificação, na mesma ordem dela; boa para o aluno guardar.
+
+- **Supabase, *Redirect URLs*** — Supabase Docs, sem data · ~4 min de leitura
+  https://supabase.com/docs/guides/auth/redirect-urls
+  Onde ficam os endereços de volta no stack do aluno, quais curingas o Supabase aceita e a recomendação de usar o caminho exato em produção.
 
 - **IETF, *RFC 9207: OAuth 2.0 Authorization Server Issuer Identification*** — Meyer zu Selhausen e Fett, março de 2022 · ~10 min de leitura (seções 1 e 2)
   https://www.rfc-editor.org/rfc/rfc9207.html
@@ -1258,9 +1382,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://portswigger.net/web-security/oauth/openid
   Papéis, claims e o ID token explicados pelo lado de quem ataca, com as falhas típicas de quem implementa.
 
+- **Salt Labs, *Oh-Auth: Abusing OAuth to take over millions of accounts*** — Aviad Carmel, Salt Security, 24/10/2023 · ~15 min de leitura
+  https://salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts
+  O token emitido para um app aceito no login de outro, em Vidio, Bukalapak e Grammarly; todos corrigiram antes da publicação. É o ataque do marco com nome e data.
+
 - **OWASP, *ASVS 5.0.0*, capítulo V10 "OAuth and OIDC"** — OWASP, 2025 · ~15 min de leitura
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x19-V10-OAuth-and-OIDC.md
   Os requisitos verificáveis por papel (cliente, servidor de recurso, servidor de autorização); é daqui que saem os itens do "Meu padrão" desta aula e a checagem da 15.2.
+
+- **Salt Labs, *Traveling with OAuth: Account Takeover on Booking.com*** — Aviad Carmel, Salt Security, 02/03/2023 · ~15 min de leitura
+  https://salt.security/blog/traveling-with-oauth-account-takeover-on-booking-com
+  As três falhas encadeadas: caminho livre no `redirect_uri`, redirecionamento aberto no mesmo domínio e o endereço da troca escolhido pelo cliente no app de celular; com a linha do tempo da correção.
 
 - **Keycloak, *Get started with Keycloak on Docker*** — keycloak.org, sem data · ~10 min de leitura
   https://www.keycloak.org/getting-started/getting-started-docker
@@ -1282,9 +1414,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
-- **Philippe De Ryck, *Breaking & Securing OAuth 2.0 in Frontends*, trecho "Sidestepping refresh token rotation"** — YOW! 2025, canal GOTO Conferences · 40:39 no total, trecho de 4 min 34 s, de 21:30 a 26:04
+- **Philippe De Ryck, *Breaking & Securing OAuth 2.0 in Frontends*, trecho sobre o login silencioso do atacante** — YOW! 2025, canal GOTO Conferences · 40:39 no total, trecho de 4 min 34 s, de 21:30 a 26:04
   https://www.youtube.com/watch?v=oGktdQ45bTg&t=1290s&hl=en&persist_hl=1
-  Um dos autores da RFC 10017 mostra por que a rotação do refresh token não protege um cliente no navegador contra código malicioso na página.
+  Um dos autores da RFC 10017 explica por que esconder o token não adianta e demonstra, a partir de 23:50, o script pedindo tokens novos num iframe invisível.
+
+- **ByteByteGo, *What Is Single Sign-on (SSO)? How It Works*** — canal ByteByteGo, novembro de 2022 · 4:54
+  https://www.youtube.com/watch?v=O1cRJWYF-g4&hl=en&persist_hl=1
+  O passo a passo do SSO em desenho, do clique no app à volta do provedor, com SAML e OIDC lado a lado; para quem nunca viu um.
+
+- **Cisco Duo, *What is SAML? The beer drinker's guide*** — Duo Blog · ~15 min de leitura (a primeira metade basta)
+  https://duo.com/blog/the-beer-drinkers-guide-to-saml
+  SAML explicado com uma pulseira de festival: quem confere o documento, quem serve e o que é a asserção, sem pressupor nada.
 
 - **Philippe De Ryck, *Breaking & Securing OAuth 2.0 in Frontends*** — YOW! 2025, canal GOTO Conferences · 40:39
   https://www.youtube.com/watch?v=oGktdQ45bTg&hl=en&persist_hl=1
@@ -1296,9 +1436,25 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/auth/identities#how-auth-links-identities
   O Supabase vincula automaticamente identidades com o mesmo email, nomeia o pre-account takeover como o risco de vincular a email não verificado e diz o que faz para evitar: remove as identidades não confirmadas da conta.
 
+- **Supabase, *General configuration*, opção "Confirm Email"** — Supabase Docs, sem data · ~1 min de leitura (o item)
+  https://supabase.com/docs/guides/auth/general-configuration
+  A frase que importa: com a opção desligada, o Supabase confirma implicitamente o email no banco. É o que tira o chão da proteção contra pre-account takeover.
+
+- **Supabase, *CLI configuration*, `auth.email.enable_confirmations`** — Supabase Docs, sem data · ~1 min de leitura (o item)
+  https://supabase.com/docs/guides/local-development/cli/config#auth.email.enable_confirmations
+  No ambiente local, a confirmação de email vem desligada por padrão: confira o `config.toml` além do painel.
+
 - **Supabase, *Single Sign-On with SAML 2.0*, seção "User accounts and identities"** — Supabase Docs, sem data · ~2 min de leitura (a seção)
   https://supabase.com/docs/guides/auth/enterprise-sso/auth-sso-saml#user-accounts-and-identities
   Conta de SSO não é vinculada a conta existente "por razões de segurança", o mesmo email pode existir duas vezes, e a doc manda referenciar o usuário pelo UUID.
+
+- **Descope, *nOAuth: How Microsoft OAuth Misconfiguration Can Lead to Full Account Takeover*** — Descope, 20/06/2023 · ~8 min de leitura (use o exemplo do ataque)
+  https://www.descope.com/blog/post/noauth
+  O lado do provedor: no Azure AD, o email que vinha no token era editável e não verificado, e apps que juntavam contas por ele entregavam a conta da vítima.
+
+- **Avinash Sudhodanan e Andrew Paverd, *Pre-hijacked accounts: An Empirical Study of Security Failures in User Account Creation on the Web*** — USENIX Security 2022 · ~1 min de leitura (o resumo)
+  https://www.usenix.org/conference/usenixsecurity22/presentation/sudhodanan
+  O lado do app, medido: de 75 serviços populares, pelo menos 35 eram vulneráveis a alguma forma de sequestro feito antes de a vítima criar a conta.
 
 - **OWASP, *ASVS 5.0.0*, capítulo V6 "Authentication"** — OWASP, 2025 · ~20 min de leitura (o capítulo; a aula usa 6.1.3 e 6.8)
   https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x15-V6-Authentication.md
@@ -1308,6 +1464,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.rfc-editor.org/rfc/rfc10017.html#section-6
   BFF, backend mediador de tokens e cliente no navegador, cada um com a análise do que o código malicioso consegue; na análise do BFF, a frase de que nada impede o sequestro do cliente a não ser não executar o código malicioso.
 
+- **IETF, *RFC 10017*, seção 5.1.3 "Acquisition and Extraction of New Tokens"** — Parecki, De Ryck, Waite, agosto de 2026 · ~3 min de leitura (a seção)
+  https://www.rfc-editor.org/rfc/rfc10017.html#section-5.1.3
+  A ideia central do marco em uma página: o script ignora os tokens do app e pede um par novo, e nem token curto, nem rotação, nem DPoP resolvem.
+
 - **IETF, *RFC 9449: OAuth 2.0 Demonstrating Proof of Possession (DPoP)*** — Fett et al., setembro de 2023 · ~10 min (introdução e visão geral)
   https://www.rfc-editor.org/rfc/rfc9449.html
   O DPoP como conceito: o token fica preso a uma chave que o cliente prova possuir a cada chamada; a aula só precisa da introdução.
@@ -1315,6 +1475,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OpenID Foundation, *OpenID Connect Core 1.0*, "Authentication Request"** — OpenID Foundation, sem data · ~5 min de leitura (os parâmetros `prompt` e `max_age`)
   https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest
   Onde estão `prompt=login` e `max_age`, que pedem ao provedor uma autenticação nova ou recente, e o `auth_time` que volta no ID token para o app conferir.
+
+- **Google, *OpenID Connect*, parâmetros `prompt` e `auth_time`** — Google for Developers, sem data · consulta pontual
+  https://developers.google.com/identity/openid-connect/openid-connect#authenticationuriparameters
+  A lista de `prompt` tem `none`, `consent` e `select_account`, sem `login`; e o `auth_time` só volta se pedido e habilitado. Na mesma página, o aviso de usar `sub`, nunca o email, como identificador.
+
+- **Microsoft, *OAuth 2.0 authorization code flow*, parâmetro `prompt`** — Microsoft Learn, sem data · consulta pontual
+  https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow
+  O contraste com o Google: no Entra ID, `prompt=login` obriga a pessoa a digitar a credencial naquele pedido.
 
 - **Supabase, *Single Sign-On with SAML 2.0*, pergunta "Why doesn't IdP-initiated SAML flow work with PKCE"** — Supabase Docs, sem data · ~2 min de leitura
   https://supabase.com/docs/guides/auth/enterprise-sso/auth-sso-saml#why-doesnt-idp-initiated-saml-flow-work-with-pkce-and-whats-the-alternative
@@ -1328,6 +1496,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://workos.com/docs/directory-sync
   O que é SCIM e o ciclo de vida do usuário (entrar, mudar, sair do diretório do cliente) explicados por um provedor que vende exatamente isso.
 
+- **Microsoft, *Develop and plan provisioning for a SCIM endpoint in Microsoft Entra ID*** — Microsoft Learn, sem data · consulta pontual (o ciclo de sincronização)
+  https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups
+  O que o Entra ID manda para o seu app por SCIM e de quanto em quanto tempo: cerca de 40 minutos entre uma sincronização e outra.
+
+- **Keycloak, *Server Administration Guide*, "Managing users and groups through SCIM"** — Keycloak, sem data · ~3 min de leitura (a introdução e como ligar)
+  https://www.keycloak.org/docs/latest/server_admin/index.html#_managing_scim
+  O Keycloak recebe usuários e grupos por SCIM, e a opção é ligada em cada realm.
+
 - **Model Context Protocol, *Authorization* (revisão 2026-07-28)** — modelcontextprotocol.io · ~5 min de leitura (a seção "Roles")
   https://modelcontextprotocol.io/specification/latest/basic/authorization
   O servidor MCP protegido é um servidor de recurso OAuth 2.1 e o cliente MCP é um cliente OAuth: as regras da 4.3 valem inteiras.
@@ -1336,13 +1512,17 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
-- **CS50 Cybersecurity, *Lecture 0: Securing Accounts*, trecho "Machine-in-the-Middle Attacks"** — Harvard, canal CS50, 2023 · trecho de 3 min 17 s, de 55:21 a 58:38
-  https://www.youtube.com/watch?v=kUovJpWqEMk&t=3321s&hl=en&persist_hl=1
-  O trecho da aula de Harvard sobre ataques de intermediário, curto o bastante para caber depois da pergunta de previsão.
+- **Huntress, *How Adversary-in-the-Middle (AitM) Attacks Steal Session Tokens & Bypass MFA*** — canal Huntress, julho de 2025 · 3:12
+  https://www.youtube.com/watch?v=G-d1cZosd9M&hl=en&persist_hl=1
+  O ataque da aula passo a passo: o site falso repassa a senha e o código ao site verdadeiro e fica com a sessão.
 
 - **Microsoft Security, *What are passkeys? Explained in under 4 minutes*** — canal Microsoft Security · 3:54
   https://www.youtube.com/watch?v=bdp8RdjV6PU&hl=en&persist_hl=1
   Uma volta rápida pelo que é a passkey, para quem nunca usou uma; cabe no meio da aula.
+
+- **Duo, *Guide to Web Authentication*** — webauthn.guide · ~10 min de leitura, com código
+  https://webauthn.guide/
+  A página mais didática sobre o mecanismo: chave pública do zero, e o registro e o login passo a passo, com o que o navegador manda e recebe em cada um.
 
 - **Computerphile, *How Passkeys Work*** — Mike Pound, Universidade de Nottingham, canal Computerphile, dezembro de 2025 · 19:07
   https://www.youtube.com/watch?v=xYfiOnufBSk&hl=en&persist_hl=1
@@ -1368,7 +1548,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Twilio, *Incident Report: Employee and Customer Account Compromise*** — Twilio Blog, agosto a outubro de 2022 · ~10 min de leitura (as atualizações de 24/08 e 27/10)
   https://www.twilio.com/en-us/blog/archive/2022/august-2022-social-engineering-attack
-  O outro lado do mesmo ataque: a campanha que colhia credenciais e OTPs em páginas falsas de login, 163 clientes com dados acessados e, entre as medidas, chaves FIDO2 para todos os funcionários.
+  O outro lado do mesmo ataque: a página falsa de login, o acesso a ferramentas internas, a conta final de 209 clientes e 93 usuários do Authy (os 163 da atualização de agosto eram parciais) e, entre as medidas, chaves FIDO2 para todos os funcionários.
 
 - **passkeys.dev, *What are passkeys?*** — membros do W3C WICA CG, da FIDO Alliance e da M3 Foundation, atualizada em 21/09/2026 · ~5 min de leitura
   https://passkeys.dev/docs/intro/what-are-passkeys/
@@ -1377,6 +1557,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **W3C, *Web Authentication Level 3*, seção "Verifying an Authentication Assertion"** — W3C Recommendation, 25/08/2026 · consulta pontual
   https://www.w3.org/TR/webauthn-3/#sctn-verifying-assertion
   A lista de passos que o servidor executa no login, com a conferência da origem no `clientDataJSON` e do hash do RP ID nos dados do autenticador.
+
+- **passkeys.dev, *Related Origin Requests*** — passkeys.dev, atualizada em 08/12/2026 · consulta pontual
+  https://passkeys.dev/docs/advanced/related-origins/
+  A exceção à trava do navegador: o dono do RP ID publica a lista de outros domínios que podem usar a mesma passkey.
+
+- **Chrome for Developers, *WebAuthn: Emulate authenticators*** — Chrome DevTools, documentação · consulta pontual
+  https://developer.chrome.com/docs/devtools/webauthn
+  Como ligar o autenticador virtual que o laboratório usa, para registrar e testar passkeys sem tocar no aparelho de verdade.
 
 - **NIST, *SP 800-63B-4*, Apêndice B "Syncable Authenticators"** — NIST, julho de 2025 · ~10 min de leitura
   https://pages.nist.gov/800-63-4/sp800-63b.html#appB
@@ -1390,6 +1578,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/guides/auth/auth-mfa
   O `aal1` e o `aal2` no JWT e a instrução de usar esse valor nas regras do frontend, do backend e do banco: é o MFA exigido no servidor.
 
+- **Supabase Auth, *internal/models/amr.go*** — código no GitHub · consulta pontual
+  https://github.com/supabase/auth/blob/master/internal/models/amr.go
+  A função `IsAAL2Claim` lista os métodos que elevam a sessão a `aal2`: TOTP, telefone, WebAuthn como segundo fator e código de recuperação. O login direto por passkey não está na lista.
+
 - **PortSwigger, *Lab: 2FA simple bypass*** — PortSwigger, lab gratuito · ~10 min
   https://portswigger.net/web-security/authentication/multi-factor/lab-2fa-simple-bypass
   O MFA de enfeite na prática: com a senha da vítima, pular a tela do código e ir direto à página da conta.
@@ -1402,9 +1594,9 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 **Sugerida**
 
-- **IppSec, *Attacking Password Resets with Host Header Injection*, trecho** — canal IppSec, abril de 2023 · 13:52 no total, trecho de 2 min 50 s, de 1:50 a 4:40
+- **IppSec, *Attacking Password Resets with Host Header Injection*, trecho** — canal IppSec, abril de 2023 · 13:52 no total, trecho de 3 min 40 s, de 1:50 a 5:30
   https://www.youtube.com/watch?v=KcYBV1L2w_s&t=110s&hl=en&persist_hl=1
-  O ataque inteiro em menos de três minutos: o `Host` alterado aparece no email de reset, e um filtro de email abre o link sozinho, sem a vítima clicar.
+  O ataque inteiro em menos de quatro minutos: o `Host` alterado aparece no email de reset, um robô abre o link sem a vítima clicar, e o endereço IP mostra que foi um serviço automático.
 
 - **PortSwigger, *Lab: Basic password reset poisoning*** — PortSwigger, lab gratuito · ~15 min
   https://portswigger.net/web-security/host-header/exploiting/password-reset-poisoning/lab-host-header-basic-password-reset-poisoning
@@ -1424,13 +1616,33 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://pages.nist.gov/800-63-4/sp800-63b.html#recovery
   Os quatro jeitos reconhecidos de recuperar uma conta, o código de recuperação com pelo menos 64 bits, a validade máxima de cada código emitido (24 horas por email, 10 minutos por SMS ou voz) e a regra de que toda recuperação notifica o titular.
 
+- **NIST, *SP 800-63B-4*, seção "Recovery at AAL2"** — NIST, julho de 2025 · ~1 min de leitura (a seção)
+  https://pages.nist.gov/800-63-4/sp800-63b.html#recovery-at-aal2
+  Conta com dois fatores pede dois códigos por métodos diferentes, ou um código mais um fator que a pessoa ainda tem, ou nova prova de identidade.
+
 - **OWASP, *Forgot Password Cheat Sheet*, seção "Forgot Password Request"** — OWASP Cheat Sheet Series, sem data · ~3 min de leitura (a seção)
   https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#forgot-password-request
   Mensagem e tempo iguais para conta que existe e que não existe no pedido de reset: a enumeração da 4.1, agora na porta dos fundos.
 
+- **Supabase Auth, *internal/api/verify.go*** — código no GitHub · consulta pontual
+  https://github.com/supabase/auth/blob/master/internal/api/verify.go
+  Abrir o link de recuperação já emite os tokens de uma sessão. No `user.go`, na mesma pasta, a troca de senha é recusada enquanto quem tem segundo fator não chega ao `aal2`.
+
 - **The Copenhagen Book, *Server-side tokens*** — pilcrowonpaper, thecopenhagenbook.com (MIT) · ~5 min de leitura
   https://copenhagen.pilcrowonpaper.com/server-side-tokens
   Entropia mínima de 112 bits (de 120 a 256 é a boa faixa), e a regra de que token de uso único é apagado na mesma operação que o lê.
+
+- **Supabase, *Email templates*, seção "Email prefetching"** — Supabase Docs, sem data · ~2 min de leitura (a seção)
+  https://supabase.com/docs/guides/auth/auth-email-templates#email-prefetching
+  O filtro de email que abre o link e gasta o token antes da pessoa, e as saídas: mandar um código para digitar ou pôr um botão de confirmação no meio.
+
+- **PortSwigger, *Password reset poisoning*** — Web Security Academy, sem data · ~6 min de leitura
+  https://portswigger.net/web-security/host-header/exploiting/password-reset-poisoning
+  O ataque explicado do zero: como um reset normal funciona, o que muda quando o link é montado com o `Host`, e o antivírus que abre o link no lugar da vítima. A melhor leitura para quem está vendo o assunto pela primeira vez.
+
+- **MDN, *Referrer-Policy*** — MDN Web Docs · consulta pontual
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+  O que cada valor manda no `Referer`; o padrão atual, `strict-origin-when-cross-origin`, já corta o caminho e a query para outros sites, e `no-referrer` não manda nada.
 
 - **OWASP, *Forgot Password Cheat Sheet*, seção "URL Tokens"** — OWASP Cheat Sheet Series, sem data · ~3 min de leitura (a seção)
   https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#url-tokens
@@ -1439,6 +1651,14 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **Supabase, *CLI configuration*, `auth.site_url` e `auth.additional_redirect_urls`** — Supabase Docs, sem data · ~2 min de leitura (os dois itens)
   https://supabase.com/docs/guides/local-development/cli/config#auth.site_url
   O `site_url` serve de lista de redirecionamentos permitidos e de base para montar as URLs dos emails; o item vizinho é a lista de URLs exatas permitidas.
+
+- **OWASP, *Multifactor Authentication Cheat Sheet*, seção "Resetting MFA"** — OWASP Cheat Sheet Series, sem data · ~3 min de leitura (a seção)
+  https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html#resetting-mfa
+  Não existe um jeito melhor para todos: códigos de recuperação, mais de um fator cadastrado, suporte com verificação rigorosa; e o alerta de que esse caminho não pode virar o jeito de pular o MFA.
+
+- **OWASP, *ASVS 5.0.0*, capítulo V6 "Authentication"** — OWASP, 2025 · consulta pontual (6.2.3, 6.4.3 e 6.4.4)
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x15-V6-Authentication.md
+  A régua para preencher a coluna do corte: senha atual para trocar a senha, reset que não pula o MFA e fator perdido com prova do mesmo nível do cadastro.
 
 - **GitLab, *GitLab Critical Security Release: 16.7.2, 16.6.4, 16.5.6*** — GitLab, 11/01/2024 · ~8 min de leitura (o item da CVE e as perguntas frequentes)
   https://docs.gitlab.com/releases/patches/patch-release-gitlab-16-7-2-released/
@@ -1506,7 +1726,11 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Next.js, *How to think about data security*** — documentação do Next.js · ~15 min de leitura
   https://nextjs.org/docs/app/guides/data-security
-  A fonte primária das duas frases da aula: Server Action exportada é alcançável por POST direto, e a checagem da página não se estende às actions; e o desenho do Data Access Layer, com `server-only` e retorno só dos campos necessários.
+  A fonte primária das duas frases da aula: Server Action exportada é alcançável por POST direto, e a checagem da página não se estende às actions; e o desenho do Data Access Layer, com `server-only` e retorno só dos campos necessários. A seção "Built-in Server Actions Security features" diz também que action sem uso é removida no build.
+
+- **Next.js, *Authentication*, seção "Layouts and auth checks"** — documentação do Next.js · ~2 min de leitura (a seção)
+  https://nextjs.org/docs/app/guides/authentication#layouts-and-auth-checks
+  Por que a checagem no layout não basta: ele não roda de novo a cada navegação e não impede o resto da rota de rodar; a doc manda checar perto do dado.
 
 - **Next.js, *proxy.js* (antigo middleware)** — documentação do Next.js · ~3 min o trecho
   https://nextjs.org/docs/app/api-reference/file-conventions/proxy
@@ -1514,7 +1738,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Ty Sbano (Vercel), *Postmortem on Next.js Middleware bypass*** — blog do Next.js, 25/03/2025 · ~5 min de leitura
   https://nextjs.org/blog/cve-2025-29927
-  O CVE-2025-29927 contado por quem corrigiu: um cabeçalho interno que fazia o middleware ser pulado; ilustra por que a checagem não pode morar só ali.
+  O CVE-2025-29927 contado por quem corrigiu: um cabeçalho interno que fazia o middleware ser pulado em quem hospeda por conta própria, e as versões com a correção (14.2.25 e 15.2.3); ilustra por que a checagem não pode morar só ali.
 
 - **Gal Nagli (Wiz Research), *Critical Vulnerability in AI Vibe Coding platform Base44*** — Wiz Blog, 29/07/2025 · ~8 min de leitura
   https://www.wiz.io/blog/critical-vulnerability-base44
@@ -1527,6 +1751,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 ### 5.2 RLS por dentro, e quem fura o RLS
 
 **Sugerida**
+
+- **Net Ninja, *Supabase Tutorial #10 - Intro to RLS & Policies*** — YouTube, set/2022 · 7 min 34 s
+  https://www.youtube.com/watch?v=WAa3a-HxLVs&hl=en&persist_hl=1
+  Introdução para quem nunca viu RLS, dentro de um curso de Supabase para iniciantes.
 
 - **Paul Copplestone (Supabase), *Everything you need to know about Postgres Row Level Security*, POSETTE 2024** — YouTube, canal Microsoft Developer, jun/2024 · 18 min 19 s no total, trecho de 3 min 15 s, de 9:41 a 12:56
   https://www.youtube.com/watch?v=vZT1Qx2xUCo&hl=en&persist_hl=1&t=581
@@ -1556,7 +1784,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **PostgreSQL, *CREATE POLICY*** — documentação do PostgreSQL · ~10 min de leitura
   https://www.postgresql.org/docs/current/sql-createpolicy.html
-  A fonte de como permissivas e restritivas se combinam e de qual cláusula vale para qual comando; a tabela "Policies Applied by Command Type" no fim da página é a referência rápida.
+  A fonte de como permissivas e restritivas se combinam e de qual cláusula vale para qual comando; a tabela "Policies Applied by Command Type" no fim da página é a referência rápida, e mostra que no UPDATE a linha nova também passa pela policy de SELECT quando o comando lê a tabela.
 
 - **PostgreSQL, *Row Security Policies*** — documentação do PostgreSQL · ~10 min de leitura
   https://www.postgresql.org/docs/current/ddl-rowsecurity.html
@@ -1565,6 +1793,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *Multi Tenant Security Cheat Sheet* — seções "Do Not Use an RLS-Bypassing Role for Tenant-Scoped Request Paths" e "Scope Tenant Context to the Transaction"** — OWASP Cheat Sheet Series · ~6 min de leitura (as duas seções)
   https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
   Role de aplicação sem `BYPASSRLS`, checar `rolsuper` e `rolbypassrls` da role que roda de verdade, e por que o contexto do usuário vai na transação e não na sessão quando há pool.
+
+- **PostgreSQL, *System Administration Functions*, `set_config`** — documentação do PostgreSQL · ~2 min de leitura (o item)
+  https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SET
+  A função que põe o id do usuário na conexão; com o terceiro argumento verdadeiro, o valor vale só até o fim da transação.
 
 - **Gal Nagli (Wiz Research), *Hacking Moltbook: The AI Social Network Any Human Can Control*** — Wiz Blog, 02/02/2026 · ~10 min de leitura
   https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys
@@ -1576,7 +1808,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Matt Palmer, *Statement on CVE-2025-48757*** — mattpalmer.io, 2025 · ~6 min de leitura
   https://mattpalmer.io/posts/statement-on-CVE-2025-48757/
-  Os números da varredura (303 endpoints em 170 de 1.645 projetos) e o `POST` que gravou `payment_status: "paid"`. Diga sempre "segundo o pesquisador".
+  Os números da varredura de março (303 endpoints em 170 de 1.645 projetos) e, em maio, a volta ao primeiro site: sem o cabeçalho de login os controles caíam, e um `POST` gravou `payment_status: "paid"`. O texto não mostra qual era a policy. Diga sempre "segundo o pesquisador".
 
 - **NIST NVD, *CVE-2025-48757*** — National Vulnerability Database · ~2 min de leitura
   https://nvd.nist.gov/vuln/detail/CVE-2025-48757
@@ -1584,7 +1816,7 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 - **Crissy Field, *Lovable: Many Apps Built on the Platform Expose Sensitive Data*** — crissyfield.de, nov/2026 · ~10 min de leitura
   https://crissyfield.de/research/lovable-en/
-  O retrato de 2026, feito com o Handelsblatt: 159.041 projetos do Common Crawl, 24.664 mandando registros do Supabase sem login; leia também a seção "Limitations", que diz o que os números não provam.
+  O retrato de 2026, feito com o Handelsblatt: 159.041 projetos do Common Crawl, 24.664 mandando registros do Supabase sem login e, desses, 7.403 com e-mails; leia também a seção "Limitations", que diz o que os números não provam.
 
 ### 5.3 Armadilhas do RLS e o Supabase além das tabelas
 
@@ -2106,10 +2338,20 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 
 ### 6.7 Falhar fechado: exceções e estado parcial
 
+**Sugerida**
+
+- **ByteByteGo, *ACID Properties in Databases With Examples*** — YouTube, mar/2024 · 4:57 (recorte: de 0:20 a 1:00)
+  https://www.youtube.com/watch?v=GAe5oB742dw&hl=en&persist_hl=1
+  Quarenta segundos de animação sobre tudo ou nada: cem dólares que saem de uma conta e precisam chegar à outra. Abre o marco `estado-parcial` para quem nunca viu uma transação.
+
+- **CyberLearn Visual, *Mishandling Exceptional Conditions: OWASP Top 10 2025 #10 Risk*** — YouTube, fev/2026 · 6:17 (recorte: até 4:20)
+  https://www.youtube.com/watch?v=SzyQYOCbNDY&hl=en&persist_hl=1
+  A categoria contada para quem começa: caminho feliz e caminho ruim, falhar fechado contra falhar aberto, e um pagamento que estoura o prazo e vira pedido pago. Vale depois do marco `a10` ou no fechamento.
+
 **Citadas na aula**
 
-- **OWASP Top 10:2025, *A10 Mishandling of Exceptional Conditions*** — top10.owasp.org · ~8 min de leitura
-  https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+- **OWASP Top 10:2025, *A10 Tratamento Incorreto de Condições Excepcionais*** — top10.owasp.org · ~8 min de leitura, em português
+  https://top10.owasp.org/2025/pt-BR/A10_2025-Mishandling_of_Exceptional_Conditions/
   A categoria nova: as três falhas (não evitar, não perceber, reagir mal), o conselho de desfazer a transação inteira em vez de remendar e o cenário 3, a transferência interrompida entre o débito e o crédito.
 
 - **Berkeley CS161, *Security Principles*, seção "Use fail-safe defaults"** — textbook.cs161.org · ~3 min (a seção)
@@ -2124,8 +2366,16 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://supabase.com/docs/reference/javascript/using-modifiers-throwonerror
   Confirma a resposta da Previsão pelo avesso: por padrão o erro volta dentro da resposta, e só com `throwOnError` a consulta lança.
 
-- **PostgREST, *Transactions*** — docs.postgrest.org · ~5 min (o começo)
-  https://docs.postgrest.org/en/stable/references/transactions.html
+- **Supabase Docs, *Automatic Retries in supabase-js*** — supabase.com · ~4 min de leitura
+  https://supabase.com/docs/guides/api/automatic-retries-in-supabase-js
+  O que o supabase-js repete sozinho desde a versão 2.102 (só leitura) e por que uma consulta de checagem também precisa de prazo.
+
+- **typescript-eslint, *no-misused-promises*** — typescript-eslint.io · ~3 min
+  https://typescript-eslint.io/rules/no-misused-promises/
+  A regra que acusa a promessa sem `await` dentro de um `if`, inclusive na forma `if (!podeEntrar(id))`, que o compilador deixa passar.
+
+- **PostgREST, *Transactions*** — github.com/PostgREST, fonte da documentação · ~5 min (o começo)
+  https://github.com/PostgREST/postgrest/blob/main/docs/references/transactions.rst
   Cada requisição à API roda dentro de uma transação. É por isso que duas chamadas do supabase-js são duas transações.
 
 - **Supabase Docs, *Database Functions*** — supabase.com · ~8 min de leitura
@@ -2136,6 +2386,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://www.postgresql.org/docs/current/tutorial-transactions.html
   O exemplo clássico do débito e do crédito que precisam acontecer juntos, com `BEGIN`, `COMMIT` e `ROLLBACK`.
 
+- **Stripe, *Idempotent requests*** — docs.stripe.com · ~3 min de leitura
+  https://docs.stripe.com/api/idempotent_requests
+  Como repetir uma cobrança que ficou sem resposta sem cobrar duas vezes: a chave que identifica o pedido e por quanto tempo ela vale.
+
 - **PostgreSQL, *Transaction Isolation*** — postgresql.org · ~15 min de leitura
   https://www.postgresql.org/docs/current/transaction-iso.html
   Para quem perguntar o que acontece quando duas transações mexem no mesmo saldo ao mesmo tempo. Não é desta aula: é ponte para a 7.7. Cite só se a pergunta vier.
@@ -2144,6 +2398,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
   https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static
   Como pôr prazo numa chamada `fetch` em uma linha.
 
+- **Node.js, undici, *Class: Client*, opções `headersTimeout`, `bodyTimeout` e `connect.timeout`** — github.com/nodejs/undici · ~2 min (as opções)
+  https://github.com/nodejs/undici/blob/main/docs/docs/api/Client.md
+  De onde vêm os cinco minutos: os prazos padrão da biblioteca por baixo do `fetch` do Node.
+
 - **Vercel, *Postmortem on Next.js Middleware bypass*** — vercel.com, 25/03/2025 · ~5 min de leitura
   https://vercel.com/blog/postmortem-on-next-js-middleware-bypass
   O caso real: linha do tempo, o cabeçalho interno, as versões corrigidas e por que apps na Vercel não foram afetados.
@@ -2151,6 +2409,10 @@ As **sugeridas** são o que o tutor oferece abrir ao lado durante a aula, cada u
 - **OWASP, *Error Handling Cheat Sheet*** — OWASP Cheat Sheet Series · ~10 min de leitura
   https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
   Tratador global, resposta genérica e detalhe no log, agora pelo lado do evento: a falha que precisa ficar registrada.
+
+- **OWASP ASVS 5.0, *V16 Security Logging and Error Handling*** — github.com/OWASP/ASVS · ~5 min (16.3 e 16.5)
+  https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md
+  Os requisitos que a aula cita por número: registrar a falha de controle e não falhar aberto. O 2.3.3, da operação inteira ou desfeita, fica no capítulo V2.
 
 ## Módulo 7
 

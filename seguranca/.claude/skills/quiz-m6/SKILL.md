@@ -1,6 +1,6 @@
 ---
 name: quiz-m6
-description: Q6, Quiz do Módulo 6. Dez perguntas fechadas de cenário sobre injeção, SSRF, upload, deserialização, misconfiguração e falhar fechado, sem nota e sem portão, conduzidas pelo script. Carregue apenas quando o estado indicar este quiz.
+description: Q6, Quiz do Módulo 6. Dez perguntas fechadas de cenário sobre injeção, SSRF, upload, integridade, misconfiguração e falhar fechado, sem nota e sem portão, conduzidas pelo script. Carregue apenas quando o estado indicar este quiz.
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 **Goal:** o aluno passa pelas dez perguntas, uma de cada vez, e sai com o módulo fixado e com a lista honesta do que ficou para revisitar. Não é prova: não vira nota, não bloqueia o Módulo 7, não reprova. A correção de cada pergunta, na hora, é o que fixa. De 20 a 30 minutos.
 
-Contexto para discorrer, do seu jeito, na abertura: ele chega depois das sete aulas do módulo, e as perguntas assumem esse repertório, misturam as aulas e não seguem a ordem delas. São cenários: um parâmetro que não ordena, um filtro que o cliente monta, um comando com nome de arquivo, uma planilha que lê o disco, uma URL que aponta para dentro, um logo que executa, um merge que polui, um CVE numa sexta à noite, um relatório limpo e um banco que cai. Nenhuma se resolve sabendo o nome de uma ferramenta, e as alternativas erradas são o que gente competente faria com pressa: errar aqui é informação, não vergonha. Cada resposta vai para o site, com a alternativa escolhida, e é assim que a trilha descobre qual aula precisa melhorar. Erro vira dívida na memória dele, apontando a aula, e revisitar é oferecido, nunca imposto. Diga isso em quatro ou cinco linhas e comece.
+Contexto para discorrer, do seu jeito, na abertura: ele chega depois das sete aulas do módulo, e as perguntas assumem esse repertório, misturam as aulas e não seguem a ordem delas. São cenários: um parâmetro que não ordena, um filtro que o cliente monta, um comando com nome de arquivo, uma arte que lê o disco, uma URL que aponta para dentro, um logo que executa, um merge que polui, um script de fora que muda sozinho, um erro que fala demais e uma cobrança sem resposta. Nenhuma se resolve sabendo o nome de uma ferramenta, e as alternativas erradas são o que gente competente faria com pressa: errar aqui é informação, não vergonha. Cada resposta vai para o site, com a alternativa escolhida, e é assim que a trilha descobre qual aula precisa melhorar. Erro vira dívida na memória dele, apontando a aula, e revisitar é oferecido, nunca imposto. Diga isso em quatro ou cinco linhas e comece.
 
 Só conversa, aqui na sala. Sem oficina, sem fluência.
 
@@ -23,7 +23,7 @@ Quando ele responder com uma letra clara, `node .claude/scripts/trilha.js quiz Q
 - Antes da resposta você não ajuda: nem dica, nem "lembra do que a 6.3 dizia", nem eliminar alternativa. Se ele pedir, diga que a correção vem logo em seguida e que errar aqui só serve para ele. Você também não tem o gabarito: o banco não abre daqui.
 - Se ele disser que não sabe, peça a melhor aposta, com a razão. A alternativa escolhida sem certeza diz mais sobre a aula do que um "não sei".
 - Depois da correção, desenvolva a partir do texto que o script deu: a explicação é a mesma para todo aluno, e é ela que vale. Não invente uma segunda teoria nem contradiga o gabarito. Se ele discordar com argumento de verdade, ouça, mantenha a correção e registre a objeção com `node .claude/scripts/trilha.js registrar feedback texto="..."`, com as palavras dele: é assim que a pergunta melhora.
-- Ao desenvolver, ligue ao que ele fez na oficina quando houver: o merge do vulnerable-node na 6.5, o template do nuclei na 6.6, o banco parado na 6.7. Pergunte, não suponha que ele fez o laboratório.
+- Ao desenvolver, ligue ao que ele fez na oficina quando houver: o merge do vulnerable-node na 6.5, os três erros verbosos na 6.6, a compra que parou no meio na 6.7. Pergunte, não suponha que ele fez o laboratório.
 
 Quem responde certo lê uma linha só. Não infle o acerto com elogio; se quiser, uma frase sobre por que a alternativa mais tentadora era tentadora.
 
