@@ -231,25 +231,26 @@ Ligue de volta. Nenhuma dessas pessoas clicou em nada estranho: elas rodaram uma
 
 ## Laboratório
 
-Na oficina, outra janela. Opcional, recomendado (★). Uns 40 minutos. O pacote é inofensivo: só escreve um arquivo com nomes de variáveis. Rode `npm -v` e `pnpm -v` antes e anote; os resultados abaixo são do npm 11 e do pnpm 11.
+Na oficina, outra janela. Opcional, recomendado (★). Uns 40 minutos. O pacote é inofensivo: só escreve um arquivo com nomes de variáveis. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Na caixa, rode `npm -v` e `pnpm -v` e anote; os resultados abaixo são do npm 11 e do pnpm 11, que são os dela.
 
-1. **Suba o registro local** do kit: em `~/oficina/kit/lab-8-3/`, `./subir.sh`. É um npm particular, só da caixa, com um pacote `cores-utilitarias` cujo `postinstall` grava `~/oficina/evidencias/postinstall-rodou.txt`.
-2. **Com e sem script.** No projeto `app/`, rode `npm install`. *Esperado:* o arquivo aparece, com o seu usuário e uma lista de variáveis. Leia-a: quantas você não queria que um estranho visse? Apague o arquivo e a pasta `node_modules`, preveja, e rode `npm ci --ignore-scripts`. *Esperado:* instalado, e o arquivo não volta. *Se ele não aparecer nem na primeira vez:* é o npm 12, que já bloqueia; o aviso no fim da saída mostra o script barrado, e isso também é evidência.
+1. **Suba o registro local** do kit: `cd ~/oficina/kit/lab-8-3 && ./subir.sh`. É um npm particular, só da caixa, com um pacote `cores-utilitarias` cujo `postinstall` grava `~/oficina/evidencias/postinstall-rodou.txt`. *Esperado:* `Publicada no registro local: cores-utilitarias 1.0.0`.
+2. **Com e sem script.** `cd app` e `npm install`. *Esperado:* `cat ~/oficina/evidencias/postinstall-rodou.txt` mostra o seu usuário e uma lista de variáveis. Leia-a: se fosse o seu computador, quantas você não queria que um estranho visse? Apague o arquivo e a pasta `node_modules`, preveja, e rode `npm ci --ignore-scripts`. *Esperado:* instalado, e o arquivo não volta. *Se ele não aparecer nem na primeira vez:* é o npm 12, que já bloqueia; o aviso no fim da saída mostra o script barrado, e isso também é evidência.
 3. **O pnpm.** Apague `node_modules` e rode `pnpm install`. *Esperado:* `ERR_PNPM_IGNORED_BUILDS`, com o nome do pacote. Abra o `pnpm-workspace.yaml`: o pnpm já deixou lá, dentro de `allowBuilds:`, a linha `cores-utilitarias: set this to true or false`. Troque esse texto por `false`. Se o bloco não estiver lá, escreva-o; se estiver, não o repita, porque a chave dobrada quebra o arquivo (`duplicate mapping key`). Rode de novo: agora termina bem, sem o script.
-4. **O cooldown mole e o rígido.** Publique uma versão agora, com `./subir.sh publicar`, e rode `pnpm add cores-utilitarias@1.0.1`. *Esperado:* instala, e o `pnpm-workspace.yaml` tem uma exceção que você não escreveu, em `minimumReleaseAgeExclude` (a da `1.0.0` pode ter entrado já no passo 3). Apague essas linhas, escreva `minimumReleaseAge: 1440`, apague `node_modules` e o `pnpm-lock.yaml`, volte a dependência para `^1.0.0` no `package.json` e repita o `pnpm add`. Ele pergunta se quer abrir a exceção: responda `n`. *Esperado:* `ERR_PNPM_MINIMUM_RELEASE_AGE_DENIED`. Agora rode como o CI rodaria, sem ninguém para responder: `CI=true pnpm add cores-utilitarias@1.0.1`. *Esperado:* `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, com a hora da publicação. *Se instalar:* você respondeu `y`, ou sobrou a exceção no arquivo; apague-a e repita.
-5. **O seu projeto.** Leve um repositório seu por `git bundle`, como na 8.1, e rode dentro dele:
+4. **O cooldown mole e o rígido.** Publique uma versão agora, com `../subir.sh publicar`, e rode `pnpm add cores-utilitarias@1.0.1`. *Esperado:* instala, e o `pnpm-workspace.yaml` tem uma exceção que você não escreveu, em `minimumReleaseAgeExclude` (a da `1.0.0` pode ter entrado já no passo 3). Apague essas linhas, escreva `minimumReleaseAge: 1440`, apague `node_modules` e o `pnpm-lock.yaml`, volte a dependência para `^1.0.0` no `package.json` e repita o `pnpm add`. Ele pergunta se quer abrir a exceção: responda `n`. *Esperado:* `ERR_PNPM_MINIMUM_RELEASE_AGE_DENIED`. Agora rode como o CI rodaria, sem ninguém para responder: `CI=true pnpm add cores-utilitarias@1.0.1`. *Esperado:* `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, com a hora da publicação. *Se instalar:* você respondeu `y`, ou sobrou a exceção no arquivo; apague-a e repita.
+5. **O inventário e as falhas conhecidas.** Leve um repositório seu por `git bundle`, como na 8.1, ou use o clone que você fez lá, `~/alvos/vn-historico`. De `~/oficina/kit`:
 
    ```bash
-   docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:v2.7.1 scan source -r /src
-   docker run --rm -v "$PWD:/src" -v ~/oficina/evidencias:/saida anchore/syft:v1.57.2 \
-     scan dir:/src -o cyclonedx-json=/saida/sbom.json
+   cd ~/oficina/kit
+   lab-8-3/sbom.sh ~/alvos/vn-historico     # a lista de tudo que o projeto contém
+   lab-8-3/osv.sh ~/alvos/vn-historico      # o que dessa lista tem falha conhecida
    ```
 
-   *Esperado:* uma linha dizendo quantos pacotes foram lidos, e a tabela. Se disser zero pacotes, ele não achou o lockfile. Faça a triagem dos itens críticos e altos: corrigir, aceitar com motivo ou falso positivo, com prazo.
+   *Esperado:* o primeiro diz quantos componentes gravou; o segundo, quantos pacotes leu no lockfile, e mostra a tabela (no vulnerable-node, por volta de dez falhas em 124 pacotes; a contagem cresce com o tempo). Se disser `Nenhum pacote lido`, ele não achou o lockfile: isso não é "sem falha". Escolha os itens com nota 7 ou mais e faça a triagem: corrigir, aceitar com motivo ou falso positivo, com prazo.
+6. **Confira.** `./oficina conferir 8.3`. *Esperado:* `8.3: passa`. Se ele reclamar do `pnpm-workspace.yaml`, o passo 4 ficou pela metade. No fim, `lab-8-3/subir.sh parar` apaga o registro.
 
-Ele traz: o arquivo do passo 2 e a ausência dele com os scripts desligados, as recusas do pnpm nos passos 3 e 4, e a triagem. Passa se o arquivo só aparece no primeiro caso, se ele explica por que a mesma instalação passou e depois foi recusada no passo 4, e se cada achado triado tem decisão e prazo.
+Ele traz: o arquivo do passo 2 e a ausência dele com os scripts desligados, as recusas do pnpm nos passos 3 e 4, a triagem e o `conferir`. Passa se o arquivo só aparece no primeiro caso, se ele explica por que a mesma instalação passou e depois foi recusada no passo 4, e se cada achado triado tem decisão e prazo.
 
-Sem o kit, o passo 2 funciona com o `pacote-teste` do marco `postinstall`: crie a pasta com os três arquivos, rode `npm pack` nela e, num projeto vazio ao lado, `npm install ../pacote-teste/pacote-teste-1.0.0.tgz`. O passo 5 só precisa de Docker.
+Sem o kit, o passo 2 funciona com o `pacote-teste` do marco `postinstall`: crie a pasta com os três arquivos, rode `npm pack` nela e, num projeto vazio ao lado, `npm install ../pacote-teste/pacote-teste-1.0.0.tgz`. O passo 5 só precisa de Docker, na pasta do projeto: `docker run --rm -v "${PWD}:/src" ghcr.io/google/osv-scanner:v2.7.1 scan source -r /src`.
 
 ## Para fixar
 

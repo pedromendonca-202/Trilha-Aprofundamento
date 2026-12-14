@@ -242,20 +242,31 @@ Ligue de volta. Quem pôs a chave no front-end pensou, no máximo, em "alguém p
 
 ## Laboratório
 
-Na oficina, outra janela. Opcional, recomendado (★). Uns 60 minutos. Nenhum segredo real no chat nem na evidência: mostre nome, arquivo e linha, nunca o valor.
+Na oficina, outra janela. Opcional, recomendado (★). Uns 60 minutos. Só precisa do Docker Desktop e da caixa da 0.2. Nenhum segredo real no chat nem na evidência: mostre nome, arquivo e linha, nunca o valor.
 
-1. **Histórico, no vulnerable-node.** A cópia que o kit deixa em `~/alvos` vem sem o histórico, para baixar rápido. Clone o projeto inteiro numa pasta nova e siga o lab 12, em `docs/labs/`. Antes, preveja: o `.env` aparece no `ls -a`?
+Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` (liga a caixa e leva o kit atual para dentro) e `node oficina-kit/devcontainer/caixa.mjs entrar`. Dentro da caixa, `cd ~/oficina/kit`: os comandos saem todos dali. Quem usa a VM entra com `multipass shell oficina`.
+
+1. **O histórico lembra.** O vulnerable-node é um projeto público, com falhas de propósito. Clone-o inteiro e procure um token falso. Antes, preveja: o `.env` aparece no `ls -a`?
 
    ```bash
-   git clone https://github.com/cr0hn/vulnerable-node ~/alvos/vn-historico && cd ~/alvos/vn-historico
-   git log -p --all -S 'VN-FAKE' -- .env
+   git clone https://github.com/cr0hn/vulnerable-node ~/alvos/vn-historico
+   ls -a ~/alvos/vn-historico
+   git -C ~/alvos/vn-historico log -p --all -S 'VN-FAKE' -- .env
    ```
 
-   *Esperado:* dois commits. O mais antigo adiciona o arquivo, com um token falso numa linha que começa com `+`; o outro o remove, com a mesma linha começando com `-`. *Se não vier nada:* ele rodou na cópia do kit; confira a pasta com `pwd`.
-2. **Seus repositórios.** No seu computador, dentro de cada projeto, gere um arquivo com todo o histórico, `git bundle create loja.bundle --all`. Leve para a caixa com `multipass transfer loja.bundle oficina:/home/ubuntu/` e clone dele, `git clone loja.bundle loja`. Assim a caixa nunca recebe o seu token do GitHub. Dentro de `loja`, crie a regra do Supabase e rode:
+   *Esperado:* nada de `.env` na pasta, e dois commits no `log` (a tecla `q` sai dele). O mais antigo adiciona o arquivo, com o token numa linha que começa com `+`; o outro o remove, com a mesma linha começando com `-`. *Se não vier nada:* confira se escreveu `VN-FAKE` em maiúsculas e se o caminho é o `vn-historico`.
+2. **O gitleaks no repositório de treino.** `lab-8-1/preparar.sh` cria `~/oficina/loja-treino`, com quatro commits e chaves sorteadas na hora, que não abrem nada. Varra:
 
    ```bash
-   cat > .gitleaks.toml <<'FIM'
+   lab-8-1/preparar.sh
+   lab-8-1/gitleaks.sh ~/oficina/loja-treino
+   ```
+
+   *Esperado:* na primeira vez ele baixa o programa; depois, `leaks found: 3`, com o valor trocado por `REDACTED`: dois no `.env`, que já foi apagado, e um em `testes/assinatura.test.js`. Agora abra `~/oficina/loja-treino/exportar.js`. Há uma chave `sb_secret_` escrita ali, e o gitleaks não a viu. É o que o marco `varredura` mostrou.
+3. **Ensine a regra.** Crie `~/oficina/loja-treino/.gitleaks.toml` com o conteúdo do marco `varredura` e rode de novo:
+
+   ```bash
+   cat > ~/oficina/loja-treino/.gitleaks.toml <<'FIM'
    [extend]
    useDefault = true
 
@@ -264,18 +275,27 @@ Na oficina, outra janela. Opcional, recomendado (★). Uns 60 minutos. Nenhum se
    regex = '''sb_secret_[A-Za-z0-9_-]{20,}'''
    keywords = ["sb_secret_"]
    FIM
-   docker run --rm -v "$PWD:/repo" -v ~/oficina/evidencias:/saida ghcr.io/gitleaks/gitleaks:v8.30.1 \
-     git --redact -v --report-path /saida/gitleaks-loja.json /repo
+   lab-8-1/gitleaks.sh ~/oficina/loja-treino
    ```
 
-   *Esperado:* `no leaks found`, ou uma lista com regra, arquivo, linha e commit, e o valor trocado por `REDACTED`. O comando sai com código 1 quando acha algo; não é defeito. Decida cada item: falso positivo, rotacionar ou remover, com o motivo. Para saber se uma chave sua ainda vale, use o trufflehog com `--results=verified`. Para a secreta do Supabase ele não serve: "nenhum achado" ali não quer dizer nada. Confira com o `curl` da 8.2, numa tabela sua: `200` é chave viva, `401` é chave recusada. No fim, leve o `.gitleaks.toml` para o repositório de verdade, com um commit.
-3. **Bundle.** Suba o Balcão em produção (`./balcao subir --producao`). *Esperado:* um dos arquivos de `/_next/static` tem uma chave que não devia estar lá. O kit traz `lab-8-1/varrer-bundle.sh <endereço>`, que baixa esses arquivos e procura `sk-`, `sb_secret_`, `service_role` e `eyJ`; sem ele, abra o painel de uma loja no navegador e use a busca do DevTools em todos os arquivos. Todo `eyJ` é um JWT: decodifique a parte do meio e leia o `role`. `anon` é público por desenho; `service_role`, não. Ache a origem no código, corrija, refaça o build e rode `./balcao verificar 8.1`.
-4. **O seu app publicado.** A mesma busca, no endereço do seu app. *Esperado:* só a publicável. Se aparecer uma secreta, pare o laboratório: a 8.2 é o que fazer agora.
-5. **WrongSecrets.** O jogo da OWASP sobre como não guardar segredo. Suba pelo kit (a imagem é a `jeroenwillemsen/wrongsecrets`, na variante sem vault) e resolva três desafios que rodam sem nuvem: um segredo no código, um no contêiner e um no que o navegador recebe.
+   *Esperado:* `leaks found: 4`, agora com o `exportar.js`. *Se continuar em 3:* o arquivo não está na raiz do `loja-treino`, ou o `FIM` ficou com espaço antes.
+4. **Decida e conserte.** Em `~/oficina/decisoes-8-1.md` há uma tabela vazia. Escreva uma linha para cada arquivo apontado (`.env`, `exportar.js` e `testes/assinatura.test.js`), com a decisão (rotacionar, remover ou falso positivo) e o motivo. Depois tire a chave do `exportar.js`, lendo `process.env.SUPABASE_SECRET_KEY` como o `app.js` faz, e grave: `cd ~/oficina/loja-treino && git add -A && git commit -m "chave sai do código"`. Volte com `cd ~/oficina/kit`. *Esperado:* o gitleaks continua achando os quatro. O commit tirou a chave de hoje, não a de ontem; por isso a decisão é rotacionar.
+5. **O navegador.** `lab-8-1/site.sh subir` põe no ar o painel de uma loja, montado como o Next.js monta. Ele só responde dentro da caixa, e o código fica em `~/oficina/site-8-1`. Varra o JavaScript que ele entrega:
 
-Ele traz: a saída do passo 1, a lista do gitleaks com a decisão de cada item, a varredura do bundle antes e depois, o `verificar` e os três desafios. Passa se cada item tem decisão com motivo, nenhum valor real é "removido" sem ser rotacionado antes, e o bundle do Balcão fica limpo.
+   ```bash
+   lab-8-1/site.sh subir
+   lab-8-1/varrer-bundle.sh http://localhost:3002
+   ```
 
-Sem a oficina à mão, o passo 1 funciona em qualquer pasta: crie um repositório, commite um `.env` inventado, apague, commite de novo e procure.
+   *Esperado:* `GRAVE   chave secreta do Supabase`, num arquivo `exportar-….js`, e a publicável como achado comum, que é pública por desenho. Ache a origem em `cliente/exportar.js` e no `.env`. Conserte em três lugares: no `.env`, tire o `NEXT_PUBLIC_` do nome da secreta; em `servidor/rotas.mjs`, crie a rota `/api/exportar`, que usa a função `pedidos(...)` com a chave do servidor e recusa quem não tem sessão, como a `/api/hoje` faz; em `cliente/exportar.js`, troque a chamada por `fetch('/api/exportar')`. Rode `lab-8-1/site.sh refazer` e varra de novo. *Esperado:* `Nenhuma chave secreta`. *Se o site não subir:* a mensagem mostra a linha com erro de digitação.
+6. **Confira.** `./oficina conferir 8.1`. *Esperado:* `8.1: passa`. Cada `FALHOU` traz, na linha de baixo, o que falta. No fim, `lab-8-1/site.sh parar`.
+7. **O que é seu.** No seu computador, dentro de cada projeto, `git bundle create ../loja.bundle --all` grava o histórico inteiro num arquivo. Da pasta da sala, leve-o: `node oficina-kit/devcontainer/caixa.mjs levar <caminho>/loja.bundle .` (na VM, `multipass transfer <caminho>/loja.bundle oficina:/home/ubuntu/`). Na caixa, `git clone ~/loja.bundle ~/loja`, copie o `.gitleaks.toml` para lá e rode o `gitleaks.sh`. Assim a caixa nunca recebe o seu token do GitHub. Depois, o seu app publicado: `lab-8-1/varrer-bundle.sh https://seu-app.com.br`. *Esperado:* `no leaks found` no primeiro e só a publicável no segundo. Se aparecer uma secreta de verdade, pare: a 8.2 é o que fazer agora. Se a varredura disser que não achou arquivo de `/_next/static`, o app não é Next.js: procure `sb_secret_` e `service_role` na busca do DevTools.
+
+Para saber se uma chave sua ainda vale, `lab-8-1/trufflehog.sh <pasta>` a testa no provedor. Só nos seus repositórios. Para a secreta do Supabase ele não serve, e "nenhuma credencial viva" ali não quer dizer nada: confira com o `curl` da 8.2.
+
+Ele traz: a saída do passo 1, a tabela de decisões, a varredura do site antes e depois, o `conferir` e o resultado nos projetos dele. Passa se cada item tem decisão com motivo, nenhum valor real é "removido" sem ser rotacionado, e o site fica limpo com a exportação ainda funcionando.
+
+Sem a caixa à mão, só com Docker: o gitleaks roda na pasta de qualquer projeto dele, no PowerShell ou no terminal do Mac e do Linux, com `docker run --rm -v "${PWD}:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact -v /repo`. Ele sai com código 1 quando acha algo; não é defeito.
 
 ## Para fixar
 

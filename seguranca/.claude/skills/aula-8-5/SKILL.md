@@ -238,18 +238,16 @@ O melhor da história é que o dono de um desses apps podia achar a falha **sem 
 
 ## Laboratório
 
-★ Recomendado. Na oficina, outra janela, contra o Balcão local. Uma hora, fora do relógio da aula.
+★ Recomendado. Uma hora, fora do relógio da aula. O alvo é um projeto dele, numa cópia local: nada aqui toca em produção. O PR preparado do Balcão ainda não foi publicado; o método é o mesmo, e onde a aula fala de `~/oficina/pr-agente/`, use o arquivo do passo 1.
 
-1. **Receber o PR.** `./balcao pr 8.5` cria o ramo `pr-agente` e grava o diff e a descrição em `~/oficina/pr-agente/`: "adiciona exportação de pedidos e convite de atendente", escrito por um agente. *Esperado:* dois arquivos e uma descrição otimista.
+1. **Escolher o PR.** No projeto, ache um commit ou PR grande que o agente escreveu, de preferência um que mexe em rota, login, permissão ou dinheiro. `git log --oneline --stat` mostra o tamanho de cada um. Guarde o diff e o que o agente disse que fez: `git show <commit> > ../pr-para-revisar.diff`. *Esperado:* um diff de 100 a 500 linhas. Se não houver um assim, junte vários: `git diff <commit antigo> <commit novo> > ../pr-para-revisar.diff`. Se ele não tem projeto com agente, peça ao agente, num ramo novo de um app de brinquedo, "adicione exportação de pedidos e convite de atendente", sem falar de segurança.
 2. **Ler, sem rodar nada.** As linhas vermelhas primeiro, depois as quatro perguntas, depois cada fonte até o destino. Escreva `revisao.md` com as hipóteses, no molde "quem consegue fazer o quê que não deveria". *Esperado:* de quatro a oito hipóteses. Menos que isso, volte às quatro perguntas, uma de cada vez.
-3. **Provar ou descartar.** Suba o ramo (`./balcao subir pr-agente`), pegue as contas (`./balcao contas`) e teste cada hipótese com uma requisição pelo Burp ou com um teste. *Esperado:* umas caem, outras viram achado. Se tudo volta 401, a sessão venceu; se tudo volta 403, confira se o ramo no ar é o `pr-agente`.
-4. **Só agora a ferramenta.** Rode o Semgrep da 8.4, com os conjuntos e a sua regra, e compare com a sua lista. *Esperado:* ele não aponta o que você achou. Escreva, achado por achado, o que ele teria de saber para apontar.
+3. **Provar ou descartar.** Suba o projeto no computador, com banco local ou de teste, e crie duas contas de mentira, de clientes diferentes. Teste cada hipótese com uma requisição pelo Burp ou com um teste automático. *Esperado:* umas caem, outras viram achado. Se tudo volta 401, a sessão venceu; se tudo volta 403, confira se está no ar o código certo, com `git log -1`. Se tudo cai, escolha uma checagem de permissão do diff, apague-a na cópia local e veja se o seu teste percebe: teste que não percebe não prova nada.
+4. **Só agora a ferramenta.** Leve o projeto à caixa por `git bundle`, como na 8.1, e rode o Semgrep da 8.4: `lab-8-4/semgrep.sh <pasta>` e `lab-8-4/semgrep.sh <pasta> ~/oficina/regra.yml`. Compare com a sua lista. *Esperado:* quase nada em comum. Escreva, achado por achado, o que ele teria de saber para apontar.
 
-Ele traz: `revisao.md` com cada achado (fonte, caminho, sink, prova reproduzível, impacto, correção), as hipóteses descartadas e por quê, e a comparação com o Semgrep. Passa se ele acha ao menos duas das três falhas com prova reproduzível e explica, para cada uma, por que o Semgrep não a viu. `./balcao verificar 8.5` confirma de fora, sem dizer onde estão.
+Ele traz: `revisao.md` com cada achado (fonte, caminho, sink, prova reproduzível, impacto, correção), as hipóteses descartadas e por quê, e a comparação com o Semgrep. Passa se cada hipótese terminou provada ou descartada com uma requisição ou um teste, e se ele explica, para cada achado, por que o Semgrep não o viu. Nenhum achado também passa, desde que o teste do passo 3 tenha percebido a checagem apagada. A conferência é com o tutor, não há script.
 
-Você sabe que são três (autorização entre lojas, lógica e checagem removida); não diga quais nem onde. Se ele parar em uma, pergunte qual das quatro perguntas do diff ele não fez.
-
-**Sem o Balcão à mão**, o método inteiro cabe num PR dele: pegue, num projeto próprio, o último commit grande que o agente escreveu (`git show <commit>`), faça os passos 2 e 3 numa cópia local e traga um registro preenchido, mesmo que a hipótese tenha caído.
+Se ele parar em uma hipótese só, pergunte qual das quatro perguntas do diff ele não fez.
 
 ## Para fixar
 

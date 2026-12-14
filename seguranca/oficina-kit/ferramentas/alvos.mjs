@@ -23,7 +23,7 @@ Entre com "Login to Local Session". "Save" baixa o JSON pelo navegador, então e
 guarde junto da evidência da oficina (a cópia em ~/oficina/modelos/ é opcional).`,
   },
   'vulnerable-node': {
-    aulas: '2.1 (opcional), 2.4, 6.1 a 6.6, 7.3, 7.6 e 8.1', memoria: '0,6 GB', lab: true, construir: true,
+    aulas: '2.1 (opcional), 2.4, 6.1 a 6.6, 7.3 e 7.6', memoria: '0,6 GB', lab: true, construir: true,
     antes: prepararVulnerableNode, pasta: VN.pasta,
     depois: () => `Abra no navegador de laboratório: ${enderecoDoAlvo(8888)}
 De dentro da caixa: http://$OFICINA_IP:8888
@@ -50,11 +50,6 @@ O código fica em ~/alvos/SimpleWebAuthn/example (o servidor reinicia quando voc
   vampi-falha   http://${ipNaLab('vampi-falha')}:5000
   vampi-segura  http://${ipNaLab('vampi-segura')}:5000
 Antes de usar, crie os dados: curl -s http://<endereço>:5000/createdb`,
-  },
-  wrongsecrets: {
-    aulas: '8.1', memoria: '0,7 GB', lab: true,
-    depois: () => `Abra no navegador de laboratório: ${enderecoDoAlvo(8083)}
-Os três desafios da aula estão em wrongsecrets/LEIA.md. O app leva até um minuto para responder.`,
   },
 }
 // A cópia do aluno só traz as pastas do que já foi publicado.

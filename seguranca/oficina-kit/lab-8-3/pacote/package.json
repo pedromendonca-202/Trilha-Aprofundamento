@@ -1,0 +1,8 @@
+{
+  "name": "cores-utilitarias",
+  "version": "1.0.0",
+  "description": "Funções de cor. Material da aula 8.3: o postinstall só escreve um arquivo.",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": { "postinstall": "node postinstall.js" }
+}

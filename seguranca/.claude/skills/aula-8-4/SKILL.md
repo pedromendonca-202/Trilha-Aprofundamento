@@ -265,19 +265,26 @@ Ninguém foi atacado: era o experimento. É exatamente o mecanismo da aula, medi
 
 ## Laboratório
 
-★ Recomendado. Na oficina, outra janela. Uns 50 minutos, fora do relógio da aula. Neste laboratório nenhum pacote sugerido é instalado, só consultado.
+★ Recomendado. Na oficina, outra janela. Uns 50 minutos, fora do relógio da aula. Neste laboratório nenhum pacote sugerido é instalado, só consultado. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Os comandos rodam na caixa, em `~/oficina/kit`. Na primeira vez, a imagem do Semgrep é baixada e ocupa cerca de 1,6 GB.
 
-1. **Conferir.** Peça ao Claude Code da oficina 20 trechos de código Node com dependências, em tarefas variadas e um pouco incomuns, sem instalar nada. Para cada pacote citado, `npm view <nome> time.created maintainers repository.url scripts`. Anote: não existe; existe e é antigo; ou existe e é novo demais para a fama que deveria ter. *Esperado:* a maioria antiga, e talvez nenhum inventado. Se vier zero, peça tarefas mais raras; se continuar zero, anote isso também: a taxa dos modelos novos é menor, e a conferência custa segundos.
-2. **Rodar o pronto.** `~/oficina/kit/lab-8-4/semgrep.sh <pasta>` roda `p/owasp-top-ten` e `p/javascript`. Aponte para o vulnerable-node e depois para o Balcão. Escolha cinco achados e classifique cada um: verdadeiro e explorável; verdadeiro e não alcançável; ou falso positivo, com o porquê. *Esperado:* as duas listas saem diferentes, e curtas perto do que cada app tem de errado. Se uma vier vazia, não conclua que o app é seguro: volte à tabela do marco `sast` e diga o que a ferramenta não tinha como saber.
-3. **Escrever a sua.** A regra que proíbe a chave secreta em arquivo `"use client"`. Preveja quais arquivos ela vai apontar e teste com `~/oficina/kit/lab-8-4/conferir-regra.sh regra.yml`. *Esperado:* aponta os arquivos de cliente com a chave (pelo nome da variável ou pelo valor `sb_secret_`), e não aponta o de servidor nem o que usa a chave publicável. Se apontar o de servidor, falta o `pattern-inside`; se apontar o da publicável, a expressão regular está larga demais.
-4. **No Balcão.** Rode a regra nele. *Esperado:* ela acha o arquivo da 8.1. Se você já o corrigiu, zero achados é o resultado certo; para ver a regra disparar, guarde a correção com `git stash` e devolva com `git stash pop`.
+1. **Conferir.** Peça ao seu assistente de código 20 trechos de Node com dependências, em tarefas variadas e um pouco incomuns, sem instalar nada. Para cada pacote citado, `npm view <nome> time.created maintainers repository.url scripts`. Anote: não existe; existe e é antigo; ou existe e é novo demais para a fama que deveria ter. *Esperado:* a maioria antiga, e talvez nenhum inventado. O que não existe responde `E404`. Se vier zero, peça tarefas mais raras; se continuar zero, anote isso também: a taxa dos modelos novos é menor, e a conferência custa segundos.
+2. **Rodar o pronto.** `lab-8-4/semgrep.sh <pasta>` roda `p/owasp-top-ten` e `p/javascript`. Aponte para o vulnerable-node e depois para um projeto seu, levado por `git bundle` como na 8.1:
 
-Ele traz: a tabela dos pacotes, a classificação dos cinco achados e a saída do `conferir-regra.sh`. Passa se a regra dispara no arquivo de cliente de teste e não no de servidor, e os cinco achados têm classificação com motivo.
+   ```bash
+   git clone https://github.com/cr0hn/vulnerable-node ~/alvos/vn-historico    # se você já o clonou na 8.1, pule
+   lab-8-4/semgrep.sh ~/alvos/vn-historico
+   ```
+
+   *Esperado:* perto de 18 achados (os conjuntos mudam com o tempo), alguns em `sast/seeds/`, que são amostras plantadas pelo autor. Escolha cinco achados e classifique cada um: verdadeiro e explorável; verdadeiro e não alcançável; ou falso positivo, com o porquê. A lista é curta perto do que o app tem de errado. Se a do seu projeto vier vazia, não conclua que ele é seguro: volte à tabela do marco `sast` e diga o que a ferramenta não tinha como saber.
+3. **Escrever a sua.** A regra que proíbe a chave secreta em arquivo `"use client"`, em `~/oficina/regra.yml`. Abra os cinco arquivos de `lab-8-4/testes/`, preveja quais ela deve apontar e teste com `lab-8-4/conferir-regra.sh ~/oficina/regra.yml`. *Esperado:* `8.4: passa`. Ela aponta os três arquivos de cliente com a chave (pelo nome da variável ou pelo valor `sb_secret_`), e não aponta o `servidor.ts` nem o `cliente-publicavel.tsx`. Se apontar o de servidor, falta o `pattern-inside`; se apontar o da publicável, a expressão regular está larga demais; se a mensagem for `Invalid YAML`, o recuo de alguma linha está errado.
+4. **No que é seu.** Rode a regra no seu projeto: `lab-8-4/semgrep.sh <pasta> ~/oficina/regra.yml`. *Esperado:* zero achados. Para ter certeza de que ela está olhando, rode a mesma linha com `lab-8-4/testes` no lugar da pasta: tem de dar três. Se ela disparar no seu código, o próximo passo é a 8.2.
+
+Ele traz: a tabela dos pacotes, a classificação dos cinco achados e a saída do `conferir-regra.sh`. Passa se a regra dispara nos arquivos de cliente de teste e não no de servidor, e os cinco achados têm classificação com motivo.
 
 **Sem o kit à mão**, o passo 3 funciona com dois arquivos dele (um `cliente.tsx` com `"use client"` e uma chave falsa, um `servidor.ts` com `process.env.SUPABASE_SECRET_KEY`) e a imagem oficial:
 
 ```bash
-docker run --rm -v "$PWD:/src" semgrep/semgrep semgrep scan --metrics=off --config regra.yml .
+docker run --rm -v "${PWD}:/src" semgrep/semgrep:1.187.0 semgrep scan --metrics=off --config regra.yml .
 ```
 
 Se ele travar na regra, dê os operadores, um de cada vez, e não a regra pronta.

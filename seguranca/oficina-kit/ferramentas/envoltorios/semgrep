@@ -1,0 +1,6 @@
+#!/bin/sh
+# Semgrep em contêiner, na pasta atual. Sem envio de métricas. Instale com: ./oficina ferramentas semgrep
+KIT=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")/../.." && pwd)
+. "$KIT/ferramentas/versoes.env"
+exec docker run --rm --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp -e SEMGREP_SEND_METRICS=off -e SEMGREP_ENABLE_VERSION_CHECK=0 -v "$PWD:/src" -w /src "$IMAGEM_SEMGREP" semgrep "$@"

@@ -2,7 +2,7 @@
 
 Os arquivos prontos dos laboratórios. Tudo aqui roda **dentro da caixa** montada na aula 0.2, nunca direto no seu computador: os alvos são vulneráveis de propósito.
 
-**O que esta versão traz:** a caixa e os laboratórios dos módulos 0 a 4 que não usam o Balcão, o app da trilha. O Balcão e os módulos seguintes chegam em atualizações; até lá, a aula diz o que dá para fazer.
+**O que esta versão traz:** a caixa e os laboratórios dos módulos 0 a 4 que não usam o Balcão, o app da trilha, e os do Módulo 8 (8.1, 8.3, 8.4 e 8.6). O Balcão e os módulos seguintes chegam em atualizações; até lá, a aula diz o que dá para fazer.
 
 ## Montar a caixa
 
@@ -35,6 +35,7 @@ bash verificar-0-2.sh        # confere a montagem (e arruma as permissões dos c
 ./oficina status
 ./oficina conferir 1.3       # confere o laboratório de uma aula
 ./kit m3                     # laboratórios do Módulo 3
+lab-8-1/gitleaks.sh <pasta>  # os laboratórios com pasta própria; cada uma tem um LEIA.md
 ./balcao escuta              # mostra o que chega em http://localhost:4000 (2.4 e 4.3)
 ```
 

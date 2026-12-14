@@ -1,0 +1,19 @@
+# Vulnerável de propósito (aula 8.6). Só em repositório privado de teste.
+name: Rotular e testar PR
+on: pull_request_target
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+    steps:
+      - run: |
+          echo "Novo PR: ${{ github.event.pull_request.title }}"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm test

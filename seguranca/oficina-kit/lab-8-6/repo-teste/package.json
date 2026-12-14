@@ -1,0 +1,7 @@
+{
+  "name": "repo-teste-8-6",
+  "version": "1.0.0",
+  "description": "Repositório de teste da aula 8.6. Os workflows são vulneráveis de propósito: use só em repositório privado.",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

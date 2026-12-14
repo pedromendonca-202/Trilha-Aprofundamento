@@ -1,0 +1,23 @@
+# Registro npm particular da 8.3 (Verdaccio), sem ligação com o npm público: só serve o que o laboratório publica.
+# Uso: lab-8-3/subir.sh
+name: oficina-lab-8-3
+
+services:
+  verdaccio:
+    image: verdaccio/verdaccio:6.11.4@sha256:12aa308710fae79576f9901bdcf5caf06dcb2abee52f6d6a25c2ee98fff32614
+    container_name: registro-8-3
+    volumes:
+      - ./config.yaml:/verdaccio/conf/config.yaml:ro
+      - dados:/verdaccio/storage
+    ports: ["127.0.0.1:4873:4873"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4873/-/ping').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  dados:

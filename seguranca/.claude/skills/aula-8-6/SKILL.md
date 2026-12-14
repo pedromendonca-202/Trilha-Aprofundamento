@@ -250,26 +250,34 @@ Complemento, s1ngularity (agosto de 2025): no Nx, um workflow `pull_request_targ
 
 ## Laboratório
 
-★ Recomendado. Na oficina, outra janela, e o seu GitHub no navegador. Uma hora, fora do relógio da aula. A caixa não tem token do GitHub, de propósito: o que precisa de push acontece na sua máquina, nos seus repositórios.
+★ Recomendado. Na oficina, outra janela. Uma hora, fora do relógio da aula. A caixa não tem token do GitHub, de propósito: só o passo 5, que é opcional, precisa da conta dele. Para começar, no computador, na pasta da sala: `node oficina-kit/devcontainer/caixa.mjs subir` e `node oficina-kit/devcontainer/caixa.mjs entrar` (na VM, `multipass shell oficina`). Os comandos rodam na caixa, em `~/oficina/kit`.
 
-1. **Auditar os seus.** Leve seus repositórios para a caixa por bundle, como na 8.1, e rode `~/oficina/kit/lab-8-6/zizmor.sh <pasta> --min-severity high`, depois sem o filtro. O zizmor é um SAST só para workflows. *Esperado:* quase todo repositório mostra `unpinned-uses` (ação por etiqueta). Se disser que nada foi encontrado, confira se a pasta tem `.github/workflows`.
-2. **Ver a injeção.** Na sua máquina, crie um repositório **privado** de teste e envie a pasta `~/oficina/kit/lab-8-6/repo-teste/` (traga com `multipass transfer`). Ela tem um workflow `pull_request_target` que ecoa o título e executa o código do PR, e um de publicação sem `permissions:`; o único segredo é falso. Crie um branch, abra um PR com o título `teste"; echo "INJETADO-$((6*7))` e preveja o log. *Esperado:* uma linha `INJETADO-42`. O shell fez a conta, então executou. Se o workflow não rodar, veja se o arquivo já está no branch padrão.
-3. **Corrigir na caixa** até o zizmor não apontar achado alto: ação por SHA (ou lockfile), `permissions:`, título por variável de ambiente. Os testes passam para um workflow `pull_request`, sem segredo. *Esperado:* o zizmor marca **todo** `pull_request_target` como alto, até um bem escrito; aqui ele não é necessário, então saia dele. Num projeto em que seja, o caminho é um comentário `# zizmor: ignore[dangerous-triggers]` com o motivo ao lado, e uma revisão. Leve a correção ao seu computador como patch, faça o push de lá e repita o PR. *Esperado:* o título sai literal. Se você escolheu o lockfile e o zizmor ainda acusa `unpinned-uses`, confira se a pasta é um repositório git: em pasta solta ele não leva o lockfile em conta, e esse suporte ainda é experimental.
-4. **Os seus públicos.** Em Settings, na seção Actions, abra Policies. Há política que libere `pull_request_target`? Para qual arquivo? O que o Policy insights mostra?
+1. **Ver a injeção.** A troca de texto se vê no terminal. A primeira linha faz o papel do GitHub e grava o script; a segunda é o shell obedecendo. Preveja antes o que a segunda imprime:
 
-Ele traz: a saída do zizmor antes e depois, o diff dos workflows e a resposta sobre os públicos. Passa se o zizmor não aponta achado alto, toda ação de terceiro está fixada por SHA (ou no lockfile) com `permissions:` explícito, e ele sabe se algum repositório público dele libera `pull_request_target`.
+   ```bash
+   TITULO='x"; echo "INJETADO-$((6*7))'; echo "echo \"Novo PR: $TITULO\"" > /tmp/gerado.sh; cat /tmp/gerado.sh
+   bash /tmp/gerado.sh
+   ```
 
-**Sem o kit à mão**, a troca de texto se vê no próprio terminal da oficina, em duas linhas. A primeira faz o papel do GitHub e grava o script; a segunda é o shell obedecendo:
+   *Esperado:* `Novo PR: x` e, na linha de baixo, `INJETADO-42`. O shell fez a conta, então executou o título. *Se sair `$((6*7))` sem a conta:* as aspas mudaram na cópia; cole o bloco inteiro outra vez.
+2. **Analisar o repositório de teste.** Ele tem dois workflows ruins: um `pull_request_target` que escreve o título e executa o código do PR, e um de publicação sem `permissions:`.
+
+   ```bash
+   lab-8-6/preparar.sh
+   lab-8-6/zizmor.sh ~/oficina/repo-teste --min-severity high
+   ```
+
+   O zizmor é um SAST só para workflows. *Esperado:* sete achados altos: cinco `unpinned-uses` (ação por etiqueta), um `dangerous-triggers` e um `template-injection`. Ache, no arquivo, a linha de cada um.
+3. **Corrigir.** Edite os dois arquivos em `~/oficina/repo-teste/.github/workflows/` até não sobrar achado alto: ação por SHA, `permissions:` no topo, título por variável de ambiente (`env:` e `"$TITULO"`). Os testes passam para um workflow `pull_request`, sem segredo. O SHA de uma ação sai sem conta nem token: `git ls-remote https://github.com/actions/checkout 'refs/tags/v4' 'refs/tags/v4^{}'`; use o código de 40 letras e números. Se vierem duas linhas, vale a que termina em `^{}`. Deixe a versão num comentário: `@<código> # v4`. *Esperado:* `lab-8-6/verificar.sh ~/oficina/repo-teste` termina em `8.6: passa`. O zizmor marca **todo** `pull_request_target` como alto, até um bem escrito; aqui ele não é necessário, então saia dele. Num projeto em que seja, o caminho é um comentário `# zizmor: ignore[dangerous-triggers]` com o motivo ao lado, e uma revisão.
+4. **Auditar os seus.** Leve um repositório seu por `git bundle`, como na 8.1, e rode `lab-8-6/zizmor.sh <pasta> --min-severity high`, depois sem o filtro. *Esperado:* quase todo repositório mostra `unpinned-uses`. Se a resposta for `não tem .github/workflows`, ele não olhou nada: isso não é "sem achados". E no GitHub, nos repositórios públicos dele: em Settings, na seção Actions, abra Policies. Há política que libere `pull_request_target`? Para qual arquivo?
+5. **No GitHub de verdade (opcional).** Com um repositório **privado** e vazio, criado só para isto, o `lab-8-6/LEIA.md` mostra como enviar o `repo-teste` original. Crie um ramo, abra um PR com o título `teste"; echo "INJETADO-$((6*7))` e preveja o log. *Esperado:* a linha `INJETADO-42`. Envie a correção do passo 3 e repita: o título sai literal. *Se o workflow não rodar:* o arquivo ainda não está no ramo padrão. No fim, apague o repositório.
+
+Ele traz: a saída do zizmor antes e depois, o diff dos workflows (`git -C ~/oficina/repo-teste diff`) e a resposta sobre os públicos. Passa se o `verificar.sh` passa, e ele sabe dizer o que cada correção impede e se algum repositório público dele libera `pull_request_target`.
+
+**Sem o kit à mão**, o passo 1 roda em qualquer terminal com `bash`, e o zizmor roda nos workflows dele pela imagem oficial, na pasta do projeto:
 
 ```bash
-TITULO='x"; echo "INJETADO-$((6*7))'; echo "echo \"Novo PR: $TITULO\"" > gerado.sh; cat gerado.sh
-bash gerado.sh
-```
-
-E o zizmor roda nos workflows dele pela imagem oficial, na pasta do projeto:
-
-```bash
-docker run --rm -v "$PWD:/w" ghcr.io/zizmorcore/zizmor:1.33.1 --offline --min-severity high /w
+docker run --rm -v "${PWD}:/w" ghcr.io/zizmorcore/zizmor:1.33.1 --offline --min-severity high /w
 ```
 
 ## Para fixar

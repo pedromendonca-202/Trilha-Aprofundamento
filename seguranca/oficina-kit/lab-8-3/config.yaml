@@ -1,0 +1,8 @@
+# Registro fechado: sem "uplinks", nenhum pedido sai para o npmjs.org. Publicar sem conta só é aceito porque ele
+# escuta em 127.0.0.1 da caixa. Num registro de verdade, publicar exige login.
+storage: /verdaccio/storage
+web: { enable: false }
+auth: { htpasswd: { file: /verdaccio/storage/htpasswd } }
+packages:
+  "**": { access: $all, publish: $all, unpublish: $all }
+log: { type: stdout, format: pretty, level: warn }
