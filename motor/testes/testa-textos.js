@@ -153,6 +153,21 @@ for (const t of TRILHAS) {
     if (texto !== null) conferirTextoFixo(arq, texto, t);
   }
 
+  // O guia do tutor do celular (só a Codebase tem conector): vai inteiro para o chat do app em todo começo de aula, então
+  // é curto, não fala da origem nem do que saiu, e ensina as três ferramentas do conector.
+  const guiaCelular = path.join(sala, 'trilha', 'guia-celular.md');
+  const guia = ler(guiaCelular);
+  if (t.id === 'codebase' && guia === null) falha(`${rel(guiaCelular)} não existe: o conector do celular precisa dele`);
+  if (guia !== null) {
+    conferirTextoFixo(guiaCelular, guia, t);
+    const m = mencionaOrigem(guia);
+    if (m) falha(`${rel(guiaCelular)}:${m.linha} menciona a escola de origem: ${m.texto}`);
+    if (Buffer.byteLength(guia) > 6 * 1024) falha(`${rel(guiaCelular)} tem ${Buffer.byteLength(guia)} bytes; o teto é 6 KB`);
+    for (const f of ['iniciar_aula', 'registrar_marcos', 'concluir_aula']) {
+      if (!guia.includes(`${t.id}_${f}`)) falha(`${rel(guiaCelular)} não ensina a ferramenta ${t.id}_${f}`);
+    }
+  }
+
   // O roteador diz de que trilha é a sala.
   const r = ler(roteador);
   if (r !== null && !r.includes(t.titulo)) falha(`${rel(roteador)} não diz o nome da trilha (${t.titulo})`);

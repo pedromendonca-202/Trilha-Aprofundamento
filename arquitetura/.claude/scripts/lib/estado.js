@@ -226,17 +226,19 @@ function retomarSessao(e, entrada) {
   return true;
 }
 
-// A aula de um chat retomado quando ela fechou depois do último sinal dele, em outro chat, e o tutor deste chat ainda
-// não foi avisado. Só chat retomado: o que fecha a aula e segue para a seguinte no mesmo chat (`emendar`) viu o
-// fechamento. O registro que o envio retoma traz a aula e o fim do chat; o que o início cria num `--resume` leva a aula
-// da vez, e os dois vêm do último pedaço dele no histórico. O hook de envio marca `aviso_fechada` ao avisar, e o texto
-// é o `avisoAulaFechada` do resumo.
-function aulaFechadaDoChat(e) {
+// A aula de um chat retomado quando ela fechou depois do último sinal dele, em outro chat (ou no celular, pelo conector
+// do site), e o tutor deste chat ainda não foi avisado. Só chat retomado, ou o mesmo chat voltando de uma pausa
+// (`pausaDesde`, o último sinal dele antes dela): o que fecha a aula e segue para a seguinte no mesmo chat (`emendar`)
+// viu o fechamento. O registro que o envio retoma traz a aula e o fim do chat; o que o início cria num `--resume` leva a
+// aula da vez, e os dois vêm do último pedaço dele no histórico. O hook de envio marca `aviso_fechada` ao avisar, e o
+// texto é o `avisoAulaFechada` do resumo.
+function aulaFechadaDoChat(e, { pausaDesde = null } = {}) {
   const s = e.sessao_atual;
-  if (!s || (s.fonte !== 'retomada' && s.fonte !== 'resume')) return null;
+  const retomado = Boolean(s) && (s.fonte === 'retomada' || s.fonte === 'resume');
+  if (!s || (!retomado && !pausaDesde)) return null;
   const antes = s.fonte === 'resume' ? (e.sessoes || []).filter((x) => x.id === s.id).pop() : null;
   const aula = antes ? antes.aula : s.aula;
-  const desde = antes ? antes.fim : s.ultimo_turno_fim;
+  const desde = antes ? antes.fim : retomado ? s.ultimo_turno_fim : pausaDesde;
   const reg = aula && e.aulas ? e.aulas[aula] : null;
   if (!reg || reg.status !== 'concluida' || aula === e.aula_atual || s.aviso_fechada === aula) return null;
   if (!desde || !reg.concluida_em || reg.concluida_em <= desde) return null;
