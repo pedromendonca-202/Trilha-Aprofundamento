@@ -1,0 +1,257 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API do Agendê para clientes",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/agendamentos": {
+      "get": {
+        "summary": "Lista os agendamentos de um dia",
+        "parameters": [
+          {
+            "name": "dia",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Uma página",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "itens"
+                  ],
+                  "properties": {
+                    "itens": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "servico",
+                          "inicio",
+                          "situacao"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "servico": {
+                            "type": "string"
+                          },
+                          "inicio": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "situacao": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "proximo": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro no formato RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Marca um horário",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "paciente",
+                  "servico",
+                  "inicio"
+                ],
+                "properties": {
+                  "paciente": {
+                    "type": "string"
+                  },
+                  "servico": {
+                    "type": "string"
+                  },
+                  "inicio": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "observacao": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Marcado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "servico",
+                    "inicio",
+                    "situacao"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "servico": {
+                      "type": "string"
+                    },
+                    "inicio": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Erro no formato RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/agendamentos/{id}": {
+      "delete": {
+        "summary": "Cancela",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "servico",
+                    "inicio",
+                    "situacao"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "servico": {
+                      "type": "string"
+                    },
+                    "inicio": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Erro no formato RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

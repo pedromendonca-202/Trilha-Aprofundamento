@@ -1,0 +1,1 @@
+-- É ESTE QUE VOCÊ MUDA (junto com o servidor.mjs). Roda depois da carga dos dados, toda vez que o banco sobe.

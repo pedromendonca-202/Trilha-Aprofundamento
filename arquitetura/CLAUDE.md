@@ -31,4 +31,5 @@ Se o estado não apareceu, rode `node .claude/scripts/trilha.js status` e siga a
 - `.claude/scripts/trilha.js` o CLI do progresso.
 - `trilha/` estado do aluno, fila de eventos, mapa das aulas, configuração, memória do tutor (`aluno.md`).
 - `quiz/` o banco de cada quiz de módulo, codificado. Só o comando `quiz` o lê: pergunta sem gabarito, correção depois da resposta.
+- `oficina-kit/` os laboratórios prontos, que o aluno roda da oficina. Só Node e Git, sem Docker.
 - `REFERENCIAS.md` bibliografia da trilha, gerada a partir dos `referencias.md` das aulas. Não edite à mão.

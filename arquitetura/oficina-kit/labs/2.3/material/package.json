@@ -1,0 +1,9 @@
+{
+  "name": "agende-fronteiras",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ver": "node ver.mjs",
+    "arch": "depcruise src --config regras.cjs"
+  }
+}

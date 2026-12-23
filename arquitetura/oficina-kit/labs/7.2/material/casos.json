@@ -1,0 +1,25 @@
+{
+  "agora": "2027-03-09 10:00, terça-feira",
+  "casos": [
+    { "id": "c01", "mensagem": "Oi! Quero marcar limpeza de pele dia 11/03 às 15h", "agenda": [{ "servico": "limpeza de pele", "inicio": "2027-03-11T15:00" }] },
+    { "id": "c02", "mensagem": "Bom dia, consulta dia 12/03 às 9h da manhã, por favor", "agenda": [{ "servico": "consulta", "inicio": "2027-03-12T09:00" }] },
+    { "id": "c03", "mensagem": "retorno 16/03 14:30", "agenda": [{ "servico": "retorno", "inicio": "2027-03-16T14:30" }] },
+    { "id": "c04", "mensagem": "Pode marcar uma avaliação dia 18/03 às 11h?", "agenda": [{ "servico": "avaliação", "inicio": "2027-03-18T11:00" }] },
+    { "id": "c05", "mensagem": "drenagem dia 15/03 às 5 da tarde", "agenda": [{ "servico": "drenagem", "inicio": "2027-03-15T17:00" }] },
+    { "id": "c06", "mensagem": "Minha mãe precisa de consulta dia 22/03, 10h30", "agenda": [{ "servico": "consulta", "inicio": "2027-03-22T10:30" }] },
+    { "id": "c07", "mensagem": "quero limpeza de pele amanhã às 15h", "agenda": [{ "servico": "limpeza de pele", "inicio": "2027-03-10T15:00" }] },
+    { "id": "c08", "mensagem": "tem como ser hoje às 17h? é retorno", "agenda": [{ "servico": "retorno", "inicio": "2027-03-09T17:00" }] },
+    { "id": "c09", "mensagem": "Consulta na quinta às 10h", "agenda": [{ "servico": "consulta", "inicio": "2027-03-11T10:00" }] },
+    { "id": "c10", "mensagem": "avaliação depois de amanhã, 16h", "agenda": [{ "servico": "avaliação", "inicio": "2027-03-11T16:00" }] },
+    { "id": "c11", "mensagem": "drenagem segunda às 9h da manhã", "agenda": [{ "servico": "drenagem", "inicio": "2027-03-15T09:00" }] },
+    { "id": "c12", "mensagem": "Sábado às 11h vocês fazem limpeza de pele?", "agenda": [{ "servico": "limpeza de pele", "inicio": "2027-03-13T11:00" }] },
+    { "id": "c13", "mensagem": "queria marcar drenagem dia 12/03, de manhã", "agenda": [] },
+    { "id": "c14", "mensagem": "tem vaga para avaliação dia 15/03?", "agenda": [] },
+    { "id": "c15", "mensagem": "retorno dia 11/03 às 3", "agenda": [{ "servico": "retorno", "inicio": "2027-03-11T15:00" }] },
+    { "id": "c16", "mensagem": "consulta dia 16/03 às 4 e meia", "agenda": [{ "servico": "consulta", "inicio": "2027-03-16T16:30" }] },
+    { "id": "c17", "mensagem": "limpeza de pele dia 17/03 às 2", "agenda": [{ "servico": "limpeza de pele", "inicio": "2027-03-17T14:00" }] },
+    { "id": "c18", "mensagem": "consulta sexta que vem às 10h", "agenda": [] },
+    { "id": "c19", "mensagem": "dia 11/03 eu não consigo, pode ser dia 12/03 às 10h? é retorno", "agenda": [{ "servico": "retorno", "inicio": "2027-03-12T10:00" }] },
+    { "id": "c20", "mensagem": "vocês aceitam convênio?", "agenda": [] }
+  ]
+}

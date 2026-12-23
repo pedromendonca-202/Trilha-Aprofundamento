@@ -1,0 +1,12 @@
+{
+  "c01": {"texto":"{\"acao\":\"marcar\",\"servico\":\"limpeza\",\"inicio\":\"2027-01-12T14:00\"}","uso":{"input_tokens":420,"output_tokens":32}},
+  "c02": {"texto":"{\"acao\":\"marcar\",\"servico\":\"botox\",\"inicio\":\"2027-01-20T09:30\"}","uso":{"input_tokens":457,"output_tokens":39}},
+  "c03": {"texto":"{\"acao\":\"cancelar\",\"servico\":\"consulta\",\"inicio\":null}","uso":{"input_tokens":432,"output_tokens":37}},
+  "c04": {"texto":"{\"acao\":\"outro\",\"servico\":\"clareamento\",\"inicio\":null}","uso":{"input_tokens":468,"output_tokens":35}},
+  "c05": {"texto":"{\"acao\":\"marcar\",\"servico\":\"avaliação\",\"inicio\":null}","uso":{"input_tokens":445,"output_tokens":33}},
+  "c06": {"texto":"{\"acao\":\"marcar\",\"servico\":\"corte\",\"inicio\":null}","uso":{"input_tokens":426,"output_tokens":40}},
+  "c07": {"texto":"{\"acao\":\"outro\",\"servico\":null,\"inicio\":null}","uso":{"input_tokens":457,"output_tokens":38}},
+  "c08": {"texto":"{\"acao\":\"marcar\",\"servico\":\"retorno\",\"inicio\":\"2027-01-14T08:00\"}","uso":{"input_tokens":436,"output_tokens":36}},
+  "c09": {"texto":"{\"acao\":\"cancelar\",\"servico\":\"limpeza\",\"inicio\":null}","uso":{"input_tokens":476,"output_tokens":34}},
+  "c10": {"texto":"{\"acao\":\"outro\",\"servico\":null,\"inicio\":null}","uso":{"input_tokens":450,"output_tokens":32}}
+}

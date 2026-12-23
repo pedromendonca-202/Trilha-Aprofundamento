@@ -6,7 +6,7 @@ Quatro trilhas para quem já constrói sistemas com IA e quer sair do "vibe codi
 |---|---|---|
 | Segurança | `seguranca/` | Segurança de aplicações e de sistemas de IA, do modelo de ameaça ao ataque em laboratório. |
 | Infraestrutura | `infraestrutura/` | As peças em que um sistema roda e como operá-las, da máquina Linux à nuvem e ao cluster, com infra de IA. |
-| Arquitetura | `arquitetura/` | Como combinar as peças e decidir entre elas, inclusive em sistemas de IA. Recomenda (não exige) os fundamentos das outras duas antes. |
+| Arquitetura | `arquitetura/` | Como combinar as peças e decidir entre elas, inclusive em sistemas de IA. Rende mais depois de Segurança, sem exigir. |
 | Codebase | `codebase/` | Como organizar um projeto para várias pessoas trabalharem nele: pastas, nomes, padrões, documentação, repositórios e contas. Curta e prática. |
 
 As trilhas são independentes entre si; dentro de cada uma, a ordem das aulas é fixa.
@@ -15,7 +15,7 @@ As trilhas são independentes entre si; dentro de cada uma, a ordem das aulas é
 
 1. **Claude.** Instale o aplicativo [Claude Desktop](https://claude.com/download) e use o Claude Code dentro dele, ou o [Claude Code](https://code.claude.com/docs/en/setup) no terminal. As trilhas assumem o aplicativo; pelo terminal também funciona, e aí o comando é `claude` dentro da pasta da trilha.
 2. **Node.js.** Instale o [Node.js](https://nodejs.org/en/download) na versão LTS (22 ou mais nova). Os registros da sala (o começo de cada chat, o progresso, a proteção dos arquivos) são scripts em Node; sem ele, a aula não acontece.
-3. **Docker.** Instale o [Docker](https://docs.docker.com/get-started/get-docker/): Docker Desktop no Windows (com WSL2) e no macOS, Docker Engine no Linux, com o Compose v2 (`docker compose`). Os laboratórios rodam nele, na sua máquina. A trilha Codebase não precisa de Docker.
+3. **Docker.** Instale o [Docker](https://docs.docker.com/get-started/get-docker/): Docker Desktop no Windows (com WSL2) e no macOS, Docker Engine no Linux, com o Compose v2 (`docker compose`). Os laboratórios de Segurança rodam nele, na sua máquina. As trilhas de Arquitetura e Codebase não precisam de Docker.
 4. **Git e o repositório.** Instale o [Git](https://git-scm.com/downloads) e clone este repositório (o botão **Code** da página dele no GitHub dá o endereço):
 
    ```

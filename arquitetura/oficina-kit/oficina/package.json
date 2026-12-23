@@ -1,0 +1,25 @@
+{
+  "name": "oficina-arquitetura",
+  "private": true,
+  "type": "module",
+  "description": "A oficina da trilha de Arquitetura. Escrito pelo kit (kit.mjs instalar): mude os seus arquivos em labs/ e caderno/, e não aqui.",
+  "engines": { "node": ">=22.18" },
+  "dependencies": {
+    "@dbos-inc/dbos-sdk": "5.9.0",
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/context-async-hooks": "3.2.0",
+    "@opentelemetry/sdk-trace-node": "2.12.0",
+    "cockatiel": "4.0.0",
+    "dependency-cruiser": "18.9.1",
+    "pg": "8.23.1",
+    "pg-boss": "12.43.0",
+    "typescript": "5.9.3"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/darwin-arm64": "18.4.0-beta.17",
+    "@embedded-postgres/darwin-x64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-arm64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-x64": "18.4.0-beta.17",
+    "@embedded-postgres/windows-x64": "18.4.0-beta.17"
+  }
+}

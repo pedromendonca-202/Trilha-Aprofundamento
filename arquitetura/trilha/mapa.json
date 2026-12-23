@@ -51,6 +51,7 @@
       "titulo": "Como funciona a trilha",
       "skill": "aula-0-1",
       "fluencia": false,
+      "lab": true,
       "milestones": [
         {
           "id": "formato",
@@ -61,8 +62,8 @@
           "titulo": "Oficina e caderno criados"
         },
         {
-          "id": "docker-ok",
-          "titulo": "Docker e Node conferidos"
+          "id": "ambiente-ok",
+          "titulo": "Node, Git e Postgres conferidos"
         },
         {
           "id": "sistema-ancora",
@@ -70,39 +71,38 @@
         },
         {
           "id": "regras-lab",
-          "titulo": "As regras dos laboratórios"
+          "titulo": "As regras da prática"
         }
       ],
-      "lab": true,
       "glossario": [
         {
           "termo": "Sala",
-          "definicao": "A pasta da trilha, onde o tutor dá a aula."
+          "definicao": "A pasta da trilha, onde o professor dá a aula e nada é construído."
         },
         {
           "termo": "Oficina",
-          "definicao": "A pasta irmã da sala, onde rodam os laboratórios."
+          "definicao": "A pasta irmã da sala, aberta em outra janela, onde rodam os laboratórios e fica o caderno."
         },
         {
           "termo": "Caderno de arquitetura",
-          "definicao": "A pasta da oficina onde crescem os requisitos, as decisões registradas e os diagramas do sistema-âncora."
+          "definicao": "A pasta da oficina onde crescem, aula a aula, os requisitos, as decisões e os diagramas do sistema do aluno."
         },
         {
           "termo": "Sistema-âncora",
-          "definicao": "O sistema sobre o qual o aluno aplica cada aula: um dele, de cliente anonimizado, ou o fictício da trilha."
+          "definicao": "O sistema sobre o qual o aluno aplica cada aula: um dele, um de cliente sem nome nem segredo, ou o Agendê, o fictício da trilha."
         },
         {
-          "termo": "Docker Compose",
-          "definicao": "Arquivo que sobe vários contêineres juntos, como um laboratório inteiro, com um comando."
+          "termo": "Fluência",
+          "definicao": "Uma tarefa em texto, no caderno, com as partes que precisam aparecer ditas antes; não trava a trilha."
         }
       ],
       "padrao": [
         {
-          "id": "alvo-local",
-          "texto": "Todo laboratório de carga, falha ou ataque roda contra alvo local ou meu, nunca de terceiros."
+          "id": "0-1-1",
+          "texto": "Todo teste de carga, de falha ou de isolamento roda contra o que está na minha máquina, nunca contra serviço de terceiro."
         },
         {
-          "id": "teto-de-gasto",
+          "id": "0-1-2",
           "texto": "Toda chave de API de LLM usada em teste tem teto de gasto configurado no provedor."
         }
       ]
@@ -113,8 +113,69 @@
       "tipo": "aula",
       "titulo": "Nivelamento: o caminho de uma requisição",
       "skill": "aula-1-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "caminho-da-requisicao",
+          "titulo": "O caminho de uma requisição"
+        },
+        {
+          "id": "onde-mora-o-estado",
+          "titulo": "Onde mora o estado"
+        },
+        {
+          "id": "numeros-de-latencia",
+          "titulo": "Números de latência"
+        },
+        {
+          "id": "falha-parcial",
+          "titulo": "Falha parcial"
+        },
+        {
+          "id": "fronteira-de-confianca",
+          "titulo": "Fronteira de confiança"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Latência",
+          "definicao": "Quanto tempo uma operação leva, do pedido à resposta."
+        },
+        {
+          "termo": "Percentil (p50, p95, p99)",
+          "definicao": "O valor que cobre aquela porcentagem das medidas: com p95 de 2 s, 95 de cada 100 pedidos levaram até 2 s."
+        },
+        {
+          "termo": "Stateless",
+          "definicao": "Programa que não guarda nada entre um pedido e outro; qualquer cópia dele atende qualquer pedido."
+        },
+        {
+          "termo": "Falha parcial",
+          "definicao": "Uma parte do sistema falha e as outras seguem, sem que ninguém tenha a visão completa do que aconteceu."
+        },
+        {
+          "termo": "Sistema de registro",
+          "definicao": "O lugar que tem razão quando duas cópias do mesmo dado discordam."
+        },
+        {
+          "termo": "Fronteira de confiança",
+          "definicao": "O ponto do caminho em que o dado chega de alguém que você não controla, e a partir do qual precisa ser conferido."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-1-1",
+          "texto": "A função roda na mesma região do banco, e a região do banco foi escolhida pelos usuários, no primeiro dia."
+        },
+        {
+          "id": "1-1-2",
+          "texto": "Trato toda chamada a outro programa como podendo falhar pela metade: sem resposta não quer dizer que não executou."
+        },
+        {
+          "id": "1-1-3",
+          "texto": "Toda tabela que o navegador alcança tem RLS ligada e uma política testada com dois usuários."
+        }
+      ]
     },
     {
       "id": "1.2",
@@ -122,8 +183,69 @@
       "tipo": "aula",
       "titulo": "O que é arquitetura (e por que tudo é trade-off)",
       "skill": "aula-1-2",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "definicao",
+          "titulo": "Decisões caras de mudar"
+        },
+        {
+          "id": "leis",
+          "titulo": "Tudo é trade-off"
+        },
+        {
+          "id": "reversivel-irreversivel",
+          "titulo": "Reversível x irreversível"
+        },
+        {
+          "id": "analise-de-tradeoff",
+          "titulo": "Análise de trade-off"
+        },
+        {
+          "id": "arquitetura-com-agentes",
+          "titulo": "Arquitetura com agentes de código"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Arquitetura",
+          "definicao": "O conjunto das escolhas que custa caro mudar depois; as outras são detalhe de código."
+        },
+        {
+          "termo": "Característica arquitetural",
+          "definicao": "Uma qualidade que o sistema precisa ter além de fazer o que faz: rápido, disponível, barato, seguro."
+        },
+        {
+          "termo": "Trade-off",
+          "definicao": "O ganho numa característica pago com a perda em outra."
+        },
+        {
+          "termo": "Porta de mão única",
+          "definicao": "Decisão que, depois de tomada, é muito cara ou impossível de desfazer."
+        },
+        {
+          "termo": "Último momento responsável",
+          "definicao": "Até quando dá para adiar uma decisão sem que a demora elimine uma boa opção."
+        },
+        {
+          "termo": "Arquitetura por implicação",
+          "definicao": "A arquitetura que ninguém decidiu: é a soma do que cada pedido, ou cada agente, foi supondo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-2-1",
+          "texto": "Toda decisão cara de desfazer é escrita com as alternativas, o que se perde e o sinal que me faria rever."
+        },
+        {
+          "id": "1-2-2",
+          "texto": "Antes de um pedido que mexe em dado, dinheiro ou terceiro, peço ao agente a lista das decisões embutidas, e escolho eu."
+        },
+        {
+          "id": "1-2-3",
+          "texto": "As regras de arquitetura ficam em texto que o agente lê e, quando dá, num teste que falha quando alguém as quebra."
+        }
+      ]
     },
     {
       "id": "1.3",
@@ -131,8 +253,69 @@
       "tipo": "aula",
       "titulo": "Requisitos e atributos de qualidade mensuráveis",
       "skill": "aula-1-3",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "identificar-e-priorizar",
+          "titulo": "Identificar e priorizar poucas características"
+        },
+        {
+          "id": "cenario-mensuravel",
+          "titulo": "Cenário de qualidade mensurável"
+        },
+        {
+          "id": "slo-e-orcamento-de-erro",
+          "titulo": "SLO e orçamento de erro"
+        },
+        {
+          "id": "custo-como-requisito",
+          "titulo": "Custo como requisito"
+        },
+        {
+          "id": "estimativa",
+          "titulo": "Estimativa de ordem de grandeza"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Cenário de qualidade",
+          "definicao": "Uma história curta que torna uma característica testável: quem provoca, o que acontece, em que situação, como o sistema responde e com que medida."
+        },
+        {
+          "termo": "SLO",
+          "definicao": "O número que o time quer manter para um indicador, como 99,5% das mensagens respondidas em até 30 segundos no mês."
+        },
+        {
+          "termo": "Orçamento de erro",
+          "definicao": "A falha que o SLO permite num período; enquanto sobra, dá para arriscar mudanças."
+        },
+        {
+          "termo": "RPO",
+          "definicao": "Quanto dado se aceita perder num desastre, medido em tempo: até 24 horas, até 2 minutos."
+        },
+        {
+          "termo": "RTO",
+          "definicao": "Em quanto tempo, depois do desastre, o serviço precisa estar de volta."
+        },
+        {
+          "termo": "Ordem de grandeza",
+          "definicao": "O tamanho aproximado de um número: dezenas, milhares ou milhões. É o que uma estimativa precisa acertar."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-3-1",
+          "texto": "Todo sistema tem um SLO escrito de sucesso e um de tempo (p95) para a jornada mais importante."
+        },
+        {
+          "id": "1-3-2",
+          "texto": "O custo mensal estimado por cliente, com as suposições, está no documento antes do primeiro deploy."
+        },
+        {
+          "id": "1-3-3",
+          "texto": "RPO e RTO estão escritos, e eu sei se o backup de hoje os cumpre e como voltaria um cliente só."
+        }
+      ]
     },
     {
       "id": "1.4",
@@ -140,8 +323,69 @@
       "tipo": "aula",
       "titulo": "Registrar e desenhar: ADR e C4",
       "skill": "aula-1-4",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "anatomia-do-adr",
+          "titulo": "Anatomia do ADR (MADR)"
+        },
+        {
+          "id": "quando-escrever",
+          "titulo": "Quando escrever"
+        },
+        {
+          "id": "niveis-c4",
+          "titulo": "Os quatro níveis do C4"
+        },
+        {
+          "id": "contexto-e-conteiner",
+          "titulo": "Contexto e contêiner bem feitos"
+        },
+        {
+          "id": "diagrama-como-codigo",
+          "titulo": "Diagrama como código"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "ADR",
+          "definicao": "O registro curto de uma decisão de arquitetura: o contexto, as opções, a escolhida, o que piorou e quando rever."
+        },
+        {
+          "termo": "MADR",
+          "definicao": "Um modelo aberto de ADR em Markdown que pede as opções consideradas e como conferir que a decisão é cumprida."
+        },
+        {
+          "termo": "C4",
+          "definicao": "Um jeito de desenhar sistemas em quatro níveis de zoom: contexto, contêiner, componente e código."
+        },
+        {
+          "termo": "Contêiner (no C4)",
+          "definicao": "Algo que roda ou guarda dados por conta própria, como um site, um worker ou um banco. Não tem relação com Docker."
+        },
+        {
+          "termo": "Diagrama como código",
+          "definicao": "O desenho escrito como texto, guardado no repositório e alterado no mesmo PR que muda o sistema."
+        },
+        {
+          "termo": "Risk-storming",
+          "definicao": "Exercício em que cada pessoa marca em silêncio, no diagrama, o que pode dar errado, e só depois todos comparam."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "1-4-1",
+          "texto": "O repositório tem `docs/adr/` em MADR, com um ADR por decisão cara, a opção que perdeu bem defendida e uma forma de conferir."
+        },
+        {
+          "id": "1-4-2",
+          "texto": "O C4 de contexto e o de contêineres existem como código e são atualizados no mesmo PR que muda o sistema."
+        },
+        {
+          "id": "1-4-3",
+          "texto": "O que é estranho de propósito tem um comentário no código que aponta para o ADR."
+        }
+      ]
     },
     {
       "id": "Q1",
@@ -150,7 +394,9 @@
       "titulo": "Quiz do módulo 1",
       "skill": "quiz-m1",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "2.1",
@@ -158,8 +404,69 @@
       "tipo": "aula",
       "titulo": "Complexidade, acoplamento e coesão",
       "skill": "aula-2-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "complexidade",
+          "titulo": "Sintomas de complexidade"
+        },
+        {
+          "id": "modulo-profundo",
+          "titulo": "Módulo profundo"
+        },
+        {
+          "id": "tipos-de-acoplamento",
+          "titulo": "Tipos de acoplamento"
+        },
+        {
+          "id": "acoplamento-balanceado",
+          "titulo": "Força, distância, volatilidade"
+        },
+        {
+          "id": "quantum",
+          "titulo": "Quantum arquitetural"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Módulo profundo",
+          "definicao": "Módulo que faz muito trabalho atrás de uma interface pequena. Quem usa aprende pouco e economiza muito."
+        },
+        {
+          "termo": "Coesão",
+          "definicao": "O quanto as partes de dentro de um módulo pertencem juntas, porque mudam pelos mesmos motivos."
+        },
+        {
+          "termo": "Acoplamento temporal",
+          "definicao": "Dependência em que uma parte só funciona se a outra responder agora. Existe mesmo quando o contrato entre as duas é limpo."
+        },
+        {
+          "termo": "Conascência",
+          "definicao": "Relação entre duas partes em que mudar uma obriga a mudar a outra para o sistema continuar certo. Pode ser de nome, de posição, de significado, de tempo e outras."
+        },
+        {
+          "termo": "Quantum arquitetural",
+          "definicao": "O menor pedaço do sistema que se publica e funciona sozinho, com tudo de que precisa, inclusive o banco."
+        },
+        {
+          "termo": "Monólito distribuído",
+          "definicao": "Serviços publicados separadamente que só mudam e só funcionam juntos. Paga o custo da rede e não ganha a independência."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-1-1",
+          "texto": "Cada módulo meu expõe uma interface pública pequena, e o resto é interno."
+        },
+        {
+          "id": "2-1-2",
+          "texto": "Nenhum módulo meu lê ou escreve direto a tabela de outro módulo."
+        },
+        {
+          "id": "2-1-3",
+          "texto": "Antes de mudar uma regra, eu listo tudo o que assume essa regra, inclusive em texto, em prompt e fora do repositório."
+        }
+      ]
     },
     {
       "id": "2.2",
@@ -167,8 +474,69 @@
       "tipo": "aula",
       "titulo": "DDD essencial: domínio, contextos e fronteiras",
       "skill": "aula-2-2",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "linguagem-ubiqua",
+          "titulo": "Linguagem ubíqua"
+        },
+        {
+          "id": "subdominios",
+          "titulo": "Núcleo, suporte, genérico e lock-in"
+        },
+        {
+          "id": "bounded-context",
+          "titulo": "Bounded context"
+        },
+        {
+          "id": "context-map-e-acl",
+          "titulo": "Mapa de contextos e ACL"
+        },
+        {
+          "id": "agregado",
+          "titulo": "Agregado como fronteira de consistência"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Linguagem ubíqua",
+          "definicao": "O vocabulário do negócio usado igual na conversa, na tela, no código e no pedido ao agente."
+        },
+        {
+          "termo": "Subdomínio núcleo",
+          "definicao": "A parte do negócio que faz o cliente escolher você. É a que se constrói com mais cuidado; o genérico se compra."
+        },
+        {
+          "termo": "Bounded context",
+          "definicao": "Fronteira dentro da qual uma palavra tem um significado só e um modelo vale. Não é sinônimo de serviço."
+        },
+        {
+          "termo": "Anti-corruption layer (ACL)",
+          "definicao": "Camada que traduz o modelo de outro sistema para o seu: nomes, estados, unidades e erros."
+        },
+        {
+          "termo": "Agregado",
+          "definicao": "Grupo de dados amarrado por uma regra que não pode ser quebrada, alterado numa transação só e por uma porta só."
+        },
+        {
+          "termo": "Lock-in",
+          "definicao": "O que custaria sair de um serviço alugado. É um preço a conhecer, e não um defeito a evitar sempre."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-2-1",
+          "texto": "Toda integração minha com terceiro (pagamento, LLM, WhatsApp) passa por uma camada que traduz para o modelo do meu sistema."
+        },
+        {
+          "id": "2-2-2",
+          "texto": "Eu compro o que é genérico, salvo ADR em contrário, e todo serviço alugado tem a porta de saída escrita."
+        },
+        {
+          "id": "2-2-3",
+          "texto": "O código usa as palavras do negócio, e cada coisa tem um nome só."
+        }
+      ]
     },
     {
       "id": "2.3",
@@ -177,7 +545,69 @@
       "titulo": "O estilo padrão: monólito modular na plataforma serverless",
       "skill": "aula-2-3",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "monolito-modular",
+          "titulo": "Monólito modular"
+        },
+        {
+          "id": "fronteira-executavel",
+          "titulo": "Fronteira verificada no CI"
+        },
+        {
+          "id": "limites-da-plataforma",
+          "titulo": "A plataforma molda o estilo"
+        },
+        {
+          "id": "web-queue-worker",
+          "titulo": "Web-Queue-Worker"
+        },
+        {
+          "id": "renderizacao-e-borda",
+          "titulo": "Renderização e borda"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Monólito modular",
+          "definicao": "Um programa só, publicado de uma vez, dividido por assunto do negócio em módulos com porta e interior próprios."
+        },
+        {
+          "termo": "Fitness function",
+          "definicao": "Verificação automática de uma regra de arquitetura, que roda a cada mudança e fica vermelha quando a regra é quebrada."
+        },
+        {
+          "termo": "Web-Queue-Worker",
+          "definicao": "Desenho em que a web aceita o pedido e o anota numa fila, e outro programa faz o trabalho demorado."
+        },
+        {
+          "termo": "Asynchronous Request-Reply",
+          "definicao": "Responder na hora com o status Accepted e um endereço onde se acompanha o resultado, que fica pronto depois."
+        },
+        {
+          "termo": "Pooler em modo transação",
+          "definicao": "Programa entre a função e o Postgres que empresta uma conexão só enquanto a transação dura."
+        },
+        {
+          "termo": "Partial Prerendering",
+          "definicao": "Página que chega com a parte igual para todos já pronta, e recebe em seguida, por transmissão, a parte que depende de quem pediu."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-3-1",
+          "texto": "Fronteira entre meus módulos é regra na CI, e não combinação."
+        },
+        {
+          "id": "2-3-2",
+          "texto": "Trabalho que pode passar do limite da função vai para fila e worker, com o status Accepted e um endereço para acompanhar."
+        },
+        {
+          "id": "2-3-3",
+          "texto": "Função roda na região do banco, e o que é de um cliente nunca fica em cache compartilhado sem ele na chave."
+        }
+      ]
     },
     {
       "id": "2.4",
@@ -185,8 +615,132 @@
       "tipo": "aula",
       "titulo": "Distribuir quando se paga: microsserviços e eventos",
       "skill": "aula-2-4",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "lab": true,
+      "milestones": [
+        {
+          "id": "imposto-dos-microsservicos",
+          "titulo": "O imposto dos microsserviços"
+        },
+        {
+          "id": "decomposicao-incremental",
+          "titulo": "Strangler fig e decomposição"
+        },
+        {
+          "id": "significados-de-evento",
+          "titulo": "Os sentidos de evento"
+        },
+        {
+          "id": "coreografia-x-orquestracao",
+          "titulo": "Coreografia x orquestração"
+        },
+        {
+          "id": "tabela-de-estilos",
+          "titulo": "Escolher o estilo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Microsserviço",
+          "definicao": "Serviço pequeno, dono dos próprios dados, que um time publica sozinho sem combinar com os outros."
+        },
+        {
+          "termo": "Strangler fig",
+          "definicao": "Trocar um sistema aos poucos, com ele no ar: uma fachada decide, rota por rota, se atende o antigo ou o novo."
+        },
+        {
+          "termo": "Event-carried state transfer",
+          "definicao": "Evento que já leva os dados, para quem ouve não precisar perguntar de volta. O preço é ter cópias um pouco atrasadas."
+        },
+        {
+          "termo": "Coreografia",
+          "definicao": "Fluxo sem coordenador: cada parte ouve um evento, faz o seu e publica outro."
+        },
+        {
+          "termo": "Orquestração",
+          "definicao": "Fluxo com um coordenador, que conhece a ordem e manda em cada passo."
+        },
+        {
+          "termo": "CloudEvents",
+          "definicao": "Padrão aberto de envelope para eventos, com campos obrigatórios como id, source, specversion e type."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-4-1",
+          "texto": "Eu só separo um serviço com um ADR que cite a força que pede isso: time, escala, isolamento de falha ou exigência própria."
+        },
+        {
+          "id": "2-4-2",
+          "texto": "Fluxo que atravessa partes tem dono: um orquestrador, ou uma tabela com cada evento, quem publica e quem ouve."
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "modulo": 2,
+      "tipo": "aula",
+      "titulo": "Ambientes: preview, staging e produção",
+      "skill": "aula-2-5",
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "o-que-isola",
+          "titulo": "O que um ambiente isola"
+        },
+        {
+          "id": "preview-e-o-banco",
+          "titulo": "O preview e o banco"
+        },
+        {
+          "id": "dado-de-teste",
+          "titulo": "Dado de teste, e não cópia"
+        },
+        {
+          "id": "staging-ou-nao",
+          "titulo": "Ter ou não ter staging"
+        },
+        {
+          "id": "promover-e-voltar",
+          "titulo": "Promover e voltar atrás"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Ambiente",
+          "definicao": "Uma cópia do código mais a lista do que ela pode tocar: banco, chaves, provedores e pessoas."
+        },
+        {
+          "termo": "Preview",
+          "definicao": "Cópia do app publicada para cada branch, com endereço próprio. Usa o banco e as chaves que estiverem nas variáveis dela."
+        },
+        {
+          "termo": "Staging",
+          "definicao": "Ambiente fixo e opcional, parecido com a produção, para o último ensaio ou para alguém de fora aprovar."
+        },
+        {
+          "termo": "Semente (seed)",
+          "definicao": "Arquivo com dados inventados, guardado no repositório, que enche um banco de teste sempre do mesmo jeito."
+        },
+        {
+          "termo": "Rollback",
+          "definicao": "Voltar o domínio para uma versão anterior do código. Não desfaz migration, mensagem enviada nem dado gravado."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "2-5-1",
+          "texto": "Banco, chave e provedor de produção só existem em produção, e uma trava impede qualquer outro ambiente de subir apontando para eles."
+        },
+        {
+          "id": "2-5-2",
+          "texto": "Meu dado de teste é inventado e mora no repositório; dado real de cliente não vai para ambiente de teste."
+        },
+        {
+          "id": "2-5-3",
+          "texto": "Migration vai antes do código: no banco de teste, depois no real, e só acrescenta."
+        }
+      ]
     },
     {
       "id": "Q2",
@@ -195,7 +749,9 @@
       "titulo": "Quiz do módulo 2",
       "skill": "quiz-m2",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "3.1",
@@ -203,8 +759,61 @@
       "tipo": "aula",
       "titulo": "Síncrono, assíncrono e estilos de API",
       "skill": "aula-3-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "acoplamento-temporal",
+          "titulo": "Acoplamento temporal"
+        },
+        {
+          "id": "rest-de-verdade",
+          "titulo": "REST de verdade"
+        },
+        {
+          "id": "rpc-graphql-pelo-consumidor",
+          "titulo": "GraphQL, gRPC e RPC tipado, pelo consumidor"
+        },
+        {
+          "id": "tempo-real",
+          "titulo": "Tempo real e streaming"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Acoplamento temporal",
+          "definicao": "Quando duas partes precisam estar no ar no mesmo instante para a conversa funcionar."
+        },
+        {
+          "termo": "ETag",
+          "definicao": "Carimbo da versão de um recurso que o servidor devolve, para o cliente dizer depois qual versão ele leu."
+        },
+        {
+          "termo": "BFF",
+          "definicao": "Servidor feito para uma tela específica, que junta e recorta os dados do jeito que ela precisa."
+        },
+        {
+          "termo": "gRPC",
+          "definicao": "Chamada de função entre serviços, com contrato obrigatório e formato binário compacto."
+        },
+        {
+          "termo": "N+1",
+          "definicao": "Defeito em que uma busca pela lista dispara mais uma busca para cada item dela."
+        },
+        {
+          "termo": "SSE",
+          "definicao": "Resposta HTTP que fica aberta e vai mandando eventos do servidor para a tela, num sentido só."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-1-1",
+          "texto": "Operação que pode passar de alguns segundos responde Accepted com um endereço de status, e nunca segura a conexão."
+        },
+        {
+          "id": "3-1-2",
+          "texto": "Server Action e RPC tipado têm a mesma autenticação, autorização e validação de uma API pública."
+        }
+      ]
     },
     {
       "id": "3.2",
@@ -212,8 +821,69 @@
       "tipo": "aula",
       "titulo": "Contratos e versionamento",
       "skill": "aula-3-2",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "contrato-primeiro",
+          "titulo": "Contrato primeiro, de API e de evento"
+        },
+        {
+          "id": "compatibilidade",
+          "titulo": "Mudança compatível x quebradora"
+        },
+        {
+          "id": "versionamento",
+          "titulo": "Versionar e deprecar"
+        },
+        {
+          "id": "compatibilidade-no-ci",
+          "titulo": "Compatibilidade verificada no CI"
+        },
+        {
+          "id": "esquema-e-contrato",
+          "titulo": "O esquema do banco também é contrato"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "OpenAPI",
+          "definicao": "Formato de arquivo que descreve uma API HTTP para gente e para máquina: endereços, parâmetros, respostas e erros."
+        },
+        {
+          "termo": "Mudança quebradora",
+          "definicao": "Mudança que faz um cliente que funcionava parar de funcionar sem ele ter mudado nada."
+        },
+        {
+          "termo": "Leitor tolerante",
+          "definicao": "Quem consome lendo só o que usa e ignorando o que não conhece."
+        },
+        {
+          "termo": "Problem Details",
+          "definicao": "Formato padrão de erro em API HTTP, definido na RFC 9457, em que o programa decide pelo campo type."
+        },
+        {
+          "termo": "CloudEvents",
+          "definicao": "Padrão de envelope para eventos: identidade, origem, tipo e, se quiser, a versão do esquema."
+        },
+        {
+          "termo": "Teste de contrato orientado ao consumidor",
+          "definicao": "Teste em que cada consumidor declara o que usa e o provedor verifica que continua entregando."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-2-1",
+          "texto": "Mudança de contrato, de API ou de evento, passa por checagem automática de compatibilidade antes do merge."
+        },
+        {
+          "id": "3-2-2",
+          "texto": "Aposentadoria de versão tem data anunciada e medida de quem ainda usa; desligo pela medida."
+        },
+        {
+          "id": "3-2-3",
+          "texto": "Nenhuma migração quebra a versão anterior do app: primeiro todos leem os dois formatos, depois alguém grava o novo."
+        }
+      ]
     },
     {
       "id": "3.3",
@@ -222,7 +892,65 @@
       "titulo": "Webhooks nos dois sentidos",
       "skill": "aula-3-3",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "receber-com-seguranca",
+          "titulo": "Assinatura e janela de tempo: revisão da Segurança 7.4"
+        },
+        {
+          "id": "receber-com-confiabilidade",
+          "titulo": "Deduplicar, enfileirar, reconsultar"
+        },
+        {
+          "id": "enviar-webhook",
+          "titulo": "Enviar como o Standard Webhooks"
+        },
+        {
+          "id": "borda-de-saida",
+          "titulo": "SSRF e isolamento por cliente"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Webhook",
+          "definicao": "Chamada HTTP que um sistema faz no outro para avisar que algo aconteceu."
+        },
+        {
+          "termo": "webhook-id",
+          "definicao": "Identificador do aviso, igual em todas as tentativas, usado para reconhecer a repetição."
+        },
+        {
+          "termo": "Replay",
+          "definicao": "Mandar de novo uma mensagem verdadeira e antiga, para que ela valha outra vez."
+        },
+        {
+          "termo": "HMAC",
+          "definicao": "Assinatura feita com um segredo que só os dois lados conhecem; mudou o conteúdo, muda o resultado."
+        },
+        {
+          "termo": "SSRF",
+          "definicao": "Fazer o servidor de alguém abrir um endereço da rede interna dele, a mando de quem está fora."
+        },
+        {
+          "termo": "410 Gone",
+          "definicao": "Resposta HTTP que, num webhook, pede a quem envia que pare de vez."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "3-3-1",
+          "texto": "Webhook recebido: assinatura sobre o corpo cru, id anotado e tarefa enfileirada na mesma transação, e só então 2xx."
+        },
+        {
+          "id": "3-3-2",
+          "texto": "O estado de negócio vem da API do provedor, e não do corpo do webhook."
+        },
+        {
+          "id": "3-3-3",
+          "texto": "Webhook enviado passa por uma saída que bloqueia endereço interno e tem limite por destino."
+        }
+      ]
     },
     {
       "id": "Q3",
@@ -231,7 +959,9 @@
       "titulo": "Quiz do módulo 3",
       "skill": "quiz-m3",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "4.1",
@@ -239,8 +969,69 @@
       "tipo": "aula",
       "titulo": "Modelar e escolher onde guardar",
       "skill": "aula-4-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "modelos-de-dados",
+          "titulo": "Modelos de dados"
+        },
+        {
+          "id": "registro-x-derivado",
+          "titulo": "Registro x derivado"
+        },
+        {
+          "id": "indices-e-busca",
+          "titulo": "Índices, busca e seu custo"
+        },
+        {
+          "id": "identificadores",
+          "titulo": "IDs e números de negócio"
+        },
+        {
+          "id": "tempo-e-fuso",
+          "titulo": "Tempo, fuso e recorrência"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "OLTP e OLAP",
+          "definicao": "OLTP é o trabalho do dia a dia, com muitas operações pequenas; OLAP é a análise que lê milhões de linhas para devolver poucas."
+        },
+        {
+          "termo": "Dado derivado",
+          "definicao": "O que dá para refazer a partir da fonte: saldo, painel, índice, vetor, cache."
+        },
+        {
+          "termo": "Índice GIN",
+          "definicao": "O índice que guarda cada palavra e a lista de linhas em que ela aparece. No Postgres, serve a texto e a JSON."
+        },
+        {
+          "termo": "HNSW",
+          "definicao": "Índice de vetores que acha vizinhos próximos por atalhos. É rápido e aproximado."
+        },
+        {
+          "termo": "UUIDv7",
+          "definicao": "Identificador gerado em qualquer lugar, com a hora no começo, que entra em ordem no índice."
+        },
+        {
+          "termo": "Zona IANA",
+          "definicao": "O nome de um lugar com as suas regras de horário, como America/Sao_Paulo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-1-1",
+          "texto": "Todo dado derivado tem escrito de onde vem, o que o refaz e quanto pode atrasar."
+        },
+        {
+          "id": "4-1-2",
+          "texto": "Número de negócio sem buraco sai de um contador na mesma transação, e nunca de uma sequência do banco."
+        },
+        {
+          "id": "4-1-3",
+          "texto": "Compromisso futuro guarda hora local e zona IANA; o instante em UTC é calculado. Arquivo fica no storage, e o banco guarda a referência."
+        }
+      ]
     },
     {
       "id": "4.2",
@@ -249,7 +1040,69 @@
       "titulo": "Transações e isolamento",
       "skill": "aula-4-2",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "acid",
+          "titulo": "O que ACID garante"
+        },
+        {
+          "id": "anomalias",
+          "titulo": "Lost update e write skew"
+        },
+        {
+          "id": "niveis-de-isolamento",
+          "titulo": "Níveis de isolamento do Postgres"
+        },
+        {
+          "id": "quatro-correcoes",
+          "titulo": "Corrigir a corrida"
+        },
+        {
+          "id": "transacao-e-mundo-externo",
+          "titulo": "Transação não cobre API externa"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Lost update",
+          "definicao": "Uma gravação passa por cima de outra que ela não viu, e um dos dois efeitos some."
+        },
+        {
+          "termo": "Write skew",
+          "definicao": "Duas transações leem o mesmo estado, gravam linhas diferentes e, juntas, quebram uma regra."
+        },
+        {
+          "termo": "Snapshot isolation",
+          "definicao": "Cada transação enxerga uma foto parada do banco. É o Repeatable Read do Postgres."
+        },
+        {
+          "termo": "MVCC",
+          "definicao": "O banco guarda várias versões de cada linha, e quem lê não espera quem grava."
+        },
+        {
+          "termo": "SELECT ... FOR UPDATE",
+          "definicao": "Lê as linhas e as trava até o fim da transação."
+        },
+        {
+          "termo": "SQLSTATE 40001",
+          "definicao": "O erro que diz \"não deu desta vez\": repita a transação inteira, desde a leitura."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-2-1",
+          "texto": "Débito de saldo ou crédito é um UPDATE com a condição dentro, ou uma leitura com trava. Nunca ler, decidir e gravar depois."
+        },
+        {
+          "id": "4-2-2",
+          "texto": "Regra de negócio que não pode quebrar também é restrição no banco, e o app sabe responder quando ela recusa."
+        },
+        {
+          "id": "4-2-3",
+          "texto": "Quem usa Serializable repete a transação em 40001, e nenhuma chamada externa acontece com uma transação aberta."
+        }
+      ]
     },
     {
       "id": "4.3",
@@ -258,7 +1111,65 @@
       "titulo": "Replicação, atraso e consistência",
       "skill": "aula-4-3",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "replicacao",
+          "titulo": "Formas de replicação"
+        },
+        {
+          "id": "atraso-de-replica",
+          "titulo": "Atraso de réplica"
+        },
+        {
+          "id": "modelos-de-consistencia",
+          "titulo": "Modelos de consistência"
+        },
+        {
+          "id": "cap-pacelc",
+          "titulo": "CAP, PACELC e a garantia por fluxo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Réplica de leitura",
+          "definicao": "Cópia do banco que acompanha o principal e só responde leitura, um pouco atrasada."
+        },
+        {
+          "termo": "Read-your-writes",
+          "definicao": "A garantia de que quem gravou enxerga o que gravou na leitura seguinte."
+        },
+        {
+          "termo": "LSN",
+          "definicao": "A posição no diário de escrita do Postgres. Só cresce, e serve para saber se a réplica já chegou lá."
+        },
+        {
+          "termo": "Linearizabilidade",
+          "definicao": "O sistema se comporta como se houvesse uma cópia só: visto o valor novo, ninguém mais vê o velho."
+        },
+        {
+          "termo": "Split-brain",
+          "definicao": "Duas máquinas achando que são o líder, as duas aceitando gravação."
+        },
+        {
+          "termo": "PACELC",
+          "definicao": "Com a rede cortada, escolha entre disponibilidade e consistência; no resto do tempo, entre rapidez e consistência."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-3-1",
+          "texto": "Quem acabou de gravar lê do primário, ou espera a réplica alcançar a posição da gravação."
+        },
+        {
+          "id": "4-3-2",
+          "texto": "Decisão que mexe com dinheiro ou vaga nunca se toma com leitura de réplica."
+        },
+        {
+          "id": "4-3-3",
+          "texto": "Cada fluxo crítico tem escrito se recusa ou arrisca quando a cópia está incerta, e por quê."
+        }
+      ]
     },
     {
       "id": "4.4",
@@ -266,8 +1177,57 @@
       "tipo": "aula",
       "titulo": "Particionamento e os limites do Postgres único",
       "skill": "aula-4-4",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "antes-de-particionar",
+          "titulo": "Antes de particionar"
+        },
+        {
+          "id": "chave-e-hot-spot",
+          "titulo": "Chave, hot spot e rebalanceamento"
+        },
+        {
+          "id": "tenant-como-chave",
+          "titulo": "Tenant como chave"
+        },
+        {
+          "id": "sair-do-banco-unico",
+          "titulo": "Sair do banco único"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Chave de partição",
+          "definicao": "A coluna que decide em que pedaço a linha mora."
+        },
+        {
+          "termo": "Hot spot",
+          "definicao": "O pedaço que recebe trabalho demais enquanto os outros ficam parados."
+        },
+        {
+          "termo": "Shard lógico",
+          "definicao": "Um pedaço que pode mudar de máquina inteiro, porque o endereço dele fica numa tabela."
+        },
+        {
+          "termo": "Rebalanceamento",
+          "definicao": "Mover pedaços entre máquinas quando o número delas muda."
+        },
+        {
+          "termo": "Tenant baleia",
+          "definicao": "O cliente tão maior que os outros que desequilibra o pedaço em que mora."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-4-1",
+          "texto": "A futura chave de partição (o cliente) está em toda tabela desde o início, mesmo quando daria para descobri-la por outra."
+        },
+        {
+          "id": "4-4-2",
+          "texto": "O gatilho para dividir o banco está escrito com números, ao lado do valor de hoje."
+        }
+      ]
     },
     {
       "id": "4.5",
@@ -276,7 +1236,69 @@
       "titulo": "Cache: consistência, capacidade e degradação",
       "skill": "aula-4-5",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "revisao-padroes-cache",
+          "titulo": "Padrões e estouro de manada"
+        },
+        {
+          "id": "camadas",
+          "titulo": "Camadas e cache do framework"
+        },
+        {
+          "id": "consistencia-e-invalidacao",
+          "titulo": "Quanto dado velho cada fluxo tolera"
+        },
+        {
+          "id": "cache-vira-capacidade",
+          "titulo": "O cache que segura o banco"
+        },
+        {
+          "id": "cache-como-degradacao",
+          "titulo": "Servir velho com prazo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Cache-aside",
+          "definicao": "O app olha no cache; se faltar, busca no banco, guarda com prazo e devolve."
+        },
+        {
+          "termo": "TTL",
+          "definicao": "O prazo de validade de um valor guardado no cache."
+        },
+        {
+          "termo": "Estouro de manada",
+          "definicao": "Um valor muito pedido vence, e todos os pedidos vão ao banco ao mesmo tempo."
+        },
+        {
+          "termo": "Invalidação por marca",
+          "definicao": "Mandar esquecer de uma vez tudo o que foi guardado com a mesma etiqueta."
+        },
+        {
+          "termo": "Aquecimento",
+          "definicao": "Carregar o cache com o que é mais pedido, aos poucos, antes de abrir para o tráfego."
+        },
+        {
+          "termo": "Limite de concorrência",
+          "definicao": "O número máximo de consultas pesadas ao mesmo tempo; quem passa dele ouve \"agora não\"."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "4-5-1",
+          "texto": "Cada fluxo com cache tem escrito quanto dado velho tolera e como ele sai de lá. Decisão nunca se toma com dado de cache."
+        },
+        {
+          "id": "4-5-2",
+          "texto": "Sei, por conta ou por teste, se o banco aguenta sem o cache; e há um limite de concorrência no caminho até ele."
+        },
+        {
+          "id": "4-5-3",
+          "texto": "Servir dado velho é decisão escrita, com prazo máximo e a hora do dado na tela."
+        }
+      ]
     },
     {
       "id": "Q4",
@@ -285,7 +1307,9 @@
       "titulo": "Quiz do módulo 4",
       "skill": "quiz-m4",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "5.1",
@@ -294,7 +1318,69 @@
       "titulo": "Falha parcial: timeouts, retries e circuit breaker",
       "skill": "aula-5-1",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "timeout-e-orcamento",
+          "titulo": "Timeout e orçamento de tempo"
+        },
+        {
+          "id": "retry-com-jitter",
+          "titulo": "Retry com backoff e jitter"
+        },
+        {
+          "id": "amplificacao",
+          "titulo": "Amplificação de retry"
+        },
+        {
+          "id": "circuit-breaker-e-bulkhead",
+          "titulo": "Circuit breaker e bulkhead"
+        },
+        {
+          "id": "fallback-e-estabilidade",
+          "titulo": "Fallback e estabilidade estática"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Backoff exponencial",
+          "definicao": "Esperar cada vez mais entre uma tentativa e a seguinte, até um teto."
+        },
+        {
+          "termo": "Jitter",
+          "definicao": "O sorteio na espera, para que quem falhou junto não volte junto."
+        },
+        {
+          "termo": "Orçamento de retry",
+          "definicao": "Um limite para as repetições como parte do tráfego total, em vez de um número por pedido."
+        },
+        {
+          "termo": "Circuit breaker",
+          "definicao": "Disjuntor: depois de várias falhas seguidas, para de chamar por um tempo e testa se o outro lado voltou."
+        },
+        {
+          "termo": "Bulkhead",
+          "definicao": "Um máximo de chamadas ao mesmo tempo por dependência, para uma lenta não ocupar o sistema inteiro."
+        },
+        {
+          "termo": "Estabilidade estática",
+          "definicao": "Continuar funcionando durante a falha de uma dependência sem precisar fazer nada diferente."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-1-1",
+          "texto": "Toda chamada a outro sistema tem um limite de tempo escolhido por mim, a partir de quanto ele demora quando está bem."
+        },
+        {
+          "id": "5-1-2",
+          "texto": "Repito só o que é seguro repetir, com espera que cresce e é sorteada, numa camada só, contando o que o SDK já repete."
+        },
+        {
+          "id": "5-1-3",
+          "texto": "Dependência que pode cair tem um modo degradado que eu já testei desligando, e nunca entra no health check que tira servidor do ar."
+        }
+      ]
     },
     {
       "id": "5.2",
@@ -303,7 +1389,69 @@
       "titulo": "Idempotência, entrega e ordem",
       "skill": "aula-5-2",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "nao-sei-se-executou",
+          "titulo": "Dois generais e at-least-once"
+        },
+        {
+          "id": "idempotency-key",
+          "titulo": "Chave de idempotência"
+        },
+        {
+          "id": "efeito-externo",
+          "titulo": "Efeito externo seguro"
+        },
+        {
+          "id": "consumidor-idempotente",
+          "titulo": "Consumidor idempotente e DLQ"
+        },
+        {
+          "id": "ordem-por-chave",
+          "titulo": "Ordem por conversa"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Idempotência",
+          "definicao": "Propriedade de uma operação em que repetir tem o mesmo efeito que fazer uma vez."
+        },
+        {
+          "termo": "Idempotency-Key",
+          "definicao": "Código que o cliente cria para uma intenção e repete em toda tentativa, para o servidor reconhecer a repetição."
+        },
+        {
+          "termo": "At-least-once",
+          "definicao": "Entrega em que a mensagem chega uma ou mais vezes; quem recebe tem de aguentar a repetida."
+        },
+        {
+          "termo": "Inbox",
+          "definicao": "Tabela com os ids do que o consumidor já tratou, gravada na mesma transação do efeito."
+        },
+        {
+          "termo": "DLQ",
+          "definicao": "Fila para onde vão as mensagens que falharam demais, à espera de uma pessoa."
+        },
+        {
+          "termo": "Debounce",
+          "definicao": "Esperar a rajada acabar e tratar tudo de uma vez só."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-2-1",
+          "texto": "Pedido que mexe com dinheiro ou manda mensagem aceita uma chave de idempotência, criada na decisão da pessoa e repetida até o provedor."
+        },
+        {
+          "id": "5-2-2",
+          "texto": "Todo consumidor de fila ou webhook reconhece o que já fez, e toda fila tem limite de tentativas e alguém que olha a DLQ."
+        },
+        {
+          "id": "5-2-3",
+          "texto": "Mensagens da mesma conversa são tratadas em ordem, uma por vez; conversas diferentes, em paralelo."
+        }
+      ]
     },
     {
       "id": "5.3",
@@ -312,7 +1460,69 @@
       "titulo": "Consistência entre serviços: outbox, sagas e execução durável",
       "skill": "aula-5-3",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "dual-write",
+          "titulo": "O problema do dual-write"
+        },
+        {
+          "id": "outbox",
+          "titulo": "Transactional outbox"
+        },
+        {
+          "id": "saga-e-compensacao",
+          "titulo": "Saga e compensação"
+        },
+        {
+          "id": "execucao-duravel",
+          "titulo": "Execução durável"
+        },
+        {
+          "id": "escolher-mecanismo",
+          "titulo": "Escolher o mecanismo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Dual-write",
+          "definicao": "Gravar em dois sistemas, um depois do outro, sem nada que segure as duas gravações juntas."
+        },
+        {
+          "termo": "Transactional outbox",
+          "definicao": "Caixa de saída: o aviso é gravado na mesma transação do dado e entregue depois."
+        },
+        {
+          "termo": "Saga",
+          "definicao": "Sequência de passos em sistemas diferentes, em que cada um tem um passo contrário para o caso de não dar certo."
+        },
+        {
+          "termo": "Compensação",
+          "definicao": "O passo contrário: um fato novo que anula o efeito do anterior, como um estorno."
+        },
+        {
+          "termo": "Execução durável",
+          "definicao": "Rodar uma função cujo progresso fica gravado a cada passo, para outro processo continuar de onde ela parou."
+        },
+        {
+          "termo": "CDC",
+          "definicao": "Captura de mudanças: ler o diário interno do banco e publicar o que mudou."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-3-1",
+          "texto": "Mudança no banco que precisa avisar outro sistema grava o aviso na mesma transação."
+        },
+        {
+          "id": "5-3-2",
+          "texto": "Processo com passos em sistemas diferentes tem o contrário de cada passo escrito, chave em cada chamada e o que não tem volta por último."
+        },
+        {
+          "id": "5-3-3",
+          "texto": "Todo processo de vários passos tem um estado gravado e uma consulta que acha os que pararam no meio."
+        }
+      ]
     },
     {
       "id": "5.4",
@@ -321,7 +1531,65 @@
       "titulo": "Escalar e medir",
       "skill": "aula-5-4",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "gargalo-real",
+          "titulo": "O gargalo real"
+        },
+        {
+          "id": "filas-no-desenho",
+          "titulo": "Utilização e filas que nivelam picos"
+        },
+        {
+          "id": "medir-sem-se-enganar",
+          "titulo": "Taxa de chegada e omissão coordenada"
+        },
+        {
+          "id": "antipadroes-de-desempenho",
+          "titulo": "Antipadrões de desempenho"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Vazão",
+          "definicao": "Quantos pedidos o sistema termina por segundo. Latência é quanto cada um demora."
+        },
+        {
+          "termo": "Utilização",
+          "definicao": "A fração do tempo em que um recurso está ocupado. Perto de 100%, a espera explode."
+        },
+        {
+          "termo": "Joelho",
+          "definicao": "O ponto em que um pouco mais de carga passa a custar muito mais espera."
+        },
+        {
+          "termo": "Lei de Little",
+          "definicao": "Quantos estão dentro é igual a quantos chegam vezes quanto tempo cada um fica."
+        },
+        {
+          "termo": "Omissão coordenada",
+          "definicao": "O engano do testador que espera a resposta e por isso deixa de medir enquanto o sistema está travado."
+        },
+        {
+          "termo": "Pool de conexões",
+          "definicao": "Um grupo pequeno de conexões abertas com o banco, usadas em revezamento pelos pedidos."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-4-1",
+          "texto": "Antes de aumentar máquina ou cópias, digo qual recurso está no limite e onde vi isso."
+        },
+        {
+          "id": "5-4-2",
+          "texto": "Critério de desempenho tem percentil e taxa de chegada, como \"p95 abaixo de 300 ms a 50 pedidos por segundo\"."
+        },
+        {
+          "id": "5-4-3",
+          "texto": "Conexão com o banco vem de um pool criado uma vez, fora do pedido, e a conta cópias vezes conexões cabe no limite do banco."
+        }
+      ]
     },
     {
       "id": "5.5",
@@ -330,7 +1598,69 @@
       "titulo": "Projetar para observar",
       "skill": "aula-5-5",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "revisao-sinais",
+          "titulo": "Sinais e trace"
+        },
+        {
+          "id": "pergunta-das-3h",
+          "titulo": "Estado explícito e id de negócio"
+        },
+        {
+          "id": "correlacao-entre-fronteiras",
+          "titulo": "Fila, webhook e terceiro"
+        },
+        {
+          "id": "tenant-sem-explodir",
+          "titulo": "Cardinalidade e custo por tenant"
+        },
+        {
+          "id": "slo-como-gatilho",
+          "titulo": "SLO como gatilho de decisão"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Span",
+          "definicao": "Um pedaço do caminho de um pedido, com nome, começo, fim e etiquetas. Vários formam um trace."
+        },
+        {
+          "termo": "Propagação de contexto",
+          "definicao": "Levar o id do trace de um processo ao outro, pelo cabeçalho ou dentro do trabalho na fila."
+        },
+        {
+          "termo": "Id de correlação",
+          "definicao": "O identificador que liga os registros do mesmo fluxo em sistemas diferentes."
+        },
+        {
+          "termo": "Máquina de estados",
+          "definicao": "A lista de situações possíveis de um item e de quais mudanças são permitidas."
+        },
+        {
+          "termo": "Cardinalidade",
+          "definicao": "Quantas combinações de etiquetas uma métrica tem. Cada combinação é guardada e paga à parte."
+        },
+        {
+          "termo": "Orçamento de erro",
+          "definicao": "A quantidade de falha que a meta permite. Quando acaba, o time conserta antes de lançar."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-5-1",
+          "texto": "Todo fluxo crítico tem escrita a pergunta que o cliente vai fazer e a consulta que a responde."
+        },
+        {
+          "id": "5-5-2",
+          "texto": "O estado de cada item é gravado a cada mudança, com o id do terceiro ao lado; \"aceito\" e \"entregue\" são estados diferentes."
+        },
+        {
+          "id": "5-5-3",
+          "texto": "O cliente vai no trace e no log, fora da métrica, e dado pessoal não vai em nenhum dos três."
+        }
+      ]
     },
     {
       "id": "5.6",
@@ -339,7 +1669,69 @@
       "titulo": "Sobrecarga e controle de carga",
       "skill": "aula-5-6",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "algoritmos-de-rate-limit",
+          "titulo": "Algoritmos de rate limit"
+        },
+        {
+          "id": "onde-limitar",
+          "titulo": "Onde limitar"
+        },
+        {
+          "id": "backpressure",
+          "titulo": "Backpressure e load shedding"
+        },
+        {
+          "id": "fairness",
+          "titulo": "Fairness entre tenants"
+        },
+        {
+          "id": "metaestavel",
+          "titulo": "Falha metaestável"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Balde de fichas",
+          "definicao": "Limite em que cada pedido gasta uma ficha e o balde enche aos poucos: separa a rajada da média."
+        },
+        {
+          "termo": "429",
+          "definicao": "O código HTTP de \"você passou da sua cota\". O 503 é \"eu estou cheio\"."
+        },
+        {
+          "termo": "Backpressure",
+          "definicao": "Quem está cheio avisa quem manda para mandar mais devagar."
+        },
+        {
+          "termo": "Load shedding",
+          "definicao": "Recusar uma parte de propósito, cedo e barato, para atender bem o resto."
+        },
+        {
+          "termo": "Vizinho barulhento",
+          "definicao": "O cliente cuja carga deixa os outros lentos, mesmo dentro do que contratou."
+        },
+        {
+          "termo": "Falha metaestável",
+          "definicao": "Queda que continua depois que a causa sumiu, porque um laço a sustenta."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-6-1",
+          "texto": "Rota que gasta dinheiro tem limite por cliente, com a conta num lugar só e num comando único, e a recusa diz quando voltar."
+        },
+        {
+          "id": "5-6-2",
+          "texto": "Toda fila tem tamanho máximo em tempo, validade para cada trabalho e uma ordem escrita do que é recusado primeiro."
+        },
+        {
+          "id": "5-6-3",
+          "texto": "O worker limita quantos trabalhos do mesmo cliente rodam ao mesmo tempo."
+        }
+      ]
     },
     {
       "id": "5.7",
@@ -348,7 +1740,73 @@
       "titulo": "Recuperar: backup, desastre e dependências",
       "skill": "aula-5-7",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "estrategias-de-dr",
+          "titulo": "As quatro estratégias e seu custo"
+        },
+        {
+          "id": "replicacao-nao-e-backup",
+          "titulo": "Replicação não é backup"
+        },
+        {
+          "id": "o-que-o-provedor-restaura",
+          "titulo": "O que o provedor restaura"
+        },
+        {
+          "id": "restaurar-um-tenant",
+          "titulo": "Restaurar um cliente só"
+        },
+        {
+          "id": "mapa-de-dependencias",
+          "titulo": "Dependências e modo degradado"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Recuperação de desastre",
+          "definicao": "O plano para o dia em que o lugar inteiro onde o sistema roda some."
+        },
+        {
+          "termo": "PITR",
+          "definicao": "Recuperação a um ponto no tempo: uma cópia base mais o diário de mudanças, reaplicado até o instante escolhido."
+        },
+        {
+          "termo": "Luz piloto",
+          "definicao": "O segundo lugar só com o banco recebendo dados; o resto se liga no dia do desastre."
+        },
+        {
+          "termo": "Espera morna",
+          "definicao": "O segundo lugar inteiro ligado, em tamanho pequeno, pronto para crescer."
+        },
+        {
+          "termo": "Modo degradado",
+          "definicao": "O que o sistema ainda faz, e o que a tela mostra, quando uma dependência cai."
+        },
+        {
+          "termo": "Risco aceito",
+          "definicao": "Uma falha sem plano, escolhida de propósito e escrita, com quem a aceitou."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "5-7-1",
+          "texto": "RPO e RTO estão escritos ao lado dos medidos, e a restauração é ensaiada a cada trimestre."
+        },
+        {
+          "id": "5-7-2",
+          "texto": "Existe um roteiro ensaiado para devolver um cliente só, a partir de uma cópia paralela, sem tocar nos outros."
+        },
+        {
+          "id": "5-7-3",
+          "texto": "O banco tem cópia fora do projeto de produção, e os arquivos do Storage têm a sua."
+        },
+        {
+          "id": "5-7-4",
+          "texto": "Toda dependência externa tem escrito o que a tela mostra sem ela, ou é risco aceito com nome."
+        }
+      ]
     },
     {
       "id": "Q5",
@@ -357,7 +1815,9 @@
       "titulo": "Quiz do módulo 5",
       "skill": "quiz-m5",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "6.1",
@@ -365,8 +1825,69 @@
       "tipo": "aula",
       "titulo": "Modelos de tenancy e isolamento",
       "skill": "aula-6-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "o-que-e-tenant",
+          "titulo": "Tenant não é usuário"
+        },
+        {
+          "id": "silo-pool-bridge",
+          "titulo": "Silo, pool e bridge"
+        },
+        {
+          "id": "isolamento-por-camada",
+          "titulo": "Isolamento por camada"
+        },
+        {
+          "id": "contexto-em-todas-camadas",
+          "titulo": "Tenant em todas as camadas"
+        },
+        {
+          "id": "tiers-e-celulas",
+          "titulo": "Tiers, stamps e células"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Tenant",
+          "definicao": "O cliente que contrata o sistema e não pode ver os dados dos outros; não é o usuário."
+        },
+        {
+          "termo": "Silo",
+          "definicao": "Recurso dedicado a um cliente, como um banco só dele."
+        },
+        {
+          "termo": "Pool",
+          "definicao": "Recurso dividido entre os clientes, com cada dado marcado pelo dono e uma regra que separa."
+        },
+        {
+          "termo": "Bridge",
+          "definicao": "Mistura: parte do sistema em pool e parte em silo, decidida camada por camada."
+        },
+        {
+          "termo": "Noisy neighbor (vizinho barulhento)",
+          "definicao": "O cliente cuja carga deixa os outros lentos."
+        },
+        {
+          "termo": "Deployment stamp",
+          "definicao": "Uma cópia completa do sistema que atende um grupo de clientes, para que uma falha alcance só aquele grupo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-1-1",
+          "texto": "O cliente do pedido é conferido no servidor contra o vínculo da pessoa que entrou; o identificador que vem de fora só escolhe."
+        },
+        {
+          "id": "6-1-2",
+          "texto": "Banco, cache, fila, arquivo, log, índice e ferramenta do agente sabem de que cliente é o dado; se faltar, a resposta é vazio ou erro."
+        },
+        {
+          "id": "6-1-3",
+          "texto": "Pedido especial de cliente vira configuração que outros também poderiam ligar, nunca uma cópia do repositório."
+        }
+      ]
     },
     {
       "id": "6.2",
@@ -375,7 +1896,65 @@
       "titulo": "Autorização: onde a decisão mora e como ela cresce",
       "skill": "aula-6-2",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "revisao-autorizacao",
+          "titulo": "Modelos e RLS: revisão da Segurança 5.1 a 5.4"
+        },
+        {
+          "id": "onde-mora-a-decisao",
+          "titulo": "RLS, serviço ou motor de permissão"
+        },
+        {
+          "id": "permissao-por-relacao",
+          "titulo": "Zanzibar, tuplas e herança"
+        },
+        {
+          "id": "autorizacao-fora-da-requisicao",
+          "titulo": "Job, busca e agente"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "PDP e PEP",
+          "definicao": "Quem decide a permissão (PDP) e quem barra de fato (PEP). Vários lugares barram; um só decide."
+        },
+        {
+          "termo": "ReBAC",
+          "definicao": "Permissão pela relação entre a pessoa e o objeto, como \"leitor desta pasta\", em vez de pelo cargo."
+        },
+        {
+          "termo": "Tupla de relação",
+          "definicao": "Um fato guardado numa linha: este sujeito tem esta relação com este objeto."
+        },
+        {
+          "termo": "Zanzibar",
+          "definicao": "O sistema de permissão do Google, publicado em 2019, que popularizou o modelo de tuplas."
+        },
+        {
+          "termo": "List objects",
+          "definicao": "A pergunta \"quais objetos esta pessoa pode ver?\", necessária para busca e IA."
+        },
+        {
+          "termo": "Explosão de papéis",
+          "definicao": "Quando cada combinação de pessoa, lugar e documento vira um papel novo."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-2-1",
+          "texto": "Cada decisão de permissão tem um lugar escrito (RLS, serviço ou motor), e duas camadas nunca decidem regras diferentes para o mesmo acesso."
+        },
+        {
+          "id": "6-2-2",
+          "texto": "Busca, IA e ferramenta de agente filtram pelo que a pessoa da sessão pode ver, e o filtro vem antes do limite de resultados."
+        },
+        {
+          "id": "6-2-3",
+          "texto": "Quando se compartilha um documento ou uma pasta, a permissão é uma relação, e não um papel novo."
+        }
+      ]
     },
     {
       "id": "6.3",
@@ -383,8 +1962,65 @@
       "tipo": "aula",
       "titulo": "Plano de controle: onboarding, planos, medição e o cliente corporativo",
       "skill": "aula-6-3",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "control-plane",
+          "titulo": "Plano de controle"
+        },
+        {
+          "id": "entitlements",
+          "titulo": "Planos e entitlements"
+        },
+        {
+          "id": "medicao-e-custo-por-tenant",
+          "titulo": "Medição, cobrança e custo de IA"
+        },
+        {
+          "id": "pronto-para-enterprise",
+          "titulo": "Pronto para o cliente corporativo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Plano de controle",
+          "definicao": "A parte do SaaS que gerencia clientes: criar, configurar, medir, cobrar, suspender e encerrar."
+        },
+        {
+          "termo": "Entitlement",
+          "definicao": "Um direito de uso do cliente: um recurso ligado ou um limite com número. O plano é um pacote deles."
+        },
+        {
+          "termo": "Medição (metering)",
+          "definicao": "Registrar cada uso cobrável com o cliente e um identificador, para somar sem contar duas vezes."
+        },
+        {
+          "termo": "COGS",
+          "definicao": "O que você gasta para servir um cliente. A margem é o preço menos ele."
+        },
+        {
+          "termo": "SSO e SCIM",
+          "definicao": "SSO: entrar com a conta da empresa. SCIM: o sistema da empresa criar e desligar pessoas no seu."
+        },
+        {
+          "termo": "Log de auditoria",
+          "definicao": "Registro que só cresce de quem fez o quê, quando, de onde e em nome de qual cliente."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-3-1",
+          "texto": "O código pergunta o que o cliente pode, numa tabela de direitos, e nunca qual é o plano."
+        },
+        {
+          "id": "6-3-2",
+          "texto": "Todo uso que custa gera um evento com cliente e identificador, e o teto de IA é conferido antes da chamada."
+        },
+        {
+          "id": "6-3-3",
+          "texto": "Chave de API tem prefixo, escopo e validade, e no banco fica só o hash."
+        }
+      ]
     },
     {
       "id": "6.4",
@@ -392,8 +2028,69 @@
       "tipo": "aula",
       "titulo": "Arquitetura de segurança",
       "skill": "aula-6-4",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "fronteiras-no-c4",
+          "titulo": "Fronteiras de confiança no C4"
+        },
+        {
+          "id": "zero-trust",
+          "titulo": "Zero trust"
+        },
+        {
+          "id": "defesa-em-profundidade",
+          "titulo": "Defesa em profundidade e raio de impacto"
+        },
+        {
+          "id": "padroes-de-seguranca",
+          "titulo": "Padrões que eliminam o erro"
+        },
+        {
+          "id": "ameacas-no-desenho",
+          "titulo": "Ameaças no desenho"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Zero trust",
+          "definicao": "Nenhum acesso vale por vir de dentro da rede; cada pedido prova quem é e passa pela pergunta \"pode?\"."
+        },
+        {
+          "termo": "Defesa em profundidade",
+          "definicao": "Barreiras independentes, que falham de jeitos diferentes, para que uma segure quando a outra errar."
+        },
+        {
+          "termo": "Raio de impacto",
+          "definicao": "Tudo o que alguém alcança com uma credencial vazada. É decidido no dia em que ela é criada."
+        },
+        {
+          "termo": "Valet Key",
+          "definicao": "Um acesso temporário a um arquivo só, dado por URL assinada, sem entregar a chave do storage."
+        },
+        {
+          "termo": "Gatekeeper",
+          "definicao": "Uma peça com pouco poder na frente, que valida o pedido e o repassa a quem tem as chaves."
+        },
+        {
+          "termo": "STRIDE",
+          "definicao": "Seis perguntas sobre cada peça: fingir ser outro, adulterar, negar que fez, vazar, derrubar e ganhar poder."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-4-1",
+          "texto": "A permissão é conferida junto do dado, e nunca só no middleware."
+        },
+        {
+          "id": "6-4-2",
+          "texto": "Cada peça tem a própria credencial, com escopo, uma pessoa responsável e o raio de impacto escrito."
+        },
+        {
+          "id": "6-4-3",
+          "texto": "Arquivo vai direto ao storage com URL assinada, num caminho que o servidor escolheu; backup mora em outra conta."
+        }
+      ]
     },
     {
       "id": "6.5",
@@ -401,8 +2098,69 @@
       "tipo": "aula",
       "titulo": "Dados sensíveis e privacidade",
       "skill": "aula-6-5",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "classificar-dados",
+          "titulo": "Classificar por sensibilidade"
+        },
+        {
+          "id": "minimizar-e-confinar",
+          "titulo": "Minimizar e tirar de logs e do provedor"
+        },
+        {
+          "id": "cifrar-com-chaves",
+          "titulo": "Cifra de campo e gestão de chaves"
+        },
+        {
+          "id": "acesso-de-suporte",
+          "titulo": "Break-glass auditado"
+        },
+        {
+          "id": "exportar-e-apagar",
+          "titulo": "Exportar, apagar e residência"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Dado pessoal sensível",
+          "definicao": "Na LGPD, uma lista fechada que inclui saúde, biometria, religião e origem racial, com regras mais estritas."
+        },
+        {
+          "termo": "Base legal",
+          "definicao": "A hipótese da lei que autoriza tratar o dado. Para dado sensível, a lista é própria e mais curta."
+        },
+        {
+          "termo": "Minimização",
+          "definicao": "Tratar só o dado necessário para aquela finalidade."
+        },
+        {
+          "termo": "Cifra de envelope",
+          "definicao": "O dado é cifrado por uma chave, e essa chave é cifrada por outra, que mora fora do banco."
+        },
+        {
+          "termo": "Break-glass",
+          "definicao": "Acesso de emergência a dado de cliente, com motivo, aprovação, prazo e registro."
+        },
+        {
+          "termo": "Residência de dados",
+          "definicao": "O país em que o dado fica guardado."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "6-5-1",
+          "texto": "Todo campo tem etiqueta de sensibilidade, e no log só entra o que está na lista do que pode."
+        },
+        {
+          "id": "6-5-2",
+          "texto": "Dado de saúde é cifrado no campo, com a chave mestra fora do banco."
+        },
+        {
+          "id": "6-5-3",
+          "texto": "Tenho por escrito, e testado, como exportar e apagar uma pessoa e um cliente inteiro, com as cópias e o prazo dos backups."
+        }
+      ]
     },
     {
       "id": "Q6",
@@ -411,7 +2169,9 @@
       "titulo": "Quiz do módulo 6",
       "skill": "quiz-m6",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "7.1",
@@ -419,8 +2179,69 @@
       "tipo": "aula",
       "titulo": "O LLM como componente e a escada de complexidade",
       "skill": "aula-7-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "llm-como-dependencia",
+          "titulo": "O LLM como dependência"
+        },
+        {
+          "id": "arquitetura-em-camadas",
+          "titulo": "Arquitetura de referência em camadas"
+        },
+        {
+          "id": "escada-de-complexidade",
+          "titulo": "A escada de complexidade"
+        },
+        {
+          "id": "padroes-de-workflow",
+          "titulo": "Padrões de workflow"
+        },
+        {
+          "id": "saida-estruturada",
+          "titulo": "Saída estruturada e streaming"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Augmented LLM",
+          "definicao": "O modelo com acesso a busca, ferramentas e memória. É a peça que se repete em todos os degraus da escada."
+        },
+        {
+          "termo": "Workflow",
+          "definicao": "Várias chamadas ao modelo numa ordem escrita no código. Quem decide o caminho é o programa."
+        },
+        {
+          "termo": "Orquestrador-trabalhadores",
+          "definicao": "Um modelo divide a tarefa na hora e outros executam as partes. Precisa de teto, porque o número de partes não é conhecido antes."
+        },
+        {
+          "termo": "Avaliador-otimizador",
+          "definicao": "Um modelo gera, outro critica, e o primeiro refaz, com um número máximo de voltas."
+        },
+        {
+          "termo": "Saída estruturada",
+          "definicao": "Resposta que o provedor obriga a caber num schema. Garante o formato, e não o conteúdo."
+        },
+        {
+          "termo": "TTFT",
+          "definicao": "O tempo até o primeiro token da resposta. É o que a pessoa espera quando o texto aparece aos poucos."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-1-1",
+          "texto": "Começo toda feature de IA no degrau mais baixo que resolve e só subo quando a melhora foi medida."
+        },
+        {
+          "id": "7-1-2",
+          "texto": "Saída de modelo lida por código tem schema, validação das regras do domínio no código e um caminho escrito para quem não passa."
+        },
+        {
+          "id": "7-1-3",
+          "texto": "A versão do modelo fica fixada na configuração e é trocada como um deploy."
+        }
+      ]
     },
     {
       "id": "7.2",
@@ -429,7 +2250,69 @@
       "titulo": "Evals: medir antes de otimizar",
       "skill": "aula-7-2",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "analise-de-erro",
+          "titulo": "Análise de erro primeiro"
+        },
+        {
+          "id": "conjunto-das-falhas",
+          "titulo": "O conjunto nasce das falhas"
+        },
+        {
+          "id": "tipos-de-avaliador",
+          "titulo": "Código, juiz calibrado e humano"
+        },
+        {
+          "id": "resultado-e-pass-k",
+          "titulo": "Resultado, pass@k e pass^k"
+        },
+        {
+          "id": "prompt-versionado-e-ci",
+          "titulo": "Prompt versionado e regressão no CI"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Eval",
+          "definicao": "Um teste automático da qualidade do que a IA faz, com casos fixos e um avaliador."
+        },
+        {
+          "termo": "Análise de erro",
+          "definicao": "Ler falhas reais, agrupar por tipo e contar, antes de criar qualquer métrica."
+        },
+        {
+          "termo": "LLM-juiz",
+          "definicao": "Um modelo que avalia a saída de outro. Só vale depois de concordar com rótulos feitos por uma pessoa."
+        },
+        {
+          "termo": "Transcrição",
+          "definicao": "O registro completo de uma execução: mensagens, chamadas de ferramenta e passos. Não é o resultado, que é o que ficou gravado no fim."
+        },
+        {
+          "termo": "pass^k",
+          "definicao": "A chance de acertar em todas as k tentativas. É a conta certa quando cada tentativa é um cliente."
+        },
+        {
+          "termo": "Regressão",
+          "definicao": "Um caso que passava e deixou de passar depois de uma mudança, mesmo que a média tenha subido."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-2-1",
+          "texto": "Nenhuma troca de prompt ou de modelo vai para produção sem rodar a suíte, e caso que passava e caiu barra a subida."
+        },
+        {
+          "id": "7-2-2",
+          "texto": "Prompt e versão de modelo são arquivos versionados, com dono, e um LLM-juiz só decide depois de calibrado contra rótulos de uma pessoa."
+        },
+        {
+          "id": "7-2-3",
+          "texto": "Feature de IA que grava ou envia algo é avaliada pelo que ficou gravado e por pass^k, e não por uma execução que deu certo."
+        }
+      ]
     },
     {
       "id": "7.3",
@@ -438,7 +2321,69 @@
       "titulo": "RAG: ingestão, recuperação e avaliação",
       "skill": "aula-7-3",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "quando-rag",
+          "titulo": "Quando usar RAG"
+        },
+        {
+          "id": "ingestao",
+          "titulo": "Pipeline de ingestão"
+        },
+        {
+          "id": "busca-hibrida",
+          "titulo": "Busca híbrida e reranking"
+        },
+        {
+          "id": "acl-no-indice",
+          "titulo": "Permissão no índice"
+        },
+        {
+          "id": "avaliar-recuperacao",
+          "titulo": "Avaliar a recuperação"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Chunking",
+          "definicao": "Cortar um documento em trechos que se entendem sozinhos, de preferência pela estrutura que ele já tem."
+        },
+        {
+          "termo": "Embedding",
+          "definicao": "Uma lista de números que representa o sentido de um texto. Textos parecidos ficam próximos."
+        },
+        {
+          "termo": "Busca híbrida",
+          "definicao": "Procurar por palavra e por sentido e juntar as duas listas, porque cada uma é cega para uma coisa."
+        },
+        {
+          "termo": "RRF",
+          "definicao": "Junta duas listas pela posição: cada trecho ganha 1 / (60 + posição) em cada lista, e soma."
+        },
+        {
+          "termo": "Reranking",
+          "definicao": "Um modelo mais cuidadoso e lento reordena os finalistas que a busca trouxe."
+        },
+        {
+          "termo": "Recall@k",
+          "definicao": "A fração das perguntas em que o trecho certo está entre os k primeiros resultados."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-3-1",
+          "texto": "Filtro de cliente e de permissão entra na consulta ao índice, com dado da sessão. Nunca no prompt nem depois do resultado."
+        },
+        {
+          "id": "7-3-2",
+          "texto": "Antes de mexer em corte, embedding ou busca, meço recall@k num conjunto de perguntas reais com a resposta marcada."
+        },
+        {
+          "id": "7-3-3",
+          "texto": "Apagar ou trocar um documento apaga os trechos e os vetores dele, e o índice pode ser refeito do original."
+        }
+      ]
     },
     {
       "id": "7.4",
@@ -446,8 +2391,69 @@
       "tipo": "aula",
       "titulo": "Agentes, ferramentas e contexto",
       "skill": "aula-7-4",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "laco-do-agente",
+          "titulo": "O laço do agente"
+        },
+        {
+          "id": "desenho-de-ferramentas",
+          "titulo": "Desenho de ferramentas"
+        },
+        {
+          "id": "mcp-e-privilegio",
+          "titulo": "MCP, token e menor privilégio"
+        },
+        {
+          "id": "contexto-e-memoria",
+          "titulo": "Contexto e memória"
+        },
+        {
+          "id": "multiagente-quando",
+          "titulo": "Quando multiagente paga"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "ReAct",
+          "definicao": "O ciclo de pensar, chamar uma ferramenta e observar o resultado, até terminar."
+        },
+        {
+          "termo": "Harness",
+          "definicao": "O programa em volta do modelo: executa as ferramentas, confere permissão e controla o laço."
+        },
+        {
+          "termo": "MCP",
+          "definicao": "Um padrão aberto para ligar ferramentas e dados a aplicações de IA."
+        },
+        {
+          "termo": "Token passthrough",
+          "definicao": "Repassar a outra API o token que você recebeu do usuário. O MCP proíbe."
+        },
+        {
+          "termo": "Deputado confuso",
+          "definicao": "Quem tem poder grande e age a mando de quem não deveria tê-lo, como um agente com chave de serviço."
+        },
+        {
+          "termo": "Engenharia de contexto",
+          "definicao": "Decidir, a cada volta do agente, o que merece estar na entrada do modelo e o que sai."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-4-1",
+          "texto": "Ferramenta de agente recebe cliente e usuário da sessão, nunca do modelo, e só alcança o que aquela pessoa alcança."
+        },
+        {
+          "id": "7-4-2",
+          "texto": "Todo agente tem teto de passos, tempo e custo por execução, e o teto termina numa pessoa."
+        },
+        {
+          "id": "7-4-3",
+          "texto": "Servidor MCP confere a audiência do token, nunca o repassa e amarra cada handle ao usuário autenticado."
+        }
+      ]
     },
     {
       "id": "7.5",
@@ -456,7 +2462,65 @@
       "titulo": "Agentes duráveis e humano no loop",
       "skill": "aula-7-5",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "agente-longo-quebra",
+          "titulo": "Por que agente longo quebra"
+        },
+        {
+          "id": "workflow-duravel",
+          "titulo": "Agente como workflow durável"
+        },
+        {
+          "id": "niveis-de-autonomia",
+          "titulo": "Níveis de autonomia"
+        },
+        {
+          "id": "aprovacao-humana",
+          "titulo": "Aprovação humana que funciona"
+        },
+        {
+          "id": "auditoria",
+          "titulo": "Trilha de auditoria"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Checkpoint",
+          "definicao": "Ponto salvo no banco de onde uma execução consegue retomar sem refazer o que já terminou."
+        },
+        {
+          "termo": "Humano no loop",
+          "definicao": "Pessoa que aprova ou corrige antes de o sistema agir."
+        },
+        {
+          "termo": "Maker-checker",
+          "definicao": "Regra em que quem pede uma ação não é quem a aprova."
+        },
+        {
+          "termo": "Nível de autonomia",
+          "definicao": "O quanto o sistema age sem pedir, decidido para cada ação pelo estrago possível e pela chance de desfazer."
+        },
+        {
+          "termo": "Escalonamento",
+          "definicao": "Passar o caso do agente para uma pessoa, porque ele não sabe, bateu num limite ou o cliente pediu."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-5-1",
+          "texto": "Ação de agente que não tem volta (pagar, apagar, enviar para fora) espera uma aprovação humana registrada, e o limite mora no código."
+        },
+        {
+          "id": "7-5-2",
+          "texto": "Fluxo de IA que espera por alguém, ou que pode passar do limite de duração da função, roda como fluxo durável, com chave de idempotência em cada efeito."
+        },
+        {
+          "id": "7-5-3",
+          "texto": "Toda ação de agente deixa auditoria: a proposta, quem decidiu e o resultado."
+        }
+      ]
     },
     {
       "id": "7.6",
@@ -465,7 +2529,65 @@
       "titulo": "Gateway de LLM e fallback de provedor",
       "skill": "aula-7-6",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "gateway",
+          "titulo": "O gateway de LLM"
+        },
+        {
+          "id": "roteamento-e-fallback",
+          "titulo": "Roteamento e fallback"
+        },
+        {
+          "id": "modo-sem-ia",
+          "titulo": "Provedor que cai e modo sem IA"
+        },
+        {
+          "id": "orcamento-por-tenant",
+          "titulo": "Orçamento, cache e consumo ilimitado"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Gateway de LLM",
+          "definicao": "Programa único por onde passam todos os pedidos ao modelo, que guarda a chave real, conta, limita e escolhe o provedor."
+        },
+        {
+          "termo": "Chave virtual",
+          "definicao": "Chave emitida pelo gateway para um cliente ou recurso, com teto próprio, que esconde a chave real do provedor."
+        },
+        {
+          "termo": "Fallback",
+          "definicao": "Usar outro modelo ou provedor quando o principal falha."
+        },
+        {
+          "termo": "Ponto único de falha",
+          "definicao": "Peça cuja queda derruba tudo o que passa por ela."
+        },
+        {
+          "termo": "Modo sem IA",
+          "definicao": "O que o produto entrega quando o modelo não responde: outra forma de fazer, fila, uma pessoa ou o recurso escondido."
+        },
+        {
+          "termo": "Cache semântico",
+          "definicao": "Cache que devolve a resposta de uma pergunta parecida, e não igual; economiza mais e erra mais."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-6-1",
+          "texto": "Nenhuma chave de provedor de IA chega ao navegador: todo pedido passa por uma porta única no servidor, com plano B escrito para quando ela cair."
+        },
+        {
+          "id": "7-6-2",
+          "texto": "Cada cliente tem orçamento por mês e limite de tokens por minuto, e a trava segura uma rajada."
+        },
+        {
+          "id": "7-6-3",
+          "texto": "O provedor secundário recebe tráfego de verdade, e o modo sem IA de cada recurso está escrito e já foi ensaiado."
+        }
+      ]
     },
     {
       "id": "7.7",
@@ -474,7 +2596,69 @@
       "titulo": "Custo, latência, qualidade e escolha de modelo",
       "skill": "aula-7-7",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "contas-de-custo",
+          "titulo": "As contas de custo"
+        },
+        {
+          "id": "prompt-caching",
+          "titulo": "Prompt caching como decisão de desenho"
+        },
+        {
+          "id": "roteamento-de-modelo",
+          "titulo": "Roteamento e cascata"
+        },
+        {
+          "id": "pareto-no-eval",
+          "titulo": "Pareto no próprio eval"
+        },
+        {
+          "id": "limites-do-provedor",
+          "titulo": "Limites do provedor na escolha"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Prompt caching",
+          "definicao": "Reaproveitar o processamento de um começo de prompt idêntico, pagando menos por ele nos pedidos seguintes."
+        },
+        {
+          "termo": "Roteamento de modelo",
+          "definicao": "Decidir, antes de chamar, que modelo atende cada pedido, conforme a dificuldade ou o recurso."
+        },
+        {
+          "termo": "Fronteira de Pareto",
+          "definicao": "As opções que sobram depois de tirar toda aquela que perde ou empata com outra em todos os eixos."
+        },
+        {
+          "termo": "Batch API",
+          "definicao": "Envio de pedidos em lote, com resposta em até 24 horas e preço menor."
+        },
+        {
+          "termo": "ITPM",
+          "definicao": "Tokens de entrada que o provedor aceita por minuto da sua organização; há contas separadas para pedidos (RPM) e para saída (OTPM)."
+        },
+        {
+          "termo": "Ramp limit",
+          "definicao": "Limite contra aumento brusco de uso, que recusa pedidos mesmo abaixo do teto por minuto."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "7-7-1",
+          "texto": "Escolho modelo com uma regra escrita antes e com qualidade, custo e tempo medidos nos meus casos, e registro num ADR quem perdeu e por quê."
+        },
+        {
+          "id": "7-7-2",
+          "texto": "Meu prompt começa pelo que não muda, e eu acompanho quanto do cache é lido e quanto é só escrito."
+        },
+        {
+          "id": "7-7-3",
+          "texto": "Trabalho que ninguém está esperando vai para lote ou fila."
+        }
+      ]
     },
     {
       "id": "Q7",
@@ -483,7 +2667,9 @@
       "titulo": "Quiz do módulo 7",
       "skill": "quiz-m7",
       "fluencia": false,
-      "milestones": null
+      "milestones": null,
+      "glossario": [],
+      "padrao": []
     },
     {
       "id": "8.1",
@@ -491,8 +2677,53 @@
       "tipo": "aula",
       "titulo": "A conversa com o cliente e o roteiro de um caso",
       "skill": "aula-8-1",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "restricoes-de-negocio",
+          "titulo": "Restrições de negócio primeiro"
+        },
+        {
+          "id": "roteiro-do-caso",
+          "titulo": "O roteiro de um caso"
+        },
+        {
+          "id": "opcoes-com-custo",
+          "titulo": "Opções com custo, risco e prazo"
+        },
+        {
+          "id": "pagina-para-o-cliente",
+          "titulo": "A página para o cliente"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Descoberta",
+          "definicao": "A conversa inicial que volta da solução pedida até o problema e levanta as restrições do cliente."
+        },
+        {
+          "termo": "Restrição",
+          "definicao": "Limite que o desenho não escolhe: orçamento, prazo, lei, equipe, sistema que já existe."
+        },
+        {
+          "termo": "Narrativa de arquitetura",
+          "definicao": "O desenho contado como história, em uma página, para quem decide."
+        },
+        {
+          "termo": "Revisão adversarial",
+          "definicao": "Ler o próprio desenho como alguém que quer achar o furo, e responder às três perguntas mais incômodas."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-1-1",
+          "texto": "Eu não começo desenho nenhum antes de orçamento, prazo, quem opera e conformidade estarem escritos."
+        },
+        {
+          "id": "8-1-2",
+          "texto": "Decisão que afeta o cliente vai a ele como opções com custo, risco e prazo, e vira ADR com o nome de quem decidiu."
+        }
+      ]
     },
     {
       "id": "8.2",
@@ -500,8 +2731,57 @@
       "tipo": "aula",
       "titulo": "Caso: pagamento, assinatura e créditos de IA",
       "skill": "aula-8-2",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "requisitos-e-estimativas",
+          "titulo": "Restrições, requisitos e estimativas"
+        },
+        {
+          "id": "ledger",
+          "titulo": "Ledger de partida dobrada"
+        },
+        {
+          "id": "webhook-para-acesso",
+          "titulo": "Do webhook ao acesso"
+        },
+        {
+          "id": "reconciliacao",
+          "titulo": "Reconciliação e ADRs"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Ledger de partida dobrada",
+          "definicao": "Livro em que só se acrescenta: cada lançamento tira de uma conta e põe em outra o mesmo valor, e a soma é sempre zero."
+        },
+        {
+          "termo": "Reconciliação",
+          "definicao": "Comparar, de tempos em tempos, o seu registro com o do provedor, com uma ação definida para cada diferença."
+        },
+        {
+          "termo": "Estado da assinatura",
+          "definicao": "A situação que o provedor informa (incompleta, ativa, atrasada, cancelada) e que decide o acesso. Ativa não quer dizer sempre paga."
+        },
+        {
+          "termo": "Fonte da verdade",
+          "definicao": "O sistema que vale quando dois discordam. Aqui, o provedor para o dinheiro e o ledger para o crédito."
+        },
+        {
+          "termo": "Estorno",
+          "definicao": "Um lançamento novo, ao contrário do original, que desfaz o efeito sem apagar a história."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-2-1",
+          "texto": "Dinheiro e crédito ficam num ledger em que só se acrescenta; o saldo é uma cópia, conferida todo dia contra o livro."
+        },
+        {
+          "id": "8-2-2",
+          "texto": "Eu abro acesso pago pelo estado que perguntei ao provedor, com chave por compra, e reconcilio todo dia."
+        }
+      ]
     },
     {
       "id": "8.3",
@@ -509,8 +2789,65 @@
       "tipo": "aula",
       "titulo": "Caso: assistente com RAG para empresas (SaaS multi-cliente com IA)",
       "skill": "aula-8-3",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "requisitos-e-estimativas",
+          "titulo": "Requisitos e estimativas"
+        },
+        {
+          "id": "pipeline-de-ingestao",
+          "titulo": "Pipeline de ingestão"
+        },
+        {
+          "id": "consulta-com-acl",
+          "titulo": "Consulta com permissão"
+        },
+        {
+          "id": "plataforma-e-cotas",
+          "titulo": "Plataforma e cotas"
+        },
+        {
+          "id": "isolamento-e-lgpd",
+          "titulo": "Isolamento e LGPD"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Pipeline de ingestão",
+          "definicao": "As etapas que transformam um arquivo em trechos pesquisáveis, cada uma podendo repetir sem duplicar."
+        },
+        {
+          "termo": "Claim Check",
+          "definicao": "A fila leva só o endereço do arquivo, e não o arquivo: a ficha da chapelaria, em vez do casaco."
+        },
+        {
+          "termo": "Reindexação",
+          "definicao": "Passar o acervo inteiro de novo quando muda o corte dos trechos ou o modelo de embedding."
+        },
+        {
+          "termo": "Citação",
+          "definicao": "O ponteiro para o trecho que sustenta a resposta. Sem trecho que sustente, a resposta é \"não sei\"."
+        },
+        {
+          "termo": "Cota por tenant",
+          "definicao": "O limite de uso de cada cliente, conferido antes de gastar."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-3-1",
+          "texto": "A ingestão é assíncrona e repetível por documento e versão, e a versão velha responde até a nova ficar pronta."
+        },
+        {
+          "id": "8-3-2",
+          "texto": "O filtro de permissão fica dentro da busca, e toda resposta cita a fonte ou diz que não sabe."
+        },
+        {
+          "id": "8-3-3",
+          "texto": "Excluir um documento tem uma lista de lugares, embeddings e cache inclusive, e um prazo para cada um."
+        }
+      ]
     },
     {
       "id": "8.4",
@@ -518,8 +2855,61 @@
       "tipo": "aula",
       "titulo": "Caso: agente com ferramentas que age no mundo",
       "skill": "aula-8-4",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "autonomia-e-limites",
+          "titulo": "Autonomia e limites"
+        },
+        {
+          "id": "catalogo-de-ferramentas",
+          "titulo": "Catálogo de ferramentas"
+        },
+        {
+          "id": "execucao-duravel",
+          "titulo": "Execução durável"
+        },
+        {
+          "id": "triade-no-desenho",
+          "titulo": "Tríade letal no desenho"
+        },
+        {
+          "id": "evals-de-agente",
+          "titulo": "Evals de agente"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Catálogo de ferramentas",
+          "definicao": "A lista completa do que o agente consegue fazer, com efeito, escopo e limite de cada uma. O que não está nela não acontece."
+        },
+        {
+          "termo": "Máquina de estados",
+          "definicao": "Os estados possíveis de um atendimento e as passagens permitidas entre eles; quem decide em que pé estamos é o código."
+        },
+        {
+          "termo": "Estado final",
+          "definicao": "O que mudou no mundo quando o agente terminou. É a primeira coisa que um eval confere."
+        },
+        {
+          "termo": "Avaliação de trajetória",
+          "definicao": "Conferir os passos que o agente deu, e não só o resultado. Boa para passo proibido, ruim para exigir uma ordem exata."
+        },
+        {
+          "termo": "Rollout gradual",
+          "definicao": "Soltar para poucos antes de todos, com um número que autoriza cada etapa e um botão que desliga."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-4-1",
+          "texto": "O agente que fala com cliente se identifica como IA e tem um caminho para uma pessoa a qualquer momento."
+        },
+        {
+          "id": "8-4-2",
+          "texto": "Ferramenta de agente é estreita, recebe a identidade da conversa pelo código, e ação irreversível tem aprovação ou teto e uma chave que não muda ao repetir."
+        }
+      ]
     },
     {
       "id": "8.5",
@@ -528,7 +2918,61 @@
       "titulo": "Caso: sistema herdado de cliente, avaliar e sanear",
       "skill": "aula-8-5",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "recuperar-a-arquitetura",
+          "titulo": "Recuperar a arquitetura do código"
+        },
+        {
+          "id": "hotspots",
+          "titulo": "Hotspots no git"
+        },
+        {
+          "id": "tabela-de-riscos",
+          "titulo": "Riscos por pilar, severidade e esforço"
+        },
+        {
+          "id": "plano-30-60-90",
+          "titulo": "Plano de saneamento e o que não mexer"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Sistema herdado",
+          "definicao": "Sistema em uso que você não desenhou e agora precisa manter ou fazer crescer."
+        },
+        {
+          "termo": "Hotspot",
+          "definicao": "Arquivo complicado que muda com frequência. É onde cada pedido custa caro; o feio que nunca muda não é."
+        },
+        {
+          "termo": "Acoplamento de mudança",
+          "definicao": "Arquivos que mudam quase sempre no mesmo commit, mesmo sem um importar o outro."
+        },
+        {
+          "termo": "Arquitetura de transição",
+          "definicao": "Peça temporária que deixa o antigo e o novo conviverem durante a troca, com data para sair."
+        },
+        {
+          "termo": "Plano 30/60/90",
+          "definicao": "O que muda no primeiro, no segundo e no terceiro mês, na ordem do estrago, e o que não será mexido."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "8-5-1",
+          "texto": "Num sistema herdado, eu recupero a arquitetura real e faço a tabela de riscos por pilar antes de mudar qualquer coisa."
+        },
+        {
+          "id": "8-5-2",
+          "texto": "Vazamento entre clientes e perda de dado entram nos primeiros 30 dias; o resto sai em fatias por resultado, com ADR."
+        },
+        {
+          "id": "8-5-3",
+          "texto": "O plano diz, por escrito, o que não será mexido e por quê."
+        }
+      ]
     },
     {
       "id": "9.1",
@@ -537,7 +2981,61 @@
       "titulo": "Arquitetura evolutiva: fitness functions, entrega progressiva e dívida",
       "skill": "aula-9-1",
       "fluencia": false,
-      "milestones": []
+      "lab": true,
+      "milestones": [
+        {
+          "id": "arquitetura-evolutiva",
+          "titulo": "Arquitetura evolutiva"
+        },
+        {
+          "id": "fitness-functions",
+          "titulo": "Fitness functions"
+        },
+        {
+          "id": "entrega-progressiva",
+          "titulo": "Entrega progressiva e flags"
+        },
+        {
+          "id": "divida-tecnica",
+          "titulo": "Dívida técnica de verdade"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Arquitetura evolutiva",
+          "definicao": "Desenho que aceita mudar sempre, em passos pequenos e reversíveis, e protege com verificação automática só o que não pode se perder."
+        },
+        {
+          "termo": "Fitness function",
+          "definicao": "Verificação objetiva de uma característica de arquitetura, como \"existe tabela exposta sem RLS?\"; quando falha, impede o merge ou avisa."
+        },
+        {
+          "termo": "Feature flag",
+          "definicao": "Chave que liga ou desliga um caminho do código sem novo deploy; a de lançamento nasce com dono e data de remoção."
+        },
+        {
+          "termo": "Canário",
+          "definicao": "Mandar uma fração do tráfego para a versão nova e olhar os números antes de aumentar."
+        },
+        {
+          "termo": "Dívida técnica",
+          "definicao": "A distância entre o que o código diz e o que hoje se entende do problema; o juro é o tempo a mais que cada mudança custa por causa dela."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-1-1",
+          "texto": "As regras de arquitetura que não podem se perder (dependências, RLS, contrato, custo de IA) rodam no CI, impedem o merge, e eu já vi cada uma reprovar uma violação plantada."
+        },
+        {
+          "id": "9-1-2",
+          "texto": "Toda flag de lançamento nasce com dono e data de remoção, e o nome de uma flag morta não é reaproveitado."
+        },
+        {
+          "id": "9-1-3",
+          "texto": "Dívida conhecida fica registrada com o juro, o sinal que faz pagar e o dono."
+        }
+      ]
     },
     {
       "id": "9.2",
@@ -545,8 +3043,57 @@
       "tipo": "aula",
       "titulo": "Documentar e revisar a arquitetura",
       "skill": "aula-9-2",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "documento-enxuto",
+          "titulo": "Documento enxuto"
+        },
+        {
+          "id": "revisao-well-architected",
+          "titulo": "Revisão como conversa"
+        },
+        {
+          "id": "revisar-o-outro",
+          "titulo": "Revisar o sistema de outra pessoa"
+        },
+        {
+          "id": "documento-vivo",
+          "titulo": "Documento vivo"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "arc42",
+          "definicao": "Modelo aberto de documento de arquitetura, com doze partes; time pequeno usa como lista e escreve só as que têm resposta."
+        },
+        {
+          "termo": "Design doc",
+          "definicao": "Texto que propõe uma mudança antes de construir, com metas, o que ficou de fora e as alternativas."
+        },
+        {
+          "termo": "Revisão Well-Architected",
+          "definicao": "Conversa guiada por perguntas em seis pilares (operação, segurança, confiabilidade, desempenho, custo e sustentabilidade) que termina em riscos com dono e ação."
+        },
+        {
+          "termo": "Lente",
+          "definicao": "Conjunto de perguntas extras do Well-Architected para um tipo de sistema, como IA generativa ou agentes."
+        },
+        {
+          "termo": "Risk storming",
+          "definicao": "Técnica em grupo: cada pessoa anota riscos sozinha, e depois todos os colam sobre o diagrama e comparam."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-2-1",
+          "texto": "Todo projeto de cliente tem um documento de arquitetura curto no repositório, com C4 e ADRs, e o PR que muda a arquitetura muda o documento."
+        },
+        {
+          "id": "9-2-2",
+          "texto": "Antes de um cliente grande entrar e a cada mudança difícil de desfazer, faço uma revisão leve pelos seis pilares, e todo risco sai com dono e ação."
+        }
+      ]
     },
     {
       "id": "9.3",
@@ -554,8 +3101,69 @@
       "tipo": "aula",
       "titulo": "Estratégia de testes: o que provar, em que camada",
       "skill": "aula-9-3",
-      "fluencia": false,
-      "milestones": []
+      "fluencia": true,
+      "milestones": [
+        {
+          "id": "para-que-serve-teste",
+          "titulo": "Confiança para mudar"
+        },
+        {
+          "id": "piramide-e-trofeu",
+          "titulo": "Onde mora o valor"
+        },
+        {
+          "id": "cada-camada-prova",
+          "titulo": "Estático, unidade, integração, contrato, ponta a ponta, eval"
+        },
+        {
+          "id": "dados-de-teste",
+          "titulo": "Seed sintético e falsos"
+        },
+        {
+          "id": "o-que-roda-onde",
+          "titulo": "PR, deploy e produção"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Pirâmide e troféu",
+          "definicao": "Dois formatos de estratégia: a pirâmide concentra testes de unidade; o troféu concentra testes de integração e põe tipos e linter na base."
+        },
+        {
+          "termo": "Teste de integração",
+          "definicao": "Teste que roda o seu código com uma peça de verdade ao lado, quase sempre o banco."
+        },
+        {
+          "termo": "Teste de ponta a ponta",
+          "definicao": "Teste que usa o sistema inteiro, como um usuário no navegador; caro e lento, fica para as jornadas críticas."
+        },
+        {
+          "termo": "Seed sintético",
+          "definicao": "Programa que cria dados de teste inventados, sempre os mesmos, em tamanho pequeno ou grande."
+        },
+        {
+          "termo": "Teste instável",
+          "definicao": "Teste que passa e falha sem o código mudar; ensina o time a ignorar o vermelho."
+        },
+        {
+          "termo": "Verificação sintética",
+          "definicao": "Cliente falso que repete uma jornada em produção, de tempos em tempos, e avisa quando ela falha."
+        }
+      ],
+      "padrao": [
+        {
+          "id": "9-3-1",
+          "texto": "Dinheiro, autorização e isolamento entre clientes são testados contra um Postgres de verdade, nunca com banco fingido."
+        },
+        {
+          "id": "9-3-2",
+          "texto": "Todo sistema tem uma estratégia de testes escrita: cada regra cara com a camada que a prova e o momento em que roda, o PR em menos de 10 minutos, e ponta a ponta só nas jornadas críticas."
+        },
+        {
+          "id": "9-3-3",
+          "texto": "Dado de teste é fabricado, nunca copiado de produção, e teste instável é dívida com dono e prazo."
+        }
+      ]
     },
     {
       "id": "P9",
@@ -564,7 +3172,34 @@
       "titulo": "Projeto final (opcional): documento de arquitetura de um sistema real",
       "skill": "projeto-p9",
       "fluencia": false,
-      "milestones": []
+      "milestones": [
+        {
+          "id": "escopo",
+          "titulo": "Escopo e sistema escolhido"
+        },
+        {
+          "id": "requisitos",
+          "titulo": "Requisitos mensuráveis"
+        },
+        {
+          "id": "desenho",
+          "titulo": "C4, dados e tenancy"
+        },
+        {
+          "id": "decisoes",
+          "titulo": "ADRs"
+        },
+        {
+          "id": "riscos-recuperacao-e-evolucao",
+          "titulo": "Falhas, DR, dívida e evolução"
+        },
+        {
+          "id": "entrega-e-apresentacao",
+          "titulo": "Entrega e página para o cliente"
+        }
+      ],
+      "glossario": [],
+      "padrao": []
     }
   ]
 }
